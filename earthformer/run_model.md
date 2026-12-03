@@ -45,8 +45,12 @@ cd /data/Baidu_HIT_CiNN/earthformer
 - CINN 生效判定：日志必须出现 `Compiling subgraph with CINN backend`，否则退出码 4。
 - 数值比对：2 个输出张量逐个比较，最大绝对差 ≤ 2e-3（输出量级约 15，实测相对误差 ~6e-5）。
 
-2026-11-20 单次短测（metax_gpu:0）：dynamic 114.313 ms，cinn 46.382 ms（**CINN 快 146.5%**，约 2.5×），
+2026-11-20 单次短测（metax_gpu:0，powersave）：dynamic 114.313 ms，cinn 46.382 ms（**CINN 快 146.5%**，约 2.5×），
 `max_abs_diff = 9.03e-4`，比对 PASS；`weights_sha256` / `inputs_sha256` 一致。
+
+2026-12-03 重测（metax_gpu:0，CPU `performance` 调频，Paddle `3.5.0.dev20261127+a5742fbc676`，PR #80025 之前 `develop`，5 warmup + 50 iters）：
+dynamic 72.173 ms，cinn 45.416 ms（**CINN 快 1.59×**），`max_abs_diff = 9.03e-4`，比对 **PASS**；
+`weights_sha256` / `inputs_sha256` 一致。
 
 训练（`train.sh`，复用上游 case 的 `compute_loss`，默认 `WARMUP=5`、`ITERS=500`，总步数 505）：
 
@@ -60,6 +64,10 @@ MODE=cinn ./train.sh    # CINN；自动复用 dynamic-train 的 init.pdparams �
 `CHECKPOINT_DIR` + `BATCH_NPZ` 复用另一端的权重/批次，`train.json` 的 `init_weights_sha256`、`batch_sha256`
 用于核对。该 case 单步较慢，跑满 505 步约需数分钟。
 
-2026-11-20 实测（metax_gpu:0，默认 5/500，共 505 步）：dynamic 399.68 ms/step，CINN 173.15 ms/step（2.31×）；
+2026-11-20 实测（metax_gpu:0，默认 5/500，共 505 步，powersave）：dynamic 399.68 ms/step，CINN 173.15 ms/step（2.31×）；
 首步 loss 差 0.0，400-500 窗口最大差 1.28e-1（loss > 1 时按相对差）、均值 1.13e-2、9 个离群步 → **PASS**，
 但离 10 个离群步的上限很近；关掉 CINN 或换随机种子时需要重新确认。
+
+2026-12-03 重测（metax_gpu:0，默认 5/500，共 505 步，CPU `performance` 调频）：dynamic 311.32 ms/step（中位数 311.32 ms），
+CINN 170.74 ms/step（中位数 171.09 ms，**1.82×**）；首步 loss 差 0.0，末步 loss 差 1.04e-4，
+400-500 窗口最大差 2.49e-1、均值 1.26e-2、9 个离群步 → **PASS**。
