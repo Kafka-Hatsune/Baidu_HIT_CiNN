@@ -44,8 +44,12 @@ cd /data/Baidu_HIT_CiNN/darcy
 - CINN 生效判定：日志必须出现 `Compiling subgraph with CINN backend`，否则退出码 4。
 - 数值比对：`outputs.npz` 逐张量最大绝对差 ≤ 2e-3（`model_spec.json` 的 `atol`）。
 
-2026-11-20 单次短测（metax_gpu:0）：dynamic 0.981 ms，cinn 1.061 ms（CINN 慢 7.5%），
+2026-11-20 单次短测（metax_gpu:0，powersave）：dynamic 0.981 ms，cinn 1.061 ms（CINN 慢 7.5%），
 `max_abs_diff = 0.0`，比对 PASS；两模式 `weights_sha256` / `inputs_sha256` 一致。仅作入口/数值验证。
+
+2026-12-03 重测（metax_gpu:0，CPU `performance` 调频，Paddle `3.5.0.dev20261127+a5742fbc676`，PR #80025 之前 `develop`）：
+dynamic 0.530 ms（3 轮中位数 0.531 ms），cinn 0.358 ms（3 轮中位数 0.360 ms，**CINN 快 1.48×**），
+`max_abs_diff = 0.0`，比对 **PASS**；两模式 `weights_sha256` / `inputs_sha256` 一致。
 
 训练（`train.sh`，复用上游 case 的 `compute_loss`，默认 `WARMUP=5`、`ITERS=500`）：
 
@@ -58,7 +62,11 @@ MODE=cinn ./train.sh    # CINN；自动复用 dynamic-train 的 init.pdparams �
 `results/comparison-train.json` 按 400-500 窗口、tol 1e-2、最多 10 个离群步判定。跨平台用
 `CHECKPOINT_DIR` + `BATCH_NPZ` 复用另一端的权重/批次，`train.json` 的 `init_weights_sha256`、`batch_sha256` 用于核对。
 
-2026-11-20 实测（metax_gpu:0，505 步）：dynamic 38.96 ms/step，CINN 18.51 ms/step（2.1×）；
+2026-11-20 实测（metax_gpu:0，505 步，powersave）：dynamic 38.96 ms/step，CINN 18.51 ms/step（2.1×）；
 首步 loss 差 6.6e-8（同权重同批次），400-500 窗口最大差 1.24e-2、均值 2.2e-3、1 个离群步 → **PASS**。
+
+2026-12-03 重测（metax_gpu:0，505 步，CPU `performance` 调频）：dynamic 22.19 ms/step（中位数 22.16 ms），
+CINN 7.17 ms/step（中位数 6.90 ms，**3.10×**）；首步 loss 差 0.0，400-500 窗口最大差 1.24e-2、均值 2.25e-3、
+1 个离群步 → **PASS**。
 上游 harness 在同一机器默认口径下曾 ACC_FAIL（5.6e-2、37 个离群步），两者初始权重/批次生成方式不同
 （上游在设备上生成），只适合各自比较 dynamic↔CINN，不能横向对比数值。
