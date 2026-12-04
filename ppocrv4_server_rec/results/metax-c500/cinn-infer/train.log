@@ -1,622 +1,153 @@
 WARNING: Logging before InitGoogleLogging() is written to STDERR
-I1203 07:31:17.491860 2426827 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
-I1203 07:31:17.491887 2426827 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
-I1203 07:31:17.491966 2426827 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
-I1203 07:31:17.492270 2426827 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
-I1203 07:31:17.492715 2426827 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
-I1203 07:31:17.492771 2426827 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
-I1203 07:31:17.803066 2426827 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
-I1203 07:31:17.803081 2426827 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1204 07:08:00.133723 445981 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1204 07:08:00.133754 445981 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1204 07:08:00.133839 445981 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1204 07:08:00.134140 445981 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1204 07:08:00.134562 445981 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1204 07:08:00.134624 445981 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1204 07:08:00.447803 445981 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1204 07:08:00.447817 445981 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
 WARNING: Logging before InitGoogleLogging() is written to STDERR
-I1203 07:31:17.943662 2426827 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
-I1203 07:31:23.964950 2426827 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
-I1203 07:31:23.964995 2426827 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
-I1203 07:31:23.980954 2426827 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
-I1203 07:31:23.981393 2426827 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
-I1203 07:31:23.981429 2426827 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
-I1203 07:31:24.356467 2426827 schema.cc:66] can't find dialect onednn_op's compress id, return original dialectname, it's better to insert compress id in DialectIdMap() func
-I1203 07:31:24.442665 2426827 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
-[1m[35m--- Running PIR pass [reduce_as_to_sum_pass][0m
-W1203 07:31:24.448094 2426827 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
-I1203 07:31:24.448102 2426827 print_statistics.cc:50] --- detected [70] subgraphs!
-[1m[35m--- Running PIR pass [replace_zero_scale_to_full_pass][0m
-[1m[35m--- Running PIR pass [fuse_parallel_matmul_pass][0m
-[1m[35m--- Running PIR pass [remove_assign_out_pass][0m
-[1m[35m--- Running PIR pass [fold_full_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_output_data_derivable_ops_pass][0m
-[1m[35m--- Running PIR pass [conv2d_transpose_filter][0m
-[1m[35m--- Running PIR pass [convert_MEA_to_FA][0m
-[1m[35m--- Running PIR pass [convert_FA_to_QKVMHA][0m
-[1m[35m--- Running PIR pass [pd_to_cinn_pass][0m
-W1203 07:31:24.461819 2426827 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
-I1203 07:31:24.461831 2426827 print_statistics.cc:50] --- detected [193] subgraphs!
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.462464 2426827 print_statistics.cc:50] --- detected [124] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.463765 2426827 print_statistics.cc:50] --- detected [10] subgraphs!
-[1m[35m--- Running PIR pass [pd_to_dyn_shape_cinn_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.464805 2426827 print_statistics.cc:50] --- detected [18] subgraphs!
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-I1203 07:31:24.465586 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [build_cinn_pass][0m
-I1203 07:31:24.511122 2426827 print_statistics.cc:50] --- detected [28] subgraphs!
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.513715 2426827 print_statistics.cc:50] --- detected [9] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.514230 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.514487 2426827 print_statistics.cc:50] --- detected [6] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.514734 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.514910 2426827 print_statistics.cc:50] --- detected [5] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.515307 2426827 print_statistics.cc:50] --- detected [9] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.515377 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.515635 2426827 print_statistics.cc:50] --- detected [6] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.515828 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.515980 2426827 print_statistics.cc:50] --- detected [5] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.516379 2426827 print_statistics.cc:50] --- detected [9] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.516448 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.516705 2426827 print_statistics.cc:50] --- detected [6] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.516896 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.517045 2426827 print_statistics.cc:50] --- detected [5] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.517441 2426827 print_statistics.cc:50] --- detected [9] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.517506 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.517765 2426827 print_statistics.cc:50] --- detected [6] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.517956 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.518102 2426827 print_statistics.cc:50] --- detected [5] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.518505 2426827 print_statistics.cc:50] --- detected [9] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.518573 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.518783 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.518898 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.519009 2426827 print_statistics.cc:50] --- detected [5] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.519297 2426827 print_statistics.cc:50] --- detected [9] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.519331 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.519675 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.519761 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.520028 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.520311 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.520391 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.520641 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.523974 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.525082 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.525158 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.525410 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.525434 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-I1203 07:31:24.525630 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.525815 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.525894 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.526158 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-I1203 07:31:24.527117 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-I1203 07:31:24.527189 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.527439 2426827 print_statistics.cc:50] --- detected [3] subgraphs!
-[1m[35m--- Running PIR pass [add_broadcast_to_elementwise_pass][0m
-[1m[35m--- Running PIR pass [add_cast_to_elementwise_add_pass][0m
-[1m[35m--- Running PIR pass [insert_broadcast_pass][0m
-[1m[35m--- Running PIR pass [fuse_shape_ops_into_generate_shape_op_pass][0m
-[1m[35m--- Running PIR pass [move_generate_shape_ops_to_prologue][0m
-[1m[35m--- Running PIR pass [cinn_dynamic_reshape_op_pass][0m
-I1203 07:31:24.527513 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [fold_manipulation_ops_pass][0m
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:24.527794 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [cinn_group_cluster_pass][0m
-I1203 07:31:24.648533 2426827 print_statistics.cc:50] --- detected [28] subgraphs!
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-I1203 07:31:24.649364 2426827 print_statistics.cc:50] --- detected [11] subgraphs!
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_group_output_pass][0m
-[1m[35m--- Running PIR pass [single_op_fallback_to_phi][0m
-[1m[35m--- Running PIR pass [shape_ops_fallback_to_phi_pass][0m
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_0.co /tmp/cinn_metax_2426827_0.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_1.co /tmp/cinn_metax_2426827_1.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_2.co /tmp/cinn_metax_2426827_2.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_3.co /tmp/cinn_metax_2426827_3.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_4.co /tmp/cinn_metax_2426827_4.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_5.co /tmp/cinn_metax_2426827_5.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_6.co /tmp/cinn_metax_2426827_6.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_7.co /tmp/cinn_metax_2426827_7.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_8.co /tmp/cinn_metax_2426827_8.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_9.co /tmp/cinn_metax_2426827_9.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_10.co /tmp/cinn_metax_2426827_10.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_11.co /tmp/cinn_metax_2426827_11.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_12.co /tmp/cinn_metax_2426827_12.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_13.co /tmp/cinn_metax_2426827_13.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_14.co /tmp/cinn_metax_2426827_14.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_15.co /tmp/cinn_metax_2426827_15.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_16.co /tmp/cinn_metax_2426827_16.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_17.co /tmp/cinn_metax_2426827_17.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_18.co /tmp/cinn_metax_2426827_18.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_19.co /tmp/cinn_metax_2426827_19.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_21.co /tmp/cinn_metax_2426827_21.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_20.co /tmp/cinn_metax_2426827_20.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_22.co /tmp/cinn_metax_2426827_22.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_23.co /tmp/cinn_metax_2426827_23.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_24.co /tmp/cinn_metax_2426827_24.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_25.co /tmp/cinn_metax_2426827_25.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_26.co /tmp/cinn_metax_2426827_26.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_27.co /tmp/cinn_metax_2426827_27.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_28.co /tmp/cinn_metax_2426827_28.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_29.co /tmp/cinn_metax_2426827_29.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_30.co /tmp/cinn_metax_2426827_30.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_31.co /tmp/cinn_metax_2426827_31.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_32.co /tmp/cinn_metax_2426827_32.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_33.co /tmp/cinn_metax_2426827_33.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_34.co /tmp/cinn_metax_2426827_34.cu
-Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2426827_35.co /tmp/cinn_metax_2426827_35.cu
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_0.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_1.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_5.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_21.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_9.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_2.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_20.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_10.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_19.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_8.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_6.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_17.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_18.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_12.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_16.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_15.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_14.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_22.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_30.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_31.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_27.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_25.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_33.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_23.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_29.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_28.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_13.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_26.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_4.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_3.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_24.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_34.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_7.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_11.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_32.co
-[MetaX Success] Compiled: /tmp/cinn_metax_2426827_35.co
-[1m[35m--- Running PIR pass [lower_cinn_dynamic_shape_fusion_op][0m
-W1203 07:31:32.380882 2426827 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
-I1203 07:31:32.380901 2426827 print_statistics.cc:50] --- detected [107] subgraphs!
-[1m[35m--- Running PIR pass [split_generate_shape_into_shape_ops_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_full_int_array_pass][0m
-I1203 07:31:32.381702 2426827 print_statistics.cc:50] --- detected [8] subgraphs!
-[1m[35m--- Running PIR pass [add_shadow_output_after_dead_parameter_pass][0m
-[1m[35m--- Running PIR pass [delete_quant_dequant_linear_op_pass][0m
-[1m[35m--- Running PIR pass [delete_weight_dequant_linear_op_pass][0m
-[1m[35m--- Running PIR pass [map_op_to_another_pass][0m
-[1m[35m--- Running PIR pass [identity_op_clean_pass][0m
-I1203 07:31:32.385661 2426827 print_statistics.cc:50] --- detected [8] subgraphs!
-[1m[35m--- Running PIR pass [silu_fuse_pass][0m
-[1m[35m--- Running PIR pass [conv2d_bn_fuse_pass][0m
-[1m[35m--- Running PIR pass [conv2d_add_act_fuse_pass][0m
-[1m[35m--- Running PIR pass [conv2d_add_fuse_pass][0m
-[1m[35m--- Running PIR pass [embedding_eltwise_layernorm_fuse_pass][0m
-[1m[35m--- Running PIR pass [fused_rotary_position_embedding_pass][0m
-[1m[35m--- Running PIR pass [multihead_matmul_fuse_pass][0m
-[1m[35m--- Running PIR pass [matmul_add_act_fuse_pass][0m
-[1m[35m--- Running PIR pass [fc_elementwise_layernorm_fuse_pass][0m
-[1m[35m--- Running PIR pass [group_norm_silu_fuse_pass][0m
-[1m[35m--- Running PIR pass [matmul_scale_fuse_pass][0m
-[1m[35m--- Running PIR pass [matmul_transpose_fuse_pass][0m
-[1m[35m--- Running PIR pass [transpose_flatten_concat_fuse_pass][0m
-[1m[35m--- Running PIR pass [remove_redundant_transpose_pass][0m
-[1m[35m--- Running PIR pass [horizontal_fuse_pass][0m
-[1m[35m--- Running PIR pass [transfer_layout_pass][0m
-[1m[35m--- Running PIR pass [common_subexpression_elimination_pass][0m
-I1203 07:31:32.394438 2426827 print_statistics.cc:50] --- detected [5] subgraphs!
-[1m[35m--- Running PIR pass [params_sync_among_devices_pass][0m
-I1203 07:31:32.420020 2426827 print_statistics.cc:50] --- detected [273] subgraphs!
-[1m[35m--- Running PIR pass [constant_folding_pass][0m
-I1203 07:31:32.420795 2426827 pir_interpreter.cc:1611] New Executor is Running ...
-I1203 07:31:32.421048 2426827 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
-I1203 07:31:32.461689 2426827 print_statistics.cc:44] --- detected [31, 433] subgraphs!
-[1m[35m--- Running PIR pass [dead_code_elimination_pass][0m
-I1203 07:31:32.462317 2426827 print_statistics.cc:50] --- detected [211] subgraphs!
-[1m[35m--- Running PIR pass [replace_fetch_with_shadow_output_pass][0m
-I1203 07:31:32.462574 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [remove_shadow_feed_pass][0m
-I1203 07:31:32.467687 2426827 print_statistics.cc:50] --- detected [1] subgraphs!
-[1m[35m--- Running PIR pass [inplace_pass][0m
-I1203 07:31:32.478505 2426827 analysis_predictor.cc:1214] ======= pir optimization completed =======
-I1203 07:31:32.497247 2426827 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+I1204 07:08:00.593580 445981 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1204 07:08:06.757862 445981 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1204 07:08:06.757908 445981 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1204 07:08:06.774147 445981 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1204 07:08:06.774598 445981 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1204 07:08:06.774636 445981 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+I1204 07:08:07.153786 445981 schema.cc:66] can't find dialect onednn_op's compress id, return original dialectname, it's better to insert compress id in DialectIdMap() func
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1204 07:08:11.565447 445981 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1204 07:08:11.613955 445981 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1204 07:08:11.626900 445981 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1204 07:08:11.638770 445981 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_0.co /tmp/cinn_metax_445981_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_1.co /tmp/cinn_metax_445981_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_2.co /tmp/cinn_metax_445981_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_3.co /tmp/cinn_metax_445981_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_4.co /tmp/cinn_metax_445981_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_5.co /tmp/cinn_metax_445981_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_6.co /tmp/cinn_metax_445981_6.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_6.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_7.co /tmp/cinn_metax_445981_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_7.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_8.co /tmp/cinn_metax_445981_8.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_8.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_9.co /tmp/cinn_metax_445981_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_9.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_10.co /tmp/cinn_metax_445981_10.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_10.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_11.co /tmp/cinn_metax_445981_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_11.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_12.co /tmp/cinn_metax_445981_12.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_12.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_13.co /tmp/cinn_metax_445981_13.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_13.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_14.co /tmp/cinn_metax_445981_14.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_14.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_15.co /tmp/cinn_metax_445981_15.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_15.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_16.co /tmp/cinn_metax_445981_16.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_16.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_17.co /tmp/cinn_metax_445981_17.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_17.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_18.co /tmp/cinn_metax_445981_18.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_18.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_19.co /tmp/cinn_metax_445981_19.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_19.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_20.co /tmp/cinn_metax_445981_20.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_20.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_21.co /tmp/cinn_metax_445981_21.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_21.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_22.co /tmp/cinn_metax_445981_22.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_22.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_23.co /tmp/cinn_metax_445981_23.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_23.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_24.co /tmp/cinn_metax_445981_24.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_24.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_25.co /tmp/cinn_metax_445981_25.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_25.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_26.co /tmp/cinn_metax_445981_26.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_26.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_27.co /tmp/cinn_metax_445981_27.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_27.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_28.co /tmp/cinn_metax_445981_28.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_28.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_29.co /tmp/cinn_metax_445981_29.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_29.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_30.co /tmp/cinn_metax_445981_30.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_30.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_31.co /tmp/cinn_metax_445981_31.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_31.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_32.co /tmp/cinn_metax_445981_32.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_32.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_33.co /tmp/cinn_metax_445981_33.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_33.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_34.co /tmp/cinn_metax_445981_34.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_34.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_35.co /tmp/cinn_metax_445981_35.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_35.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_36.co /tmp/cinn_metax_445981_36.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_36.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_37.co /tmp/cinn_metax_445981_37.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_37.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_38.co /tmp/cinn_metax_445981_38.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_38.co
+W1204 07:09:30.112035 445981 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_39.co /tmp/cinn_metax_445981_39.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_39.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_40.co /tmp/cinn_metax_445981_40.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_40.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_41.co /tmp/cinn_metax_445981_41.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_41.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_42.co /tmp/cinn_metax_445981_42.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_42.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_43.co /tmp/cinn_metax_445981_43.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_43.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_44.co /tmp/cinn_metax_445981_44.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_44.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_45.co /tmp/cinn_metax_445981_45.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_45.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_46.co /tmp/cinn_metax_445981_46.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_46.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_47.co /tmp/cinn_metax_445981_47.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_47.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_48.co /tmp/cinn_metax_445981_48.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_48.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_49.co /tmp/cinn_metax_445981_49.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_49.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_50.co /tmp/cinn_metax_445981_50.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_50.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_51.co /tmp/cinn_metax_445981_51.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_51.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_52.co /tmp/cinn_metax_445981_52.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_52.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_53.co /tmp/cinn_metax_445981_53.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_53.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_54.co /tmp/cinn_metax_445981_54.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_54.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_55.co /tmp/cinn_metax_445981_55.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_55.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_445981_56.co /tmp/cinn_metax_445981_56.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_445981_56.co
+I1204 07:10:07.342962 445981 pir_interpreter.cc:1611] New Executor is Running ...
+I1204 07:10:07.360641 445981 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
 PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
-[2026-12-03 07:31:42,595] [    INFO] loader.py:130 - Loading faiss with AVX512-SPR support.
-[2026-12-03 07:31:42,595] [    INFO] loader.py:136 - Could not load library with AVX512-SPR support due to:
+[2026-12-04 07:10:15,352] [    INFO] loader.py:130 - Loading faiss with AVX512-SPR support.
+[2026-12-04 07:10:15,352] [    INFO] loader.py:136 - Could not load library with AVX512-SPR support due to:
 ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512_spr'")
-[2026-12-03 07:31:42,595] [    INFO] loader.py:145 - Loading faiss with AVX512 support.
-[2026-12-03 07:31:42,595] [    INFO] loader.py:151 - Could not load library with AVX512 support due to:
+[2026-12-04 07:10:15,352] [    INFO] loader.py:145 - Loading faiss with AVX512 support.
+[2026-12-04 07:10:15,352] [    INFO] loader.py:151 - Could not load library with AVX512 support due to:
 ModuleNotFoundError("No module named 'faiss.swigfaiss_avx512'")
-[2026-12-03 07:31:42,595] [    INFO] loader.py:160 - Loading faiss with AVX2 support.
-[2026-12-03 07:31:42,595] [    INFO] loader.py:166 - Could not load library with AVX2 support due to:
+[2026-12-04 07:10:15,352] [    INFO] loader.py:160 - Loading faiss with AVX2 support.
+[2026-12-04 07:10:15,352] [    INFO] loader.py:166 - Could not load library with AVX2 support due to:
 ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
-[2026-12-03 07:31:42,595] [    INFO] loader.py:186 - Loading faiss.
-[2026-12-03 07:31:42,689] [    INFO] loader.py:189 - Successfully loaded faiss.
-{"model": "PP-OCRv4_server_rec", "mode": "cinn", "weights": "/root/.paddlex/official_models/PP-OCRv4_server_rec", "device": "metax_gpu:0", "paddle_version": "3.5.0.dev20261127+a5742fbc676", "paddle_compiled_with_cinn": true, "paddlex_version": "0.1.0.dev4387+gffb64904d.d20261119", "seed": 20261119, "inputs_sha256": "97eadb39e2d6534ca8e8adc3c176ea7f517327d7e8d9c9964fca5f6f0e530048", "feeds": {"x": [1, 3, 48, 320]}, "outputs": {"fetch_name_0": [1, 40, 6625]}, "warmup": 5, "iters": 50, "first_call_ms": 5029.652680270374, "steady_batch_ms": 4.997945800423622, "batch_per_second": 200.0822017548171}
+[2026-12-04 07:10:15,352] [    INFO] loader.py:186 - Loading faiss.
+[2026-12-04 07:10:15,374] [    INFO] loader.py:189 - Successfully loaded faiss.
+{"model": "PP-OCRv4_server_rec", "mode": "cinn", "baseline": "eager (TranslatedLayer called directly under no_grad)", "weights": "/root/.paddlex/official_models/PP-OCRv4_server_rec", "device": "metax_gpu:0", "paddle_version": "3.5.0.dev20261127+a5742fbc676", "paddle_compiled_with_cinn": true, "paddlex_version": "0.1.0.dev4387+gffb64904d.d20261119", "seed": 20261119, "inputs_sha256": "97eadb39e2d6534ca8e8adc3c176ea7f517327d7e8d9c9964fca5f6f0e530048", "feeds": {"x": [1, 3, 48, 320]}, "outputs": {"fetch_name_0": [1, 40, 6625]}, "warmup": 5, "iters": 50, "first_call_ms": 125276.46145038307, "steady_batch_ms": 4.495585784316063, "batch_per_second": 222.44042222233676}

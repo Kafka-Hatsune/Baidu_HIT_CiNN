@@ -16,7 +16,7 @@ pip install -c <(echo "numpy==1.26.4") pycocotools==2.0.8 typeguard shapely term
 pip install --no-deps imgaug
 ```
 
-## 推理流程（官方静态图 dynamic vs CINN）
+## 推理流程（eager baseline vs CINN）
 
 ```bash
 ./run_model.sh        # dynamic
@@ -28,7 +28,8 @@ pip install --no-deps imgaug
   （`fetch_name_1`）+ **分数最高 50 框的排序分数分布**（atol 1e-3），不比原始行。
 - CINN 生效判定：`Compiling subgraph with CINN backend`。
 
-实测（metax_gpu:0）：检测数与排序分数分布比对 **PASS**（`fetch_name_1` 逐元素差 0.0）。
+实测（metax_gpu:0，CPU performance 调频，eager baseline）：检测数与排序分数分布比对 **PASS**
+（`fetch_name_1` 逐元素差 0.0）；eager 13.38 ms，CINN 8.77 ms，**1.53x** 加速。
 
 ## 训练流程（dynamic 成功；CINN 训练发散，见注意点）
 
