@@ -15,7 +15,7 @@ paddlex --install PaddleOCR --no_deps -y
 pip install -c <(echo "numpy==1.26.4") shapely pyclipper scikit-image lmdb rapidfuzz albumentations albucore
 ```
 
-## 推理流程（官方静态图 dynamic vs CINN）
+## 推理流程（eager baseline vs CINN）
 
 ```bash
 ./run_model.sh        # dynamic
@@ -24,7 +24,8 @@ pip install -c <(echo "numpy==1.26.4") shapely pyclipper scikit-image lmdb rapid
 
 - 输入 `x:[1,3,960,960]`；CINN 生效判定：`Compiling subgraph with CINN backend`。
 
-实测（metax_gpu:0）：dynamic 53.20 ms、cinn 49.77 ms，`max_abs_diff = 3.86e-5` ≤ 2e-3，**PASS**。
+实测（metax_gpu:0，CPU performance 调频，eager baseline）：dynamic 43.42 ms、cinn 31.81 ms，**1.37x**，
+`max_abs_diff = 4.32e-5` ≤ 2e-3，**PASS**。
 
 ## 训练流程（dynamic 成功；CINN 训练中段被 loss 断言中断）
 

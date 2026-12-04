@@ -1,11 +1,11 @@
-"""Run a PaddleX official inference model in dynamic (PIR) or CINN mode.
+"""Run a PaddleX official inference model in eager (dynamic) or CINN mode.
 
-The graph comes from the PaddleX official inference artifact
-(inference.json + inference.pdiparams) and is executed through
-paddle.inference, which is what PaddleX's PaddleStaticRunner does with
-`enable_cinn` toggled per mode. Pre/post-processing is deliberately out of
-scope: both modes receive the same raw tensors so only graph execution is
-compared.
+The weights come from the PaddleX official inference artifact
+(inference.json + inference.pdiparams), loaded with paddle.jit.load as a
+TranslatedLayer. The dynamic baseline is TRUE eager execution (layer(inputs)
+under no_grad, like the PaddleScience cases); the cinn mode wraps the same
+layer in to_static(full_graph=True, backend="CINN") so the speedup is
+measured against eager, not against an IR-optimized static graph.
 
 The entry is device agnostic: CUDA builds use gpu:0, Metax builds use the
 first registered custom device (metax_gpu:0), and PADDLE_DEVICE overrides
@@ -23,12 +23,17 @@ import numpy as np
 
 root = Path(__file__).parent
 
+# The metax CINN compiler races on first-visit symbol registration when
+# multiple subgraph groups compile in parallel (SIGSEGV inside
+# RegisterCustomDeviceModuleSymbol); single-threaded group compile avoids it.
+os.environ.setdefault("FLAGS_cinn_compile_thread_num", "1")
+
 p = argparse.ArgumentParser()
 p.add_argument("--mode", choices=["dynamic", "cinn"], required=True)
 p.add_argument("--weights", type=Path, required=True)
 p.add_argument("--output", type=Path, required=True)
 p.add_argument("--warmup", type=int, default=5)
-p.add_argument("--iters", type=int, default=50)
+p.add_argument("--iters", default=50, type=int)
 p.add_argument(
     "--device",
     default=os.environ.get("PADDLE_DEVICE", "auto"),
@@ -48,7 +53,6 @@ os.environ.setdefault("FLAGS_cudnn_deterministic", "true")
 os.environ["NVIDIA_TF32_OVERRIDE"] = "0"
 
 import paddle
-import paddle.inference as pi
 
 
 def resolve_device(requested):
@@ -63,44 +67,33 @@ def resolve_device(requested):
 
 
 device = resolve_device(args.device)
-device_kind, _, device_index = device.partition(":")
-device_id = int(device_index or 0)
+paddle.set_device(device)
 
-config = pi.Config(
-    str(args.weights / "inference.json"),
-    str(args.weights / "inference.pdiparams"),
-)
-if device_kind == "gpu":
-    config.enable_use_gpu(100, device_id)
-    config.disable_mkldnn()
-elif device_kind == "cpu":
-    config.disable_gpu()
-else:
-    config.enable_custom_device(device_kind, device_id)
-config.enable_new_ir(True)
-config.enable_new_executor()
-config.set_optimization_level(3)
-if args.mode == "cinn":
-    if not paddle.is_compiled_with_cinn():
-        raise SystemExit("paddle is not compiled with CINN; rebuild with WITH_CINN=ON")
-    config.enable_cinn()
+layer = paddle.jit.load(str(args.weights / "inference"))
+layer.eval()
 
-predictor = pi.create_predictor(config)
 
-input_names = predictor.get_input_names()
-if sorted(input_names) != sorted(spec["feeds"]):
-    raise SystemExit(
-        f"graph inputs {sorted(input_names)} do not match model_spec feeds "
-        f"{sorted(spec['feeds'])}"
-    )
+class Net(paddle.nn.Layer):
+    """Wrapper giving to_static a plain forward over the TranslatedLayer.
 
+    Defined at module level (not inline) so dy2static can inspect its source.
+    Accepts a single dict so dy2static sees exactly one positional argument
+    regardless of how many feed tensors the model has (mirrors PaddleScience).
+    """
+
+    def __init__(self, inner, names):
+        super().__init__()
+        self.inner = inner
+        self._names = names  # ordered list of feed keys
+
+    def forward(self, data):
+        return self.inner(*[data[n] for n in self._names])
+
+
+# --- feeds: seeded, or replayed from another run
 if args.inputs:
     with np.load(args.inputs) as stored:
         feeds = {name: stored[name] for name in stored.files}
-    missing = set(input_names) - set(feeds)
-    if missing:
-        raise SystemExit(f"{args.inputs} misses graph inputs {sorted(missing)}")
-    feeds = {name: feeds[name] for name in input_names}
 else:
     rng = np.random.default_rng(spec.get("seed", 20261119))
     feeds = {}
@@ -119,35 +112,67 @@ else:
             feeds[name] = np.asarray(feed["constant"], dtype=dtype)
         else:
             feeds[name] = rng.random(feed["shape"], dtype=np.float64).astype(dtype)
-
-for name in input_names:
-    predictor.get_input_handle(name).copy_from_cpu(feeds[name])
 np.savez(args.output / "inputs.npz", **feeds)
 
 np.random.seed(spec.get("seed", 20261119))
 
+ordered_names = list(spec["feeds"].keys())
+inputs_dict = {name: paddle.to_tensor(feeds[name]) for name in ordered_names}
+
+if args.mode == "cinn":
+    if not paddle.is_compiled_with_cinn():
+        raise SystemExit("paddle is not compiled with CINN; rebuild with WITH_CINN=ON")
+    # Mirror PaddleScience infer_impl: pass all inputs as a single dict arg so
+    # dy2static sees exactly 1 positional param regardless of feed count.
+    net = paddle.jit.to_static(
+        Net(layer, ordered_names),
+        input_spec=[
+            {
+                name: paddle.static.InputSpec(shape=t.shape, dtype=t.dtype)
+                for name, t in inputs_dict.items()
+            }
+        ],
+        full_graph=True,
+        backend="CINN",
+    )
+    run = lambda: net(inputs_dict)
+else:
+    run = lambda: layer(*[inputs_dict[n] for n in ordered_names])
+
 with paddle.no_grad():
     paddle.device.synchronize()
     start = time.perf_counter()
-    predictor.run()
+    out = run()
     paddle.device.synchronize()
     first_call_ms = (time.perf_counter() - start) * 1000
 
     for _ in range(args.warmup):
-        predictor.run()
+        run()
     paddle.device.synchronize()
 
     start = time.perf_counter()
     for _ in range(args.iters):
-        predictor.run()
+        run()
     paddle.device.synchronize()
     steady_ms = (time.perf_counter() - start) * 1000 / args.iters
 
-output_names = predictor.get_output_names()
-outputs = {
-    name: predictor.get_output_handle(name).copy_to_cpu() for name in output_names
-}
-np.savez(args.output / "outputs.npz", **outputs)
+flat = {}
+
+
+def flatten(obj, prefix=""):
+    if paddle.is_tensor(obj):
+        flat[prefix or "out"] = obj.numpy()
+    elif isinstance(obj, dict):
+        for key, value in obj.items():
+            flatten(value, f"{prefix}.{key}" if prefix else str(key))
+    elif isinstance(obj, (list, tuple)):
+        for index, value in enumerate(obj):
+            flatten(value, f"{prefix}[{index}]")
+
+
+flatten(out)
+flat = {f"fetch_name_{i}": v for i, v in enumerate(flat.values())}
+np.savez(args.output / "outputs.npz", **flat)
 
 digest = hashlib.sha256()
 for name in sorted(feeds):
@@ -159,6 +184,7 @@ import paddlex
 report = dict(
     model=spec["model_name"],
     mode=args.mode,
+    baseline="eager (TranslatedLayer called directly under no_grad)",
     weights=str(args.weights),
     device=device,
     paddle_version=paddle.__version__,
@@ -167,7 +193,7 @@ report = dict(
     seed=spec.get("seed", 20261119),
     inputs_sha256=digest.hexdigest(),
     feeds={k: list(v.shape) for k, v in feeds.items()},
-    outputs={k: list(v.shape) for k, v in outputs.items()},
+    outputs={k: list(v.shape) for k, v in flat.items()},
     warmup=args.warmup,
     iters=args.iters,
     first_call_ms=first_call_ms,

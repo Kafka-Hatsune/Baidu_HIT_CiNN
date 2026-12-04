@@ -15,7 +15,7 @@ paddlex --install PaddleClas --no_deps -y
 pip install --no-deps opencv-python-headless==4.6.0.66 easydict faiss-cpu gast==0.3.3
 ```
 
-## 推理流程（官方静态图 dynamic vs CINN）
+## 推理流程（eager baseline vs CINN）
 
 ```bash
 ./run_model.sh        # dynamic
@@ -26,7 +26,8 @@ pip install --no-deps opencv-python-headless==4.6.0.66 easydict faiss-cpu gast==
 - 输入 `x:[1,3,448,448]`；**官方输入必须 448×448**，用 224 会因子图 reshape 尺寸不符报错。
 - CINN 生效判定：`Compiling subgraph with CINN backend`。
 
-实测（metax_gpu:0）：dynamic 23.62 ms、cinn 22.18 ms，`max_abs_diff = 2.20e-4` ≤ 2e-3，**PASS**。
+实测（metax_gpu:0，CPU performance 调频，eager baseline）：dynamic 17.09 ms、cinn 7.57 ms，**2.26x**，
+`max_abs_diff = 8.58e-5` ≤ 2e-3，**PASS**。
 
 ## 训练流程（dynamic vs CINN，叠加 loss 曲线）
 

@@ -17,9 +17,11 @@ pip install --no-deps opencv-python-headless==4.6.0.66 easydict faiss-cpu gast==
 
 详见顶层 `README.md` 的「框架依赖安装注意点」。
 
-## 推理流程（官方静态图 dynamic vs CINN）
+## 推理流程（eager baseline vs CINN）
 
-PaddleX 发布的是推理图，这里比较**同一张 PIR 静态图**在默认执行器 vs `enable_cinn()` 下的结果与耗时。
+PaddleX 发布的是推理图，以 `paddle.jit.load()` 加载为 `TranslatedLayer`，
+**dynamic 模式**在 eager 下直接调用（`layer(x)`，`no_grad`，与 PaddleScience 套件的 dynamic 路径一致），
+**cinn 模式**对同一 layer 包 `to_static(full_graph=True, backend="CINN")`，所以加速比是 CINN 相对 eager 的真实收益。
 
 ```bash
 ./run_model.sh        # dynamic
@@ -50,9 +52,8 @@ python plot_loss.py --dynamic results/dynamic-train/train.log \
 - `plot_loss.py` 把 dynamic 与 cinn 两条训练 loss 叠加到一张图（无 lr 轴）：`results/train/loss_curve.png`。
 - CINN 训练走 PaddleClas 的 `use_cinn→backend="CINN"` 干净路径（自动开 prim），非手动 FLAGS。
 
-实测（512 步，metax_gpu:0）：dynamic loss 5.04 → 2.22，cinn 5.04 → 1.93，两条曲线贴合；CINN 稳态比 dynamic
-更快。训练末自动 export 推理图，可直接接 `infer_impl.py`（见 `results/trained-*`，trained-dynamic vs
-trained-cinn `max_abs_diff = 2.67e-5` PASS）。
+实测（metax_gpu:0，CPU performance 调频，eager baseline）：eager 16.77 ms、CINN 6.80 ms，**2.47x**，
+`max_abs_diff = 3.90e-5` ≤ 2e-3，**PASS**。
 
 ## 注意点
 
