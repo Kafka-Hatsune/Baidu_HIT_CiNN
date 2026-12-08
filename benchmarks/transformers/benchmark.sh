@@ -8,6 +8,21 @@ task=${2:-all}
 case "$mode" in dynamic|cinn) ;; *) exit 2 ;; esac
 case "$task" in train|infer|all) ;; *) exit 2 ;; esac
 : "${PADDLEFORMERS_DIR:?Set PADDLEFORMERS_DIR to the pinned source directory}"
+if [[ $model == paddleocr_vl ]]; then
+    # The pinned release eagerly imports an optional Triton decorator. Select
+    # its native Paddle RoPE on both accelerators in a disposable source copy.
+    src=$PADDLEFORMERS_DIR
+    scratch=$(mktemp -d)
+    trap 'rm -rf -- "$scratch"' EXIT
+    if [[ -f $src/SOURCE_COMMIT ]]; then
+        cp "$src/SOURCE_COMMIT" "$scratch/"
+    else
+        git -C "$src" rev-parse HEAD > "$scratch/SOURCE_COMMIT"
+    fi
+    cp -R "$src/paddleformers" "$src/tests" "$scratch/"
+    (cd "$scratch" && patch --batch -p1 < "$model_dir/native-rope.patch")
+    export PADDLEFORMERS_DIR=$scratch
+fi
 export PYTHONPATH="$PADDLEFORMERS_DIR${PYTHONPATH:+:$PYTHONPATH}"
 export NVIDIA_TF32_OVERRIDE=0 FLAGS_cudnn_deterministic=true OMP_NUM_THREADS=1
 export FLAGS_cinn_compile_thread_num=${FLAGS_cinn_compile_thread_num:-1}
