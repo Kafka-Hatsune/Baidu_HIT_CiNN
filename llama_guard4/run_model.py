@@ -1,536 +1,177 @@
-"""Separate tiny Llama4 MoE text and dense Llama Guard4 image CINN probes."""
-import os
-
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["NVIDIA_TF32_OVERRIDE"] = "0"
-# Stable reduction order for cuDNN on the reference (A100) side; must be set
-# before paddle is imported. Unknown FLAGS are ignored by the Metax build.
-os.environ.setdefault("FLAGS_cudnn_deterministic", "true")
-os.environ.setdefault("FLAGS_use_cudnn", "1")
-import argparse, json, sys, time, subprocess, random
-from pathlib import Path
-import numpy as np
-
-repo = os.environ["PADDLEFORMERS_DIR"]
-sys.path.insert(0, repo)
-import paddle
-from paddleformers.transformers import (
-    Llama4TextConfig,
-    Llama4ForCausalLM,
-    Llama4ForConditionalGeneration,
-)
-from tests.transformers.llama4.test_multimodal import get_tiny_config
-
-p = argparse.ArgumentParser()
-p.add_argument("--kind", choices=["guard"], default="guard")
-p.add_argument("--mode", choices=["dynamic", "cinn"], required=True)
-p.add_argument("--output", type=Path, required=True)
-p.add_argument("--adapt", action="store_true")
-p.add_argument("--compile-vision", action="store_true")
-p.add_argument("--real", action="store_true")
-p.add_argument("--steps", type=int, default=20)
-p.add_argument("--checkpoint", type=Path)
-p.add_argument("--infer", action="store_true")
-p.add_argument("--warmup", type=int, default=10)
-p.add_argument("--iterations", type=int, default=30)
-p.add_argument("--resume", type=Path)
-p.add_argument("--seed", type=int, default=20260922)
-p.add_argument(
-    "--init-device",
-    choices=["cpu", "device"],
-    default="cpu",
-    help="where weights are randomly initialized; cpu keeps the RNG stream "
-    "identical across CUDA/Metax builds",
-)
-p.add_argument(
-    "--inputs",
-    type=Path,
-    help="reuse an inputs.npz produced by another platform instead of rebuilding",
-)
-p.add_argument(
-    "--compile-scope",
-    choices=["layer", "stack", "full"],
-    default="layer",
-    help="CINN+adapt only: 'layer' compiles each decoder layer forward "
-    "separately (default); 'stack' compiles the whole language_model.model "
-    "decoder stack; 'full' compiles the whole net as one static graph "
-    "(needs the multimodal.py masked_scatter rewrite to be traceable)",
-)
-p.add_argument("--profile-output", type=Path)
-p.add_argument("--profile-steps", type=int, default=5)
-a = p.parse_args()
-a.output.mkdir(parents=True, exist_ok=False)
-if a.infer and (a.checkpoint is None or not a.checkpoint.is_file()):
-    raise ValueError("Independent inference requires an existing checkpoint")
-if paddle.device.is_compiled_with_cuda():
-    target_device = "gpu:0"
-else:
-    _custom = paddle.device.get_all_custom_device_type() or []
-    target_device = f"{_custom[0]}:0" if _custom else "cpu"
-random.seed(a.seed)
-np.random.seed(a.seed)
-# The CPU generator is platform independent, so the same seed yields the same
-# parameters on A100 and Metax. Device generators (cuRAND vs. Metax) are not.
-paddle.set_device("cpu" if a.init_device == "cpu" else target_device)
-paddle.seed(a.seed)
-if a.kind == "text":
-    c = Llama4TextConfig.from_pretrained(str(Path(__file__).parent / "assets"))
-    if not a.real:
-        c.vocab_size = 128
-        c.pad_token_id = 0
-        c.bos_token_id = 1
-        c.eos_token_id = 2
-    c._attn_implementation = "eager"
-    c.use_cache = False
-    model = Llama4ForCausalLM(c)
-else:
-    c = get_tiny_config()
-    c.text_config._attn_implementation = "eager"
-    c.text_config.use_cache = False
-    if a.real:
-        c.text_config.vocab_size = 202048
-        c.image_token_index = 200092
-    model = Llama4ForConditionalGeneration(c)
-if a.checkpoint:
-    if a.checkpoint.exists():
-        model.set_state_dict(paddle.load(str(a.checkpoint)))
-    else:
-        raise FileNotFoundError(a.checkpoint)
-if a.init_device == "cpu" and target_device != "cpu":
-    paddle.set_device(target_device)
-    paddle.seed(a.seed)  # also seeds the device generators for later random ops
-    model.to(device=target_device)
-c.save_pretrained(str(a.output / "config"))
-if a.adapt:
-    import types
-
-    @paddle.jit.not_to_static
-    def config_get(self, key, default=None):
-        return getattr(self, key, default)
-
-    tc = c if a.kind == "text" else c.text_config
-    tc.get = types.MethodType(config_get, tc)
-state = model.state_dict()
+"""FP32 eager and CINN training and inference for llama_guard4."""
+import argparse
 import hashlib
+import json
+import os
+import subprocess
+import time
+import types
+from pathlib import Path
 
-digest = hashlib.sha256()
-for name in sorted(state):
-    digest.update(name.encode())
-    digest.update(state[name].numpy().tobytes())
-source_commit = (
-    (Path(repo) / "SOURCE_COMMIT").read_text().strip()
-    if (Path(repo) / "SOURCE_COMMIT").exists()
-    else subprocess.check_output(
-        ["git", "-C", repo, "rev-parse", "HEAD"], text=True
-    ).strip()
-)
-(a.output / "run.json").write_text(
-    json.dumps(
-        {
-            "kind": a.kind,
-            "mode": a.mode,
-            "seed": a.seed,
-            "init_device": a.init_device,
-            "device": target_device,
-            "initial_parameter_hash": digest.hexdigest(),
-            "parameters": sum(int(v.numel()) for v in model.parameters()),
-            "source_commit": source_commit,
-            "paddle": paddle.__version__,
-            "paddle_commit": paddle.version.commit,
-            "scope": "independent inference"
-            if a.infer
-            else ("real-data tiny validation" if a.real else "synthetic smoke"),
-            "steps": 0 if a.infer else a.steps,
-            "warmup_steps": 0 if a.infer else a.warmup,
-            "timed_iterations": 0 if a.infer else max(a.steps - a.warmup, 0),
-        },
-        indent=2,
-    )
-)
-# Lets the other platform start from bit-identical weights via --checkpoint.
-paddle.save(state, str(a.output / "init.pdparams"))
-print("INIT_HASH", digest.hexdigest(), flush=True)
-ids = paddle.to_tensor([[1, 100, 2, 3, 4, 5, 6, 7]], dtype="int64")
-pixels = paddle.to_tensor(
-    np.random.RandomState(a.seed).randn(1, 3, 28, 28).astype("float32")
-)
-samples = []
-if a.real:
-    from transformers import AutoTokenizer
-    from PIL import Image
+import numpy as np
+import paddle
+from PIL import Image
+from tokenizers import Tokenizer
 
-    token_path = (
-        str(Path(__file__).parent / "assets")
-        if a.kind == "text"
-        else str(Path(__file__).parent / "assets")
-    )
-    tok = AutoTokenizer.from_pretrained(token_path, local_files_only=True)
-    if a.kind == "text":
-        data = [json.loads(s) for s in Path("").read_text().splitlines()][:24]
-        texts = [v["question"] + "\n" + v["answer"] for v in data]
-    else:
-        data = np.load(str(Path(__file__).parent / "data/images24.npz"))
-        texts = ["Image class ID: " + str(int(v)) + "." for v in data["labels"]]
-    for i, text in enumerate(texts):
-        values = tok.encode(text, add_special_tokens=False)
-        if a.kind == "guard":
-            values = [c.image_token_index] + values
-        values = values[:65]
-        n = len(values)
-        padded = values + [0] * (65 - n)
-        x = paddle.to_tensor([padded[:-1]], dtype="int64")
-        y = paddle.to_tensor([padded[1:n] + [-100] * (65 - n)], dtype="int64")
-        if a.kind == "guard":
-            im = (
-                np.asarray(
-                    Image.fromarray(data["images"][i]).resize((28, 28)), dtype="float32"
-                )
-                / 127.5
-                - 1
-            )
-            sample = [x, paddle.to_tensor(im.transpose(2, 0, 1)[None])]
-        else:
-            sample = [x]
-        samples.append((sample, y))
-    ids = samples[0][0][0]
-    if a.kind == "guard":
-        pixels = samples[0][0][1]
-    (a.output / "experiment.json").write_text(
-        json.dumps(
-            {
-                "steps": a.steps,
-                "train_samples": 20,
-                "heldout_samples": 4,
-                "sequence_length": 64,
-                "tokenizer": token_path,
-                "data": "GSM8K first24"
-                if a.kind == "text"
-                else "ImageNet20train4val with class-ID text",
-                "image_preprocessing": "RGB resize28 PIL default, /127.5-1; fixed test protocol, not original high-res tiling"
-                if a.kind == "guard"
-                else None,
-                "precision": "FP32 TF32 off",
-                "checkpoint": str(a.checkpoint),
-                "adapt": a.adapt,
-                "compile_vision": a.compile_vision,
-            },
-            indent=2,
-        )
-    )
+HERE = Path(__file__).resolve().parent
+SEED = 20260922
 
 
-class TextNet(paddle.nn.Layer):
-    def __init__(self):
-        super().__init__()
-        self.model = model
-
-    def forward(self, ids):
-        return self.model(input_ids=ids, use_cache=False, return_dict=False)[0]
+@paddle.jit.not_to_static
+def config_get(self, key, default=None):
+    return getattr(self, key, default)
 
 
-class GuardNet(paddle.nn.Layer):
-    def __init__(self):
+class GuardForward(paddle.nn.Layer):
+    def __init__(self, model):
         super().__init__()
         self.model = model
 
     def forward(self, ids, pixels):
-        return self.model(
-            input_ids=ids, pixel_values=pixels, use_cache=False, return_dict=False
-        )[0]
+        return self.model(input_ids=ids, pixel_values=pixels, use_cache=False, return_dict=False)[0]
 
 
-net = TextNet() if a.kind == "text" else GuardNet()
-args = [ids] if a.kind == "text" else [ids, pixels]
-if samples:
-    # Exact training/eval batches, so a second platform can bypass tokenizer
-    # and image-preprocessing differences entirely.
-    payload = {
-        "n_samples": np.array(len(samples)),
-        "n_inputs": np.array(len(samples[0][0])),
-    }
-    for i, (values, label) in enumerate(samples):
-        for j, value in enumerate(values):
-            payload[f"x{i}_{j}"] = value.numpy()
-        payload[f"y{i}"] = label.numpy()
-    np.savez(a.output / "samples.npz", **payload)
-if a.inputs:
-    loaded = np.load(str(a.inputs))
-    if "n_samples" in loaded.files:
-        count = int(loaded["n_samples"])
-        per_sample = int(loaded["n_inputs"])
-        samples = [
-            (
-                [
-                    paddle.to_tensor(loaded[f"x{i}_{j}"])
-                    for j in range(per_sample)
-                ],
-                paddle.to_tensor(loaded[f"y{i}"]),
-            )
-            for i in range(count)
-        ]
-        ids = samples[0][0][0]
-        if per_sample > 1:
-            pixels = samples[0][0][1]
-        args = samples[0][0]
-    else:
-        args = [paddle.to_tensor(loaded[k]) for k in sorted(loaded.files)]
-input_digest = hashlib.sha256()
-for value in args:
-    input_digest.update(str(value.dtype).encode())
-    input_digest.update(value.numpy().tobytes())
-samples_digest = hashlib.sha256()
-for values, label in samples:
-    for value in [*values, label]:
-        samples_digest.update(value.numpy().tobytes())
-print("INPUT_HASH", input_digest.hexdigest(), flush=True)
-print("SAMPLES_HASH", samples_digest.hexdigest(), flush=True)
-(a.output / "repro.json").write_text(
-    json.dumps(
-        {
-            "seed": a.seed,
-            "init_device": a.init_device,
-            "device": target_device,
-            "initial_parameter_hash": digest.hexdigest(),
-            "input_hash": input_digest.hexdigest(),
-            "samples_hash": samples_digest.hexdigest(),
-            "inputs_source": str(a.inputs) if a.inputs else "rebuilt",
-            "checkpoint": str(a.checkpoint) if a.checkpoint else None,
-        },
-        indent=2,
-    )
-)
-np.savez(a.output / "inputs.npz", **{str(i): v.numpy() for i, v in enumerate(args)})
-if a.mode == "cinn":
-    if a.adapt and a.kind == "guard" and a.compile_scope == "layer":
-        if a.compile_vision:
-            from paddleformers.transformers.model_outputs import (
-                BaseModelOutputWithPooling,
-            )
+def build_model():
+    from paddleformers import transformers as pf
+    from tests.transformers.llama4.test_multimodal import get_tiny_config
 
-            class VisionTensor(paddle.nn.Layer):
-                def __init__(self, vision):
-                    super().__init__()
-                    self.vision = vision
+    config = get_tiny_config()
+    config.text_config.vocab_size = 202048
+    config.image_token_index = 200092
+    config.text_config._attn_implementation = "eager"
+    config.text_config.get = types.MethodType(config_get, config.text_config)
+    return GuardForward(pf.Llama4ForConditionalGeneration(config))
 
-                def forward(self, pixels):
-                    return self.vision(pixels, return_dict=False)[0]
 
-            class VisionBoundary(paddle.nn.Layer):
-                def __init__(self, vision):
-                    super().__init__()
-                    self.compiled = paddle.jit.to_static(
-                        VisionTensor(vision),
-                        full_graph=True,
-                        backend="CINN",
-                        input_spec=[paddle.static.InputSpec([1, 3, 28, 28], "float32")],
-                    )
+def compile_model(net):
+    # Image packing stays in eager mode. Compile all vision and text blocks.
+    for block in [*net.model.vision_model.model.layers, *net.model.language_model.model.layers]:
+        block.forward = paddle.jit.to_static(block.forward, full_graph=True, backend="CINN")
+    return net
 
-                def forward(self, pixel_values, **kwargs):
-                    return BaseModelOutputWithPooling(
-                        last_hidden_state=self.compiled(pixel_values)
-                    )
 
-            model.vision_model = VisionBoundary(model.vision_model)
-        for layer in model.language_model.model.layers:
-            layer.forward = paddle.jit.to_static(
-                layer.forward, full_graph=True, backend="CINN"
-            )
-    elif a.adapt and a.kind == "guard" and a.compile_scope == "stack":
-        model.language_model.model.forward = paddle.jit.to_static(
-            model.language_model.model.forward, full_graph=True, backend="CINN"
-        )
-    else:
-        net = paddle.jit.to_static(
-            net,
-            full_graph=True,
-            backend="CINN",
-            input_spec=[paddle.static.InputSpec(v.shape, v.dtype) for v in args],
-        )
-if a.infer:
-    net.eval()
-    durations = []
+def causal_sample(tokens, *extra):
+    tokens = tokens[:65]
+    pad = 65 - len(tokens)
+    ids = np.array([(tokens + [0] * pad)[:-1]], dtype="int64")
+    labels = np.array([tokens[1:] + [-100] * pad], dtype="int64")
+    return (ids, *extra), labels
+
+
+def samples():
+    tokenizer = Tokenizer.from_file(str(HERE / "assets/tokenizer.json"))
+    rows = []
+    with np.load(HERE / "data/images24.npz") as data:
+        for image, label in zip(data["images"], data["labels"]):
+            desc = tokenizer.encode(f"Image class ID: {int(label)}.", add_special_tokens=False).ids
+            pixels = np.asarray(Image.fromarray(image).resize((28, 28)), dtype="float32") / 127.5 - 1
+            rows.append(causal_sample([200092, *desc], pixels.transpose(2, 0, 1)[None]))
+    return rows
+
+
+def digest_arrays(arrays):
+    digest = hashlib.sha256()
+    for name, value in arrays:
+        digest.update(str((name, value.shape, str(value.dtype))).encode())
+        digest.update(np.ascontiguousarray(value).tobytes())
+    return digest.hexdigest()
+
+
+def initialize(net):
+    # Paddle CPU RNG differs between some builds. Use NumPy in canonical
+    # parameter-name order, retaining norm scales, zero biases and fixed buffers.
+    rng = np.random.RandomState(SEED)
     with paddle.no_grad():
-        for i in range(a.warmup + a.iterations):
+        for name, param in sorted(net.named_parameters()):
+            if param.stop_gradient:
+                continue
+            value = param.numpy()
+            if value.ndim == 1 and np.all(value == value.flat[0]):
+                continue
+            param.set_value(rng.normal(0, 0.02, value.shape).astype(value.dtype))
+    return digest_arrays((name, v.numpy()) for name, v in sorted(net.state_dict().items()))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=("dynamic", "cinn"), required=True)
+    parser.add_argument("--task", choices=("train", "infer"), required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--warmup", type=int, required=True)
+    parser.add_argument("--iterations", type=int, required=True)
+    args = parser.parse_args()
+    if args.warmup < 1 or args.iterations < 1:
+        parser.error("warmup and iterations must both be positive")
+    src = Path(os.environ["PADDLEFORMERS_DIR"]).resolve()
+    marker = src / "SOURCE_COMMIT"
+    commit = (marker.read_text().strip() if marker.exists() else
+              subprocess.check_output(["git", "-C", str(src), "rev-parse", "HEAD"], text=True).strip())
+    expected = (HERE / "paddleformers.commit").read_text().strip()
+    if commit != expected:
+        raise ValueError(f"Expected PaddleFormers {expected}, got {commit}")
+    args.output.mkdir(parents=True, exist_ok=False)
+    device = paddle.device.get_device()
+    if device.split(":")[0] not in ("gpu", "metax_gpu"):
+        raise RuntimeError(f"Expected CUDA or MetaX accelerator, got {device}")
+
+    paddle.set_device("cpu")
+    paddle.seed(SEED)
+    net = build_model()
+    initial_hash = initialize(net)
+    paddle.set_device(device)
+    paddle.seed(SEED)
+    net.to(device=device)
+    rows = samples()
+    samples_hash = digest_arrays((f"{i}.{j}", x) for i, (xs, y) in enumerate(rows)
+                                 for j, x in enumerate((*xs, y)))
+    batches = [([paddle.to_tensor(x) for x in xs], paddle.to_tensor(y)) for xs, y in rows]
+    training = args.task == "train"
+    net.train() if training else net.eval()
+    opt = paddle.optimizer.AdamW(learning_rate=2e-5, parameters=net.parameters()) if training else None
+    if args.mode == "cinn":
+        net = compile_model(net)
+    elif not paddle.in_dynamic_mode():
+        raise RuntimeError("eager baseline requires dynamic mode")
+    meta = dict(model="llama_guard4", mode=args.mode, task=args.task, device=device, seed=SEED,
+                warmup=args.warmup, iterations=args.iterations, parameters=sum(int(x.numel()) for x in net.parameters()),
+                initial_hash=initial_hash, samples_hash=samples_hash, paddle=paddle.__version__,
+                paddle_commit=paddle.version.commit, paddleformers_commit=commit,
+                deny_cinn_ops=paddle.get_flags(["FLAGS_deny_cinn_ops"])["FLAGS_deny_cinn_ops"])
+    (args.output / "run.json").write_text(json.dumps(meta, indent=2))
+    durations, losses = [], []
+    with paddle.set_grad_enabled(training):
+        for step in range(args.warmup + args.iterations):
+            inputs, labels = batches[step % 20 if training else 20]
             paddle.device.synchronize()
             start = time.perf_counter()
-            out = net(*args)
+            logits = net(*inputs)
+            if training:
+                loss = paddle.nn.functional.cross_entropy(logits, labels)
+                loss.backward()
+                opt.step()
+                opt.clear_grad()
             paddle.device.synchronize()
-            if i >= a.warmup:
-                durations.append(1000 * (time.perf_counter() - start))
-        np.save(a.output / "logits.npy", out.numpy())
-    (a.output / "inference.json").write_text(
-        json.dumps(
-            {
-                "median_ms": float(np.median(durations)),
-                "warmup": a.warmup,
-                "iterations": a.iterations,
-                "mean_ms": float(np.mean(durations)),
-                "times_ms": durations,
-                "scope": "independent checkpoint reload; fixed-input forward, not generation",
-            },
-            indent=2,
-        )
-    )
-    print("INFERENCE_FINISHED", flush=True)
-    sys.exit(0)
-net.train()
-opt = paddle.optimizer.AdamW(learning_rate=2e-5, parameters=model.parameters())
-import random
-
-start_step = 0
-if a.resume:
-    # Trusted local legacy training states contain PosixPath CLI values.
-    from paddle.framework import restricted_unpickler
-
-    previous_allowed = restricted_unpickler._ALLOWED_CLASSES.get("pathlib")
-    restricted_unpickler._ALLOWED_CLASSES["pathlib"] = {"PosixPath"}
-    try:
-        saved = paddle.load(str(a.resume))
-    finally:
-        if previous_allowed is None:
-            restricted_unpickler._ALLOWED_CLASSES.pop("pathlib", None)
-        else:
-            restricted_unpickler._ALLOWED_CLASSES["pathlib"] = previous_allowed
-    for key in ["kind", "mode", "adapt", "compile_vision", "real"]:
-        if saved["arguments"].get(key) != getattr(a, key):
-            raise ValueError(f"Resume mismatch: {key}")
-    if (
-        saved["source_commit"] != source_commit
-        or saved["initial_parameter_hash"] != digest.hexdigest()
-    ):
-        raise ValueError("Resume source/initial weights mismatch")
-    model.set_state_dict(saved["model"])
-    opt.set_state_dict(saved["optimizer"])
-    start_step = saved["next_step"]
-    if a.steps <= start_step:
-        raise ValueError("--steps must exceed checkpoint step")
-    paddle.set_rng_state(saved["cpu_rng"])
-    paddle.set_cuda_rng_state(saved["cuda_rng"])
-    np.random.set_state(saved["numpy_rng"])
-    random.setstate(saved["python_rng"])
-    (a.output / "resume.json").write_text(
-        json.dumps(
-            dict(checkpoint=str(a.resume), start_step=start_step, target_step=a.steps),
-            indent=2,
-        )
-    )
+            elapsed = (time.perf_counter() - start) * 1000
+            if step >= args.warmup:
+                durations.append(elapsed)
+            if training:
+                losses.append(float(loss))
+                if not np.isfinite(losses[-1]):
+                    raise FloatingPointError(f"non-finite loss at step {step+1}")
+                if step % 100 == 0:
+                    print(f"step={step+1} loss={losses[-1]:.7f}", flush=True)
+    result = dict(meta, median_ms=float(np.median(durations)), times_ms=durations)
+    if training:
+        result.update(loss_last=losses[-1], losses=losses, samples_per_s=1000 / result["median_ms"])
+    else:
+        logits = logits.numpy()
+        if not np.isfinite(logits).all():
+            raise FloatingPointError("non-finite inference logits")
+        np.save(args.output / "logits.npy", logits)
+        result["max_abs_logits"] = float(np.abs(logits).max())
+    (args.output / "metrics.json").write_text(json.dumps(result, indent=2, allow_nan=False))
+    print(f"completed {args.task} {args.mode}, median_ms={result['median_ms']:.4f}", flush=True)
 
 
-def save_training_state(step):
-    import random
-
-    temporary = a.output / "training_state.tmp"
-    paddle.save(
-        dict(
-            model=model.state_dict(),
-            optimizer=opt.state_dict(),
-            next_step=step,
-            cpu_rng=paddle.get_rng_state(),
-            cuda_rng=paddle.get_cuda_rng_state(),
-            numpy_rng=np.random.get_state(),
-            python_rng=random.getstate(),
-            arguments={
-                k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()
-            },
-            source_commit=source_commit,
-            initial_parameter_hash=digest.hexdigest(),
-        ),
-        str(temporary),
-    )
-    os.replace(temporary, a.output / "training_state.pdstate")
-
-
-def evaluate(step):
-    net.eval()
-    with paddle.no_grad():
-        values = [
-            float(paddle.nn.functional.cross_entropy(net(*s), y))
-            for s, y in samples[20:]
-        ]
-    with (a.output / "validation.jsonl").open("a") as f:
-        f.write(json.dumps({"step": step, "loss": float(np.mean(values))}) + "\n")
-    net.train()
-
-
-if samples:
-    evaluate(start_step)
-timings = []
-timed_from = max(start_step, a.warmup)
-_prof = None
-if a.profile_output:
-    from paddle import profiler as _pf
-
-    a.profile_output.mkdir(parents=True, exist_ok=True)
-    _rec = max(int(a.profile_steps), 1)
-    _start = timed_from
-    _prof = _pf.Profiler(
-        targets=None,
-        scheduler=(_start, _start + _rec),
-        on_trace_ready=_pf.export_chrome_tracing(str(a.profile_output)),
-        record_shapes=False,
-    )
-    _prof.start()
-with (a.output / "loss.jsonl").open("w") as f:
-    for i in range(start_step, a.steps):
-        if samples:
-            args, labels = samples[i % 20]
-        paddle.device.synchronize()
-        t = time.perf_counter()
-        out = net(*args)
-        if i == 0:
-            np.save(a.output / "initial.npy", out.detach().numpy())
-        loss = (
-            paddle.nn.functional.cross_entropy(out, labels)
-            if samples
-            else paddle.nn.functional.cross_entropy(out[:, :-1, :], ids[:, 1:])
-        )
-        loss.backward()
-        if i == 0:
-            np.savez(
-                a.output / "grads.npz",
-                **{
-                    n: v.grad.numpy()
-                    for n, v in model.named_parameters()
-                    if v.grad is not None
-                },
-            )
-        opt.step()
-        opt.clear_grad()
-        paddle.device.synchronize()
-        ms = 1000 * (time.perf_counter() - t)
-        if i >= timed_from:
-            timings.append(ms)
-        row = {"step": i, "loss": float(loss), "ms": ms}
-        assert np.isfinite(row["loss"])
-        f.write(json.dumps(row) + "\n")
-        f.flush()
-        print(row, flush=True)
-        if _prof is not None:
-            _prof.step()
-        if samples and (i + 1) % 100 == 0:
-            evaluate(i + 1)
-        if (i + 1) % 500 == 0:
-            save_training_state(i + 1)
-if _prof is not None:
-    _prof.stop()
-save_training_state(a.steps)
-if timings:
-    summary = {
-        "mode": a.mode,
-        "kind": a.kind,
-        "real": a.real,
-        "warmup_steps": timed_from - start_step,
-        "iterations": len(timings),
-        "median_ms": float(np.median(timings)),
-        "mean_ms": float(np.mean(timings)),
-        "min_ms": float(np.min(timings)),
-        "max_ms": float(np.max(timings)),
-        "std_ms": float(np.std(timings)),
-        "times_ms": timings,
-        "scope": "per training step: forward+backward+AdamW, warmup excluded, paddle.device.synchronize around each step",
-    }
-    (a.output / "timing.json").write_text(json.dumps(summary, indent=2))
-    print("TIMING", json.dumps({k: v for k, v in summary.items() if k != "times_ms"}), flush=True)
-if samples:
-    paddle.save(model.state_dict(), str(a.output / "final.pdparams"))
-print("FINISHED", flush=True)
+if __name__ == "__main__":
+    main()

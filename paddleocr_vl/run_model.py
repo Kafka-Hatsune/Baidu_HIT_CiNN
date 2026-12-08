@@ -92,9 +92,9 @@ def initialize(net):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("dynamic", "cinn"))
-    parser.add_argument("task", choices=("train", "infer"))
-    parser.add_argument("output", type=Path)
+    parser.add_argument("--mode", choices=("dynamic", "cinn"), required=True)
+    parser.add_argument("--task", choices=("train", "infer"), required=True)
+    parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--warmup", type=int, required=True)
     parser.add_argument("--iterations", type=int, required=True)
     args = parser.parse_args()

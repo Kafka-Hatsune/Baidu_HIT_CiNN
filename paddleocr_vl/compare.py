@@ -71,10 +71,10 @@ def verify_run(root, mode, task, device):
             raise ValueError(f"{label} has an inconsistent inference record")
 
 
-def compare_pair(first, first_mode, second, second_mode):
+def compare_pair(first, first_mode, second, second_mode, tasks=("train", "infer")):
     return {
         task: compare(first, first_mode, second, second_mode, task)
-        for task in ("train", "infer")
+        for task in tasks
     }
 
 
@@ -103,18 +103,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("first", nargs="?", type=Path, help="result directory for one run of both modes")
     parser.add_argument("second", nargs="?", type=Path, help="corresponding results on a second platform")
+    parser.add_argument("--task", choices=("train", "infer", "all"), default="all",
+                        help="tasks to compare in supplied result directories")
+    parser.add_argument("--report", type=Path, help="write the comparison JSON to this file")
     args = parser.parse_args()
     if args.first is None:
+        if args.task != "all" or args.report is not None:
+            parser.error("--task and --report require a result directory")
         verify_archive()
         return
+    tasks = ("train", "infer") if args.task == "all" else (args.task,)
     if args.second is None:
-        report = {"dynamic-cinn": compare_pair(args.first, "dynamic", args.first, "cinn")}
+        report = {"dynamic-cinn": compare_pair(args.first, "dynamic", args.first, "cinn", tasks)}
     else:
         report = {
-            f"{mode}-{mode}": compare_pair(args.first, mode, args.second, mode)
+            f"{mode}-{mode}": compare_pair(args.first, mode, args.second, mode, tasks)
             for mode in ("dynamic", "cinn")
         }
-    print(json.dumps(report, indent=2, allow_nan=False))
+    rendered = json.dumps(report, indent=2, allow_nan=False)
+    if args.report is not None:
+        args.report.write_text(rendered + "\n")
+    print(rendered)
 
 
 if __name__ == "__main__":

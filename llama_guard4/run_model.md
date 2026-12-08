@@ -1,5 +1,19 @@
 # Llama Guard4 图文 tiny 动态图/CINN
 
+## 目录与入口
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| `run_model.sh` / `run_model_cinn.sh` | 分别运行动态图和 CINN 训练、推理 |
+| `train.sh` / `infer.sh` | 通过 `MODE` 选择执行模式的单任务入口 |
+| `run_model_common.sh` | 准备本模型环境、保存日志、调用 Python 和结果比较 |
+| `run_model.py` | 本模型的构建、输入、训练与推理实现，接收 `--mode`、`--task`、`--output` |
+| `compare.py` | 比较本模型的运行数据，核验两平台归档 |
+| `paddleformers.commit` | 本模型使用的 PaddleFormers 提交 |
+| `results/{metax-c500,a100}/` | 各平台的原始日志、逐步指标、推理输出和比较结果 |
+
+本地配置、tokenizer 和样本位于 `assets/`、`data/`。外部 checkpoint 的运行逻辑在同目录 `checkpoint_impl.py`，由 `run_checkpoint.sh` 调用。
+
 ## 双平台基准（2026-12-08）
 
 使用 PaddleFormers 的 `get_tiny_config` 构建图文模型，词表大小 202048。输入是本目录的 24 张 ImageNet 缩略图及其类别 ID 文本，图像尺寸 28×28，序列长度 64。CINN 编译全部视觉编码块和语言解码块，图文打包和投影也计入端到端耗时。
@@ -17,6 +31,8 @@ python compare.py "$RESULTS_DIR"
 ```
 
 两个入口各运行训练和推理。单项复测可在新的 `RESULTS_DIR` 下运行 `MODE=dynamic ./train.sh` 或 `MODE=cinn ./infer.sh`。默认写入本模型的 `results/`，已有同名运行目录会报错。原有 `./benchmark.sh dynamic|cinn [train|infer|all]` 入口仍可用，默认写入 `results/benchmark/`。
+
+同一任务的 Dyn 和 CINN 均成功后，入口自动调用本目录 `compare.py`，生成 `comparison-train.json`、`comparison-infer.json` 及相应比较日志。
 
 FP32，单卡，batch 1。NumPy 按固定种子 20260922 初始化权重，AdamW 学习率为 2e-5。训练轮转前 20 个样本，预热 5 步、计时 500 步。推理使用相同初始权重和第一个留出样本做 prefill，预热 10 次、计时 200 次。设备同步包围完整训练步或前向，取稳态中位数。可通过 `TRAIN_WARMUP`、`TRAIN_ITERS`、`INFER_WARMUP`、`INFER_ITERS` 调整次数。原测试在 A100 上使用物理卡 5，复测可通过 `GPU_ID` 选卡。
 
@@ -36,11 +52,13 @@ FP32，单卡，batch 1。NumPy 按固定种子 20260922 初始化权重，AdamW
 
 提升比例均按 `(Dyn 中位耗时 / CINN 中位耗时 − 1) × 100%` 计算。
 
+单项结果可用 `python compare.py "$RESULTS_DIR" --task train --report "$RESULTS_DIR/comparison-train.json"` 比较并保存，推理使用 `--task infer`。
+
 在本目录运行 `python compare.py`，即可用 NumPy 从两端的逐步 Loss、逐次耗时和完整 logits 重算 8 组运行的对照值。`python compare.py results/metax-c500 results/a100` 输出两平台同模式的比较。各次运行的完整日志为 `results/<平台>/<模式>-<任务>/run.log`，同级 `data/` 含指标、初始权重与输入哈希，以及推理的 `logits.npy`。[跨平台对照与测试条件](results/comparison.json) · [MXC500 原始记录](results/metax-c500/) · [A100 原始记录](results/a100/)
 
 ## 使用外部 checkpoint 的历史测试
 
-设置 `CHECKPOINT_DIR` 后，相同的标准入口通过本目录的 `run_checkpoint.sh` 调用原有 `run_model.py`。以下为该配置的运行说明和历史数据。
+设置 `CHECKPOINT_DIR` 后，相同的标准入口通过本目录的 `run_checkpoint.sh` 调用本目录 `checkpoint_impl.py`。以下为该配置的运行说明和历史数据。
 
 本目录是随机初始化的框架测试模型（25997120参数），不是完整 Llama Guard4，也不评价安全分类能力。仅图文，不含音频。FP32、关闭TF32、batch1、seq64、28×28图像；文本为图像类别ID描述，20训练/4留出真实图片。实际网络由固定源码 `tests/transformers/llama4/test_multimodal.py:get_tiny_config` 构建，将文本词表设为202048、image token设为200092；assets/config.json来自上游缩层资产，不用它构建本次tiny，实际配置保存在运行产物config/中。
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarize eager<->static boundary and host-sync cost from a Paddle trace.
 
-Reads a chrome-tracing JSON produced by run_model.py --profile-output and
+Reads a chrome-tracing JSON produced by checkpoint_impl.py --profile-output and
 reports, normalized per recorded ProfileStep:
 
   - device kernel time (sum of cat=Kernel)

@@ -29,7 +29,7 @@ run() (
     local task=$1 warmup=$2 iterations=$3 dest="$root/$mode-$1"
     # A directory reservation prevents two processes from sharing a partial log.
     mkdir "$dest"
-    "${PYTHON_BIN:-python}" -u "$here/run_model.py" "$mode" "$task" "$dest/data" \
+    "${PYTHON_BIN:-python}" -u "$here/run_model.py" --mode "$mode" --task "$task" --output "$dest/data" \
         --warmup "$warmup" --iterations "$iterations" 2>&1 | tee "$dest/run.log"
     if [[ $mode == cinn ]]; then
         grep -q 'Compiling subgraph with CINN backend' "$dest/run.log" || {
@@ -38,6 +38,10 @@ run() (
         }
     fi
     touch "$dest/complete"
+    if [[ -f "$root/dynamic-$task/complete" && -f "$root/cinn-$task/complete" ]]; then
+        "${PYTHON_BIN:-python}" "$here/compare.py" "$root" --task "$task" \
+            --report "$root/comparison-$task.json" 2>&1 | tee "$root/comparison-$task.log"
+    fi
 )
 if [[ $task != infer ]]; then run train "${TRAIN_WARMUP:-5}" "${TRAIN_ITERS:-500}"; fi
 if [[ $task != train ]]; then run infer "${INFER_WARMUP:-10}" "${INFER_ITERS:-200}"; fi
