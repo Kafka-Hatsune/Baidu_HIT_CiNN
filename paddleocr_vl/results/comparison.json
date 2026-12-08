@@ -1,0 +1,79 @@
+{
+  "model": "paddleocr_vl",
+  "date": "2026-12-08",
+  "conditions": {
+    "dtype": "float32",
+    "batch_size": 1,
+    "timing": "single-run device-synchronized median, excludes warmup",
+    "train_steps": 505,
+    "train_timed_steps": 500,
+    "infer_warmup": 10,
+    "infer_timed_steps": 200,
+    "inference_input": "first held-out sample with common initial weights",
+    "paddleocr_vl_cinn_train": {
+      "FLAGS_deny_cinn_ops": "slice",
+      "raw_directory": "cinn-train",
+      "applies_to": [
+        "a100",
+        "metax-c500"
+      ]
+    },
+    "paddleocr_vl_default_cinn_train": {
+      "raw_directory": "cinn-train-unrestricted",
+      "metax-c500": "failed during backward after the first logged update (ATU fault)",
+      "a100": "completed"
+    },
+    "model_scope": "Tiny PaddleOCR-VL digit transcription fixture. Vision encoder and language decoder blocks compiled, end-to-end prefill timed.",
+    "cinn_loss_relative_error": "abs(MetaX_CINN_last_loss-A100_CINN_last_loss)/abs(A100_CINN_last_loss)",
+    "inference_error": "max_abs_diff compares all logits elementwise",
+    "training_fps": "samples/s",
+    "training_and_inference_speedup_pct": "100*(dynamic_median_ms/cinn_median_ms-1)",
+    "benchmark_revision_with_all_runtime_adaptations": "d8b524ae155a135e73081421f8bdc9d320413416",
+    "published_revision": "6050c8039b2b654c09c66bf9161088dd35232d3a",
+    "published_entry_check": "Both platforms ran the default PaddleOCR-VL CINN train and infer entry. Runtime flags verified as slice for train and empty for infer. Raw logs stored under each platform/entry-check, excluded from performance metrics.",
+    "raw_directory_layout": "results/PLATFORM/CASE"
+  },
+  "cross_dyn": {
+    "train": {
+      "a_median_ms": 20.00456117093563,
+      "b_median_ms": 19.678601995110512,
+      "speedup_pct": 1.6564142915543867,
+      "a_loss": 0.8603099584579468,
+      "b_loss": 0.8604865074157715,
+      "loss_gap": 0.00017654895782470703,
+      "max_step_loss_gap": 0.002543032169342041,
+      "a_fps": 49.98859967260302,
+      "b_fps": 50.81661798172793
+    },
+    "infer": {
+      "a_median_ms": 10.808365885168314,
+      "b_median_ms": 14.19169083237648,
+      "speedup_pct": -23.84018216835414,
+      "a_max_abs": 0.7136983871459961,
+      "b_max_abs": 0.7137492299079895,
+      "max_abs_diff": 0.0005390644073486328
+    }
+  },
+  "cross_cinn": {
+    "train": {
+      "a_median_ms": 18.261438701301813,
+      "b_median_ms": 13.881318271160126,
+      "speedup_pct": 31.554066728963637,
+      "a_loss": 0.8606672883033752,
+      "b_loss": 0.8604867458343506,
+      "loss_gap": 0.0001805424690246582,
+      "max_step_loss_gap": 0.0013804435729980469,
+      "a_fps": 54.760198052123485,
+      "b_fps": 72.03926748640318
+    },
+    "infer": {
+      "a_median_ms": 7.949110120534897,
+      "b_median_ms": 7.5247325003147125,
+      "speedup_pct": 5.639770187211779,
+      "a_max_abs": 0.7136983871459961,
+      "b_max_abs": 0.7137492895126343,
+      "max_abs_diff": 0.0005389675498008728
+    }
+  },
+  "cross_cinn_relative_final_loss_error": 0.00020981435204978023
+}

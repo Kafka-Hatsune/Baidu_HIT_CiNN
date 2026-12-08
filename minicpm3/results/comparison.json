@@ -1,0 +1,65 @@
+{
+  "model": "minicpm3",
+  "date": "2026-12-08",
+  "conditions": {
+    "dtype": "float32",
+    "batch_size": 1,
+    "timing": "single-run device-synchronized median, excludes warmup",
+    "train_steps": 505,
+    "train_timed_steps": 500,
+    "infer_warmup": 10,
+    "infer_timed_steps": 200,
+    "inference_input": "first held-out sample with common initial weights",
+    "model_scope": "Two-layer MiniCPM3 MLA. Full text forward.",
+    "cinn_loss_relative_error": "abs(MetaX_CINN_last_loss-A100_CINN_last_loss)/abs(A100_CINN_last_loss)",
+    "inference_error": "max_abs_diff compares all logits elementwise",
+    "training_fps": "samples/s",
+    "training_and_inference_speedup_pct": "100*(dynamic_median_ms/cinn_median_ms-1)",
+    "benchmark_revision_with_all_runtime_adaptations": "d8b524ae155a135e73081421f8bdc9d320413416",
+    "published_revision": "6050c8039b2b654c09c66bf9161088dd35232d3a",
+    "raw_directory_layout": "results/PLATFORM/CASE"
+  },
+  "cross_dyn": {
+    "train": {
+      "a_median_ms": 10.41373424232006,
+      "b_median_ms": 11.331170797348022,
+      "speedup_pct": -8.096573350060886,
+      "a_loss": 7.22586727142334,
+      "b_loss": 7.225872039794922,
+      "loss_gap": 4.76837158203125e-06,
+      "max_step_loss_gap": 3.2901763916015625e-05,
+      "a_fps": 96.0270328328651,
+      "b_fps": 88.25213368366512
+    },
+    "infer": {
+      "a_median_ms": 4.704784136265516,
+      "b_median_ms": 5.838498473167419,
+      "speedup_pct": -19.41790928116586,
+      "a_max_abs": 0.7793559432029724,
+      "b_max_abs": 0.7793647050857544,
+      "max_abs_diff": 0.0001932382583618164
+    }
+  },
+  "cross_cinn": {
+    "train": {
+      "a_median_ms": 3.123014234006405,
+      "b_median_ms": 2.963181585073471,
+      "speedup_pct": 5.3939539088007304,
+      "a_loss": 7.225868225097656,
+      "b_loss": 7.225872039794922,
+      "loss_gap": 3.814697265625e-06,
+      "max_step_loss_gap": 3.7670135498046875e-05,
+      "a_fps": 320.2034717328634,
+      "b_fps": 337.4750994125138
+    },
+    "infer": {
+      "a_median_ms": 0.8058687672019005,
+      "b_median_ms": 0.6782170385122299,
+      "speedup_pct": 18.821663485437302,
+      "a_max_abs": 0.7793559432029724,
+      "b_max_abs": 0.7793647050857544,
+      "max_abs_diff": 0.00019325315952301025
+    }
+  },
+  "cross_cinn_relative_final_loss_error": 5.279220618101709e-07
+}

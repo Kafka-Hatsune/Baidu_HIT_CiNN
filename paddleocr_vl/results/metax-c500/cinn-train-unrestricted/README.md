@@ -1,6 +1,6 @@
 # PaddleOCR-VL 在 MXC500 上的 CINN 反向融合故障
 
-**直接原因**是该版本的 CINN 在为 MetaX 生成反向融合内核时，把两半梯度的读取放到了判断有效分支之前。位于张量边界的线程可能读到输入范围以外。故障运行中的驱动记录了同一个内核引发的 Xnack / ATU 地址转换错误。[原始故障日志](../../paddleocr_vl/results/metax-c500/cinn-train-unrestricted/run.log)
+**直接原因**是该版本的 CINN 在为 MetaX 生成反向融合内核时，把两半梯度的读取放到了判断有效分支之前。位于张量边界的线程可能读到输入范围以外。故障运行中的驱动记录了同一个内核引发的 Xnack / ATU 地址转换错误。[原始故障日志](run.log)
 
 ## 从训练日志到编译产物
 
@@ -23,7 +23,7 @@ MetaX 上的跟踪日志为 `/data/four-model-dec08/analysis/alignment-trace.C0d
 
 ## 排除 slice 后的变化
 
-在本次 MetaX Paddle 构建 `e104051d09` 中，`paddle/cinn/hlir/framework/pir/utils.cc` 的 `IsDeniedInFLAGS` 和 `IsDeniedForCinn` 在选取 CINN 算子时检查去掉方言前缀的算子名。`FLAGS_deny_cinn_ops=slice` 将切片保留在 Paddle 执行路径，改变后续融合边界。复测日志仍有 CINN 编译标记，复测进程生成的 38 个编译对象中已找不到原故障内核。[MetaX 复测日志](../../paddleocr_vl/results/metax-c500/cinn-train/run.log)
+在本次 MetaX Paddle 构建 `e104051d09` 中，`paddle/cinn/hlir/framework/pir/utils.cc` 的 `IsDeniedInFLAGS` 和 `IsDeniedForCinn` 在选取 CINN 算子时检查去掉方言前缀的算子名。`FLAGS_deny_cinn_ops=slice` 将切片保留在 Paddle 执行路径，改变后续融合边界。复测日志仍有 CINN 编译标记，复测进程生成的 38 个编译对象中已找不到原故障内核。[MetaX 复测日志](../cinn-train/run.log)
 
 | 平台和 CINN 训练设置 | 结果 | 最终 Loss | 训练样本/秒 |
 | --- | --- | ---: | ---: |
@@ -32,4 +32,4 @@ MetaX 上的跟踪日志为 `/data/four-model-dec08/analysis/alignment-trace.C0d
 | A100，未排除算子 | 完成 505 步 | 0.86048675 | 80.40 |
 | A100，排除 `slice` | 完成 505 步 | 0.86048675 | 72.04 |
 
-A100 在两种配置下均能训练，统一排除 `slice` 是为了让两平台的对照采用相同的算子选择。四组运行的初始权重和输入哈希一致。最终入口只在 PaddleOCR-VL 的 CINN 训练子进程设置此参数，两平台 CINN 推理均按原融合配置跑通。[A100 未排除算子的结果](../../paddleocr_vl/results/a100/cinn-train-unrestricted/data/metrics.json) · [A100 同设置的结果](../../paddleocr_vl/results/a100/cinn-train/data/metrics.json) · [训练和推理入口](../../benchmarks/transformers/benchmark.sh)
+A100 在两种配置下均能训练，统一排除 `slice` 是为了让两平台的对照采用相同的算子选择。四组运行的初始权重和输入哈希一致。最终入口只在 PaddleOCR-VL 的 CINN 训练子进程设置此参数，两平台 CINN 推理均按原融合配置跑通。[A100 未排除算子的结果](../../a100/cinn-train-unrestricted/data/metrics.json) · [A100 同设置的结果](../../a100/cinn-train/data/metrics.json) · [训练和推理入口](../../../run_model_common.sh)

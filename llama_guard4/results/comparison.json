@@ -1,0 +1,65 @@
+{
+  "model": "llama_guard4",
+  "date": "2026-12-08",
+  "conditions": {
+    "dtype": "float32",
+    "batch_size": 1,
+    "timing": "single-run device-synchronized median, excludes warmup",
+    "train_steps": 505,
+    "train_timed_steps": 500,
+    "infer_warmup": 10,
+    "infer_timed_steps": 200,
+    "inference_input": "first held-out sample with common initial weights",
+    "model_scope": "Tiny Llama Guard 4 image/text fixture. Vision encoder and language decoder blocks compiled, end-to-end prefill timed.",
+    "cinn_loss_relative_error": "abs(MetaX_CINN_last_loss-A100_CINN_last_loss)/abs(A100_CINN_last_loss)",
+    "inference_error": "max_abs_diff compares all logits elementwise",
+    "training_fps": "samples/s",
+    "training_and_inference_speedup_pct": "100*(dynamic_median_ms/cinn_median_ms-1)",
+    "benchmark_revision_with_all_runtime_adaptations": "d8b524ae155a135e73081421f8bdc9d320413416",
+    "published_revision": "6050c8039b2b654c09c66bf9161088dd35232d3a",
+    "raw_directory_layout": "results/PLATFORM/CASE"
+  },
+  "cross_dyn": {
+    "train": {
+      "a_median_ms": 18.969513475894928,
+      "b_median_ms": 18.669549375772476,
+      "speedup_pct": 1.6067024119592155,
+      "a_loss": 1.1397862434387207,
+      "b_loss": 1.1397912502288818,
+      "loss_gap": 5.0067901611328125e-06,
+      "max_step_loss_gap": 1.7404556274414062e-05,
+      "a_fps": 52.71616487532624,
+      "b_fps": 53.5631567678705
+    },
+    "infer": {
+      "a_median_ms": 7.765329908579588,
+      "b_median_ms": 8.257044479250908,
+      "speedup_pct": -5.955091702690318,
+      "a_max_abs": 0.8396501541137695,
+      "b_max_abs": 0.8395214676856995,
+      "max_abs_diff": 0.0006495118141174316
+    }
+  },
+  "cross_cinn": {
+    "train": {
+      "a_median_ms": 9.678173810243607,
+      "b_median_ms": 11.636311188340187,
+      "speedup_pct": -16.827818940238316,
+      "a_loss": 1.1397844552993774,
+      "b_loss": 1.1397912502288818,
+      "loss_gap": 6.794929504394531e-06,
+      "max_step_loss_gap": 2.110004425048828e-05,
+      "a_fps": 103.32527805416932,
+      "b_fps": 85.93788734371591
+    },
+    "infer": {
+      "a_median_ms": 4.439228214323521,
+      "b_median_ms": 4.363680258393288,
+      "speedup_pct": 1.7312899079835464,
+      "a_max_abs": 0.8396501541137695,
+      "b_max_abs": 0.839521586894989,
+      "max_abs_diff": 0.0006495192646980286
+    }
+  },
+  "cross_cinn_relative_final_loss_error": 5.961556120938847e-06
+}

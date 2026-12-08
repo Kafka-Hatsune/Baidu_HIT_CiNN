@@ -1,2 +1,5 @@
 #!/usr/bin/env bash
-exec bash "$(dirname "$0")/benchmark.sh" cinn "${TASK:-all}"
+set -euo pipefail
+export MODE=cinn
+export TASK=${TASK:-all}
+exec bash "$(dirname "$0")/run_model_common.sh"

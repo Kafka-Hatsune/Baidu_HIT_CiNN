@@ -4,15 +4,15 @@
 每个模型目录提供统一的运行入口（推理，部分含训练）与模型说明（`README.md` 或 `run_model.md`）；特别针对
 Metax 平台（C500）与 Ampere 平台（A100）提供统一的资源记录和运行入口。
 
-Llama 4、MiniCPM3、Llama Guard 4 和 PaddleOCR-VL 的双平台 eager/CINN 测试见 [2026-12-08 结果索引](result/2026-12-08/README.md)，其中包含复现命令、逐步 Loss、完整推理输出和 PaddleOCR-VL 训练故障分析。
-
 ## 模型目录
 
 以**模型**为单位，标注「来源 / 推理依赖 / 训练依赖框架」。入口文档见各链接。
 
 - [Gemma3](gemma3/run_model.md) — 来源：PaddleFormers Gemma3；推理依赖：PaddleFormers（`nn.Layer`+`to_static(backend="CINN")`）；训练依赖：PaddleFormers。
-- [Llama4 text tiny](llama4/run_model.md) — 来源：PaddleFormers Llama4（FP32，权重本地）；推理依赖：PaddleFormers；训练依赖：PaddleFormers。
+- [Llama4 text tiny](llama4/run_model.md) — 来源：PaddleFormers Llama4（FP32）；推理依赖：PaddleFormers；训练依赖：PaddleFormers。
 - [Llama Guard4 图文 tiny](llama_guard4/run_model.md) — 来源：PaddleFormers LlamaGuard4；推理依赖：PaddleFormers；训练依赖：PaddleFormers。
+- [MiniCPM3 tiny](minicpm3/run_model.md) — 基于 PaddleFormers 的文本模型，支持动态图和 CINN 训推。
+- [PaddleOCR-VL tiny](paddleocr_vl/run_model.md) — 基于 PaddleFormers 的图文模型，支持动态图和 CINN 训推。
 - [DeepSeek-OCR2](deepseek_ocr2/run_model.md) — 来源：PaddleFormers DeepSeek-OCR2；推理依赖：PaddleFormers；训练依赖：PaddleFormers。
 - [FastVLM](fastvlm/run_model.md) — 来源：PaddleFormers FastVLM；推理依赖：PaddleFormers；训练依赖：PaddleFormers。
 - [LFM2-VL](lfm2_vl/run_model.md) — 来源：PaddleFormers LFM2-VL；推理依赖：PaddleFormers；训练依赖：PaddleFormers。
@@ -69,7 +69,7 @@ Llama 4、MiniCPM3、Llama Guard 4 和 PaddleOCR-VL 的双平台 eager/CINN 测�
 
 ```bash
 export PADDLEFORMERS_DIR=/path/to/PaddleFormers   # HEAD 必须等于目录下 paddleformers.commit
-export CHECKPOINT_DIR=/path/to/local-weights      # 见各目录 checkpoint/README.md
+# export CHECKPOINT_DIR=/path/to/local-weights   # 使用外部权重时设置，详见模型目录说明
 ./run_model.sh        # dynamic
 ./run_model_cinn.sh   # CINN
 ```
@@ -116,7 +116,7 @@ export PADDLE_PSCI_DIR=/data/PaddleScience          # HEAD=34819214b3f616b111201
 设备选择现状（以各目录代码为准）：
 
 - **设备无关**：PaddleX 5 个目录、PaddleScience 3 个目录（CUDA→`gpu:0`，否则首个自定义设备 `metax_gpu:0`，
-  `PADDLE_DEVICE` 可强制）；`llama4`、`llama_guard4` 同样自动选择；`gemma3` 用 `--device`。
+  `PADDLE_DEVICE` 可强制）；`llama4`、`llama_guard4`、`minicpm3`、`paddleocr_vl` 的双平台基准同样自动选择；`gemma3` 用 `--device`。
 - **当前固定 `gpu:0`（A100/CUDA）**：`deepseek_ocr2`、`fastvlm`、`lfm2_vl`、`minimax`、`mistral3_pixtral`、
   `molmo`、`olmo2`、`phi4_multimodal` 及 PaddleClas 的 `ghostnetv3`、`mobilenetv5`、`naflexvit`、`yolo11`，
   MetaX 上需改成自定义设备。

@@ -1,2 +1,5 @@
 #!/usr/bin/env bash
-exec bash "$(dirname "$0")/benchmark.sh" dynamic "${TASK:-all}"
+set -euo pipefail
+export MODE=dynamic
+export TASK=${TASK:-all}
+exec bash "$(dirname "$0")/run_model_common.sh"
