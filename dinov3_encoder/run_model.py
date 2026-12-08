@@ -22,6 +22,8 @@ parser.add_argument("--batch-size", type=int, default=None)
 args = parser.parse_args()
 assert args.warmup >= 0 and args.iterations > 0
 os.environ["NVIDIA_TF32_OVERRIDE"] = "0"
+os.environ["FLAGS_cublas_allow_tf32"] = "false"
+os.environ["FLAGS_cudnn_allow_tf32"] = "false"
 os.environ["FLAGS_cudnn_deterministic"] = "true"
 os.environ["FLAGS_cudnn_exhaustive_search"] = "false"
 os.environ["FLAGS_use_cinn"] = str(args.mode == "cinn").lower()
@@ -136,6 +138,8 @@ def main():
     if not device:
         device = "metax_gpu:0" if "metax_gpu" in paddle.device.get_all_custom_device_type() else "gpu:0"
     paddle.set_device(device)
+    math_flags = paddle.get_flags(["FLAGS_cublas_allow_tf32", "FLAGS_cudnn_allow_tf32"])
+    assert not any(math_flags.values()), math_flags
     paddle.seed(SEED)
     np.random.seed(SEED)
     batch_size = args.batch_size or (4 if args.task == "train" else 1)
@@ -149,6 +153,7 @@ def main():
                 source_commit=SOURCE["commit"], runner_sha256=sha256(__file__), scope=scope, paddle=paddle.__version__,
                 paddle_commit=paddle.version.commit, python=platform.python_version(), numpy=np.__version__,
                 flags={key: os.environ.get(key) for key in ("NVIDIA_TF32_OVERRIDE", "FLAGS_use_cinn", "FLAGS_cudnn_deterministic", "FLAGS_cinn_compile_thread_num")},
+                math_flags=math_flags,
                 deny_cinn_ops=paddle.get_flags(["FLAGS_deny_cinn_ops"])["FLAGS_deny_cinn_ops"])
     if args.task == "train":
         meta.update(optimizer="AdamW", learning_rate=LEARNING_RATE, weight_decay=0.01)

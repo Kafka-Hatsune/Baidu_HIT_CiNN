@@ -7,6 +7,7 @@ case "$mode" in dynamic|cinn) ;; *) echo 'Expected MODE=dynamic or cinn' >&2; ex
 case "$task" in train|infer|all) ;; *) echo 'Expected TASK=train, infer or all' >&2; exit 2 ;; esac
 export CUDA_VISIBLE_DEVICES=${GPU_ID:-${CUDA_VISIBLE_DEVICES:-0}}
 export NVIDIA_TF32_OVERRIDE=0 FLAGS_cudnn_deterministic=true OMP_NUM_THREADS=1
+export FLAGS_cublas_allow_tf32=false FLAGS_cudnn_allow_tf32=false
 export FLAGS_cinn_compile_thread_num=${FLAGS_cinn_compile_thread_num:-1}
 python_bin=${PYTHON_BIN:-python}
 export CHECKPOINT_PATH=${CHECKPOINT_PATH:-$here/.cache/yolo11_n_600e_coco.pdparams}
