@@ -36,7 +36,7 @@ python compare.py "$RESULTS_DIR" --report "$RESULTS_DIR/comparison.json"
 
 ## 固定测试条件
 
-- FP32，TF32 关闭，种子 20260922；使用相同官方预训练 encoder 权重，推理独立重新加载初始权重。
+- FP32，显式设置并读回 `FLAGS_cublas_allow_tf32=false`、`FLAGS_cudnn_allow_tf32=false`，同时设置 `NVIDIA_TF32_OVERRIDE=0`，种子 20260922；使用相同官方预训练 encoder 权重，推理独立重新加载初始权重。
 - 数据为仓库既有 RGB224 ImageNet 子集的平衡选择：10 类各 4 张训练图，另有 4 张验证图；文件列表和哈希见 `data/manifest.json`。除固定 ImageNet mean/std 外不做随机增强。
 - 训练 batch 4，AdamW，学习率 `2e-6`，weight decay `0.01`，预热 5 步后计时 500 步。循环使用固定训练顺序；日志保存全部 505 步。
 - 推理 batch 1，固定首张验证图预热 10 次、计时 200 次；另保存全部 4 张验证图的完整特征，用于逐元素比较。

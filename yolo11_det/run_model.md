@@ -34,7 +34,7 @@ python compare.py "$RESULTS_DIR" --report "$RESULTS_DIR/comparison.json"
 
 ## 固定测试条件
 
-- FP32，TF32 关闭，种子 20260922，单设备原生 BatchNorm。模型结构及 80 类头保持官方配置，推理独立加载同一初始权重。
+- FP32，显式设置并读回 `FLAGS_cublas_allow_tf32=false`、`FLAGS_cudnn_allow_tf32=false`，同时设置 `NVIDIA_TF32_OVERRIDE=0`，种子 20260922，单设备原生 BatchNorm。模型结构及 80 类头保持官方配置，推理独立加载同一初始权重。
 - 数据来自公开 COCO128，按文件名取前 24 张；前 20 张训练，后 4 张用于推理。使用真实 COCO80 类别及检测框。离线固定 RGB640 letterbox 输入，运行时除以 255；不做随机增强。来源、预处理和每张图的哈希见 `data/manifest.json`。
 - 训练使用原始 TaskAlignedAssigner、BCE、CIoU 和 DFL 损失，`num_gpus=1`；batch 4，AdamW，学习率 `1e-5`，weight decay `0.01`；预热 5 步、稳态计时 500 步，保存全部 505 步及损失分量。
 - 推理 batch 1，完整网络、解码与 NMS 均计时；固定首张留出图预热 10 次、计时 200 次，另保存 4 张留出图的密集分数、距离预测、检测框及检测数。

@@ -35,7 +35,7 @@ def compare(root_a, mode_a, root_b, mode_b, task):
     a, pa = read(root_a, mode_a, task)
     b, pb = read(root_b, mode_b, task)
     for key in ("model", "task", "seed", "batch_size", "warmup", "iterations", "parameters", "initial_hash",
-                "samples_hash", "checkpoint_sha256", "source_commit", "runner_sha256", "scope", "optimizer", "learning_rate", "weight_decay"):
+                "samples_hash", "checkpoint_sha256", "source_commit", "runner_sha256", "scope", "math_flags", "optimizer", "learning_rate", "weight_decay"):
         if a.get(key) != b.get(key):
             raise ValueError(f"Mismatched {key}: {a.get(key)} vs {b.get(key)}")
     if mode_a == mode_b == "cinn" and a["deny_cinn_ops"] != b["deny_cinn_ops"]:
