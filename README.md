@@ -4,6 +4,8 @@
 每个模型目录提供统一的运行入口（推理，部分含训练）与模型说明（`README.md` 或 `run_model.md`）；特别针对
 Metax 平台（C500）与 Ampere 平台（A100）提供统一的资源记录和运行入口。
 
+Llama 4、MiniCPM3、Llama Guard 4 和 PaddleOCR-VL 的双平台 eager/CINN 测试见 [2026-12-08 结果索引](result/2026-12-08/README.md)，其中包含复现命令、逐步 Loss、完整推理输出和 PaddleOCR-VL 训练故障分析。
+
 ## 模型目录
 
 以**模型**为单位，标注「来源 / 推理依赖 / 训练依赖框架」。入口文档见各链接。
