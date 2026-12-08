@@ -1,0 +1,180 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 05:44:49.112187 322019 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1208 05:44:49.112212 322019 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1208 05:44:49.112296 322019 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1208 05:44:49.112598 322019 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1208 05:44:49.112999 322019 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1208 05:44:49.113055 322019 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1208 05:44:49.428192 322019 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1208 05:44:49.428206 322019 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 05:44:49.571565 322019 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1208 05:44:55.738376 322019 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1208 05:44:55.738428 322019 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1208 05:44:55.755535 322019 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1208 05:44:55.755967 322019 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1208 05:44:55.756011 322019 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-08 05:44:57,061] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-08 05:44:57,983] [ WARNING][0m - use GQA - num_heads: 4- num_key_value_heads: 2[0m
+[32m[2026-12-08 05:44:57,994] [    INFO][0m - loss_subbatch_sequence_length: -1 , use_fused_head_and_loss_fn: False, use_filtered_label_loss: False[0m
+W1208 05:45:06.061918 322019 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+[2026-12-08 05:45:06,351] [ WARNING] backward_utils.py:703 - input provided by inputs has no use
+W1208 05:45:06.554729 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1208 05:45:06.565209 322019 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1208 05:45:06.568466 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:06.570436 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_0.co /tmp/cinn_metax_322019_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_1.co /tmp/cinn_metax_322019_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_2.co /tmp/cinn_metax_322019_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_3.co /tmp/cinn_metax_322019_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_4.co /tmp/cinn_metax_322019_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_5.co /tmp/cinn_metax_322019_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_6.co /tmp/cinn_metax_322019_6.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_6.co
+W1208 05:45:20.898195 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:20.900272 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_7.co /tmp/cinn_metax_322019_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_7.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_8.co /tmp/cinn_metax_322019_8.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_8.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_9.co /tmp/cinn_metax_322019_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_9.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_10.co /tmp/cinn_metax_322019_10.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_10.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_11.co /tmp/cinn_metax_322019_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_11.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_12.co /tmp/cinn_metax_322019_12.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_12.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_13.co /tmp/cinn_metax_322019_13.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_13.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_14.co /tmp/cinn_metax_322019_14.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_14.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_15.co /tmp/cinn_metax_322019_15.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_15.co
+I1208 05:45:39.639050 322019 pir_interpreter.cc:1611] New Executor is Running ...
+I1208 05:45:39.640053 322019 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1208 05:45:40.775034 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:40.789177 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:40.791081 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:40.820835 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:40.822824 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1208 05:45:41.316524 322019 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1208 05:45:41.316537 322019 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:4368], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1208 05:45:41.316550 322019 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[4368], with results index 1
+W1208 05:45:41.317649 322019 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1208 05:45:41.319423 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:41.327867 322019 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1208 05:45:41.327879 322019 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:4967], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1208 05:45:41.327891 322019 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[4967], with results index 1
+W1208 05:45:41.329190 322019 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1208 05:45:41.329934 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:41.332710 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_16.co /tmp/cinn_metax_322019_16.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_16.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_17.co /tmp/cinn_metax_322019_17.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_17.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_18.co /tmp/cinn_metax_322019_18.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_18.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_19.co /tmp/cinn_metax_322019_19.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_19.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_20.co /tmp/cinn_metax_322019_20.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_20.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_21.co /tmp/cinn_metax_322019_21.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_21.co
+W1208 05:45:53.537523 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:53.541602 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:45:53.542987 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_22.co /tmp/cinn_metax_322019_22.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_22.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_23.co /tmp/cinn_metax_322019_23.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_23.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_24.co /tmp/cinn_metax_322019_24.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_24.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_25.co /tmp/cinn_metax_322019_25.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_25.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_26.co /tmp/cinn_metax_322019_26.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_26.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_27.co /tmp/cinn_metax_322019_27.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_27.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_322019_28.co /tmp/cinn_metax_322019_28.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_322019_28.co
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1208 05:46:07.716831 322019 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1208 05:46:07.716847 322019 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:6178], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1208 05:46:07.716861 322019 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[6178], with results index 1
+W1208 05:46:07.718010 322019 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1208 05:46:07.719851 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:46:07.728233 322019 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1208 05:46:07.728247 322019 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:6777], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1208 05:46:07.728258 322019 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[6777], with results index 1
+W1208 05:46:07.729552 322019 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1208 05:46:07.730332 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:46:07.733166 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:46:07.754312 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:46:07.757493 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 05:46:07.758744 322019 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1208 05:46:07.789830 322019 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+step=1 loss=2.3271756
+[05:46:08.154][MXC][E]xnack(0x8): kernel causes atu address translation error
+[05:46:08.154][MCR][E]mx_trapProcess.cpp       :130 : trapping pipeID=0,queueID=0!
+[05:46:08.154][MCR][E]mx_trapProcess.cpp       :131 : trapping virtualDevice=0x7f8250000c70!
+[05:46:08.154][MCR][E]mx_trapProcess.cpp       :1003: Node ID is 2
+[05:46:08.154][MCR][E]mx_trapProcess.cpp       :1021: debug info: 0x4c,0x00,0xf0,0x10,0x08,0x01,0x7f,0x3e,0xe0,0x23,0x00,0x00,0x42,0x00,0x00,0x00,
+[05:46:08.154][MCR][E]mx_device.cpp            :10620: trap:precise positioning.
+[05:46:08.154][MCR][E]mx_device.cpp            :10625: trapping: kernelName: fn_transpose_reshape_sum_reshape_bc_mul_bc_mul_slice_slice_scale_full_concat_full_concat_add_add_transpose_reshape__2682954828467924746_COND_true__kernel ,commandIndex: 9932 , trapType: Xnack Error/ATU Fault(0x8)
+[05:46:08.154][MCR][E]mx_trapProcess.cpp       :918 : Xnack(0x8) exception happened in the shader, the mcruntime api will be disabled
+[05:46:08.154][MCR][E]mc_runtime_api.cpp       :251 : 322019: [7f83f5f74740] mcSetDevice: Returned mcErrorIllegalAddress
+W1208 05:46:08.154953 322019 backward.cc:677] While running Node (EmbeddingGradNode) raises an EnforceNotMet exception
+Traceback (most recent call last):
+  File "/data/four-model-dec08/suite/benchmarks/transformers/run.py", line 123, in <module>
+    main()
+  File "/data/four-model-dec08/suite/benchmarks/transformers/run.py", line 96, in main
+    loss.backward()
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/base/wrapped_decorator.py", line 51, in wrapper
+    return decorated(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/base/framework.py", line 733, in __impl__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/utils/decorator_utils.py", line 179, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/base/dygraph/tensor_patch_methods.py", line 375, in backward
+    core.eager.run_backward(
+OSError: (External)  CustomDevice error, the error code is : 3.  (at /data/Paddle-Metax/Paddle/paddle/phi/backends/custom/custom_device.cc:145)
+
+[05:46:08.166][MCR][E]mc_runtime_api.cpp       :251 : 322019: [7f83f5f74740] mcSetDevice: Returned mcErrorIllegalAddress
+terminate called after throwing an instance of 'common::enforce::EnforceNotMet'
+  what():  (External)  CustomDevice error, the error code is : 3.  (at /data/Paddle-Metax/Paddle/paddle/phi/backends/custom/custom_device.cc:253)
+
