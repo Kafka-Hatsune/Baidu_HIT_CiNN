@@ -31,7 +31,7 @@ run_task() {
     if [[ "$task" = infer ]]; then
         args+=(--infer --checkpoint "$CHECKPOINT_DIR/inference.pdparams" --warmup "${INFER_WARMUP_STEPS:-10}" --iterations "${INFER_STEPS:-30}")
     else
-        args+=(--checkpoint "$CHECKPOINT_DIR/initial.pdparams" --steps "${STEPS:-20}")
+        args+=(--checkpoint "$CHECKPOINT_DIR/initial.pdparams" --steps "${STEPS:-20}" --warmup "${TRAIN_WARMUP:-5}")
         if [[ -n ${RESUME:-} ]]; then args+=(--resume "$RESUME"); fi
     fi
     "$PYTHON_BIN" "$here/run_model.py" "${args[@]}" 2>&1 | tee "$output.log"
