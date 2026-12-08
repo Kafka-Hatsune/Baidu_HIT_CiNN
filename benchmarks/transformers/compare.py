@@ -20,6 +20,8 @@ def compare(root1, mode1, root2, mode2, task):
                 "paddleformers_commit", "seed", "warmup", "iterations"):
         if a[key] != b[key]:
             raise ValueError(f"Mismatched {key}: {a[key]} vs {b[key]}")
+    if mode1 == mode2 == "cinn" and a.get("deny_cinn_ops") != b.get("deny_cinn_ops"):
+        raise ValueError("CINN operator exclusions differ between runs")
     out = dict(a_median_ms=a["median_ms"], b_median_ms=b["median_ms"],
                speedup_pct=100 * (a["median_ms"] / b["median_ms"] - 1))
     if task == "train":

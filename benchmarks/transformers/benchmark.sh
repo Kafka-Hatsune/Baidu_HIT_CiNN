@@ -33,8 +33,11 @@ export FLAGS_cinn_compile_thread_num=${FLAGS_cinn_compile_thread_num:-1}
 export CUDA_VISIBLE_DEVICES=${GPU_ID:-${CUDA_VISIBLE_DEVICES:-0}}
 root=${RESULTS_DIR:-$model_dir/results/benchmark}
 mkdir -p "$root"
-run() {
+run() (
     local task=$1 warmup=$2 iterations=$3 dest="$root/$mode-$1"
+    if [[ $model == paddleocr_vl && $mode == cinn && $task == train ]]; then
+        export FLAGS_deny_cinn_ops=${FLAGS_deny_cinn_ops-slice}
+    fi
     # A directory reservation prevents two processes from sharing a partial log.
     mkdir "$dest"
     "${PYTHON_BIN:-python}" -u "$suite/run.py" "$model" "$mode" "$task" "$dest/data" \
@@ -46,6 +49,6 @@ run() {
         }
     fi
     touch "$dest/complete"
-}
+)
 if [[ $task != infer ]]; then run train "${TRAIN_WARMUP:-5}" "${TRAIN_ITERS:-500}"; fi
 if [[ $task != train ]]; then run infer "${INFER_WARMUP:-10}" "${INFER_ITERS:-200}"; fi
