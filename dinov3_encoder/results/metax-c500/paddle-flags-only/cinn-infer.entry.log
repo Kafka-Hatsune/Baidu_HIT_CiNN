@@ -1,0 +1,89 @@
+Pinned assets verified
+patching file dinov3.py
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 12:45:56.308563 724792 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1208 12:45:56.308588 724792 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1208 12:45:56.308676 724792 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1208 12:45:56.308964 724792 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1208 12:45:56.309366 724792 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1208 12:45:56.309419 724792 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1208 12:45:56.624269 724792 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1208 12:45:56.624282 724792 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 12:45:56.765084 724792 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1208 12:46:02.844712 724792 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1208 12:46:02.844756 724792 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1208 12:46:02.860651 724792 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1208 12:46:02.861086 724792 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1208 12:46:02.861123 724792 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+RUN_CONFIG {"model": "dinov3_encoder", "mode": "cinn", "task": "infer", "device": "metax_gpu:0", "seed": 20260922, "batch_size": 1, "warmup": 10, "iterations": 200, "parameters": 21596544, "initial_hash": "a1c789ef7870ce542de03b7d171faacb152a37a82de9dce7aa74f25e90ed36dc", "samples_hash": "16a403565c72c71112c29472da4d79aa2d34299f8d3c8141498b87bd9cf0a837", "checkpoint_sha256": "6e944ef910b4d17e9150cf0b5ebcc36ea81e627e8c79e0f4cbd93fd9e09dc711", "source_commit": "1ce866e67db55ae21761acbf7df1d3f466fe0936", "runner_sha256": "1abbe33339ef861f8aa5eaec354257eeeb3f1bf3b5f53b6ef02fc567ecc72c11", "scope": "full ViT-S/16 encoder, all 201 normalized tokens; no classifier", "paddle": "3.5.0.dev20261127+a5742fbc676", "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7", "python": "3.12.16", "numpy": "1.26.4", "flags": {"NVIDIA_TF32_OVERRIDE": "0", "FLAGS_use_cinn": "true", "FLAGS_cudnn_deterministic": "true", "FLAGS_cinn_compile_thread_num": "1"}, "math_flags": {"FLAGS_cublas_allow_tf32": false, "FLAGS_cudnn_allow_tf32": false}, "deny_cinn_ops": ""}
+W1208 12:46:06.938346 724792 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+I1208 12:46:08.622397 724792 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1208 12:46:08.640538 724792 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 12:46:08.662627 724792 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_0.co /tmp/cinn_metax_724792_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_1.co /tmp/cinn_metax_724792_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_2.co /tmp/cinn_metax_724792_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_3.co /tmp/cinn_metax_724792_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_4.co /tmp/cinn_metax_724792_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_5.co /tmp/cinn_metax_724792_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_6.co /tmp/cinn_metax_724792_6.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_6.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_7.co /tmp/cinn_metax_724792_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_7.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_8.co /tmp/cinn_metax_724792_8.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_8.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_9.co /tmp/cinn_metax_724792_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_9.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_724792_10.co /tmp/cinn_metax_724792_10.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_724792_10.co
+W1208 12:46:31.200099 724792 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1208 12:46:31.224520 724792 pir_interpreter.cc:1611] New Executor is Running ...
+I1208 12:46:31.245815 724792 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
+completed infer cinn, median_ms=3.385350
+{
+  "dynamic-cinn": {
+    "infer": {
+      "a_median_ms": 9.535389486700296,
+      "b_median_ms": 3.38534964248538,
+      "speedup_pct": 181.66631201200883,
+      "a_fps": 104.87248595296217,
+      "b_fps": 295.39046349902054,
+      "a_max_abs_output": 9.129579544067383,
+      "b_max_abs_output": 9.1295804977417,
+      "max_abs_error": 1.1086463928222656e-05,
+      "output_comparisons": {
+        "sample0_features": {
+          "max_abs_error": 2.5331974029541016e-06,
+          "mean_abs_error": 3.140440079395131e-07,
+          "relative_l2_error": 9.691068030574534e-07,
+          "allclose_atol_rtol_1e4": true
+        },
+        "sample1_features": {
+          "max_abs_error": 3.865920007228851e-06,
+          "mean_abs_error": 3.414492966150947e-07,
+          "relative_l2_error": 1.1334873235296352e-06,
+          "allclose_atol_rtol_1e4": true
+        },
+        "sample2_features": {
+          "max_abs_error": 6.720423698425293e-06,
+          "mean_abs_error": 3.509663114334708e-07,
+          "relative_l2_error": 1.0729273070236741e-06,
+          "allclose_atol_rtol_1e4": true
+        },
+        "sample3_features": {
+          "max_abs_error": 1.1086463928222656e-05,
+          "mean_abs_error": 4.088849993109093e-07,
+          "relative_l2_error": 1.494665072105003e-06,
+          "allclose_atol_rtol_1e4": true
+        }
+      }
+    }
+  }
+}

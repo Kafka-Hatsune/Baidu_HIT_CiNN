@@ -47,6 +47,6 @@ python compare.py "$RESULTS_DIR" --report "$RESULTS_DIR/comparison.json"
 
 原始数据位于 `<平台>/<模式>-<任务>/data/`：`run.json` 为配置和输入/权重/源码标识，`steps.jsonl` 为每步 Loss 与耗时，`metrics.json` 为完整数值序列，`outputs.npz` 为推理特征。吞吐为 `batch×1000/median_ms`；性能提升为 `(Dyn_ms/CINN_ms−1)×100%`。本测试衡量数值一致性与执行性能，不等同于完整 ImageNet 精度评测。
 
-两端完成后执行 `python compare.py --report results/comparison.json`，核验所有原始记录并生成双平台对照。
+两端测试结束后执行 `python compare.py --report results/comparison.json`，核验原始记录并生成双平台对照。安装 NumPy、matplotlib 后，执行 `python render_report.py` 重建结果表及全部训练步骤的曲线。
 
 使用上述 shell 入口会在导入 Paddle 前固定底层库精度，并将实际环境写入 `launch.json`。MetaX 的 mcDNN 默认数学模式可能对 FP32 卷积采用 TF32；只设置 Paddle TF32 flags 不能替代 `MCDNN_TF32_OVERRIDE=0`。直接调用 `run_model.py` 时，也须先导出该环境变量。A100 不使用 mcDNN，此变量不改变其计算。

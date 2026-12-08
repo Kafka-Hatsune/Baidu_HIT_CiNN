@@ -38,35 +38,31 @@ def download(url, path, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--source", type=Path)
+    parser.add_argument("--source", type=Path, default=ROOT / ".cache/PaddleYOLO")
     args = parser.parse_args()
     download(SOURCE["weights_url"], args.checkpoint, SOURCE["weights_sha256"])
-    if args.source is not None:
-        marker = args.source / "SOURCE_COMMIT"
-        if not args.source.exists():
-            cache = ROOT / ".cache"
-            archive = cache / "PaddleYOLO.tar.gz"
-            download(SOURCE["archive_url"], archive, SOURCE["archive_sha256"])
-            with tempfile.TemporaryDirectory(dir=cache) as temporary:
-                with tarfile.open(archive) as stream:
-                    base = Path(temporary).resolve()
-                    for member in stream.getmembers():
-                        if base not in (base / member.name).resolve().parents:
-                            raise ValueError("Invalid archive path")
-                    stream.extractall(base)
-                unpacked = Path(temporary) / ("PaddleYOLO-" + SOURCE["commit"])
-                subprocess.run(["patch", "--batch", "-p1", "-i", str(ROOT / "patches/import-indent.patch")], cwd=unpacked, check=True)
-                (unpacked / "SOURCE_COMMIT").write_text(SOURCE["commit"] + "\n")
-                args.source.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(unpacked), str(args.source))
-        if not marker.is_file() or marker.read_text().strip() != SOURCE["commit"]:
-            raise ValueError("External source lacks the pinned SOURCE_COMMIT marker")
-        for relative, expected in json.loads((ROOT / "source_files.json").read_text()).items():
-            if digest(args.source / relative) != expected:
-                raise ValueError("Pinned source file differs: " + relative)
-    else:
-        if digest(ROOT / "upstream/dinov3.py") != SOURCE["source_sha256"]:
-            raise ValueError("Vendored DINOv3 source SHA-256 mismatch")
+    marker = args.source / "SOURCE_COMMIT"
+    if not args.source.exists():
+        cache = ROOT / ".cache"
+        archive = cache / "PaddleYOLO.tar.gz"
+        download(SOURCE["archive_url"], archive, SOURCE["archive_sha256"])
+        with tempfile.TemporaryDirectory(dir=cache) as temporary:
+            with tarfile.open(archive) as stream:
+                base = Path(temporary).resolve()
+                for member in stream.getmembers():
+                    if base not in (base / member.name).resolve().parents:
+                        raise ValueError("Invalid archive path")
+                stream.extractall(base)
+            unpacked = Path(temporary) / ("PaddleYOLO-" + SOURCE["commit"])
+            subprocess.run(["patch", "--batch", "-p1", "-i", str(ROOT / "patches/import-indent.patch")], cwd=unpacked, check=True)
+            (unpacked / "SOURCE_COMMIT").write_text(SOURCE["commit"] + "\n")
+            args.source.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(unpacked), str(args.source))
+    if not marker.is_file() or marker.read_text().strip() != SOURCE["commit"]:
+        raise ValueError("External source lacks the pinned SOURCE_COMMIT marker")
+    for relative, expected in json.loads((ROOT / "source_files.json").read_text()).items():
+        if digest(args.source / relative) != expected:
+            raise ValueError("Pinned source file differs: " + relative)
     print("Pinned assets verified", flush=True)
 
 

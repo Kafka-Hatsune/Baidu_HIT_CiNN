@@ -1,0 +1,47 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 13:03:00.009943 869259 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1208 13:03:00.009967 869259 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1208 13:03:00.010046 869259 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1208 13:03:00.010351 869259 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1208 13:03:00.010753 869259 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1208 13:03:00.010807 869259 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1208 13:03:00.319518 869259 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1208 13:03:00.319533 869259 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 13:03:00.461936 869259 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1208 13:03:06.581274 869259 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1208 13:03:06.581321 869259 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1208 13:03:06.597185 869259 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1208 13:03:06.597626 869259 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1208 13:03:06.597651 869259 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+RUN_CONFIG {"model": "dinov3_encoder", "mode": "cinn", "task": "infer", "device": "metax_gpu:0", "seed": 20260922, "batch_size": 1, "warmup": 10, "iterations": 200, "parameters": 21596544, "initial_hash": "a1c789ef7870ce542de03b7d171faacb152a37a82de9dce7aa74f25e90ed36dc", "samples_hash": "16a403565c72c71112c29472da4d79aa2d34299f8d3c8141498b87bd9cf0a837", "checkpoint_sha256": "6e944ef910b4d17e9150cf0b5ebcc36ea81e627e8c79e0f4cbd93fd9e09dc711", "source_commit": "1ce866e67db55ae21761acbf7df1d3f466fe0936", "runner_sha256": "1abbe33339ef861f8aa5eaec354257eeeb3f1bf3b5f53b6ef02fc567ecc72c11", "scope": "full ViT-S/16 encoder, all 201 normalized tokens; no classifier", "paddle": "3.5.0.dev20261127+a5742fbc676", "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7", "python": "3.12.16", "numpy": "1.26.4", "flags": {"NVIDIA_TF32_OVERRIDE": "0", "FLAGS_use_cinn": "true", "FLAGS_cudnn_deterministic": "true", "FLAGS_cinn_compile_thread_num": "1"}, "math_flags": {"FLAGS_cublas_allow_tf32": false, "FLAGS_cudnn_allow_tf32": false}, "deny_cinn_ops": ""}
+W1208 13:03:10.592926 869259 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+I1208 13:03:12.266270 869259 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1208 13:03:12.284584 869259 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 13:03:12.306620 869259 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_0.co /tmp/cinn_metax_869259_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_1.co /tmp/cinn_metax_869259_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_2.co /tmp/cinn_metax_869259_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_3.co /tmp/cinn_metax_869259_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_4.co /tmp/cinn_metax_869259_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_5.co /tmp/cinn_metax_869259_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_6.co /tmp/cinn_metax_869259_6.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_6.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_7.co /tmp/cinn_metax_869259_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_7.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_8.co /tmp/cinn_metax_869259_8.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_8.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_9.co /tmp/cinn_metax_869259_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_9.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_869259_10.co /tmp/cinn_metax_869259_10.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_869259_10.co
+W1208 13:03:34.896757 869259 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1208 13:03:34.921068 869259 pir_interpreter.cc:1611] New Executor is Running ...
+I1208 13:03:34.942334 869259 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
+completed infer cinn, median_ms=3.362799

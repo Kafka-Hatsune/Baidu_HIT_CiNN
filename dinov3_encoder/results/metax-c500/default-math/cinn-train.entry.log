@@ -1,0 +1,620 @@
+Pinned assets verified
+patching file dinov3.py
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 12:28:20.704819 622444 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1208 12:28:20.704846 622444 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1208 12:28:20.704932 622444 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1208 12:28:20.705214 622444 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1208 12:28:20.705617 622444 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1208 12:28:20.705672 622444 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1208 12:28:21.013188 622444 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1208 12:28:21.013201 622444 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 12:28:21.153755 622444 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1208 12:28:27.231559 622444 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1208 12:28:27.231606 622444 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1208 12:28:27.248350 622444 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1208 12:28:27.248808 622444 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1208 12:28:27.248850 622444 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+RUN_CONFIG {"model": "dinov3_encoder", "mode": "cinn", "task": "train", "device": "metax_gpu:0", "seed": 20260922, "batch_size": 4, "warmup": 5, "iterations": 500, "parameters": 21981544, "initial_hash": "71419ff3d467b7528a8d9ef9fa795d61d2fd454920116ed8b676fa76124de3d1", "samples_hash": "16a403565c72c71112c29472da4d79aa2d34299f8d3c8141498b87bd9cf0a837", "checkpoint_sha256": "6e944ef910b4d17e9150cf0b5ebcc36ea81e627e8c79e0f4cbd93fd9e09dc711", "source_commit": "1ce866e67db55ae21761acbf7df1d3f466fe0936", "runner_sha256": "93d45ed3ed409e699c411a3130d0e1d9a0d648642abacd77f16dbeebba9f7b88", "scope": "full ViT-S/16 encoder + fixed-seed 1000-class linear head, supervised CE", "paddle": "3.5.0.dev20261127+a5742fbc676", "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7", "python": "3.12.16", "numpy": "1.26.4", "flags": {"NVIDIA_TF32_OVERRIDE": "0", "FLAGS_use_cinn": "true", "FLAGS_cudnn_deterministic": "true", "FLAGS_cinn_compile_thread_num": "1"}, "deny_cinn_ops": "", "optimizer": "AdamW", "learning_rate": 2e-06, "weight_decay": 0.01}
+W1208 12:28:31.483027 622444 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+[2026-12-08 12:28:33,189] [ WARNING] backward_utils.py:703 - input provided by inputs has no use
+W1208 12:28:35.687137 622444 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1208 12:28:35.803731 622444 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1208 12:28:35.942878 622444 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 12:28:36.009517 622444 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_0.co /tmp/cinn_metax_622444_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_1.co /tmp/cinn_metax_622444_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_2.co /tmp/cinn_metax_622444_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_3.co /tmp/cinn_metax_622444_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_4.co /tmp/cinn_metax_622444_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_5.co /tmp/cinn_metax_622444_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_6.co /tmp/cinn_metax_622444_6.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_6.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_7.co /tmp/cinn_metax_622444_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_7.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_8.co /tmp/cinn_metax_622444_8.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_8.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_9.co /tmp/cinn_metax_622444_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_9.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_10.co /tmp/cinn_metax_622444_10.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_10.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_11.co /tmp/cinn_metax_622444_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_11.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_12.co /tmp/cinn_metax_622444_12.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_12.co
+W1208 12:29:03.343436 622444 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 12:29:03.381052 622444 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1208 12:29:03.408777 622444 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_13.co /tmp/cinn_metax_622444_13.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_13.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_14.co /tmp/cinn_metax_622444_14.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_14.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_15.co /tmp/cinn_metax_622444_15.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_15.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_16.co /tmp/cinn_metax_622444_16.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_16.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_17.co /tmp/cinn_metax_622444_17.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_17.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_18.co /tmp/cinn_metax_622444_18.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_18.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_19.co /tmp/cinn_metax_622444_19.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_19.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_20.co /tmp/cinn_metax_622444_20.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_20.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_21.co /tmp/cinn_metax_622444_21.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_21.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_22.co /tmp/cinn_metax_622444_22.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_22.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_23.co /tmp/cinn_metax_622444_23.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_23.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_24.co /tmp/cinn_metax_622444_24.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_24.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_25.co /tmp/cinn_metax_622444_25.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_25.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_26.co /tmp/cinn_metax_622444_26.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_26.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_27.co /tmp/cinn_metax_622444_27.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_27.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_28.co /tmp/cinn_metax_622444_28.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_28.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_29.co /tmp/cinn_metax_622444_29.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_29.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_30.co /tmp/cinn_metax_622444_30.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_30.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_622444_31.co /tmp/cinn_metax_622444_31.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_622444_31.co
+I1208 12:29:44.473328 622444 pir_interpreter.cc:1611] New Executor is Running ...
+I1208 12:29:44.495615 622444 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
+I1208 12:29:49.678610 622444 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+step=0 loss=6.7339921 ms=81594.359975
+step=1 loss=7.00824738 ms=18.567654
+step=2 loss=6.96525145 ms=17.144831
+step=3 loss=6.68138647 ms=17.197441
+step=4 loss=7.09207869 ms=16.996412
+step=5 loss=7.00962925 ms=16.609189
+step=6 loss=6.96647835 ms=16.645792
+step=7 loss=6.86823463 ms=16.654169
+step=8 loss=6.78658867 ms=16.681084
+step=9 loss=6.95176792 ms=16.638739
+step=10 loss=6.6808691 ms=16.666749
+step=11 loss=6.96963549 ms=16.622500
+step=12 loss=6.92606974 ms=16.923317
+step=13 loss=6.65076685 ms=16.643618
+step=14 loss=7.06108046 ms=16.598815
+step=15 loss=6.98181534 ms=16.615411
+step=16 loss=6.93283749 ms=16.583364
+step=17 loss=6.83814573 ms=16.645764
+step=18 loss=6.76003361 ms=16.568794
+step=19 loss=6.92236137 ms=16.599194
+step=20 loss=6.65040302 ms=16.580496
+step=21 loss=6.94014454 ms=16.924459
+step=22 loss=6.89497375 ms=16.607713
+step=23 loss=6.62369251 ms=16.980108
+step=24 loss=7.03194523 ms=16.647662
+step=25 loss=6.95523357 ms=16.944843
+step=26 loss=6.89920235 ms=16.617236
+step=27 loss=6.80763531 ms=16.549355
+step=28 loss=6.73307657 ms=16.618859
+step=29 loss=6.89226437 ms=16.584850
+step=30 loss=6.62214375 ms=16.637559
+step=31 loss=6.91075993 ms=16.609580
+step=32 loss=6.86495638 ms=16.641401
+step=33 loss=6.59736204 ms=16.551638
+step=34 loss=7.00313282 ms=16.573939
+step=35 loss=6.92917156 ms=16.609806
+step=36 loss=6.86476707 ms=16.602976
+step=37 loss=6.77789402 ms=16.637301
+step=38 loss=6.70589733 ms=16.616889
+step=39 loss=6.86169863 ms=16.660160
+step=40 loss=6.59447765 ms=16.563273
+step=41 loss=6.8822279 ms=16.627635
+step=42 loss=6.83520937 ms=16.675926
+step=43 loss=6.57120228 ms=16.601226
+step=44 loss=6.97479248 ms=16.637234
+step=45 loss=6.90276384 ms=16.588422
+step=46 loss=6.8312788 ms=16.997254
+step=47 loss=6.74799538 ms=16.619049
+step=48 loss=6.67856693 ms=16.603570
+step=49 loss=6.83135509 ms=16.587699
+step=50 loss=6.5672822 ms=16.633661
+step=51 loss=6.8537941 ms=16.606682
+step=52 loss=6.80593109 ms=16.674721
+step=53 loss=6.54526043 ms=16.604763
+step=54 loss=6.9462471 ms=16.593034
+step=55 loss=6.87679577 ms=16.633291
+step=56 loss=6.79761696 ms=16.559096
+step=57 loss=6.71833849 ms=16.632080
+step=58 loss=6.65117645 ms=16.658608
+step=59 loss=6.80113935 ms=16.580762
+step=60 loss=6.54008245 ms=16.634333
+step=61 loss=6.82516623 ms=16.655002
+step=62 loss=6.77659225 ms=16.740536
+step=63 loss=6.51963139 ms=16.622249
+step=64 loss=6.91776896 ms=16.587021
+step=65 loss=6.8507328 ms=16.626445
+step=66 loss=6.76383495 ms=16.535002
+step=67 loss=6.68856239 ms=16.578649
+step=68 loss=6.6239996 ms=16.611539
+step=69 loss=6.7707839 ms=16.616313
+step=70 loss=6.51343441 ms=16.614137
+step=71 loss=6.79650784 ms=16.566745
+step=72 loss=6.7470541 ms=16.583884
+step=73 loss=6.49381638 ms=16.615718
+step=74 loss=6.88934994 ms=16.642351
+step=75 loss=6.82461023 ms=16.591987
+step=76 loss=6.73032093 ms=16.635291
+step=77 loss=6.65901232 ms=16.614739
+step=78 loss=6.59661198 ms=16.623450
+step=79 loss=6.74104071 ms=16.582236
+step=80 loss=6.48674488 ms=16.587144
+step=81 loss=6.76773071 ms=16.626082
+step=82 loss=6.71801376 ms=16.705310
+step=83 loss=6.4681716 ms=16.627809
+step=84 loss=6.86108541 ms=16.661570
+step=85 loss=6.7982378 ms=16.667093
+step=86 loss=6.69701862 ms=16.612535
+step=87 loss=6.62941408 ms=16.625630
+step=88 loss=6.56929779 ms=16.642546
+step=89 loss=6.71114254 ms=16.566649
+step=90 loss=6.45983458 ms=16.580141
+step=91 loss=6.73902416 ms=16.563904
+step=92 loss=6.68869877 ms=16.675520
+step=93 loss=6.44237041 ms=16.671980
+step=94 loss=6.83233261 ms=16.585582
+step=95 loss=6.77122116 ms=16.921666
+step=96 loss=6.66338062 ms=16.603685
+step=97 loss=6.59985161 ms=16.635997
+step=98 loss=6.54205275 ms=16.635071
+step=99 loss=6.68134975 ms=16.597288
+step=100 loss=6.43289423 ms=16.576721
+step=101 loss=6.70999432 ms=16.593730
+step=102 loss=6.6598053 ms=16.677988
+step=103 loss=6.41667461 ms=16.674625
+step=104 loss=6.80387115 ms=16.684240
+step=105 loss=6.74426317 ms=16.572684
+step=106 loss=6.629004 ms=16.608786
+step=107 loss=6.57012796 ms=16.512879
+step=108 loss=6.51452351 ms=16.632313
+step=109 loss=6.65147781 ms=16.589801
+step=110 loss=6.40576077 ms=16.621402
+step=111 loss=6.68117523 ms=16.561833
+step=112 loss=6.63048077 ms=16.604838
+step=113 loss=6.39114428 ms=16.655982
+step=114 loss=6.77462053 ms=16.577648
+step=115 loss=6.71672726 ms=16.591388
+step=116 loss=6.59531546 ms=16.665884
+step=117 loss=6.54028559 ms=16.628161
+step=118 loss=6.48685837 ms=16.647447
+step=119 loss=6.62178707 ms=16.643167
+step=120 loss=6.37882328 ms=16.558471
+step=121 loss=6.65194654 ms=16.591164
+step=122 loss=6.6016469 ms=16.603150
+step=123 loss=6.36522102 ms=16.528213
+step=124 loss=6.74545431 ms=16.582258
+step=125 loss=6.6885457 ms=16.590291
+step=126 loss=6.56172323 ms=16.629019
+step=127 loss=6.51033211 ms=16.627633
+step=128 loss=6.45930004 ms=16.620127
+step=129 loss=6.59211874 ms=16.600381
+step=130 loss=6.35168743 ms=16.611191
+step=131 loss=6.62254429 ms=16.623630
+step=132 loss=6.5720892 ms=16.621180
+step=133 loss=6.33895206 ms=16.625063
+step=134 loss=6.71582031 ms=16.544092
+step=135 loss=6.65990257 ms=16.627274
+step=136 loss=6.52810287 ms=16.624650
+step=137 loss=6.48020649 ms=16.572410
+step=138 loss=6.43163729 ms=16.627488
+step=139 loss=6.56222391 ms=16.627043
+step=140 loss=6.32447243 ms=16.599833
+step=141 loss=6.59302711 ms=16.512656
+step=142 loss=6.54286289 ms=16.624819
+step=143 loss=6.31313705 ms=16.650369
+step=144 loss=6.68595982 ms=16.572954
+step=145 loss=6.63072014 ms=16.581568
+step=146 loss=6.49467325 ms=16.774293
+step=147 loss=6.44986916 ms=16.670274
+step=148 loss=6.40380764 ms=16.598445
+step=149 loss=6.53244781 ms=16.550541
+step=150 loss=6.2974081 ms=16.635377
+step=151 loss=6.56317711 ms=16.978693
+step=152 loss=6.51362991 ms=16.648044
+step=153 loss=6.28709078 ms=16.568398
+step=154 loss=6.65546894 ms=16.624661
+step=155 loss=6.60118103 ms=16.621206
+step=156 loss=6.46131516 ms=16.569479
+step=157 loss=6.41941738 ms=16.957285
+step=158 loss=6.37591839 ms=16.714539
+step=159 loss=6.50270128 ms=16.595249
+step=160 loss=6.27034283 ms=16.569615
+step=161 loss=6.53326797 ms=16.615123
+step=162 loss=6.48455524 ms=16.590875
+step=163 loss=6.26149988 ms=16.556537
+step=164 loss=6.62575626 ms=16.578292
+step=165 loss=6.5709753 ms=16.566080
+step=166 loss=6.42827702 ms=16.644433
+step=167 loss=6.38878059 ms=16.596143
+step=168 loss=6.34752703 ms=16.616418
+step=169 loss=6.47289181 ms=16.629823
+step=170 loss=6.24293423 ms=16.589953
+step=171 loss=6.50319815 ms=16.606753
+step=172 loss=6.4549222 ms=16.612411
+step=173 loss=6.23470116 ms=16.554384
+step=174 loss=6.59485531 ms=16.644831
+step=175 loss=6.54000473 ms=16.631131
+step=176 loss=6.39539623 ms=16.557411
+step=177 loss=6.35806227 ms=16.587289
+step=178 loss=6.31934214 ms=16.657623
+step=179 loss=6.44281864 ms=16.637652
+step=180 loss=6.21524858 ms=16.587247
+step=181 loss=6.47281599 ms=16.933498
+step=182 loss=6.42530203 ms=16.664375
+step=183 loss=6.20822191 ms=16.594230
+step=184 loss=6.5636878 ms=16.646234
+step=185 loss=6.50839806 ms=16.614627
+step=186 loss=6.36236095 ms=16.628005
+step=187 loss=6.3269968 ms=16.595103
+step=188 loss=6.29088783 ms=16.596878
+step=189 loss=6.41261578 ms=16.607285
+step=190 loss=6.1877861 ms=16.595740
+step=191 loss=6.4417963 ms=16.610115
+step=192 loss=6.39565659 ms=16.601569
+step=193 loss=6.18159199 ms=16.609957
+step=194 loss=6.53258085 ms=16.551225
+step=195 loss=6.47626591 ms=16.566500
+step=196 loss=6.32940388 ms=16.614475
+step=197 loss=6.29632282 ms=16.592760
+step=198 loss=6.26224232 ms=16.585362
+step=199 loss=6.3824501 ms=16.537055
+step=200 loss=6.15994787 ms=16.632929
+step=201 loss=6.41064167 ms=16.591541
+step=202 loss=6.36611891 ms=16.594106
+step=203 loss=6.15459347 ms=16.543103
+step=204 loss=6.50107718 ms=16.560920
+step=205 loss=6.44366455 ms=16.564202
+step=206 loss=6.29620266 ms=19.055397
+step=207 loss=6.26517391 ms=16.718838
+step=208 loss=6.23306131 ms=16.665478
+step=209 loss=6.35206842 ms=16.549838
+step=210 loss=6.13208485 ms=16.629318
+step=211 loss=6.37925053 ms=16.659181
+step=212 loss=6.33628798 ms=16.573545
+step=213 loss=6.12776232 ms=16.866084
+step=214 loss=6.4693222 ms=16.614503
+step=215 loss=6.41067505 ms=16.559729
+step=216 loss=6.26335621 ms=16.592494
+step=217 loss=6.23380756 ms=16.909348
+step=218 loss=6.20404148 ms=16.604050
+step=219 loss=6.32158089 ms=16.639113
+step=220 loss=6.10405397 ms=16.662152
+step=221 loss=6.34731388 ms=16.638400
+step=222 loss=6.30637074 ms=16.638678
+step=223 loss=6.10023117 ms=16.598435
+step=224 loss=6.43742561 ms=16.660762
+step=225 loss=6.37704277 ms=16.540613
+step=226 loss=6.23032951 ms=16.681425
+step=227 loss=6.20246315 ms=16.640848
+step=228 loss=6.17460203 ms=16.638841
+step=229 loss=6.29069996 ms=16.930567
+step=230 loss=6.07559109 ms=16.516198
+step=231 loss=6.31516361 ms=16.628345
+step=232 loss=6.2764082 ms=16.572041
+step=233 loss=6.07291031 ms=16.563509
+step=234 loss=6.40495825 ms=16.623388
+step=235 loss=6.34289455 ms=16.674507
+step=236 loss=6.19716549 ms=16.663137
+step=237 loss=6.17130566 ms=16.627260
+step=238 loss=6.14502382 ms=16.591031
+step=239 loss=6.25971031 ms=16.560512
+step=240 loss=6.04716349 ms=16.679564
+step=241 loss=6.28287363 ms=16.565986
+step=242 loss=6.24613428 ms=16.534519
+step=243 loss=6.04550123 ms=16.563419
+step=244 loss=6.37250996 ms=16.549919
+step=245 loss=6.30807781 ms=16.554674
+step=246 loss=6.16397285 ms=16.596152
+step=247 loss=6.13999081 ms=16.556642
+step=248 loss=6.11514378 ms=16.938225
+step=249 loss=6.22832584 ms=16.549041
+step=250 loss=6.01815319 ms=16.648504
+step=251 loss=6.25004482 ms=16.976778
+step=252 loss=6.21496773 ms=16.900948
+step=253 loss=6.01733971 ms=16.655637
+step=254 loss=6.33948469 ms=16.629671
+step=255 loss=6.27280188 ms=16.535280
+step=256 loss=6.1304903 ms=16.571586
+step=257 loss=6.10858822 ms=16.948264
+step=258 loss=6.08502579 ms=16.634491
+step=259 loss=6.19672298 ms=16.568507
+step=260 loss=5.9893446 ms=16.544512
+step=261 loss=6.21719265 ms=16.555392
+step=262 loss=6.18430996 ms=16.600315
+step=263 loss=5.98916245 ms=16.577630
+step=264 loss=6.30621147 ms=16.552242
+step=265 loss=6.23661327 ms=16.572678
+step=266 loss=6.09693432 ms=16.931015
+step=267 loss=6.0768261 ms=16.541272
+step=268 loss=6.05481911 ms=16.595881
+step=269 loss=6.16499233 ms=16.567423
+step=270 loss=5.96022129 ms=16.650406
+step=271 loss=6.18347931 ms=16.558398
+step=272 loss=6.1530962 ms=16.599015
+step=273 loss=5.96061611 ms=16.604709
+step=274 loss=6.27229929 ms=16.625153
+step=275 loss=6.1998415 ms=16.659348
+step=276 loss=6.0635314 ms=16.627879
+step=277 loss=6.0448823 ms=16.595979
+step=278 loss=6.02405834 ms=16.594930
+step=279 loss=6.13297367 ms=16.581141
+step=280 loss=5.93083525 ms=16.614485
+step=281 loss=6.14954519 ms=16.657197
+step=282 loss=6.12210751 ms=16.613115
+step=283 loss=5.93172359 ms=16.524147
+step=284 loss=6.23785686 ms=16.547269
+step=285 loss=6.16225386 ms=16.597974
+step=286 loss=6.02972507 ms=16.609428
+step=287 loss=6.0127306 ms=16.569964
+step=288 loss=5.99329138 ms=16.622783
+step=289 loss=6.10088253 ms=16.604664
+step=290 loss=5.90128279 ms=17.065675
+step=291 loss=6.11529636 ms=17.025054
+step=292 loss=6.09076309 ms=16.713648
+step=293 loss=5.90238094 ms=16.606531
+step=294 loss=6.20306301 ms=16.953281
+step=295 loss=6.124156 ms=16.930307
+step=296 loss=5.99547958 ms=16.761933
+step=297 loss=5.98049355 ms=16.646072
+step=298 loss=5.96226883 ms=16.650433
+step=299 loss=6.06830406 ms=16.973426
+step=300 loss=5.871387 ms=16.627690
+step=301 loss=6.08067703 ms=16.604425
+step=302 loss=6.05936623 ms=16.567239
+step=303 loss=5.87291145 ms=16.595939
+step=304 loss=6.16814232 ms=16.602127
+step=305 loss=6.08488274 ms=16.588705
+step=306 loss=5.96133327 ms=16.572694
+step=307 loss=5.94795132 ms=16.564265
+step=308 loss=5.93092966 ms=16.639573
+step=309 loss=6.03525448 ms=16.521085
+step=310 loss=5.84125328 ms=16.582359
+step=311 loss=6.04585886 ms=16.550927
+step=312 loss=6.02766228 ms=16.599153
+step=313 loss=5.84297085 ms=16.963886
+step=314 loss=6.13252735 ms=16.598552
+step=315 loss=6.04515171 ms=16.553390
+step=316 loss=5.92718554 ms=16.615771
+step=317 loss=5.91469955 ms=16.599238
+step=318 loss=5.89936733 ms=16.610748
+step=319 loss=6.00216103 ms=16.541879
+step=320 loss=5.81114197 ms=16.563629
+step=321 loss=6.01089478 ms=16.556640
+step=322 loss=5.99629116 ms=16.618805
+step=323 loss=5.81290913 ms=16.583419
+step=324 loss=6.09674454 ms=16.574252
+step=325 loss=6.00602388 ms=16.596094
+step=326 loss=5.8925581 ms=16.613351
+step=327 loss=5.8823719 ms=16.567952
+step=328 loss=5.86778259 ms=16.606134
+step=329 loss=5.96890974 ms=16.905310
+step=330 loss=5.78074265 ms=16.605062
+step=331 loss=5.97544193 ms=16.593823
+step=332 loss=5.96459579 ms=16.600613
+step=333 loss=5.78220177 ms=16.557369
+step=334 loss=6.06031704 ms=16.897774
+step=335 loss=5.96556377 ms=16.492868
+step=336 loss=5.85781384 ms=16.593053
+step=337 loss=5.84934235 ms=16.580879
+step=338 loss=5.83584785 ms=16.635344
+step=339 loss=5.93525553 ms=16.633395
+step=340 loss=5.74971628 ms=16.662244
+step=341 loss=5.93983698 ms=16.617397
+step=342 loss=5.93255615 ms=16.604436
+step=343 loss=5.7515049 ms=16.605615
+step=344 loss=6.02354097 ms=16.564229
+step=345 loss=5.92454863 ms=16.564786
+step=346 loss=5.8228631 ms=16.593215
+step=347 loss=5.81583071 ms=16.529745
+step=348 loss=5.80374813 ms=16.586700
+step=349 loss=5.90106773 ms=16.573831
+step=350 loss=5.71829033 ms=16.559576
+step=351 loss=5.90366554 ms=16.554778
+step=352 loss=5.9002018 ms=16.637780
+step=353 loss=5.72021675 ms=16.981529
+step=354 loss=5.98587179 ms=16.580492
+step=355 loss=5.88261795 ms=16.577480
+step=356 loss=5.78753471 ms=16.561236
+step=357 loss=5.78178692 ms=16.573515
+step=358 loss=5.77149296 ms=16.614219
+step=359 loss=5.86684227 ms=16.589705
+step=360 loss=5.68666553 ms=16.611704
+step=361 loss=5.86710072 ms=16.591510
+step=362 loss=5.86749458 ms=16.597249
+step=363 loss=5.68866634 ms=16.560836
+step=364 loss=5.94813633 ms=16.648204
+step=365 loss=5.8406601 ms=16.545373
+step=366 loss=5.75209045 ms=16.659152
+step=367 loss=5.74785089 ms=16.652213
+step=368 loss=5.73855305 ms=16.575013
+step=369 loss=5.8320632 ms=16.940747
+step=370 loss=5.65453672 ms=16.589781
+step=371 loss=5.83002853 ms=16.554574
+step=372 loss=5.83473396 ms=16.565130
+step=373 loss=5.65710306 ms=16.507554
+step=374 loss=5.9099679 ms=16.570644
+step=375 loss=5.79836321 ms=16.542178
+step=376 loss=5.71582317 ms=16.641770
+step=377 loss=5.71316624 ms=16.661749
+step=378 loss=5.70571518 ms=16.624839
+step=379 loss=5.79669762 ms=16.564059
+step=380 loss=5.62217522 ms=16.602917
+step=381 loss=5.79257917 ms=16.975370
+step=382 loss=5.80150032 ms=16.578357
+step=383 loss=5.62483788 ms=16.872277
+step=384 loss=5.87097549 ms=16.597421
+step=385 loss=5.7563715 ms=16.831797
+step=386 loss=5.67935753 ms=16.754530
+step=387 loss=5.67813158 ms=16.964922
+step=388 loss=5.67215061 ms=16.627567
+step=389 loss=5.76078987 ms=16.585541
+step=390 loss=5.58883667 ms=16.608445
+step=391 loss=5.75456142 ms=16.912540
+step=392 loss=5.76832771 ms=16.596696
+step=393 loss=5.59242439 ms=16.582637
+step=394 loss=5.83124924 ms=16.596578
+step=395 loss=5.71390343 ms=16.540564
+step=396 loss=5.64270973 ms=16.547962
+step=397 loss=5.64237309 ms=16.541245
+step=398 loss=5.63875771 ms=16.658685
+step=399 loss=5.72419977 ms=16.608997
+step=400 loss=5.55540133 ms=16.597039
+step=401 loss=5.71659184 ms=16.629897
+step=402 loss=5.73455906 ms=16.579787
+step=403 loss=5.55989504 ms=16.615044
+step=404 loss=5.79132795 ms=16.573559
+step=405 loss=5.67183495 ms=16.645750
+step=406 loss=5.6059866 ms=16.599206
+step=407 loss=5.60655117 ms=16.607320
+step=408 loss=5.6049118 ms=16.597122
+step=409 loss=5.68764687 ms=16.571344
+step=410 loss=5.5216279 ms=16.593630
+step=411 loss=5.67816973 ms=16.578146
+step=412 loss=5.70095444 ms=16.544124
+step=413 loss=5.52653933 ms=16.612190
+step=414 loss=5.75095415 ms=16.637083
+step=415 loss=5.63016796 ms=16.595044
+step=416 loss=5.56907845 ms=16.633062
+step=417 loss=5.5704484 ms=16.578463
+step=418 loss=5.57087135 ms=16.552897
+step=419 loss=5.65021038 ms=16.600467
+step=420 loss=5.48762751 ms=16.626064
+step=421 loss=5.63953972 ms=16.597188
+step=422 loss=5.66710758 ms=16.629570
+step=423 loss=5.49327087 ms=16.599167
+step=424 loss=5.71006012 ms=16.603937
+step=425 loss=5.58841419 ms=16.556229
+step=426 loss=5.53209352 ms=16.558639
+step=427 loss=5.53325367 ms=16.546552
+step=428 loss=5.53669167 ms=16.556570
+step=429 loss=5.61256027 ms=16.557992
+step=430 loss=5.45269871 ms=16.587514
+step=431 loss=5.60083675 ms=16.623640
+step=432 loss=5.63302279 ms=16.568155
+step=433 loss=5.45972347 ms=16.591712
+step=434 loss=5.66869259 ms=16.555522
+step=435 loss=5.54686356 ms=16.559801
+step=436 loss=5.49495316 ms=16.539561
+step=437 loss=5.49610806 ms=16.574109
+step=438 loss=5.50235081 ms=16.603773
+step=439 loss=5.57402897 ms=16.630754
+step=440 loss=5.417799 ms=16.623879
+step=441 loss=5.56169701 ms=16.593074
+step=442 loss=5.59853935 ms=16.590346
+step=443 loss=5.42613459 ms=16.920177
+step=444 loss=5.62700367 ms=16.567252
+step=445 loss=5.50576115 ms=16.564206
+step=446 loss=5.45761013 ms=16.553888
+step=447 loss=5.45845175 ms=16.574783
+step=448 loss=5.46764898 ms=16.594378
+step=449 loss=5.53574753 ms=16.600382
+step=450 loss=5.3827095 ms=16.552053
+step=451 loss=5.5228281 ms=16.576935
+step=452 loss=5.56446552 ms=16.588630
+step=453 loss=5.39236212 ms=16.620226
+step=454 loss=5.58466864 ms=16.662410
+step=455 loss=5.4647398 ms=16.556636
+step=456 loss=5.42053223 ms=16.629861
+step=457 loss=5.42135811 ms=16.534362
+step=458 loss=5.43348694 ms=16.601751
+step=459 loss=5.49670267 ms=16.619998
+step=460 loss=5.34764576 ms=16.635508
+step=461 loss=5.48399544 ms=16.556731
+step=462 loss=5.53013039 ms=16.598067
+step=463 loss=5.35877323 ms=16.631846
+step=464 loss=5.54263496 ms=16.601025
+step=465 loss=5.42379951 ms=16.645063
+step=466 loss=5.38328362 ms=16.710619
+step=467 loss=5.38396835 ms=16.628161
+step=468 loss=5.39858675 ms=16.624559
+step=469 loss=5.45772362 ms=17.023708
+step=470 loss=5.31268024 ms=16.541370
+step=471 loss=5.44533062 ms=16.613031
+step=472 loss=5.4958725 ms=16.598493
+step=473 loss=5.32489681 ms=16.594002
+step=474 loss=5.5000124 ms=16.534841
+step=475 loss=5.38335609 ms=16.512337
+step=476 loss=5.34628391 ms=16.563560
+step=477 loss=5.34639454 ms=16.536221
+step=478 loss=5.36395454 ms=16.594321
+step=479 loss=5.41849327 ms=16.611155
+step=480 loss=5.27740288 ms=16.604181
+step=481 loss=5.40678787 ms=16.554621
+step=482 loss=5.46209383 ms=16.607823
+step=483 loss=5.29122925 ms=16.586986
+step=484 loss=5.45748901 ms=16.628116
+step=485 loss=5.34351635 ms=16.620474
+step=486 loss=5.30984116 ms=16.595521
+step=487 loss=5.30851936 ms=16.616248
+step=488 loss=5.32937431 ms=16.553239
+step=489 loss=5.37924385 ms=16.903725
+step=490 loss=5.24260187 ms=16.600571
+step=491 loss=5.36893177 ms=16.599644
+step=492 loss=5.42805481 ms=16.634463
+step=493 loss=5.25739241 ms=16.657737
+step=494 loss=5.41524506 ms=16.643269
+step=495 loss=5.30436087 ms=16.640109
+step=496 loss=5.27337456 ms=16.618232
+step=497 loss=5.27105761 ms=16.602583
+step=498 loss=5.29469728 ms=16.569534
+step=499 loss=5.34009647 ms=16.943532
+step=500 loss=5.20747089 ms=16.569720
+step=501 loss=5.33150768 ms=16.646300
+step=502 loss=5.39422083 ms=16.602288
+step=503 loss=5.22366905 ms=16.894627
+step=504 loss=5.37305927 ms=16.600063
+completed train cinn, median_ms=16.603994
+{
+  "dynamic-cinn": {
+    "train": {
+      "a_median_ms": 34.70593551173806,
+      "b_median_ms": 16.603993717581034,
+      "speedup_pct": 109.02161312546093,
+      "a_fps": 115.25406075416525,
+      "b_fps": 240.90589698095496,
+      "a_loss": 5.3766093254089355,
+      "b_loss": 5.373059272766113,
+      "final_abs_error": 0.0035500526428222656,
+      "final_relative_error": 0.0006607134711534007,
+      "max_step_abs_error": 0.01020956039428711,
+      "trajectory_allclose_atol_1e3_rtol_1pct": true
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "paddle/phi/backends/context_pool.cc": {
+    "file_sha256": "2f4dadb3101de076436261a282683d90726af6b0189710598013170c4a60a4d7",
+    "start_line": 25,
+    "lines": [
+      "namespace phi {",
+      "",
+      "#if defined(PADDLE_WITH_CUDA) || defined(PADDLE_WITH_HIP) || \\",
+      "    defined(PADDLE_WITH_CUSTOM_DEVICE)",
+      "bool allow_tf32_cudnn = true;",
+      "void SetAllowTF32Cudnn(bool active) { allow_tf32_cudnn = active; }",
+      "bool AllowTF32Cudnn() { return allow_tf32_cudnn; }",
+      "#endif  // PADDLE_WITH_CUDA"
+    ]
+  },
+  "paddle/phi/kernels/gpudnn/conv_kernel.cu": {
+    "file_sha256": "330b006593ea0540e0f818cb1a4df121d33bf6015c9e1ea00ddf0d77bc7fb6eb",
+    "start_line": 86,
+    "lines": [
+      "#ifdef PADDLE_WITH_HIP",
+      "  // MIOPEN need to set groups in cdesc in miopen_desc.h",
+      "  args.cdesc.set(",
+      "      dtype, padding_common, strides, dilations, phi::AllowTF32Cudnn(), groups);",
+      "#else",
+      "  args.cdesc.set(",
+      "      dtype, padding_common, strides, dilations, phi::AllowTF32Cudnn());",
+      "#endif",
+      ""
+    ]
+  },
+  "paddle/phi/backends/gpu/cuda/cudnn_desc.h": {
+    "file_sha256": "f137db75e6c8092abbbacc88118e569beb2724ee14599ea34ee1b4f666ad2719",
+    "start_line": 282,
+    "lines": [
+      "    PADDLE_ENFORCE_GPU_SUCCESS(",
+      "        phi::dynload::cudnnSetConvolutionGroupCount(desc, groups));",
+      "#if CUDA_VERSION >= 9000 && CUDNN_VERSION_MIN(7, 0, 1)",
+      "    PADDLE_ENFORCE_GPU_SUCCESS(",
+      "        phi::dynload::cudnnSetConvolutionMathType(desc, CUDNN_DEFAULT_MATH));",
+      "    if (dtype == CUDNN_DATA_HALF) {",
+      "      PADDLE_ENFORCE_GPU_SUCCESS(phi::dynload::cudnnSetConvolutionMathType(",
+      "          desc, CUDNN_TENSOR_OP_MATH));",
+      "#if CUDA_VERSION >= 11000",
+      "#if CUDNN_VERSION_MIN(8, 1, 0)",
+      "    } else if (dtype == CUDNN_DATA_BFLOAT16) {",
+      "      PADDLE_ENFORCE_GPU_SUCCESS(phi::dynload::cudnnSetConvolutionMathType(",
+      "          desc, CUDNN_TENSOR_OP_MATH));",
+      "#endif  // CUDNN_VERSION_MIN(8,1,0)",
+      "    } else if (dtype == CUDNN_DATA_FLOAT && !allow_tf32) {",
+      "      PADDLE_ENFORCE_GPU_SUCCESS(",
+      "          phi::dynload::cudnnSetConvolutionMathType(desc, CUDNN_FMA_MATH));",
+      "#endif  // CUDA_VERSION >= 11000",
+      "    }"
+    ]
+  },
+  "paddle/fluid/pybind/pybind.cc": {
+    "file_sha256": "b631ab2c297f832bd2b69a731dfa3205dc4a063010312f542def336d124ddf50",
+    "start_line": 4331,
+    "lines": [
+      "#if defined(PADDLE_WITH_CUDA) || defined(PADDLE_WITH_HIP) || \\",
+      "    defined(PADDLE_WITH_CUSTOM_DEVICE)",
+      "  m.def(\"set_cudnn_switch\", phi::SetAllowTF32Cudnn);",
+      "  m.def(\"get_cudnn_switch\", phi::AllowTF32Cudnn);",
+      "#endif  // PADDLE_WITH_CUDA"
+    ]
+  }
+}
