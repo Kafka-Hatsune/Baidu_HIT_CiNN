@@ -6,7 +6,7 @@ task=${TASK:-all}
 case "$mode" in dynamic|cinn) ;; *) echo 'Expected MODE=dynamic or cinn' >&2; exit 2 ;; esac
 case "$task" in train|infer|all) ;; *) echo 'Expected TASK=train, infer or all' >&2; exit 2 ;; esac
 export CUDA_VISIBLE_DEVICES=${GPU_ID:-${CUDA_VISIBLE_DEVICES:-0}}
-export NVIDIA_TF32_OVERRIDE=0 FLAGS_cudnn_deterministic=true OMP_NUM_THREADS=1
+export NVIDIA_TF32_OVERRIDE=0 MCDNN_TF32_OVERRIDE=0 FLAGS_cudnn_deterministic=true OMP_NUM_THREADS=1
 export FLAGS_cublas_allow_tf32=false FLAGS_cudnn_allow_tf32=false
 export FLAGS_cinn_compile_thread_num=${FLAGS_cinn_compile_thread_num:-1}
 python_bin=${PYTHON_BIN:-python}
@@ -22,6 +22,22 @@ mkdir -p "$root"
 run() (
     local task=$1 warmup=$2 iterations=$3 dest="$root/$mode-$1"
     mkdir "$dest"
+    "$python_bin" - "$dest/launch.json" "$here/run_model_common.sh" "$mode" "$task" <<'PYMETA'
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+keys = ("CUDA_VISIBLE_DEVICES", "NVIDIA_TF32_OVERRIDE", "MCDNN_TF32_OVERRIDE",
+        "FLAGS_cublas_allow_tf32", "FLAGS_cudnn_allow_tf32", "FLAGS_cudnn_deterministic",
+        "FLAGS_cinn_compile_thread_num", "FLAGS_deny_cinn_ops", "OMP_NUM_THREADS")
+record = {"started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "mode": sys.argv[3], "task": sys.argv[4],
+          "launcher_sha256": hashlib.sha256(Path(sys.argv[2]).read_bytes()).hexdigest(),
+          "environment": {key: os.environ.get(key) for key in keys}}
+Path(sys.argv[1]).write_text(json.dumps(record, indent=2) + "\n")
+PYMETA
     set +e
     "$python_bin" -u "$here/run_model.py" --mode "$mode" --task "$task" --output "$dest/data" \
         --checkpoint "$CHECKPOINT_PATH" --warmup "$warmup" --iterations "$iterations" 2>&1 | tee "$dest/run.log"

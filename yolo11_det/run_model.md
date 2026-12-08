@@ -34,7 +34,7 @@ python compare.py "$RESULTS_DIR" --report "$RESULTS_DIR/comparison.json"
 
 ## 固定测试条件
 
-- FP32，显式设置并读回 `FLAGS_cublas_allow_tf32=false`、`FLAGS_cudnn_allow_tf32=false`，同时设置 `NVIDIA_TF32_OVERRIDE=0`，种子 20260922，单设备原生 BatchNorm。模型结构及 80 类头保持官方配置，推理独立加载同一初始权重。
+- FP32，显式设置并读回 `FLAGS_cublas_allow_tf32=false`、`FLAGS_cudnn_allow_tf32=false`，同时设置 `NVIDIA_TF32_OVERRIDE=0`、`MCDNN_TF32_OVERRIDE=0`，种子 20260922，单设备原生 BatchNorm。模型结构及 80 类头保持官方配置，推理独立加载同一初始权重。
 - 数据来自公开 COCO128，按文件名取前 24 张；前 20 张训练，后 4 张用于推理。使用真实 COCO80 类别及检测框。离线固定 RGB640 letterbox 输入，运行时除以 255；不做随机增强。来源、预处理和每张图的哈希见 `data/manifest.json`。
 - 训练使用原始 TaskAlignedAssigner、BCE、CIoU 和 DFL 损失，`num_gpus=1`；batch 4，AdamW，学习率 `1e-5`，weight decay `0.01`；预热 5 步、稳态计时 500 步，保存全部 505 步及损失分量。
 - 推理 batch 1，完整网络、解码与 NMS 均计时；固定首张留出图预热 10 次、计时 200 次，另保存 4 张留出图的密集分数、距离预测、检测框及检测数。
@@ -46,3 +46,5 @@ python compare.py "$RESULTS_DIR" --report "$RESULTS_DIR/comparison.json"
 原始数据位于 `<平台>/<模式>-<任务>/data/`：`run.json` 为配置和输入/权重/源码标识，`steps.jsonl` 为每步 Loss、各损失分量与耗时，`metrics.json` 为完整数值序列，`outputs.npz` 为推理输出。密集分数和距离逐元素比较；NMS 并列分数可能改变行序，检测结果另记录数量。此测试衡量数值一致性与执行性能，不等同于 COCO 全量 mAP 评测。
 
 吞吐为 `batch×1000/median_ms`；性能提升为 `(Dyn_ms/CINN_ms−1)×100%`。两端完成后执行 `python compare.py --report results/comparison.json`，核验所有原始记录并生成双平台对照。
+
+使用上述 shell 入口会在导入 Paddle 前固定底层库精度，并将实际环境写入 `launch.json`。MetaX 的 mcDNN 默认数学模式可能对 FP32 卷积采用 TF32；只设置 Paddle TF32 flags 不能替代 `MCDNN_TF32_OVERRIDE=0`。直接调用 `run_model.py` 时，也须先导出该环境变量。A100 不使用 mcDNN，此变量不改变其计算。

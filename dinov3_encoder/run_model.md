@@ -36,7 +36,7 @@ python compare.py "$RESULTS_DIR" --report "$RESULTS_DIR/comparison.json"
 
 ## 固定测试条件
 
-- FP32，显式设置并读回 `FLAGS_cublas_allow_tf32=false`、`FLAGS_cudnn_allow_tf32=false`，同时设置 `NVIDIA_TF32_OVERRIDE=0`，种子 20260922；使用相同官方预训练 encoder 权重，推理独立重新加载初始权重。
+- FP32，显式设置并读回 `FLAGS_cublas_allow_tf32=false`、`FLAGS_cudnn_allow_tf32=false`，同时设置 `NVIDIA_TF32_OVERRIDE=0`、`MCDNN_TF32_OVERRIDE=0`，种子 20260922；使用相同官方预训练 encoder 权重，推理独立重新加载初始权重。
 - 数据为仓库既有 RGB224 ImageNet 子集的平衡选择：10 类各 4 张训练图，另有 4 张验证图；文件列表和哈希见 `data/manifest.json`。除固定 ImageNet mean/std 外不做随机增强。
 - 训练 batch 4，AdamW，学习率 `2e-6`，weight decay `0.01`，预热 5 步后计时 500 步。循环使用固定训练顺序；日志保存全部 505 步。
 - 推理 batch 1，固定首张验证图预热 10 次、计时 200 次；另保存全部 4 张验证图的完整特征，用于逐元素比较。
@@ -48,3 +48,5 @@ python compare.py "$RESULTS_DIR" --report "$RESULTS_DIR/comparison.json"
 原始数据位于 `<平台>/<模式>-<任务>/data/`：`run.json` 为配置和输入/权重/源码标识，`steps.jsonl` 为每步 Loss 与耗时，`metrics.json` 为完整数值序列，`outputs.npz` 为推理特征。吞吐为 `batch×1000/median_ms`；性能提升为 `(Dyn_ms/CINN_ms−1)×100%`。本测试衡量数值一致性与执行性能，不等同于完整 ImageNet 精度评测。
 
 两端完成后执行 `python compare.py --report results/comparison.json`，核验所有原始记录并生成双平台对照。
+
+使用上述 shell 入口会在导入 Paddle 前固定底层库精度，并将实际环境写入 `launch.json`。MetaX 的 mcDNN 默认数学模式可能对 FP32 卷积采用 TF32；只设置 Paddle TF32 flags 不能替代 `MCDNN_TF32_OVERRIDE=0`。直接调用 `run_model.py` 时，也须先导出该环境变量。A100 不使用 mcDNN，此变量不改变其计算。
