@@ -1,5 +1,16 @@
 --- a/paddleformers/transformers/minicpm3/modeling.py
 +++ b/paddleformers/transformers/minicpm3/modeling.py
+@@ -305,8 +305,8 @@
+     orig_dtype = k.dtype
+     cos = cos[position_ids].unsqueeze(unsqueeze_dim)
+     sin = sin[position_ids].unsqueeze(unsqueeze_dim)
+-    q_fp32 = q.to(dtype=paddle.float32, device=q.device)
+-    k_fp32 = k.to(dtype=paddle.float32, device=k.device)
++    q_fp32 = q.astype(paddle.float32)
++    k_fp32 = k.astype(paddle.float32)
+     q_embed = q_fp32 * cos + rotate_half(q_fp32) * sin
+     k_embed = k_fp32 * cos + rotate_half(k_fp32) * sin
+     return q_embed.to(dtype=orig_dtype), k_embed.to(dtype=orig_dtype)
 @@ -1356,7 +1356,6 @@
      def set_input_embeddings(self, value):
          self.embed_tokens = value

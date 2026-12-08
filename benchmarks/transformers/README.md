@@ -25,4 +25,4 @@ For the multimodal cases the complete image-and-text forward is timed, including
 
 PaddleOCR-VL selects its upstream native Paddle vision RoPE on both platforms. The runner applies the included patch to a temporary source copy because the pinned release imports its optional Triton decorator even when Triton is unavailable.
 
-MiniCPM3 omits two forward methods’ documentation decorators in the temporary copy so dy2static can trace the native implementation.
+MiniCPM3 omits two forward methods’ documentation decorators and expresses two same-device FP32 casts with `astype` in the temporary copy. These edits let dy2static trace the full native forward.
