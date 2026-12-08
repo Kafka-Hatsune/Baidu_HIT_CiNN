@@ -6,10 +6,20 @@
 
 1. 原始日志第 148 行记录首步 Loss 为 2.3271756。第 155 行由设备驱动给出故障内核名，包含转置、归约、两次切片和拼接。第 158 行开始是 Paddle 在反向执行期间收到的错误，Python 栈落在 `loss.backward()`。诊断以驱动点名的内核为准。日志每 100 步才打印一次 Loss，单凭日志不能确定具体是第几步失败。
 2. 在原进程的 29 个编译对象中，只有 `cinn_metax_322019_22.co` 含该完整符号。用相同模型配置在 MXCC 编译该内核之前截取 CINN 输出，再单独离线编译。离线生成的整个编译对象与故障当次的对象经 `cmp` 比较逐字节相同；其中 LLVM bitcode 和 xcore1000 设备代码的 SHA-256 也分别吻合。[内核、源文件行号与哈希](ocr-compiler-evidence.json)
-3. 在截获的 CINN 输出中，第 1195、1201 行分别为两个半区累加梯度，两个读取都在半区判断之外。第 1206 行才根据通道落在哪个半区选择结果。首尾位置多执行的读取可越过输入边界，而最终写出时的选择无法保护之前的读操作。故障对象的 LLVM bitcode 也保留了这一顺序。由此可将错误定位到 **MXCC 收到的 CINN 源码**；现有证据尚未区分 CINN 内部具体哪一次调度或循环变换首先丢失了条件。
+3. 在截获的 CINN 输出中，第 1195、1201 行分别为两个半区累加梯度，两个读取都在半区判断之外。第 1206 行才根据通道落在哪个半区选择结果。首尾位置多执行的读取可越过输入边界，而最终写出时的选择无法保护之前的读操作。故障对象的 LLVM bitcode 也保留了这一顺序。由此将错误定位到 **MXCC 收到的 CINN 源码**。下节的中间表示对照进一步定位到具体融合变换。
 4. 此运算形态对应文本注意力旋转位置编码（RoPE）的半区运算。固定版本模型的 `rotate_half` 沿最后一维切出两半，一半取负后再拼接，反向要把梯度放回相应半区。测试配置使用 4 个 query head、2 个 KV head、每头 64 维和 5 个文本位置，与该内核的分半及归约形状吻合。[固定版本模型源码](https://github.com/yicycyc/PaddleFormers/blob/37661f1c716bcb98a7163722430210ddb30576a4/paddleformers/transformers/paddleocr_vl/modeling.py#L61)
 
 原始 LLVM 文本保留在 MetaX 的 `/data/four-model-dec08/analysis/ocr-kernel.ll`。截获的 CINN 源码与离线编译对象位于 `/data/four-model-dec08/analysis/current-source-check/` 的 `compiler-input.cu` 和 `offline-check.co`。诊断进程在截获目标后主动停止构图，日志末尾的编译错误记录了此次停止。[编译截取日志](ocr-source-capture.log)
+
+## 变换位置与修正建议
+
+对同名目标内核的编译期跟踪定位到 `paddle/cinn/hlir/framework/pir/trivial_op_impl.cc` 的 `TransformReduceLoopRange`。函数入口处，下游表达式的两个半区读取分别位于 `select` 的真、假分支里。函数收集上游张量的读取并按每处下标生成新的归约。输出显示，两个带偏移的归约遍历了完整的下游输出域，归约体中的输入读取失去了原分支条件。下游仍对临时结果做选择。错误的执行范围在这次变换输出时已经形成。[融合变换源码](https://github.com/PaddlePaddle/Paddle/blob/2cd86ea55fb1554f2cf24055e7bb86f95d63b748/paddle/cinn/hlir/framework/pir/trivial_op_impl.cc#L332)
+
+MetaX 上的跟踪日志为 `/data/four-model-dec08/analysis/alignment-trace.C0dilH/trace.log`，SHA-256 为 `7aac8063c63d46e709686f435ff232b0edb8afbe1b712f7a935c9fe04baa89b9`。第 25964 行起是输入，第 26037、26074 行起是两段生成的归约，第 26104 行起是替换后的下游表达式。此次在目标内核交给设备编译器前停止。
+
+**建议先修融合合法性判断。** 对位于条件分支中的读取，只有能证明它在扩大的迭代域内始终有效，才允许无条件提取归约。无法证明时，在这条生产者与消费者之间拆开融合，让归约在原始有效域计算。若需要保留跨分支融合，则收集读取时携带分支谓词，在新生成的归约体中用它保护实际输入读取。涉及线程间同步的归约还需保持屏障的参与条件一致。
+
+**验收**先在编译器回归测试中检查每个带偏移的读取都受有效域约束，再逐元素比较 eager 和 CINN 的梯度并覆盖两个半区的边界。候选修复通过后，用原始相同权重和输入在两端关闭 `slice` 排除，复跑 505 步，对照 Loss 轨迹、CINN 编译标记和稳态吞吐。以上为修正方案，本次定位尚未包含框架补丁或修后性能数据。
 
 ## 排除 slice 后的变化
 
