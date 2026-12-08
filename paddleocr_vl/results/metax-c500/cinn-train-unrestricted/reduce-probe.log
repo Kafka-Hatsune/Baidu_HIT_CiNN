@@ -1,0 +1,94 @@
+producer before
+{
+  ScheduleBlock(root)
+  {
+    serial for (i, 0, 2)
+    {
+      ScheduleBlock(total__reduce_init)
+      {
+        inner_block_0 = axis.bind(i)
+        total__reduce_init[inner_block_0] = 0
+      }
+      serial for (r, 0, 2)
+      {
+        ScheduleBlock(total)
+        {
+          inner_block_0, inner_block_1 = axis.bind(i, r)
+          total[inner_block_0] = ((total[inner_block_0] + inner_block_0) + inner_block_1)
+        }
+      }
+    }
+  }
+}
+consumer before
+{
+  ScheduleBlock(root)
+  {
+    serial for (j, 0, 2)
+    {
+      ScheduleBlock(out)
+      {
+        inner_block_0 = axis.bind(j)
+        out[inner_block_0] = select((inner_block_0 < 1), total[0], total[1])
+      }
+    }
+  }
+}
+producer after
+{
+  ScheduleBlock(root)
+  {
+    serial for (j, 0, 2)
+    {
+      ScheduleBlock(total_loopalign_1__reduce_init)
+      {
+        inner_block_0 = axis.bind(j)
+        total_loopalign_1__reduce_init[inner_block_0] = 0
+      }
+      serial for (r, 0, 2)
+      {
+        ScheduleBlock(total_loopalign_1)
+        {
+          inner_block_0, inner_block_1 = axis.bind(j, r)
+          total_loopalign_1[inner_block_0] = ((total_loopalign_1[inner_block_0] + 0) + inner_block_1)
+        }
+      }
+    }
+  }
+}
+producer after
+{
+  ScheduleBlock(root)
+  {
+    serial for (j, 0, 2)
+    {
+      ScheduleBlock(total_loopalign_2__reduce_init)
+      {
+        inner_block_0 = axis.bind(j)
+        total_loopalign_2__reduce_init[inner_block_0] = 0
+      }
+      serial for (r, 0, 2)
+      {
+        ScheduleBlock(total_loopalign_2)
+        {
+          inner_block_0, inner_block_1 = axis.bind(j, r)
+          total_loopalign_2[inner_block_0] = ((total_loopalign_2[inner_block_0] + 1) + inner_block_1)
+        }
+      }
+    }
+  }
+}
+consumer after
+{
+  ScheduleBlock(root)
+  {
+    serial for (j, 0, 2)
+    {
+      ScheduleBlock(out)
+      {
+        inner_block_0 = axis.bind(j)
+        out[inner_block_0] = select((inner_block_0 < 1), total_loopalign_1[inner_block_0], total_loopalign_2[inner_block_0])
+      }
+    }
+  }
+}

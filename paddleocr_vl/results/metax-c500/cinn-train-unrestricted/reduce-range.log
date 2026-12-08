@@ -1,0 +1,201 @@
+I1208 06:32:12.242228 429052 trivial_op_impl.cc:337] RRTransform begin
+I1208 06:32:12.242230 429052 trivial_op_impl.cc:338] RRTransform Upstream is
+{
+  ScheduleBlock(root_357)
+  {
+    {
+      serial for (i, 0ll, 1ll)
+      {
+        serial for (j, 0ll, 2ll)
+        {
+          serial for (k, 0ll, 1ll)
+          {
+            serial for (a, 0ll, 5ll)
+            {
+              serial for (b, 0ll, 64ll)
+              {
+                ScheduleBlock(var_2__reduce_init)
+                {
+                  i0_380, i1_364, i2_362, i3_161, i4_13 = axis.bind(i, j, k, a, b)
+                  {
+                    var_2__reduce_init[i0_380, i1_364, i2_362, i3_161, i4_13] = 0.00000000f
+                  }
+                }
+                serial for (reduce_k_0_24, 0ll, 2ll)
+                {
+                  ScheduleBlock(var_2)
+                  {
+                    i0_381, i1_365, i2_363, i3_162, i4_14, i5 = axis.bind(i, j, k, a, b, reduce_k_0_24)
+                    {
+                      var_2[i0_381, i1_365, i2_363, i3_162, i4_14] = (var_2[i0_381, i1_365, i2_363, i3_162, i4_14] + var[i0_381, ((i1_365 * 2ll) + i5), i4_14, i3_162])
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+I1208 06:32:12.242257 429052 trivial_op_impl.cc:339] RRTransform Downstream is
+{
+  ScheduleBlock(root_373)
+  {
+    {
+      serial for (i, 0ll, 1ll)
+      {
+        serial for (j, 0ll, 5ll)
+        {
+          serial for (k, 0ll, 128ll)
+          {
+            ScheduleBlock(var_20)
+            {
+              i0_397, i1_381, i2_379 = axis.bind(i, j, k)
+              {
+                var_20[i0_397, i1_381, i2_379] = (((var_2[i0_397, (i2_379 / 64ll), 0ll, i1_381, (i2_379 % 64ll)] * var_4[0ll, 0ll, i1_381, (i2_379 % 64ll)]) + select(((i2_379 % 64ll) < 32ll), (var_2[i0_397, (i2_379 / 64ll), 0ll, i1_381, (((i2_379 % 64ll) * 1ll) + 32ll)] * var_7[0ll, 0ll, i1_381, (((i2_379 % 64ll) * 1ll) + 32ll)]), float32(0.0000000000000000))) + select(((i2_379 % 64ll) < 32ll), float32(0.0000000000000000), (-1.00000000f * (var_2[i0_397, (i2_379 / 64ll), 0ll, i1_381, ((((i2_379 % 64ll) - 32ll) * 1ll) + 0ll)] * var_7[0ll, 0ll, i1_381, ((((i2_379 % 64ll) - 32ll) * 1ll) + 0ll)]))))
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+I1208 06:32:12.242291 429052 trivial_op_impl.cc:111] GetComputeBody
+I1208 06:32:12.242585 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.242645 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.242707 429052 trivial_op_impl.cc:349] Create New Tensor Start
+I1208 06:32:12.242868 429052 trivial_op_impl.cc:192] GetReduceIters
+I1208 06:32:12.242895 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.242988 429052 trivial_op_impl.cc:367] Create New Tensor Result: Tensor(var_2_loopalign_9, [1ll,5ll,128ll])
+I1208 06:32:12.242993 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.243137 429052 trivial_op_impl.cc:111] GetComputeBody
+I1208 06:32:12.243314 429052 trivial_op_impl.cc:215] GetInitExpr: 0.00000000f
+I1208 06:32:12.243453 429052 trivial_op_impl.cc:192] GetReduceIters
+I1208 06:32:12.243639 429052 trivial_op_impl.cc:243] CreateReduceExpr Start.
+I1208 06:32:12.244679 429052 trivial_op_impl.cc:387] After Tmp Transform, upstream is :
+{
+  ScheduleBlock(root)
+  {
+    serial for (i, 0ll, 1ll)
+    {
+      serial for (j, 0ll, 5ll)
+      {
+        serial for (k, 0ll, 128ll)
+        {
+          ScheduleBlock(var_2_loopalign_9__reduce_init)
+          {
+            inner_block_0, inner_block_1, inner_block_2 = axis.bind(i, j, k)
+            var_2_loopalign_9__reduce_init[inner_block_0, inner_block_1, inner_block_2] = 0.00000000f
+          }
+          serial for (reduce_k_0_24, 0ll, 2ll)
+          {
+            ScheduleBlock(var_2_loopalign_9)
+            {
+              inner_block_0, inner_block_1, inner_block_2, inner_block_3 = axis.bind(i, j, k, reduce_k_0_24)
+              var_2_loopalign_9[inner_block_0, inner_block_1, inner_block_2] = (var_2_loopalign_9[inner_block_0, inner_block_1, inner_block_2] + var[inner_block_0, (((inner_block_2 / 64ll) * 2ll) + inner_block_3), (inner_block_2 % 64ll), inner_block_1])
+            }
+          }
+        }
+      }
+    }
+  }
+}
+I1208 06:32:12.244881 429052 trivial_op_impl.cc:349] Create New Tensor Start
+I1208 06:32:12.245039 429052 trivial_op_impl.cc:192] GetReduceIters
+I1208 06:32:12.245065 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.245151 429052 trivial_op_impl.cc:367] Create New Tensor Result: Tensor(var_2_loopalign_10, [1ll,5ll,128ll])
+I1208 06:32:12.245155 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.245299 429052 trivial_op_impl.cc:111] GetComputeBody
+I1208 06:32:12.245471 429052 trivial_op_impl.cc:215] GetInitExpr: 0.00000000f
+I1208 06:32:12.245611 429052 trivial_op_impl.cc:192] GetReduceIters
+I1208 06:32:12.245775 429052 trivial_op_impl.cc:243] CreateReduceExpr Start.
+I1208 06:32:12.246825 429052 trivial_op_impl.cc:387] After Tmp Transform, upstream is :
+{
+  ScheduleBlock(root)
+  {
+    serial for (i, 0ll, 1ll)
+    {
+      serial for (j, 0ll, 5ll)
+      {
+        serial for (k, 0ll, 128ll)
+        {
+          ScheduleBlock(var_2_loopalign_10__reduce_init)
+          {
+            inner_block_0, inner_block_1, inner_block_2 = axis.bind(i, j, k)
+            var_2_loopalign_10__reduce_init[inner_block_0, inner_block_1, inner_block_2] = 0.00000000f
+          }
+          serial for (reduce_k_0_24, 0ll, 2ll)
+          {
+            ScheduleBlock(var_2_loopalign_10)
+            {
+              inner_block_0, inner_block_1, inner_block_2, inner_block_3 = axis.bind(i, j, k, reduce_k_0_24)
+              var_2_loopalign_10[inner_block_0, inner_block_1, inner_block_2] = (var_2_loopalign_10[inner_block_0, inner_block_1, inner_block_2] + var[inner_block_0, (((inner_block_2 / 64ll) * 2ll) + inner_block_3), (((inner_block_2 % 64ll) * 1ll) + 32ll), inner_block_1])
+            }
+          }
+        }
+      }
+    }
+  }
+}
+I1208 06:32:12.247032 429052 trivial_op_impl.cc:349] Create New Tensor Start
+I1208 06:32:12.247189 429052 trivial_op_impl.cc:192] GetReduceIters
+I1208 06:32:12.247215 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.247301 429052 trivial_op_impl.cc:367] Create New Tensor Result: Tensor(var_2_loopalign_11, [1ll,5ll,128ll])
+I1208 06:32:12.247305 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.247449 429052 trivial_op_impl.cc:111] GetComputeBody
+I1208 06:32:12.247624 429052 trivial_op_impl.cc:215] GetInitExpr: 0.00000000f
+I1208 06:32:12.247767 429052 trivial_op_impl.cc:192] GetReduceIters
+I1208 06:32:12.247929 429052 trivial_op_impl.cc:243] CreateReduceExpr Start.
+I1208 06:32:12.249003 429052 trivial_op_impl.cc:387] After Tmp Transform, upstream is :
+{
+  ScheduleBlock(root)
+  {
+    serial for (i, 0ll, 1ll)
+    {
+      serial for (j, 0ll, 5ll)
+      {
+        serial for (k, 0ll, 128ll)
+        {
+          ScheduleBlock(var_2_loopalign_11__reduce_init)
+          {
+            inner_block_0, inner_block_1, inner_block_2 = axis.bind(i, j, k)
+            var_2_loopalign_11__reduce_init[inner_block_0, inner_block_1, inner_block_2] = 0.00000000f
+          }
+          serial for (reduce_k_0_24, 0ll, 2ll)
+          {
+            ScheduleBlock(var_2_loopalign_11)
+            {
+              inner_block_0, inner_block_1, inner_block_2, inner_block_3 = axis.bind(i, j, k, reduce_k_0_24)
+              var_2_loopalign_11[inner_block_0, inner_block_1, inner_block_2] = (var_2_loopalign_11[inner_block_0, inner_block_1, inner_block_2] + var[inner_block_0, (((inner_block_2 / 64ll) * 2ll) + inner_block_3), ((((inner_block_2 % 64ll) - 32ll) * 1ll) + 0ll), inner_block_1])
+            }
+          }
+        }
+      }
+    }
+  }
+}
+I1208 06:32:12.249217 429052 trivial_op_impl.cc:323] CreateExprWithNewComputeBody
+I1208 06:32:12.249218 429052 trivial_op_impl.cc:133] GetOutputTensor
+I1208 06:32:12.250056 429052 trivial_op_impl.cc:401] RRTransform After Replace Downstream Load:
+{
+  ScheduleBlock(root)
+  {
+    serial for (i, 0ll, 1ll)
+    {
+      serial for (j, 0ll, 5ll)
+      {
+        serial for (k, 0ll, 128ll)
+        {
+          ScheduleBlock(var_20)
+          {
+            inner_block_0, inner_block_1, inner_block_2 = axis.bind(i, j, k)
+            var_20[inner_block_0, inner_block_1, inner_block_2] = (((var_2_loopalign_9[inner_block_0, inner_block_1, inner_block_2] * var_4[0ll, 0ll, inner_block_1, (inner_block_2 % 64ll)]) + select(((inner_block_2 % 64ll) < 32ll), (var_2_loopalign_10[inner_block_0, inner_block_1, inner_block_2] * var_7[0ll, 0ll, inner_block_1, (((inner_block_2 % 64ll) * 1ll) + 32ll)]), float32(0.0000000000000000))) + select(((inner_block_2 % 64ll) < 32ll), float32(0.0000000000000000), (-1.00000000f * (var_2_loopalign_11[inner_block_0, inner_block_1, inner_block_2] * var_7[0ll, 0ll, inner_block_1, ((((inner_block_2 % 64ll) - 32ll) * 1ll) + 0ll)]))))
+          }
+        }
+      }
+    }
+  }
+}

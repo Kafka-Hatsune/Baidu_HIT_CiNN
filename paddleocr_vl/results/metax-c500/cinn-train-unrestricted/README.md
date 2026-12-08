@@ -17,6 +17,42 @@
 
 MetaX 上的跟踪日志为 `/data/four-model-dec08/analysis/alignment-trace.C0dilH/trace.log`，SHA-256 为 `7aac8063c63d46e709686f435ff232b0edb8afbe1b712f7a935c9fe04baa89b9`。第 25964 行起是输入，第 26037、26074 行起是两段生成的归约，第 26104 行起是替换后的下游表达式。此次在目标内核交给设备编译器前停止。
 
+### 一次调用具体改了哪些循环
+
+原生产者输出 `R[b,h,0,t,c]`。它沿 `r = 0, 1` 对 `X[b,2*h+r,c,t]` 求和，通道 `c` 从 0 到 63。消费者输出 `Y[b,t,k]`，其中 `k` 从 0 到 127，`h = k // 64`，`c = k % 64`。在消费者的表达式里，一处总是需要 `R[...,c]`，另外两处分别在左右半区需要 `R[...,c+32]` 或 `R[...,c-32]`。[原生产者](reduce-range.log#L15) · [原消费者](reduce-range.log#L57)
+
+1. `GetEachTensorLoadExpr` 从消费者中收集对 `R` 的三处读取。返回值包含各自的下标，调用方没有一并取得包围它们的分支条件。[收集读取的实现](https://github.com/PaddlePaddle/Paddle/blob/2cd86ea55fb1554f2cf24055e7bb86f95d63b748/paddle/cinn/hlir/framework/pir/trivial_op_util.cc#L55)
+2. 每一处读取各生成一个临时归约。外层改按消费者的输出坐标 `[b,t,k]` 迭代，内层沿用生产者的归约轴 `r` 和初值。函数把该处读取的下标代回生产者的求和式。这次生成的三个临时量形状均为 `[1,5,128]`。在函数一般实现里，普通逐点消费者会先去掉 `fake_reduce_iter_idx` 指定的轴。[构造归约及下标替换](https://github.com/PaddlePaddle/Paddle/blob/2cd86ea55fb1554f2cf24055e7bb86f95d63b748/paddle/cinn/hlir/framework/pir/trivial_op_impl.cc#L348-L385)
+3. `ReplaceTarget` 把消费者里原先对 `R` 的三处读取替换成对应临时量的 `[b,t,k]`。两个 `select` 仍在消费者里。此时它们能决定某个临时量是否用于输出，但两个新归约已经各自覆盖了完整的 `k` 域。[替换后的消费者](reduce-range.log#L195)
+
+| 临时归约 | 代回求和式的通道 | 消费者实际需要的通道 | 归约体计算的通道 |
+| --- | --- | --- | --- |
+| [loopalign_9](reduce-range.log#L98) | `c` | 0…63 | 0…63 |
+| [loopalign_10](reduce-range.log#L135) | `c + 32` | 32…63 | 32…95 |
+| [loopalign_11](reduce-range.log#L172) | `c - 32` | 0…31 | −32…31 |
+
+这个对照定位到本次变换扩大了读取范围。设备日志定位到了融合内核，但没有把故障精确到上述两条读取中的某一条。
+
+### 最小检查和消融对照
+
+在仓库根目录用 Python 3.9 或更高版本运行下面的命令。脚本读取原日志第 25923 至 26123 行的连续摘录（仅去掉行末空格），用整数枚举各个 `axis.bind`、下标及 `select` 的分支。一次调用就足够检查，无需模型、权重或 GPU。
+
+```sh
+cd paddleocr_vl/results/metax-c500/cinn-train-unrestricted
+python3 check_reduce_range.py
+```
+
+原记录返回 1。`_9` 的域外通道为空，`_10` 为 64…95，`_11` 为 −32…−1，后两段均不在消费者选用的范围内。可以将同格式的单次调用摘录作为脚本参数来检查。三份归约均处于原通道域内时返回 0。目标变换没有出现、算子改名或出现本检查器未实现的语句守卫时，需直接检查对应 IR。[脚本](check_reduce_range.py) · [归档输出](reduce-range-check.log)
+
+另一个两元素对照能在已构建的 Paddle 环境中直接调用 `TransformReduceLoopRange`。原生产者为 `total[i] = sum_r(i + r)`，消费者按 `j` 选择 `total[0]` 或 `total[1]`。当前 MetaX 端的库为两处读取各生成一份遍历两个 `j` 的归约。两个常量下标始终有效，从变换前后 IR 算出的输出都是 `[1,3]`。这解释了只看数值的消融为什么可能观察不到差异。[C++ 用例](probe_reduce_range.cc) · [实测 IR](reduce-probe.log)
+
+在 MetaX 环境中，从本目录运行下列命令可打印该库的变换结果。对修改过的构建可以加 `--cinn-lib /path/to/libcinnapi.so`，使用与该库匹配的构建目录和 Paddle 环境。脚本会核对实际加载的库。这个例子直接调用变换函数，仅修改上层融合策略时，需要看原子图是否仍经过 `RunTmpTransformInstr`。[运行脚本](run_reduce_probe.py) · [调用处](https://github.com/PaddlePaddle/Paddle/blob/2cd86ea55fb1554f2cf24055e7bb86f95d63b748/paddle/cinn/operator_fusion/fusion_tracker/interpreter.cc#L89-L107)
+
+```sh
+source /data/env.sh
+python run_reduce_probe.py /data/Paddle-Metax/Paddle/build
+```
+
 **建议先修融合合法性判断。** 对位于条件分支中的读取，只有能证明它在扩大的迭代域内始终有效，才允许无条件提取归约。无法证明时，在这条生产者与消费者之间拆开融合，让归约在原始有效域计算。若需要保留跨分支融合，则收集读取时携带分支谓词，在新生成的归约体中用它保护实际输入读取。涉及线程间同步的归约还需保持屏障的参与条件一致。
 
 **验收**先在编译器回归测试中检查每个带偏移的读取都受有效域约束，再逐元素比较 eager 和 CINN 的梯度并覆盖两个半区的边界。候选修复通过后，用原始相同权重和输入在两端关闭 `slice` 排除，复跑 505 步，对照 Loss 轨迹、CINN 编译标记和稳态吞吐。以上为修正方案，本次定位尚未包含框架补丁或修后性能数据。
