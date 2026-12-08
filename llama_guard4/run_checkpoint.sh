@@ -34,7 +34,7 @@ run_task() {
         args+=(--checkpoint "$CHECKPOINT_DIR/initial.pdparams" --steps "${STEPS:-20}" --warmup "${TRAIN_WARMUP:-5}")
         if [[ -n ${RESUME:-} ]]; then args+=(--resume "$RESUME"); fi
     fi
-    "$PYTHON_BIN" "$here/run_model.py" "${args[@]}" 2>&1 | tee "$output.log"
+    "$PYTHON_BIN" "$here/checkpoint_impl.py" "${args[@]}" 2>&1 | tee "$output.log"
     if [[ "$MODE" = cinn ]]; then
         grep -q 'Compiling subgraph with CINN backend' "$output.log" || { echo 'Missing CINN compile marker' >&2; exit 4; }
     fi
