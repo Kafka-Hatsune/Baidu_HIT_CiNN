@@ -27,6 +27,9 @@ pip install -c <(echo "numpy==1.26.4") shapely pyclipper scikit-image lmdb rapid
 实测（metax_gpu:0，CPU performance 调频，eager baseline）：dynamic 43.42 ms、cinn 31.81 ms，**1.37x**，
 `max_abs_diff = 4.32e-5` ≤ 2e-3，**PASS**。
 
+实测（A100 GPU，CPU performance 调频，eager baseline，2026-12-04）：dynamic 84.87 ms、cinn 80.68 ms，**1.05x**，
+`max_abs_diff = 6.71e-8` ≤ 2e-3，**PASS**。A100 端到端耗时约为 MetaX 的 2 倍。
+
 ## 训练流程（dynamic 成功；CINN 训练中段被 loss 断言中断）
 
 ```bash

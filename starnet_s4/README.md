@@ -55,6 +55,9 @@ python plot_loss.py --dynamic results/dynamic-train/train.log \
 实测（metax_gpu:0，CPU performance 调频，eager baseline）：eager 16.77 ms、CINN 6.80 ms，**2.47x**，
 `max_abs_diff = 3.90e-5` ≤ 2e-3，**PASS**。
 
+实测（A100 GPU，CPU performance 调频，eager baseline，2026-12-04）：eager 9.09 ms、CINN 5.11 ms，**1.78x**，
+`max_abs_diff = 2.05e-8` ≤ 2e-3，**PASS**；与 MetaX 同模式输出差 ≤ 6.5e-5。
+
 ## 注意点
 
 - `StarNet-S4` 不在 `paddlex/utils/custom_device_list.py:METAX_GPU_WHITELIST`，`train.sh` 已内置

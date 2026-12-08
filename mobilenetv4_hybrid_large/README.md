@@ -29,6 +29,9 @@ pip install --no-deps opencv-python-headless==4.6.0.66 easydict faiss-cpu gast==
 实测（metax_gpu:0，CPU performance 调频，eager baseline）：dynamic 17.09 ms、cinn 7.57 ms，**2.26x**，
 `max_abs_diff = 8.58e-5` ≤ 2e-3，**PASS**。
 
+实测（A100 GPU，CPU performance 调频，eager baseline，2026-12-04）：dynamic 11.70 ms、cinn 9.87 ms，**1.19x**（轮次
+1.03–2.56 双峰，受 GPU 停在 1095/1410 MHz 影响），`max_abs_diff = 4.47e-8` ≤ 2e-3，**PASS**；与 MetaX 同模式输出差 ≤ 6.2e-4。
+
 ## 训练流程（dynamic vs CINN，叠加 loss 曲线）
 
 ```bash

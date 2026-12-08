@@ -31,6 +31,10 @@ pip install --no-deps imgaug
 实测（metax_gpu:0，CPU performance 调频，eager baseline）：检测数与排序分数分布比对 **PASS**
 （`fetch_name_1` 逐元素差 0.0）；eager 13.38 ms，CINN 8.77 ms，**1.53x** 加速。
 
+实测（A100 GPU，CPU performance 调频，eager baseline，2026-12-04）：eager 9.66 ms、CINN 6.47 ms，**1.49x**；
+检测数与排序分数分布比对 PASS（top-50 分数差 5.7e-7，检测数 300/300）。与 MetaX 比 top-50 分数差
+2.1e-3 略超 1e-3 阈值（检测数一致），判定见 results/a100/comparison.json。
+
 ## 训练流程（dynamic 成功；CINN 训练发散，见注意点）
 
 ```bash
