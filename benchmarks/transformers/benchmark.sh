@@ -8,9 +8,13 @@ task=${2:-all}
 case "$mode" in dynamic|cinn) ;; *) exit 2 ;; esac
 case "$task" in train|infer|all) ;; *) exit 2 ;; esac
 : "${PADDLEFORMERS_DIR:?Set PADDLEFORMERS_DIR to the pinned source directory}"
-if [[ $model == paddleocr_vl ]]; then
-    # The pinned release eagerly imports an optional Triton decorator. Select
-    # its native Paddle RoPE on both accelerators in a disposable source copy.
+case "$model" in
+    minicpm3) source_patch="$model_dir/trace-forward.patch" ;;
+    paddleocr_vl) source_patch="$model_dir/native-rope.patch" ;;
+    *) source_patch="" ;;
+esac
+if [[ -n $source_patch ]]; then
+    # Apply the trace/import adaptations only in a private source copy.
     src=$PADDLEFORMERS_DIR
     scratch=$(mktemp -d)
     trap 'rm -rf -- "$scratch"' EXIT
@@ -20,7 +24,7 @@ if [[ $model == paddleocr_vl ]]; then
         git -C "$src" rev-parse HEAD > "$scratch/SOURCE_COMMIT"
     fi
     cp -R "$src/paddleformers" "$src/tests" "$scratch/"
-    (cd "$scratch" && patch --batch -p1 < "$model_dir/native-rope.patch")
+    (cd "$scratch" && patch --batch -p1 < "$source_patch")
     export PADDLEFORMERS_DIR=$scratch
 fi
 export PYTHONPATH="$PADDLEFORMERS_DIR${PYTHONPATH:+:$PYTHONPATH}"
