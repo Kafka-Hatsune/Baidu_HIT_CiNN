@@ -1,6 +1,6 @@
 # PaddleFormers CINN Model Test Suite
 
-按模型组织的动态图 / CINN 对照测试仓，覆盖 PaddleFormers、PaddleClas、PaddleX、PaddleScience 四类来源。
+按模型组织的动态图 / CINN 对照测试仓，覆盖 PaddleFormers、PaddleClas、PaddleYOLO、PaddleX、PaddleScience。
 每个模型目录提供统一的运行入口（推理，部分含训练）与模型说明（`README.md` 或 `run_model.md`）；特别针对
 Metax 平台（C500）与 Ampere 平台（A100）提供统一的资源记录和运行入口。
 
@@ -25,6 +25,8 @@ Metax 平台（C500）与 Ampere 平台（A100）提供统一的资源记录和�
 - [MobileNetV5](mobilenetv5/run_model.md) — 来源：PaddleClas backbone；推理依赖：PaddleClas；训练依赖：PaddleClas。
 - [NaFlexViT](naflexvit/run_model.md) — 来源：PaddleClas backbone；推理依赖：PaddleClas；训练依赖：PaddleClas。
 - [YOLO11-cls-n](yolo11/run_model.md) — 来源：PaddleClas backbone；推理依赖：PaddleClas；训练依赖：PaddleClas。
+- [DINOv3 ViT-S/16 encoder](dinov3_encoder/run_model.md) — 来源：PaddleClas PR #3401 的固定提交（未合并）；完整 encoder，官方预训练权重；训练使用分类 CE 探针。
+- [YOLO11-n 目标检测](yolo11_det/run_model.md) — 来源：PaddleYOLO 固定提交；完整 80 类检测模型，原始检测损失，推理计入解码与 NMS。
 - [StarNet-S4](starnet_s4/README.md) — 来源：PaddleX 3.7 官方分类（224×224）；推理依赖：`paddle.inference`（PIR/CINN）；训练依赖：PaddleClas。
 - [MobileNetV4_hybrid_large](mobilenetv4_hybrid_large/README.md) — 来源：PaddleX 3.7 官方分类（448×448）；推理依赖：`paddle.inference`（PIR/CINN）；训练依赖：PaddleClas（训练用 224 裁剪）。
 - [PP-YOLOE_plus-S](ppyoloe_plus_s/README.md) — 来源：PaddleX 3.7 官方检测（640×640 + `scale_factor`）；推理依赖：`paddle.inference`（PIR/CINN）；训练依赖：PaddleDetection（CINN 训练发散，仅 dynamic）。

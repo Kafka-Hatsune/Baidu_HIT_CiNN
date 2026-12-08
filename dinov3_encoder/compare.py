@@ -12,6 +12,7 @@ def read(root, mode, task):
     path = root / f"{mode}-{task}"
     if not (path / "complete").is_file():
         raise ValueError(f"Incomplete run: {path}")
+    assert (path / "exit_code").read_text().strip() == "0"
     record = json.loads((path / "data/metrics.json").read_text())
     if (record["model"], record["mode"], record["task"]) != (MODEL, mode, task):
         raise ValueError(f"Incorrect run identity: {path}")
@@ -24,6 +25,8 @@ def read(root, mode, task):
     assert f"completed {task} {mode}," in log
     rows = [json.loads(line) for line in (path / "data/steps.jsonl").read_text().splitlines()]
     assert len(rows) == record["warmup"] + record["iterations"]
+    assert [r["step"] for r in rows] == list(range(len(rows)))
+    assert [r["warmup"] for r in rows] == [i < record["warmup"] for i in range(len(rows))]
     assert [r["elapsed_ms"] for r in rows if not r["warmup"]] == record["times_ms"]
     if task == "train":
         assert [r["loss"] for r in rows] == record["losses"]
@@ -46,10 +49,14 @@ def compare(root_a, mode_a, root_b, mode_b, task):
     if task == "train":
         x, y = np.asarray(a["losses"]), np.asarray(b["losses"])
         diff = np.abs(x - y)
+        relative = diff / np.maximum(np.abs(y), 1e-12)
+        failed = np.flatnonzero(~np.isclose(x, y, atol=1e-3, rtol=.01))
         out.update(a_loss=float(x[-1]), b_loss=float(y[-1]), final_abs_error=float(diff[-1]),
                    final_relative_error=float(diff[-1] / max(abs(y[-1]), 1e-12)),
                    max_step_abs_error=float(diff.max()),
-                   trajectory_allclose_atol_1e3_rtol_1pct=bool(np.allclose(x, y, atol=1e-3, rtol=.01)))
+                   tolerance={"atol": 1e-3, "rtol": .01},
+                   max_step_relative_error=float(relative.max()), median_step_relative_error=float(np.median(relative)),
+                   failed_steps=failed.tolist(), trajectory_allclose=not bool(len(failed)))
     else:
         xa, xb = np.load(pa / "outputs.npz", allow_pickle=False), np.load(pb / "outputs.npz", allow_pickle=False)
         assert xa.files == xb.files
@@ -57,21 +64,17 @@ def compare(root_a, mode_a, root_b, mode_b, task):
         for key in xa.files:
             x, y = xa[key].astype("float64"), xb[key].astype("float64")
             assert np.isfinite(x).all() and np.isfinite(y).all()
-            if key.endswith("_detections"):
-                # NMS tie ordering is not stable; dense scores/distances carry the elementwise comparison.
-                ax, by = x[x[:, 1] >= .05], y[y[:, 1] >= .05]
-                comparisons[key] = dict(a_shape=list(x.shape), b_shape=list(y.shape),
-                                         a_count_score_ge_0_05=len(ax), b_count_score_ge_0_05=len(by))
-                continue
             assert x.shape == y.shape, (key, x.shape, y.shape)
             diff = np.abs(x - y)
             comparisons[key] = dict(max_abs_error=float(diff.max(initial=0)), mean_abs_error=float(diff.mean()),
                                    relative_l2_error=float(np.linalg.norm(x-y) / max(np.linalg.norm(y), 1e-12)),
-                                   allclose_atol_rtol_1e4=bool(np.allclose(x, y, atol=1e-4, rtol=1e-4)))
-        primary = "features" if MODEL == "dinov3_encoder" else "scores"
+                                   allclose=bool(np.allclose(x, y, atol=1e-4, rtol=1e-4)))
+        primary = "features"
         selected = [value for key, value in comparisons.items() if key.endswith("_" + primary)]
         out.update(a_max_abs_output=a["max_abs_output"], b_max_abs_output=b["max_abs_output"],
                    max_abs_error=max(x["max_abs_error"] for x in selected),
+                   tolerance={"atol": 1e-4, "rtol": 1e-4},
+                   dense_allclose=all(v.get("allclose", True) for v in comparisons.values()),
                    output_comparisons=comparisons)
     return out
 
