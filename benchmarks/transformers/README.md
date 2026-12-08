@@ -25,4 +25,6 @@ For the multimodal cases the complete image-and-text forward is timed, including
 
 PaddleOCR-VL selects its upstream native Paddle vision RoPE on both platforms. The runner applies the included patch to a temporary source copy because the pinned release imports its optional Triton decorator even when Triton is unavailable.
 
+PaddleOCR-VL CINN training defaults to `FLAGS_deny_cinn_ops=slice` on both platforms. The unrestricted backward graph on the tested MXC500 build hit a device address-translation fault after its first logged update. With `slice` handled by Paddle, both platforms completed all 505 updates. Inference uses the original fusion settings. To measure unrestricted training, use a fresh result directory and run `FLAGS_deny_cinn_ops='' ./benchmark.sh cinn train` from the model directory. Each run records its effective operator exclusions in `data/run.json` and `data/metrics.json`.
+
 MiniCPM3 omits two forward methods’ documentation decorators and expresses two same-device FP32 casts with `astype` in the temporary copy. These edits let dy2static trace the full native forward.

@@ -82,7 +82,8 @@ def main():
     meta = dict(model=args.model, mode=args.mode, task=args.task, device=device, seed=SEED,
                 warmup=args.warmup, iterations=args.iterations, parameters=sum(int(x.numel()) for x in net.parameters()),
                 initial_hash=initial_hash, samples_hash=samples_hash, paddle=paddle.__version__,
-                paddle_commit=paddle.version.commit, paddleformers_commit=commit)
+                paddle_commit=paddle.version.commit, paddleformers_commit=commit,
+                deny_cinn_ops=paddle.get_flags(["FLAGS_deny_cinn_ops"])["FLAGS_deny_cinn_ops"])
     (args.output / "run.json").write_text(json.dumps(meta, indent=2))
     durations, losses = [], []
     with paddle.set_grad_enabled(training):
