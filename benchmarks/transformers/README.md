@@ -24,3 +24,5 @@ All four use native PaddleFormers tiny networks, FP32, batch 1 and AdamW (2e-5).
 For the multimodal cases the complete image-and-text forward is timed, including eager image packing and projection. A CINN run is accepted only if the process succeeds and its log contains a compiler marker. These fixtures measure numerical agreement and compiler performance at the stated shapes. Task quality on pretrained checkpoints needs a separate evaluation.
 
 PaddleOCR-VL selects its upstream native Paddle vision RoPE on both platforms. The runner applies the included patch to a temporary source copy because the pinned release imports its optional Triton decorator even when Triton is unavailable.
+
+MiniCPM3 omits two forward methods’ documentation decorators in the temporary copy so dy2static can trace the native implementation.
