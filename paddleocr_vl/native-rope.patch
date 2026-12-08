@@ -1,0 +1,22 @@
+--- a/paddleformers/transformers/paddleocr_vl/modeling.py
++++ b/paddleformers/transformers/paddleocr_vl/modeling.py
+@@ -28,11 +28,6 @@
+     mark_as_sequence_parallel_parameter,
+ )
+ from paddle.incubate.nn.functional import fused_rotary_position_embedding as fused_rope
+-
+-from paddleformers.triton_kernels import (
+-    apply_rotary_pos_emb_vision as apply_rotary_pos_emb_vision_triton,
+-)
+-from paddleformers.utils.tools import dispatch_to
+ 
+ from ...generation import GenerationMixin
+ from ...nn.activation import ACT2FN
+@@ -92,7 +87,6 @@
+     return q_embed, k_embed
+ 
+ 
+-@dispatch_to(apply_rotary_pos_emb_vision_triton, cond=apply_rotary_pos_emb_vision_triton.is_available)
+ def apply_rotary_pos_emb_vision(q, k, cos, sin):
+     """Applies Rotary Position Embedding to the query and key tensors."""
+     orig_q_dtype = q.dtype
