@@ -94,6 +94,21 @@ for name in names:
     rel, pairs = PATCHES[name]
     path = os.path.join(repos, rel)
     text = open(path).read()
+    if name == "ocr_dataset_seed" and (
+        "random.seed(seed or 0)" in text or "def _cinn_seed_zero(" in text
+    ):
+        # The A100 checkout has an older local fix using seed or 0. Respect
+        # CINN_TRAIN_SEED there too, while preserving its no-env fallback and
+        # restoring that exact variant on revert.
+        pairs = [
+            (old.replace("random.seed(seed)", "random.seed(seed or 0)")
+                .replace("random.seed(self.seed)", "random.seed(self.seed or 0)"),
+             new.replace("_cinn_seed", "_cinn_seed_zero")
+                .replace("return seed\n", "return seed or 0\n")
+                .replace("random.seed(None) reseeds from OS entropy; use",
+                         "legacy seed=None falls back to 0; use"))
+            for old, new in pairs
+        ]
     new_text, state = text, set()
     for old, new in pairs:
         if new in text:
