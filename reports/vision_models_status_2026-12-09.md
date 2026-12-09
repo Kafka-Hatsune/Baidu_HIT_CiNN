@@ -7,7 +7,7 @@
 - **测试日期与时间**：以下记录对应本报告实际引用的归档，不使用 Git 提交日期、报告生成日期或文件复制时间代替测试时间。每个模型的“说明”已列出两端训练/推理的 Dyn、CINN 时间，并直接链接到证据行。
 - **时间精度与时区**：MetaX 的 DINOv3/YOLO11 有 `launch.json.started_utc`，所列为 UTC 启动时间（北京时间加 8 小时）；其余条目是日志中的第一条带时间戳记录，不是严格的进程启动或结束时间。旧日志未统一记录时区，保留原始时刻，不擅自转为北京时间；仅含月日的 GLOG 时间按本批归档的 2026 年列示。没有完整起止时间的运行，不能以日志最后一个时间戳推算总运行时长。
 
-- `M / N` 固定表示 **MetaX C500 / NVIDIA A100**。前四个 Loss 列分别列出两端两种模式；其后推理、耗时、FPS 和提升列用同一单元格内的两个数字覆盖两端，保持每个模型一行数据。
+- **主表按约定格式展示**：前四列保留 MetaX、NV 的 Dyn/CINN 训练 Loss；“训练误差”为两端 CINN Loss 的相对差。主表其余推理、耗时、FPS 和提升列均为 **MetaX C500** 的结果。每个模型随后单列 **A100 补充表**，展示主表未列出的 A100 推理及性能数据。各表均为一行标题、一行数据。
 - **训练 Loss**：DINOv3、YOLO11 沿用其正式报告的**末步 Loss**；其余五个模型沿用之前汇总的**最后 50 条日志 Loss 的算术均值**。训练误差为 `abs(MetaX CINN Loss − NV CINN Loss) / abs(NV CINN Loss)`，以小数表示；它只概括表中 Loss 差异，不能代替全训练轨迹通过判定。中断运行不与完成运行计算该误差。
 - **推理 Dyn / CINN 值**为主输出的最大绝对值；两类 YOLO 取分数输出。推理误差为同平台 Dyn/CINN 的逐元素最大绝对差，PP-YOLOE 例外，取排序后的 top-50 分数最大差。这里衡量数值一致性，不是分类准确率、mAP 或 OCR 识别率；推理使用初始官方权重，不能据此认定失败训练的产物可用。
 - DINOv3、YOLO11 的推理耗时为 10 次预热后 200 次同步计时的中位数；训练 FPS 为 `4×1000/稳态步耗时中位数`，排除前 5 步，计时 500 步。其余五个模型的推理耗时取归档 `steady_batch_ms`，即 5 次预热后 50 次执行的平均耗时；训练 FPS 取原日志 `ips` 去掉前 5 条后的中位数，单位为图像/秒，保留实际 batch 大小。
@@ -27,9 +27,17 @@
 
 ## 结果
 
-| 模型名称 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差（两端 CINN） | 推理 Dyn 值（M / N） | 推理 CINN 值（M / N） | 推理误差（M / N） | Dyn 耗时 ms（M / N） | CINN 耗时 ms（M / N） | 推理提升（M / N） | 训练 Dyn FPS（M / N） | 训练 CINN FPS（M / N） | 训练提升（M / N） |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| DINOv3 (encoder) | 5.381611 | 5.370545 | 5.365979 | 5.374174 | 0.000675 | 9.129635 / 9.129636 | 9.129636 / 9.129639 | 4.5598e-06 / 4.2021e-06 | 9.45 / 13.58 | 3.36 / 3.10 | 180.90% / 337.71% | 112.12 / 72.78 | 213.74 / 199.77 | 90.63% / 174.47% |
+**主表（推理及性能为 MetaX）**
+
+| MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5.381611 | 5.370545 | 5.365979 | 5.374174 | 0.000675 | 9.129635 | 9.129636 | 4.5598e-06 | 9.45 | 3.36 | 180.90% | 112.12 | 213.74 | 90.63% |
+
+**A100 补充表（推理及性能）**
+
+| 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 9.129636 | 9.129639 | 4.2021e-06 | 13.58 | 3.10 | 337.71% | 72.78 | 199.77 | 174.47% |
 
 GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model.md) · [Dyn 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model.sh) · [CINN 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model_cinn.sh) · [双平台比较数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/comparison.json) · [MetaX 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/metax-c500/cinn-train/run.log) · [A100 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/a100/cinn-train/run.log) · [mcDNN 精度定位](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/metax-c500/patch-conv-diagnostic/README.md)。
 
@@ -46,9 +54,17 @@ GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hat
 
 ## 结果
 
-| 模型名称 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差（两端 CINN） | 推理 Dyn 值（M / N） | 推理 CINN 值（M / N） | 推理误差（M / N） | Dyn 耗时 ms（M / N） | CINN 耗时 ms（M / N） | 推理提升（M / N） | 训练 Dyn FPS（M / N） | 训练 CINN FPS（M / N） | 训练提升（M / N） |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| YOLOv11 | 4.046332 | NaN（中断） | 4.033612 | 4.012305 | N/A | 1.000000 / 1.000000 | 1.000000 / 1.000000 | 4.4346e-05 / 9.7156e-06 | 19.99 / 26.37 | 17.32 / 9.59 | 15.46% / 175.03% | 60.35 / 37.33 | N/A / 46.68 | N/A / 25.05%† |
+**主表（推理及性能为 MetaX）**
+
+| MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4.046332 | NaN（中断） | 4.033612 | 4.012305 | N/A | 1.000000 | 1.000000 | 4.4346e-05 | 19.99 | 17.32 | 15.46% | 60.35 | N/A | N/A |
+
+**A100 补充表（推理及性能）**
+
+| 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.000000 | 1.000000 | 9.7156e-06 | 26.37 | 9.59 | 175.03% | 37.33 | 46.68 | 25.05%† |
 
 GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/run_model.md) · [Dyn 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/run_model.sh) · [CINN 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/run_model_cinn.sh) · [双平台比较数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/comparison.json) · [MetaX 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/cinn-train/run.log) · [A100 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/a100/cinn-train/run.log) · [MetaX 失败记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/cinn-train/data/failure.json) · [独立 BCE 定位](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/bce-isolation/README.md)。
 
@@ -65,9 +81,17 @@ GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hat
 
 ## 结果
 
-| 模型名称 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差（两端 CINN） | 推理 Dyn 值（M / N） | 推理 CINN 值（M / N） | 推理误差（M / N） | Dyn 耗时 ms（M / N） | CINN 耗时 ms（M / N） | 推理提升（M / N） | 训练 Dyn FPS（M / N） | 训练 CINN FPS（M / N） | 训练提升（M / N） |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| MobileNetV4_hybrid_large | 4.597469 | 4.625000 | 4.615777 | 4.637909 | 0.002783 | 0.162892 / 0.163492 | 0.162880 / 0.163492 | 8.5786e-05 / 4.4703e-08 | 17.09 / 11.70 | 7.57 / 9.87 | 125.57% / 18.53% | 277.92 / 371.71 | 309.57 / 420.64 | 11.39%† / 13.16%† |
+**主表（推理及性能为 MetaX）**
+
+| MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4.597469 | 4.625000 | 4.615777 | 4.637909 | 0.002783 | 0.162892 | 0.162880 | 8.5786e-05 | 17.09 | 7.57 | 125.57% | 277.92 | 309.57 | 11.39%† |
+
+**A100 补充表（推理及性能）**
+
+| 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.163492 | 0.163492 | 4.4703e-08 | 11.70 | 9.87 | 18.53% | 371.71 | 420.64 | 13.16%† |
 
 GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/README.md) · [推理实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/infer_impl.py) · [训练脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/train.sh) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/results/a100/comparison.json) · [MetaX CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/results/metax-c500/cinn-train/train.log) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/results/a100/cinn-train/train.log)。
 
@@ -83,9 +107,17 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 
 ## 结果
 
-| 模型名称 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差（两端 CINN） | 推理 Dyn 值（M / N） | 推理 CINN 值（M / N） | 推理误差（M / N） | Dyn 耗时 ms（M / N） | CINN 耗时 ms（M / N） | 推理提升（M / N） | 训练 Dyn FPS（M / N） | 训练 CINN FPS（M / N） | 训练提升（M / N） |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| StarNet-S4 | 1.787678 | NaN | 3.208595 | 1.798054 | N/A | 0.112749 / 0.112752 | 0.112758 / 0.112752 | 3.9048e-05 / 2.0489e-08 | 16.77 / 9.09 | 6.80 / 5.11 | 146.68% / 77.95% | 415.81 / 495.90 | N/A / 568.74 | N/A / 14.69%† |
+**主表（推理及性能为 MetaX）**
+
+| MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.787678 | NaN | 3.208595 | 1.798054 | N/A | 0.112749 | 0.112758 | 3.9048e-05 | 16.77 | 6.80 | 146.68% | 415.81 | N/A | N/A |
+
+**A100 补充表（推理及性能）**
+
+| 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.112752 | 0.112752 | 2.0489e-08 | 9.09 | 5.11 | 77.95% | 495.90 | 568.74 | 14.69%† |
 
 GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/README.md) · [推理实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/infer_impl.py) · [训练脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/train.sh) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/a100/comparison.json) · [MetaX CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/metax-c500/cinn-train/train.log) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/a100/cinn-train/train.log)。
 
@@ -101,9 +133,17 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 
 ## 结果
 
-| 模型名称 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差（两端 CINN） | 推理 Dyn 值（M / N） | 推理 CINN 值（M / N） | 推理误差（M / N） | Dyn 耗时 ms（M / N） | CINN 耗时 ms（M / N） | 推理提升（M / N） | 训练 Dyn FPS（M / N） | 训练 CINN FPS（M / N） | 训练提升（M / N） |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PP-OCRv4_server_det | 1.449501 | 中断（254/500） | 1.736522 | 1.563521 | N/A | 0.021633 / N/A | 0.021638 / N/A | 4.3166e-05 / 6.7055e-08 | 43.42 / 84.87 | 31.81 / 80.68 | 36.51% / 5.19% | 20.61 / 24.46 | N/A / 26.63 | N/A / 8.88%† |
+**主表（推理及性能为 MetaX）**
+
+| MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.449501 | 中断（254/500） | 1.736522 | 1.563521 | N/A | 0.021633 | 0.021638 | 4.3166e-05 | 43.42 | 31.81 | 36.51% | 20.61 | N/A | N/A |
+
+**A100 补充表（推理及性能）**
+
+| 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| N/A | N/A | 6.7055e-08 | 84.87 | 80.68 | 5.19% | 24.46 | 26.63 | 8.88%† |
 
 GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/README.md) · [推理实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/infer_impl.py) · [训练脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/train.sh) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/comparison.json) · [MetaX CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/cinn-train/train.log) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/cinn-train/train.log) · [恢复的 MetaX 输出摘要](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/inference-output-summary.json)。
 
@@ -119,9 +159,17 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 
 ## 结果
 
-| 模型名称 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差（两端 CINN） | 推理 Dyn 值（M / N） | 推理 CINN 值（M / N） | 推理误差（M / N） | Dyn 耗时 ms（M / N） | CINN 耗时 ms（M / N） | 推理提升（M / N） | 训练 Dyn FPS（M / N） | 训练 CINN FPS（M / N） | 训练提升（M / N） |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PP-OCRv4_server_rec | 10.749348 | 11.866604 | 9.892554 | 9.667219 | 0.227510 | 0.891101 / 0.891042 | 0.891133 / 0.891042 | 0.00040936 / 5.3644e-07 | 7.16 / 5.13 | 4.50 / 4.68 | 59.23% / 9.74% | 79.13 / 68.07 | 104.58 / 73.53 | 32.15%† / 8.02%† |
+**主表（推理及性能为 MetaX）**
+
+| MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 10.749348 | 11.866604 | 9.892554 | 9.667219 | 0.227510 | 0.891101 | 0.891133 | 0.00040936 | 7.16 | 4.50 | 59.23% | 79.13 | 104.58 | 32.15%† |
+
+**A100 补充表（推理及性能）**
+
+| 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.891042 | 0.891042 | 5.3644e-07 | 5.13 | 4.68 | 9.74% | 68.07 | 73.53 | 8.02%† |
 
 GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/README.md) · [推理实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/infer_impl.py) · [训练脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/train.sh) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/a100/comparison.json) · [MetaX CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/cinn-train/train.log) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/a100/cinn-train/train.log)。
 
@@ -137,8 +185,16 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 
 ## 结果
 
-| 模型名称 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差（两端 CINN） | 推理 Dyn 值（M / N） | 推理 CINN 值（M / N） | 推理误差（M / N） | Dyn 耗时 ms（M / N） | CINN 耗时 ms（M / N） | 推理提升（M / N） | 训练 Dyn FPS（M / N） | 训练 CINN FPS（M / N） | 训练提升（M / N） |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PP-YOLOE_plus-S | 1.634104 | NaN 中断（260/525） | 1.699703 | 1.617003 | N/A | 0.405248 / 0.405124 | 0.404972 / 0.405125 | 0.00031862 / 5.6624e-07 | 13.38 / 9.66 | 8.77 / 6.47 | 52.65% / 49.22% | 36.54 / 50.26 | N/A / 50.92 | N/A / 1.32%† |
+**主表（推理及性能为 MetaX）**
+
+| MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.634104 | NaN 中断（260/525） | 1.699703 | 1.617003 | N/A | 0.405248 | 0.404972 | 0.00031862 | 13.38 | 8.77 | 52.65% | 36.54 | N/A | N/A |
+
+**A100 补充表（推理及性能）**
+
+| 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.405124 | 0.405125 | 5.6624e-07 | 9.66 | 6.47 | 49.22% | 50.26 | 50.92 | 1.32%† |
 
 GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/README.md) · [推理实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/infer_impl.py) · [训练脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/train.sh) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/comparison.json) · [MetaX CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/cinn-train/train.log) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/cinn-train/train.log)。
