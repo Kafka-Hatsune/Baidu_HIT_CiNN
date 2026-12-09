@@ -1,0 +1,184 @@
+{
+  "pairs": [
+    {
+      "reference": "dynamic-default-tf32",
+      "candidate": "cinn-default-tf32",
+      "steps": 20,
+      "fixture_equal": true,
+      "loaded_initial_tensors_equal": true,
+      "dropout": "keep",
+      "first": {
+        "reference": {
+          "step": 1,
+          "lr": 0.0,
+          "CTCLoss": 61.53868103027344,
+          "NRTRLoss": 2.4599854946136475,
+          "loss": 63.99866485595703,
+          "seconds": 5.543388195335865
+        },
+        "candidate": {
+          "step": 1,
+          "lr": 0.0,
+          "CTCLoss": 61.53829574584961,
+          "NRTRLoss": 2.4600632190704346,
+          "loss": 63.99835968017578,
+          "seconds": 55.55155441444367
+        }
+      },
+      "last": {
+        "reference": {
+          "step": 20,
+          "lr": 4.816223067173637e-06,
+          "CTCLoss": 50.99458312988281,
+          "NRTRLoss": 2.0923686027526855,
+          "loss": 53.086952209472656,
+          "seconds": 0.06686508655548096
+        },
+        "candidate": {
+          "step": 20,
+          "lr": 4.816223067173637e-06,
+          "CTCLoss": 50.96089172363281,
+          "NRTRLoss": 2.092250347137451,
+          "loss": 53.05314254760742,
+          "seconds": 0.056867241859436035
+        }
+      },
+      "max_raw_loss_relative_difference": 0.0011662317310867777,
+      "first_tensors": {
+        "pred_ctc": {
+          "name": "pred_ctc",
+          "shape": [
+            8,
+            40,
+            6625
+          ],
+          "max_abs": 0.08076858520507812,
+          "relative_l2": 0.0005367780038483467,
+          "reference_max_abs": 55.25931167602539
+        },
+        "pred_ctc_neck": {
+          "name": "pred_ctc_neck",
+          "shape": [
+            8,
+            40,
+            120
+          ],
+          "max_abs": 0.022758841514587402,
+          "relative_l2": 0.001111698893066007,
+          "reference_max_abs": 12.964227676391602
+        },
+        "pred_gtc": {
+          "name": "pred_gtc",
+          "shape": [
+            8,
+            21,
+            6629
+          ],
+          "max_abs": 0.01719188690185547,
+          "relative_l2": 0.0009906449206273278,
+          "reference_max_abs": 12.903977394104004
+        }
+      },
+      "first_gradients": {
+        "count": 262,
+        "relative_l2": 0.004980807077852912,
+        "largest_relative_l2": [
+          {
+            "name": "grad_head.ctc_encoder.encoder.norm.bias",
+            "shape": [
+              120
+            ],
+            "max_abs": 0.0003727078437805176,
+            "relative_l2": 1.0060321732514732,
+            "reference_max_abs": 0.0003142356872558594
+          },
+          {
+            "name": "grad_backbone.stages.0.blocks.0.layers.4.bn.bias",
+            "shape": [
+              128
+            ],
+            "max_abs": 0.0022885510697960854,
+            "relative_l2": 0.10531346915490619,
+            "reference_max_abs": 0.013162793591618538
+          },
+          {
+            "name": "grad_backbone.stages.3.blocks.0.layers.5.bn.bias",
+            "shape": [
+              224
+            ],
+            "max_abs": 0.0006090929673518986,
+            "relative_l2": 0.10051005817780248,
+            "reference_max_abs": 0.0025741620920598507
+          },
+          {
+            "name": "grad_backbone.stages.3.blocks.0.layers.2.bn.bias",
+            "shape": [
+              224
+            ],
+            "max_abs": 0.004626825451850891,
+            "relative_l2": 0.09874433520574845,
+            "reference_max_abs": 0.026245329529047012
+          },
+          {
+            "name": "grad_backbone.stages.0.blocks.0.layers.4.bn.weight",
+            "shape": [
+              128
+            ],
+            "max_abs": 0.0030605021165683866,
+            "relative_l2": 0.09837907453427247,
+            "reference_max_abs": 0.023729292675852776
+          },
+          {
+            "name": "grad_backbone.stages.2.blocks.0.layers.3.bn.weight",
+            "shape": [
+              192
+            ],
+            "max_abs": 0.0022147269919514656,
+            "relative_l2": 0.09622134116178392,
+            "reference_max_abs": 0.013504119589924812
+          },
+          {
+            "name": "grad_backbone.stages.3.blocks.0.layers.5.conv.weight",
+            "shape": [
+              224,
+              224,
+              3,
+              3
+            ],
+            "max_abs": 0.023852220736443996,
+            "relative_l2": 0.0936320208735567,
+            "reference_max_abs": 0.05235666036605835
+          },
+          {
+            "name": "grad_backbone.stages.2.blocks.1.aggregation_conv.bn.weight",
+            "shape": [
+              768
+            ],
+            "max_abs": 0.013271782547235489,
+            "relative_l2": 0.09337781947159274,
+            "reference_max_abs": 0.06092247739434242
+          },
+          {
+            "name": "grad_backbone.stages.3.blocks.0.layers.2.bn.weight",
+            "shape": [
+              224
+            ],
+            "max_abs": 0.005096481530927122,
+            "relative_l2": 0.09097540891700508,
+            "reference_max_abs": 0.04503510892391205
+          },
+          {
+            "name": "grad_backbone.stages.2.blocks.1.aggregation_conv.bn.bias",
+            "shape": [
+              768
+            ],
+            "max_abs": 0.006392471492290497,
+            "relative_l2": 0.08638279918800178,
+            "reference_max_abs": 0.03731799125671387
+          }
+        ]
+      },
+      "scope": "Numerical diagnostic, not full-epoch accuracy acceptance; historical runtime identity is not established"
+    }
+  ]
+}
