@@ -1,0 +1,67 @@
+/data/Baidu_HIT_CiNN/ppocrv4_server_rec/results/bn-confirmation-2026-12-09/cinn-code-generated/cinn_metax_2492339_0.cu
+1387: void __launch_bounds__(1024, 2) fn_sum_gs_cast_bc_div_variance_full_add_rsqrt_gs_bc_sub_gs_bc_mul_scale_reshape_scale_bc_add_scale_reshape_scale_bc_add_reshape_reshape_assign_out__assign_out__reshape_gs_bc_mul_reshape_gs_bc_add__589136420674494120_COND__FPA__FPA__FPA__FPA_S0MULS1_BPA_MUL160ll_BPA_GE16385ll_BPA_AND_FPA__FPA__FPA_S0MULS1_BPA_MUL20480ll_BPA_LE2147483647ll_BPA__BPA___kernel(const float* __restrict__ var, float* __restrict__ var_16, float* __restrict__ var_22, const float* __restrict__ var_31, const float* __restrict__ var_36, float* __restrict__ var_0, float* __restrict__ var_2, float* __restrict__ var_5, float* __restrict__ var_40, float* __restrict__ var_0_rf_2, welford_fp32* __restrict__ var_5_rf_2, int32_t S0, int32_t S1)
+1388: {
+1389:   __builtin_assume(((int)blockIdx.x < 128));
+1390:   __builtin_assume(((int)blockIdx.y < 4));
+1391:   __builtin_assume(((int)threadIdx.x < 1024));
+1392:   float _var_0_rf_1_temp_buffer [ 1 ];
+1393:   welford_fp32 _var_5_rf_1_temp_buffer [ 1 ];
+1394:   welford_fp32 var_5_local_1_buffer [ 1 ];
+1395:   extern __shared__ uint8_t dyn_shared_buffer[];
+1396:   welford_fp32 *shm32__welford_fp32_reduce = (welford_fp32*)&dyn_shared_buffer[ 0 ];
+1397:   float *shm32__fp32_reduce = (float*)&dyn_shared_buffer[ 384 ];
+1398:   float* var_0_rf_1 = _var_0_rf_1_temp_buffer;
+1399:   float* var_0_rf_1__reduce_init = _var_0_rf_1_temp_buffer;
+1400:   welford_fp32* var_5_local_1 = var_5_local_1_buffer;
+1401:   welford_fp32* var_5_rf_1 = _var_5_rf_1_temp_buffer;
+1402:   welford_fp32* var_5_rf_1__reduce_init = _var_5_rf_1_temp_buffer;
+1403:   float* var_0_rf_2__reduce_init = var_0_rf_2;
+1404:   float* var_29 = var_16;
+1405:   float* var_30 = var_22;
+1406:   welford_fp32* var_5_rf_2__reduce_init = var_5_rf_2;
+1407:   var_5_rf_1__reduce_init[0] = welford_fp32(0.00000000f, 0.00000000f, 0.00000000f);
+1408:   var_0_rf_1__reduce_init[0] = 0.00000000f;
+1409:   for (int32_t reduce_k_0_reduce_k_1_reduce_k_2_fused_3 = 0; reduce_k_0_reduce_k_1_reduce_k_2_fused_3 < ((((S0 * S1) * 160) / 4096) + 1); reduce_k_0_reduce_k_1_reduce_k_2_fused_3 += 1) {
+1410:     int64_t reduce_k_0_reduce_k_1_reduce_k_2_fused_3_strided = (reduce_k_0_reduce_k_1_reduce_k_2_fused_3 * 4096ll);
+1411:     CINN_ENTAIL_LOOP_CONDITION(reduce_k_0_reduce_k_1_reduce_k_2_fused_3_strided, (((((int)blockIdx.y * 1024) + (int)threadIdx.x) + ((int32_t)(reduce_k_0_reduce_k_1_reduce_k_2_fused_3_strided))) < ((S0 * S1) * 160)), 4096);
+1412:     if ((((((int)blockIdx.y * 1024) + (int)threadIdx.x) + ((int32_t)(reduce_k_0_reduce_k_1_reduce_k_2_fused_3_strided))) < ((S0 * S1) * 160))) {
+1413:       float var_local_3 = var[((((((((((int)blockIdx.y * 1024) + (int)threadIdx.x) + reduce_k_0_reduce_k_1_reduce_k_2_fused_3_strided) / (S1 * 160)) * 128) + ((int)blockIdx.x & 127)) * S1) * 160) + (((((int)blockIdx.y * 1024) + (int)threadIdx.x) + reduce_k_0_reduce_k_1_reduce_k_2_fused_3_strided) % (S1 * 160)))];
+1414:       var_5_rf_1[0] = (var_5_rf_1[0] + ((welford_fp32)(var_local_3)));
+1415:       var_0_rf_1[0] = (var_0_rf_1[0] + var_local_3);
+1416:     };
+1417:   };
+1418:   var_0_rf_2__reduce_init[(((int)blockIdx.y * 128) + (int)blockIdx.x)] = 0.00000000f;
+1419:   var_0_rf_2[(((int)blockIdx.y * 128) + (int)blockIdx.x)] = cinn_block_reduce_sum_fp32(var_0_rf_1[0], shm32__fp32_reduce, false);
+1420:   var_0[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_0_rf_2, 128ll, (int)blockIdx.x);
+1421:   if (((int)blockIdx.x == 0)) {
+1422:     if (((int)blockIdx.y == 0)) {
+1423:       if (((int)threadIdx.x == 0)) {
+1424:         if ((0 < ((S0 * S1) * 160))) {
+1425:           var_2[0] = ((float)(((S0 * S1) * 160ll)));
+1426:         };
+1427:       };
+1428:     };
+1429:   };
+1430:   var_5_rf_2__reduce_init[(((int)blockIdx.y * 128) + ((int)blockIdx.x & 127))] = welford_fp32(0.00000000f, 0.00000000f, 0.00000000f);
+1431:   var_5_rf_2[(((int)blockIdx.y * 128) + ((int)blockIdx.x & 127))] = cinn_block_reduce_sum_welford_fp32(var_5_rf_1[0], shm32__welford_fp32_reduce, false);
+1432:   var_5_local_1[0] = cinn_grid_reduce_sum_welford_fp32(var_5_rf_2, 128ll, ((int)blockIdx.x & 127));
+1433:   var_5[((int)blockIdx.x & 127)] = ((float)(var_5_local_1[0]));
+1434:   if (((int)blockIdx.y == 0)) {
+1435:     if (((int)threadIdx.x == 0)) {
+1436:       if ((0 < ((S0 * S1) * 160))) {
+1437:         var_30[((int)blockIdx.x & 127)] = ((0.899999976f * var_22[((int)blockIdx.x & 127)]) + (0.100000024f * var_5[((int)blockIdx.x & 127)]));
+1438:         var_29[((int)blockIdx.x & 127)] = ((0.899999976f * var_16[((int)blockIdx.x & 127)]) + (0.100000024f * (var_0[((int)blockIdx.x & 127)] / ((float)(((S0 * S1) * 160ll))))));
+1439:       };
+1440:     };
+1441:   };
+1442:   for (int32_t i_k_a_fused_3 = 0; i_k_a_fused_3 < ((((S0 * S1) * 160) / 4096) + 1); i_k_a_fused_3 += 1) {
+1443:     int64_t i_k_a_fused_3_strided = (i_k_a_fused_3 * 4096ll);
+1444:     CINN_ENTAIL_LOOP_CONDITION(i_k_a_fused_3_strided, (((((int)blockIdx.y * 1024) + (int)threadIdx.x) + ((int32_t)(i_k_a_fused_3_strided))) < ((S0 * S1) * 160)), 4096);
+1445:     if ((((((int)blockIdx.y * 1024) + (int)threadIdx.x) + ((int32_t)(i_k_a_fused_3_strided))) < ((S0 * S1) * 160))) {
+1446:       float var_local_4 = var[((((((((((int)blockIdx.y * 1024) + (int)threadIdx.x) + i_k_a_fused_3_strided) / (S1 * 160)) * 128) + ((int)blockIdx.x & 127)) * S1) * 160) + (((((int)blockIdx.y * 1024) + (int)threadIdx.x) + i_k_a_fused_3_strided) % (S1 * 160)))];
+1447:       float var_31_local_1 = var_31[((int)blockIdx.x & 127)];
+1448:       float var_36_local_1 = var_36[((int)blockIdx.x & 127)];
+1449:       var_40[((((((((((int)blockIdx.y * 1024) + (int)threadIdx.x) + i_k_a_fused_3_strided) / (S1 * 160)) * 128) + ((int)blockIdx.x & 127)) * S1) * 160) + (((((int)blockIdx.y * 1024) + (int)threadIdx.x) + i_k_a_fused_3_strided) % (S1 * 160)))] = ((((var_local_4 - (var_0[((int)blockIdx.x & 127)] / ((float)(((S0 * S1) * 160ll))))) * cinn_custom_device_rsqrt_fp32((var_5[((int)blockIdx.x & 127)] + 9.99999975e-06f))) * var_31_local_1) + var_36_local_1);
+1450:     };
+1451:   };
+1452: }__global__

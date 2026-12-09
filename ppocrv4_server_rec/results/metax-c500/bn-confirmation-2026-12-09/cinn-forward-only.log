@@ -1,0 +1,31 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 10:38:38.099756 2489993 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 10:38:38.099804 2489993 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 10:38:38.099890 2489993 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 10:38:38.100196 2489993 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 10:38:38.100636 2489993 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 10:38:38.100697 2489993 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 10:38:38.418103 2489993 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 10:38:38.418124 2489993 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 10:38:38.563617 2489993 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 10:38:44.669806 2489993 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 10:38:44.669857 2489993 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 10:38:44.686713 2489993 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 10:38:44.687146 2489993 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 10:38:44.687189 2489993 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+I1209 10:38:45.355655 2489993 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2489993_0.co /tmp/cinn_metax_2489993_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2489993_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2489993_1.co /tmp/cinn_metax_2489993_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2489993_1.co
+I1209 10:38:52.271173 2489993 pir_interpreter.cc:1611] New Executor is Running ...
+I1209 10:38:52.271340 2489993 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+all prim enabled:  True
+BN_CONFIRM_STEP {"step": 1, "before_backward": {"finite": true, "nonfinite": 0, "sha256": "f377d92e5bd6a8e6f7140ceabe31ca298360031d6b3cab8d98497cfbdf6df377", "max_abs": 4.493934775925112, "relative_l2": 0.27491792133824394}, "input_unchanged_after_forward": true, "running_mean_finite": true, "running_variance_finite": true}
+BN_CONFIRM_STEP {"step": 2, "before_backward": {"finite": true, "nonfinite": 0, "sha256": "c649077aa4359038ba6f3d3ce06464e4a37fe584e53de6866772bb1054529793", "max_abs": 87.30643796920776, "relative_l2": 13.894725446718345}, "input_unchanged_after_forward": true, "running_mean_finite": true, "running_variance_finite": true}
+BN_CONFIRM_STEP {"step": 3, "before_backward": {"finite": true, "nonfinite": 0, "sha256": "21aee90714771553c3ba187015d2f1d91c61d7af261801bef2c5c9771a01d716", "max_abs": 0.6212243744349806, "relative_l2": 0.051554333667975114}, "input_unchanged_after_forward": true, "running_mean_finite": true, "running_variance_finite": true}

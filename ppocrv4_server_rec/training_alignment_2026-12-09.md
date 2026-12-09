@@ -1,6 +1,6 @@
 # PP-OCRv4_server_rec 训练精度排查（2026-12-09）
 
-**最新状态：A100 采样 seed 差异已修复；MetaX 动态 shape BatchNorm 的 CINN 异常已复现，保留原生 BN 前向与反向后可完成完整训练。另发现 MetaX 原生多尺度训练的重复性问题，原始 Loss 全轨迹仍未通过对齐。** [第 5 节起](#5-a100-恢复后的完整续测)记录 A100 恢复后的统一输入重测；第 1—4 节保留第一轮排查证据与当时的边界。
+**最新状态：MetaX 动态 shape BatchNorm 异常已缩小到 CINN 跨线程块归约；生成 kernel 在读取其他块的部分结果前缺少同步。关闭 grid reduce 后，三次独立进程的 BN 前后向均恢复到约 1e-7 误差，且与固定 shape 结果逐元素一致。** A100 采样 seed 差异已修复；此前保留原生 BN 前后向的方案可完成整轮训练，但完整 Loss 轨迹仍未通过对齐。Linear 的约 2.38e-7 重复输出差异可能来自浮点归约顺序，现有证据不足以认定为实现错误或训练偏差主因。[第 6 节](#6-metax-动态-shape-batchnorm-问题归约定位与绕过验证)记录本次 BN 复核；第 1—4 节保留第一轮排查证据与当时的边界。
 
 旧跨平台记录采样随机状态不同，22.75% 的 Loss 差异不能直接归因于 CINN。第一轮 MetaX 固定 batch、固定权重的 20 步诊断表明，关闭 TF32 相关开关显著缩小了数值误差；后续完整多尺度回放揭示了单个固定 batch 无法覆盖的 BN 问题。
 
@@ -114,7 +114,7 @@ python compare_probe.py --root /tmp/rec-alignment \
 
 A100 四个固定 batch 20 步任务也已完成。关闭 TF32 后，保留 Dropout 的 A100 Dyn/CINN 最大原始总 Loss 相对差为 **0.004186%**，首步全参数梯度相对 L2 差为 **3.12270e-5**；MetaX Dyn 对 A100 Dyn 的对应值为 **0.014535% / 1.14133e-4**。这些短程结果没有覆盖多尺度切换，不能代替以下完整测试。证据：[固定 batch 比较](results/a100/alignment-2026-12-09/probe-comparison.json)。
 
-## 6. MetaX 动态 shape BatchNorm 问题与修复
+## 6. MetaX 动态 shape BatchNorm 问题、归约定位与绕过验证
 
 统一输入的原 CINN 任务在第 1 步与动态图接近；第 2 步切到 `[5,3,48,320]` 时，总 Loss 从参考的 **27.683779** 偏至 **30.836115**，第 4 步产生 NaN。第 1 步学习率为 0，第二步前参数没有发生优化器更新，因此这不是长程优化误差的解释范围。
 
@@ -133,7 +133,7 @@ A100 四个固定 batch 20 步任务也已完成。关闭 TF32 后，保留 Drop
 | A100 Dyn，同一 fixture | 1.10357e-7 | 全部有限 |
 | A100 CINN，动态 InputSpec，同一 fixture | 7.41179e-8 | 全部有限 |
 
-这将当前异常缩小到 **MetaX 的动态 shape BN primitive/CINN 路径**；尚未定位到具体生成 kernel 的错误索引或归约实现，不把它描述为已经修复了底层编译器。
+第一轮将异常缩小到 **MetaX 的动态 shape BN primitive/CINN 路径**。本轮进一步检查前向、反向及实际生成的 kernel，结果见下文；目前验证的是绕过方案，尚未修复底层编译器。
 
 证据：[backbone 比较](results/metax-c500/alignment-2026-12-09/shape-backbone.json)、[stem 逐算子比较](results/metax-c500/alignment-2026-12-09/shape-stem-stages.json)、[MetaX 动态 shape BN](results/metax-c500/alignment-2026-12-09/bn-cinn-dynamic-shape.json)、[固定 shape 对照](results/metax-c500/alignment-2026-12-09/bn-cinn-native.json)、[A100 同 fixture 对照](results/a100/alignment-2026-12-09/bn-cinn-dynamic-shape.json)。
 
@@ -151,6 +151,37 @@ paddle.base.core._set_prim_backward_blacklist(
 **前向和反向需要同时处理。** 只禁止前向分解后，stem 前向可以相同，但输入梯度仍有巨大偏差；同时禁止两者后，6 个真实多尺度 batch 的 stem 中间输出及输入梯度全部与 native 参考逐元素相同。[完整前后向对照](results/metax-c500/alignment-2026-12-09/shape-stem-native-bn-fwd-bwd.json)。CINN 保持启用，Dropout、训练中的 BN 统计更新、网络参数、优化器及学习率计划保持原配置。
 
 逐步重新设 seed、关闭 Dropout、动态 height InputSpec、关闭 inplace 优化均未解决原异常。额外叠加 `FLAGS_deny_cinn_ops=batch_norm;batch_norm_` 的定位试验触发了自定义设备插件编译阶段 SIGSEGV，未采用该设置；对应失败日志也保留在归档中。
+
+### 6.1 独立复核：前向已经出错，PHI 对照正常
+
+新增 [confirm_batchnorm.py](confirm_batchnorm.py)，继续使用同一个真实 `[5,128,24,160]` fixture，epsilon 为 `1e-5`。每个条件独立启动进程；在反向之前读取输出，再使用固定外部上游梯度验证输入及参数梯度，参考计算全部使用 NumPy FP64。每个进程重复三次，不执行优化器、不包含随机层，也不改变实际输入形状。固定/动态 CINN 对照仅改变 InputSpec。所有测试的输入均未被前向修改，已测输出在反向前后哈希相同。
+
+| MetaX 条件 | 前向相对 L2 误差 | 输入梯度相对 L2 误差 | 三次结果 |
+| --- | ---: | ---: | --- |
+| 原生动态图 | 9.09346e-8 | 7.02788e-8 | 正常 |
+| PHI 静态图，显式 `backend=None` | 9.09346e-8 | 7.02788e-8 | 正常 |
+| PHI 静态图 + primitive 开关 | 9.09346e-8 | 7.51808e-8 | 正常；不据此声称 BN 前向已完全分解 |
+| PHI 静态图，手写中心化均值/方差 | 6.89497e-8 | 7.02610e-8 | 正常 |
+| CINN 固定 InputSpec | 6.83682e-8 | 7.51650e-8 | 正常 |
+| CINN 动态 InputSpec | 首次 **0.273497** | 首次 **0.170005** | 第二、三次前向含非有限值 |
+| CINN 动态 InputSpec，仅前向 | **0.272511 / 13.949152 / 0.057387** | 不计算 | 三次均明显错误 |
+| CINN 动态 InputSpec，禁用 grid reduce | **6.83682e-8** | **7.51650e-8** | 三个独立进程、共九次全部正常 |
+
+独立重复原始最小脚本三次，也都得到首次约 **0.273–0.275** 的相对 L2 误差及第三次 NaN。新脚本仅动态 batch、仅动态 height 都可复现；换为均匀分布 `[-1,1]` 的普通随机输入、gamma=1、beta=0，首次前向误差仍有 **0.005404**。真实输入数值范围约 `[-15.03,13.16]`，不能用一般 FP32 的微小舍入差异解释这里的量级。
+
+实验中发现当前安装的 `paddle.jit.to_static` 默认参数是 `backend="CINN"`，只设置 `FLAGS_use_cinn=0` 不足以隔离 PHI。初始归档中的 `pir-dynamic`、`prim-dynamic` 实际进入了 CINN，**已排除为 PHI 对照**；修正脚本显式传 `backend=None` 后，`pir-explicit`、`prim-explicit`、`pir-centered` 均正常，且日志中不再出现 CINN 编译 pass。初版脚本和失效对照保留，避免误读历史文件名。证据：[汇总审计](results/metax-c500/bn-confirmation-2026-12-09/audit.json)、[动态 CINN](results/metax-c500/bn-confirmation-2026-12-09/cinn-explicit/result.json)、[仅前向](results/metax-c500/bn-confirmation-2026-12-09/cinn-explicit-forward-only/result.json)、[JIT 默认 backend 源码](results/metax-c500/bn-confirmation-2026-12-09/jit-default-backend.txt)。
+
+### 6.2 生成 kernel 的跨块同步缺失及开关对照
+
+捕获实际由 mxcc 编译的临时 `.cu`，未修改框架代码。该输入每个通道的归约长度为 `N*H*W=19200`，命中生成代码的 `>=16385` 分支；每个通道使用 **4 个 block** 分担归约。各 block 将部分和、Welford 方差统计写入全局临时数组，随后直接调用 `cinn_grid_reduce_sum_*` 读取所有 block 的部分结果。
+
+这段 kernel **没有块间同步或 semaphore 调用**；`cinn_grid_reduce_sum_*` 的 runtime 实现仅循环读取 `mem[y * spatial_size + spatial_index]`，也不等待其他块完成。runtime 虽定义了 `cinn_grid_reduce_update_semaphore`，生成 kernel 并未调用。因此存在读取其他块尚未完成写入的数据、多个块覆盖同一最终统计量的竞态。证据：[实际命中的 kernel](results/metax-c500/bn-confirmation-2026-12-09/dynamic-selected-kernel.txt)、[grid reduce runtime](results/metax-c500/bn-confirmation-2026-12-09/grid-reduce-runtime.txt)、[完整前向生成代码](results/metax-c500/bn-confirmation-2026-12-09/cinn-code-generated/cinn_metax_2492339_0.cu)。
+
+保持动态 InputSpec 和相同 BN 计算，只在启动前设置 `FLAGS_cinn_enable_grid_reduce=0`，三个独立进程的全部三次前向、输入梯度、weight 梯度、bias 梯度都恢复正常，**全部张量哈希与固定 shape CINN 对照一致**。禁用后的实际生成 kernel 不再含跨块归约调用。手写中心化 BN 也从原先约 55% 的首次输出误差恢复为 `6.98458e-8`。这组开关对照与生成代码共同将故障定位到 **MetaX CINN 动态跨块归约路径**，而非 BN 公式本身。证据：[进程 1](results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-1/result.json)、[进程 2](results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-2/result.json)、[进程 3](results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-3/result.json)、[手写公式对照](results/metax-c500/bn-confirmation-2026-12-09/cinn-centered-no-grid/result.json)。
+
+这个开关是全局调度绕过，可能影响其他算子的性能，**本轮只验证了 BN 最小复现，未用它重跑完整训练**；不能据此将完整精度对齐标为通过，也不能把全局关闭 grid reduce 当作底层同步逻辑的修复。后续修复应保证跨块部分结果就绪后再消费，例如拆分 kernel 或实现正确的同步与消费调度；仅加入块内 `__syncthreads()` 不足以处理该依赖。原有 `--native-bn` 的整轮验证仍有效。
+
+本次实际执行 Paddle 为 `3.5.0.dev20261127+a5742fbc676`，安装包报告 commit `e104051d09bb378120fd2416a02bb4b03b0d10b7`。远端源码 checkout 与 wheel 的 commit 不同，因此代码证据以**实际捕获的编译输入**为准；本地源码定位和指纹另存于 [source-metadata.json](results/metax-c500/bn-confirmation-2026-12-09/source-metadata.json)，未将 checkout 状态冒充 wheel 的完整构建来源。
 
 ## 7. MetaX 动态图自身的重复性问题
 
@@ -182,9 +213,9 @@ MetaX 未加 mcDNN 开关的复验中，NRTRLoss 分量在第 2 步已经出现�
 | `matmul(x, weight) + bias` | 10 / 10 | 2.38419e-7 |
 | 展平为 `[80,1536]` 后 `matmul + bias` | 10 / 10 | 2.38419e-7 |
 
-这已独立复现 **MetaX 原生 FP32 Linear/MatMul 路径的非确定性**，尚未定位到具体底层库算法或完成该路径修复。真实 fixture 的 SHA-256 为 `84cfcbab353661d354e200b4c07aba1335d01a3c37edaa481feafc7983241661`。证据：[最小复现脚本](probe_linear_repro.py)、[第一次结果](results/metax-c500/alignment-2026-12-09/linear-repeat1/result.json)、[第二次结果](results/metax-c500/alignment-2026-12-09/linear-repeat2/result.json)、[fixture 来源与指纹](results/metax-c500/alignment-2026-12-09/linear-fixture-manifest.json)。
+这已独立复现 **MetaX 原生 FP32 Linear/MatMul 输出不逐位确定**，但 `2.38e-7` 的量级可能来自并行归约顺序及浮点舍入；现有证据不足以认定为实现错误，也没有证明它是完整训练轨迹偏差的主因。此前直接称该路径“待修复”的表述过强，应修正为待评估的数值重复性现象。真实 fixture 的 SHA-256 为 `84cfcbab353661d354e200b4c07aba1335d01a3c37edaa481feafc7983241661`。证据：[最小复现脚本](probe_linear_repro.py)、[第一次结果](results/metax-c500/alignment-2026-12-09/linear-repeat1/result.json)、[第二次结果](results/metax-c500/alignment-2026-12-09/linear-repeat2/result.json)、[fixture 来源与指纹](results/metax-c500/alignment-2026-12-09/linear-fixture-manifest.json)。
 
-剩余问题涉及原生 MetaX 基线自身的重复性；不能把所有 Dyn/CINN 或跨平台轨迹差异都归因于 CINN。后续应先处理这一可独立复现的原生计算问题，确认多尺度基线可重复，再继续评估编译路径误差。A100 自身的 Dyn/CINN 长程轨迹差异也仍保留为独立未通过项。
+原生 MetaX 基线自身存在逐位重复性差异，因此不能把所有 Dyn/CINN 或跨平台轨迹差异都归因于 CINN；同样，不能仅凭微小 Linear 差异推导其必须修复或阻断后续精度验证。当前优先处理第 6 节已确认的大幅 BN 数值错误，再结合重复实验和验证集指标评估长程训练漂移。A100 自身的 Dyn/CINN 长程轨迹差异也仍保留为独立未通过项。
 
 ## 8. 完整训练验收与剩余偏差
 
@@ -250,6 +281,20 @@ python probe_batchnorm.py --device metax_gpu:0 --fixture "$BN_FIXTURE" \
 python probe_batchnorm.py --device metax_gpu:0 --fixture "$BN_FIXTURE" \
   --mode cinn --dynamic-shape --output "$RESULTS/bn-dynamic.json"
 ```
+
+本轮前向/反向独立复核及 grid reduce 开关对照：
+
+```bash
+# 在 MetaX 已 source /data/env.sh 的 shell 中，切到本模型目录。
+BN_FIXTURE=/data/Baidu_HIT_CiNN/ppocrv4_server_rec/results/alignment-2026-12-09/bn-fixture.npz
+python confirm_batchnorm.py --fixture "$BN_FIXTURE" --backend pir --output /tmp/bn-phi-check
+python confirm_batchnorm.py --fixture "$BN_FIXTURE" --backend cinn --output /tmp/bn-cinn-check
+FLAGS_cinn_enable_grid_reduce=0 python confirm_batchnorm.py \
+  --fixture "$BN_FIXTURE" --backend cinn --output /tmp/bn-cinn-no-grid-check
+python audit_batchnorm.py --results results/bn-confirmation-2026-12-09
+```
+
+本地归档的审计目录为 `results/metax-c500/bn-confirmation-2026-12-09`。每个 `--output` 需是尚不存在的目录。`--forward-only` 可排除反向影响，`--spec fixed` 提供固定 shape 对照，`--implementation centered` 使用显式均值/方差公式。完整 BN 复核产物在 MetaX 的 `results/bn-confirmation-2026-12-09/`；仓库保存了小型结果、日志、版本脚本与实际生成的 kernel，大型首步张量继续保留在远端。
 
 原生 Linear 的最小复现不需要 PaddleOCR 源码或完整模型：
 

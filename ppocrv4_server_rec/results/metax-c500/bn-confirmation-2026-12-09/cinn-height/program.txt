@@ -1,0 +1,9 @@
+{
+    (%0) = "builtin.parameter" () {is_distributed:[false],is_parameter:[true],need_clip:[true],parameter_name:"batch_norm2d_0.w_2",persistable:[true],stop_gradient:[true],trainable:[false]} : () -> tensor<128xf32>
+    (%1) = "builtin.parameter" () {is_distributed:[false],is_parameter:[true],need_clip:[true],parameter_name:"batch_norm2d_0.w_1",persistable:[true],stop_gradient:[true],trainable:[false]} : () -> tensor<128xf32>
+    (%2) = "builtin.parameter" () {is_distributed:[false],is_parameter:[true],need_clip:[true],parameter_name:"batch_norm2d_0.b_0",persistable:[true],stop_gradient:[false],trainable:[true]} : () -> tensor<128xf32>
+    (%3) = "builtin.parameter" () {is_distributed:[false],is_parameter:[true],need_clip:[true],parameter_name:"batch_norm2d_0.w_0",persistable:[true],stop_gradient:[false],trainable:[true]} : () -> tensor<128xf32>
+    (%4) = "pd_op.data" () {dtype:float32,name:"input",place:Place(undefined:0),shape:[5,128,-1,160],stop_gradient:[false]} : () -> tensor<5x128x-1x160xf32>
+    (%5, %6, %7, %8, %9, %10) = "pd_op.batch_norm_" (%4, %1, %0, %3, %2) {data_format:"NCHW",epsilon:1e-05,is_test:false,momentum:0.9,stop_gradient:[false,false,false,false,false,false],trainable_statistics:false,use_global_stats:false} : (tensor<5x128x-1x160xf32>, tensor<128xf32>, tensor<128xf32>, tensor<128xf32>, tensor<128xf32>) -> tensor<5x128x-1x160xf32>, tensor<128xf32>, tensor<128xf32>, tensor<128xf32>, tensor<128xf32>, tensor<-1xu8>
+    () = "builtin.shadow_output" (%5) {output_name:"output_0"} : (tensor<5x128x-1x160xf32>) -> 
+}

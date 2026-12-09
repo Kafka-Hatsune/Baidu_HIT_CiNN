@@ -1,0 +1,33 @@
+/data/Baidu_HIT_CiNN/ppocrv4_server_rec/results/bn-confirmation-2026-12-09/cinn-code-generated/cinn_metax_2492339_0.cu
+744: #define CINN_GRID_REDUCE_IMPL(REDUCE_TYPE, init_value, DTYPE)               \
+745:   DTYPE tmp_val = init_value;                                               \
+746:   for (int y = 0; y < gridDim.y; y++) {                                     \
+747:     tmp_val =                                                               \
+748:         cinn_##REDUCE_TYPE(tmp_val, mem[y * spatial_size + spatial_index]); \
+749:   }                                                                         \
+750:   return tmp_val;
+751: 
+752: #define CINN_GRID_REDUCE_MACRO(REDUCE_TYPE, INIT_VAL, DTYPE)           \
+753:   __device__ inline DTYPE cinn_grid_reduce_##REDUCE_TYPE(              \
+754:       const DTYPE *mem, int spatial_size, int spatial_index) {         \
+755:     CINN_GRID_REDUCE_IMPL(REDUCE_TYPE, (DTYPE)(INIT_VAL), DTYPE);      \
+756:   }
+757: 
+758: EXPAND_REDUCE_INT32_MACRO(CINN_GRID_REDUCE_MACRO)
+759: EXPAND_REDUCE_INT64_MACRO(CINN_GRID_REDUCE_MACRO)
+760: EXPAND_REDUCE_FP32_MACRO(CINN_GRID_REDUCE_MACRO)
+761: EXPAND_REDUCE_FP64_MACRO(CINN_GRID_REDUCE_MACRO)
+762: EXPAND_REDUCE_BOOL_MACRO(CINN_GRID_REDUCE_MACRO)
+763: EXPAND_REDUCE_FP16_MACRO(CINN_GRID_REDUCE_MACRO)
+764: 
+765: __device__ inline bool cinn_grid_reduce_update_semaphore(int *semaphores) {
+766:   __shared__ bool done;
+767:   __threadfence();
+768:   __syncthreads();
+769:   if (threadIdx.x == 0 && threadIdx.y == 0 && threadIdx.z == 0) {
+770:     int old = atomicAdd(&semaphores[blockIdx.x], 1);
+771:     done = (old == (gridDim.y - 1));
+772:   }
+773:   __syncthreads();
+774:   return done;
+775: }
