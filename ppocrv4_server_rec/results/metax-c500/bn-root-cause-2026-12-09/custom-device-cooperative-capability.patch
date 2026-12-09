@@ -1,0 +1,14 @@
+--- a/paddle/cinn/common/target.cc
++++ b/paddle/cinn/common/target.cc
+@@ -561,7 +561,10 @@
+   return supportsCoopLaunch != 0;
+ }
+ 
+-bool GetSupportsCooperativeLaunchImpl(CustomDeviceArch) { return true; }
++// The custom-device launch path does not yet provide cooperative dispatch
++// and matching grid synchronization. Do not schedule cross-block reductions
++// until the complete runtime contract is implemented.
++bool GetSupportsCooperativeLaunchImpl(CustomDeviceArch) { return false; }
+ 
+ bool GetSupportsCooperativeLaunchImpl(HygonDCUArchHIP) { return false; }
+ 

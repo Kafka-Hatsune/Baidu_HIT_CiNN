@@ -143,7 +143,7 @@ export PADDLE_PSCI_DIR=/data/PaddleScience          # HEAD=34819214b3f616b111201
 - PaddleX 训练（2026-11-20，`metax_gpu:0`，dynamic vs CINN loss 叠加，详见各目录 `README.md`）：
   - StarNet-S4：dynamic/CINN 均跑满 512 步，loss 5.04→2.22 / 5.04→1.93，曲线贴合。
   - MobileNetV4_hybrid_large：512 步（**训练用 224 裁剪**，384/448 触发 MCDNN 不支持），loss 4.90→4.62 / 4.90→4.61。
-  - PP-OCRv4_server_rec：2026-12-09 已修复 A100 采样 seed 差异；MetaX 动态 shape BatchNorm 异常定位到 CINN 跨块归约同步缺失，关闭 grid reduce 的 BN 最小复现已连续三进程通过。保留原生 BN 前后向的方案可完成整轮训练，但完整 Loss 轨迹仍未通过对齐；Linear 的微小重复输出差异尚不能认定为实现错误，见 [排查记录](ppocrv4_server_rec/training_alignment_2026-12-09.md)。
+  - PP-OCRv4_server_rec：2026-12-09 已修复 A100 采样 seed 差异；BN 根因定位到 CINN CustomDevice 错报 cooperative launch 能力，MetaX runtime 缺少对应的协同启动和 grid sync。修正能力查询的进程级实验恢复 BN 及多尺度 stem 数值，已准备源码补丁，尚未构建安装或完成整轮复验。完整 Loss 轨迹仍未通过对齐；Linear 的微小重复输出差异尚不能认定为实现错误，见 [排查记录](ppocrv4_server_rec/training_alignment_2026-12-09.md)。
   - PP-OCRv4_server_det：dynamic 跑满（2.18→1.43），CINN 到 ~step400 被 `assert loss<=1` 中断（非 NaN）。
   - PP-YOLOE_plus-S：dynamic 跑满（4.79→1.44），**CINN 训练 NaN 发散**（检测 BCE loss 在 CINN+prim 下不稳）。
 - PaddleX A100（2026-11-23，`gpu:0`，新版脚本 + 训练可复现补丁，产物 `results/a100/`）：

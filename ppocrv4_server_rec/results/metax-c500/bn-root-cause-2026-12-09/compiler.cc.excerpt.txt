@@ -1,0 +1,33 @@
+/data/Paddle-Metax/cinn/compiler/compiler.cc
+783: #define CINN_GRID_REDUCE_IMPL(REDUCE_TYPE, init_value, DTYPE)               \
+784:   DTYPE tmp_val = init_value;                                               \
+785:   for (int y = 0; y < gridDim.y; y++) {                                     \
+786:     tmp_val =                                                               \
+787:         cinn_##REDUCE_TYPE(tmp_val, mem[y * spatial_size + spatial_index]); \
+788:   }                                                                         \
+789:   return tmp_val;
+790: 
+791: #define CINN_GRID_REDUCE_MACRO(REDUCE_TYPE, INIT_VAL, DTYPE)           \
+792:   __device__ inline DTYPE cinn_grid_reduce_##REDUCE_TYPE(              \
+793:       const DTYPE *mem, int spatial_size, int spatial_index) {         \
+794:     CINN_GRID_REDUCE_IMPL(REDUCE_TYPE, (DTYPE)(INIT_VAL), DTYPE);      \
+795:   }
+796: 
+797: EXPAND_REDUCE_INT32_MACRO(CINN_GRID_REDUCE_MACRO)
+798: EXPAND_REDUCE_INT64_MACRO(CINN_GRID_REDUCE_MACRO)
+799: EXPAND_REDUCE_FP32_MACRO(CINN_GRID_REDUCE_MACRO)
+800: EXPAND_REDUCE_FP64_MACRO(CINN_GRID_REDUCE_MACRO)
+801: EXPAND_REDUCE_BOOL_MACRO(CINN_GRID_REDUCE_MACRO)
+802: EXPAND_REDUCE_FP16_MACRO(CINN_GRID_REDUCE_MACRO)
+803: 
+804: __device__ inline bool cinn_grid_reduce_update_semaphore(int *semaphores) {
+805:   __shared__ bool done;
+806:   __threadfence();
+807:   __syncthreads();
+808:   if (threadIdx.x == 0 && threadIdx.y == 0 && threadIdx.z == 0) {
+809:     int old = atomicAdd(&semaphores[blockIdx.x], 1);
+810:     done = (old == (gridDim.y - 1));
+811:   }
+812:   __syncthreads();
+813:   return done;
+814: }

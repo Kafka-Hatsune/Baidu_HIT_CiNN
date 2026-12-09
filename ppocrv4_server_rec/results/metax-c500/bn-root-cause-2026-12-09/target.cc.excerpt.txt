@@ -1,0 +1,39 @@
+/data/Paddle-Metax/Paddle/paddle/cinn/common/target.cc
+541: bool GetSupportsCooperativeLaunchImpl(UnknownArch) {
+542:   LOG(FATAL)
+543:       << "The target is not GPU! Cannot get supports cooperative launch.";
+544: }
+545: 
+546: bool GetSupportsCooperativeLaunchImpl(X86Arch) {
+547:   LOG(FATAL)
+548:       << "The target is not GPU! Cannot get supports cooperative launch.";
+549: }
+550: 
+551: bool GetSupportsCooperativeLaunchImpl(ARMArch) {
+552:   LOG(FATAL)
+553:       << "The target is not GPU! Cannot get supports cooperative launch.";
+554: }
+555: 
+556: bool GetSupportsCooperativeLaunchImpl(NVGPUArch) {
+557:   int supportsCoopLaunch = 0;
+558: #ifdef CINN_WITH_CUDA
+559:   cudaDeviceGetAttribute(&supportsCoopLaunch, cudaDevAttrCooperativeLaunch, 0);
+560: #endif
+561:   return supportsCoopLaunch != 0;
+562: }
+563: 
+564: bool GetSupportsCooperativeLaunchImpl(CustomDeviceArch) { return true; }
+565: 
+566: bool GetSupportsCooperativeLaunchImpl(HygonDCUArchHIP) { return false; }
+567: 
+568: bool GetSupportsCooperativeLaunchImpl(HygonDCUArchSYCL) { return false; }
+569: 
+570: bool GetSupportsCooperativeLaunch(Arch arch) {
+571:   return std::visit(
+572:       [](const auto &impl) { return GetSupportsCooperativeLaunchImpl(impl); },
+573:       arch.variant());
+574: }
+575: 
+576: bool Target::get_supports_cooperative_launch() const {
+577:   return GetSupportsCooperativeLaunch(arch);
+578: }

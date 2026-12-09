@@ -1,0 +1,31 @@
+/data/Paddle-Metax/cinn/runtime/cinn_runtime.cc
+56: // Launch kernel: equivalent to cuLaunchKernel
+57: C_Status MetaxLaunchKernel(void* dev_ptr,
+58:                            void* func_ptr,
+59:                            void** args,
+60:                            int num_args,
+61:                            int gx,
+62:                            int gy,
+63:                            int gz,
+64:                            int bx,
+65:                            int by,
+66:                            int bz,
+67:                            int shm,
+68:                            void* stream) {
+69:   // Note: args is typically a void*[] and may require argument marshaling
+70:   CUresult err = cuLaunchKernel((CUfunction)func_ptr,
+71:                                 gx,
+72:                                 gy,
+73:                                 gz,
+74:                                 bx,
+75:                                 by,
+76:                                 bz,
+77:                                 shm,
+78:                                 (CUstream)stream,
+79:                                 args,
+80:                                 nullptr);
+81:   if (err != CUDA_SUCCESS) return C_Status::C_FAILED;
+82:   return C_Status::C_SUCCESS;
+83: }
+84: 
+85: }  // namespace metax

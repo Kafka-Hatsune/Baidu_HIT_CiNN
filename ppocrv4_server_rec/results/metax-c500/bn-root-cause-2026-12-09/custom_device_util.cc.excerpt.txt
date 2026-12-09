@@ -1,0 +1,45 @@
+/data/Paddle-Metax/Paddle/paddle/cinn/runtime/custom_device/custom_device_util.cc
+23: namespace custom_device {
+24: 
+25: void cinn_call_custom_device_kernel(void *kernel_fn,
+26:                                     void *v_args,
+27:                                     int num_args,
+28:                                     int grid_x,
+29:                                     int grid_y,
+30:                                     int grid_z,
+31:                                     int block_x,
+32:                                     int block_y,
+33:                                     int block_z,
+34:                                     int shared_memory_bytes,
+35:                                     void *stream) {
+36:   auto dev_types = phi::DeviceManager::GetAllCustomDeviceTypes();
+37:   PADDLE_ENFORCE_EQ(dev_types.empty(),
+38:                     false,
+39:                     phi::errors::NotFound("No Custom Device type registered."));
+40: 
+41:   std::string dev_type = dev_types[0];
+42:   int device_id = phi::DeviceManager::GetDevice(dev_type);
+43:   auto place = phi::CustomPlace(dev_type, device_id);
+44: 
+45:   auto &plugin = CinnCustomDevicePlugin::GetInstance(place);
+
+69: 
+70:   {
+71:     cinn::utils::RecordEvent record_run("plugin_launch_kernel",
+72:                                         cinn::utils::EventType::kInstruction);
+73: 
+74:     runtime_strategy->LaunchKernel(kernel_fn,
+75:                                    "",  // func_name
+76:                                    kernel_args.data(),
+77:                                    num_args,
+78:                                    grid_x,
+79:                                    grid_y,
+80:                                    grid_z,
+81:                                    block_x,
+82:                                    block_y,
+83:                                    block_z,
+84:                                    shared_memory_bytes,
+85:                                    stream);
+86:   }
+87: }
+88: 

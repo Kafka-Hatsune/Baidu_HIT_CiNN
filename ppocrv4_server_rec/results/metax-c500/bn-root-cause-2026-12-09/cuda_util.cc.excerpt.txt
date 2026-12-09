@@ -1,0 +1,53 @@
+/data/Paddle-Metax/Paddle/paddle/cinn/runtime/cuda/cuda_util.cc
+153: void cinn_call_cuda_cooperative_kernel(void *kernel_fn,
+154:                                        void *v_args,
+155:                                        int num_args,
+156:                                        int grid_x,
+157:                                        int grid_y,
+158:                                        int grid_z,
+159:                                        int block_x,
+160:                                        int block_y,
+161:                                        int block_z,
+162:                                        int shared_memory_bytes,
+163:                                        void *stream) {
+164:   VLOG(3) << "cinn_call_cuda_cooperative_kernel, grid_dim={" << grid_x << ", "
+165:           << grid_y << ", " << grid_z << "}, block_dim={" << block_x << ", "
+166:           << block_y << ", " << block_z << "}, num_args=" << num_args
+167:           << ", shared_memory_bytes=" << shared_memory_bytes
+168:           << ", stream=" << stream << ", kernel_fn=" << kernel_fn;
+169: 
+170:   std::vector<void *> kernel_args;
+171:   {
+172:     cinn::utils::RecordEvent record_run("prepare_args",
+173:                                         cinn::utils::EventType::kInstruction);
+174:     kernel_args.reserve(num_args);
+175:     cinn_pod_value_t *args = static_cast<cinn_pod_value_t *>(v_args);
+176:     for (int idx = 0; idx < num_args; ++idx) {
+177:       if (args[idx].type_code() == ::cinn_type_code<cinn_buffer_t *>()) {
+178:         kernel_args.emplace_back(
+179:             &((cinn_buffer_t *)(args[idx]))->memory);  // NOLINT
+180:       } else {
+181:         kernel_args.emplace_back(args[idx].data_addr());
+182:       }
+183:     }
+184:   }
+185: 
+186:   {
+187:     cinn::utils::RecordEvent record_run("cuLaunchCooperativeKernel",
+188:                                         cinn::utils::EventType::kInstruction);
+189:     CUDA_DRIVER_CALL(
+190:         cuLaunchCooperativeKernel(static_cast<CUfunction>(kernel_fn),
+191:                                   grid_x,
+192:                                   grid_y,
+193:                                   grid_z,
+194:                                   block_x,
+195:                                   block_y,
+196:                                   block_z,
+197:                                   shared_memory_bytes,
+198:                                   static_cast<CUstream>(stream),
+199:                                   kernel_args.data()))
+200:   }
+201: }
+202: }
+203: 
+204: void cinn_call_cublas(void *v_args,

@@ -1,0 +1,16 @@
+/data/Paddle-Metax/Paddle/paddle/cinn/runtime/cuda/cinn_cuda_runtime_source.cuh
+1019: #define CINN_GRID_REDUCE_IMPL(REDUCE_TYPE, init_value, DTYPE)               \
+1020:   cooperative_groups::this_grid().sync();                                   \
+1021:   DTYPE tmp_val = init_value;                                               \
+1022:   for (int y = 0; y < gridDim.y; y++) {                                     \
+1023:     tmp_val =                                                               \
+1024:         cinn_##REDUCE_TYPE(tmp_val, mem[y * spatial_size + spatial_index]); \
+1025:   }                                                                         \
+1026:   return tmp_val;
+1027: 
+1028: #define CINN_GRID_REDUCE_MACRO(REDUCE_TYPE, INITIAL_VALUE, DTYPE)      \
+1029:   __device__ inline DTYPE cinn_grid_reduce_##REDUCE_TYPE(              \
+1030:       const DTYPE *mem, int spatial_size, int spatial_index) {         \
+1031:     CINN_GRID_REDUCE_IMPL(REDUCE_TYPE, (DTYPE)(INITIAL_VALUE), DTYPE); \
+1032:   }
+1033: 

@@ -1,0 +1,19 @@
+commit 853a4666f4493d1cca6ec2584d500032e1eeae67
+Author: Yohanna <YuhanXu@users.noreply.github.com>
+Date:   Wed Apr 15 14:39:32 2026 +0800
+
+    Set GetSupportsCooperativeLaunchImpl true for CustomDeviceArch. (#78668)
+
+diff --git a/paddle/cinn/common/target.cc b/paddle/cinn/common/target.cc
+index 79ca63139c..17f9494f0e 100644
+--- a/paddle/cinn/common/target.cc
++++ b/paddle/cinn/common/target.cc
+@@ -550,7 +550,7 @@ bool GetSupportsCooperativeLaunchImpl(NVGPUArch) {
+   return supportsCoopLaunch != 0;
+ }
+ 
+-bool GetSupportsCooperativeLaunchImpl(CustomDeviceArch) { return false; }
++bool GetSupportsCooperativeLaunchImpl(CustomDeviceArch) { return true; }
+ 
+ bool GetSupportsCooperativeLaunchImpl(HygonDCUArchHIP) { return false; }
+ 

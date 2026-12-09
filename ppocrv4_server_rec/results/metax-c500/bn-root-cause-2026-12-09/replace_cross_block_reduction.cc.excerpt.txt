@@ -1,0 +1,83 @@
+/data/Paddle-Metax/Paddle/paddle/cinn/optim/replace_cross_block_reduction.cc
+186:   void ReplaceByGridReduceExternCall(const ir::ScheduleBlock* schedule_block,
+187:                                      const ir::Expr num_spatial_threads) {
+188:     ir::Expr update_stmt = schedule_block->body;
+189:     if (update_stmt.As<ir::Block>()) {
+190:       PADDLE_ENFORCE_EQ(
+191:           update_stmt.As<ir::Block>()->stmts.size(),
+192:           1UL,
+193:           ::common::errors::InvalidArgument(
+194:               "There should be exactly one statement inside schedule_block."));
+195:       update_stmt = update_stmt.As<ir::Block>()->stmts[0];
+196:     }
+197:     PADDLE_ENFORCE_NOT_NULL(
+198:         update_stmt.As<ir::Store>(),
+199:         ::common::errors::InvalidArgument(
+200:             "The top-level statement in schedule_block must be a store."));
+201: 
+202:     auto* store_node = update_stmt.As<ir::Store>();
+203:     ir::Expr rvalue = GetRightOperand(store_node->value);
+204:     PADDLE_ENFORCE_NOT_NULL(rvalue.As<ir::Load>(),
+205:                             ::common::errors::InvalidArgument(
+206:                                 "The rvalue of reduce is not a load."));
+207: 
+208:     std::string func_name = hlir::pe::GridReduceExternalFuncName(
+209:         store_node->value, store_node->tensor->type());
+210:     auto* load_node = rvalue.As<ir::Load>();
+211:     ir::Tensor rf_tensor = load_node->tensor.as_tensor_ref();
+212: 
+213:     // The load's indices are like [ blockIdx.y, <spatial_index>... ].
+214:     // The loaded tensor's shape is like [ gridDim.y, <spatial_size>... ].
+215:     ir::Expr spatial_index = [&]() {
+216:       load_node->indices[0] = ir::Expr(0);
+217:       return load_node->index();
+218:     }();
+219:     ir::Expr spatial_size = [&]() {
+220:       load_node->indices[0] = ir::Expr(1);
+221:       for (int i = 1; i < load_node->indices.size(); i++) {
+222:         load_node->indices[i] = ir::Expr(0);
+223:       }
+224:       return load_node->index();
+225:     }();
+226: 
+227:     store_node->value =
+228:         lang::CallExtern(func_name, {rf_tensor, spatial_size, spatial_index});
+229:   }
+
+232:     has_grid_reduce_ = false;
+233:     func_arg_buffer_names_.clear();
+234:     for (auto& arg : fn->args) {
+235:       if (arg.is_buffer()) {
+236:         func_arg_buffer_names_.insert(arg.buffer_arg()->name);
+237:       }
+238:     }
+239: 
+240:     IRMutator::Visit(fn);
+241:     if (!has_grid_reduce_) {
+242:       return;
+243:     }
+244: 
+245:     ConvertHeapBuffersToFuncArgs(fn);
+246:   }
+247: 
+248:   void Visit(const ir::ScheduleBlockRealize* expr, ir::Expr* op) override {
+249:     const ir::ScheduleBlock* schedule_block =
+250:         expr->schedule_block.As<ir::ScheduleBlock>();
+251: 
+252:     if (schedule_block->name.substr(0, 4) == "root") {
+253:       IRMutator::Visit(expr, op);
+254:       return;
+255:     }
+256: 
+257:     if (!IsGridReduce(expr)) {
+258:       return;
+259:     }
+260: 
+261:     if (!has_grid_reduce_) {
+262:       has_grid_reduce_ = true;
+263:     }
+264: 
+265:     ir::Expr num_spatial_threads = GetThreadBindedSpatialLoopExtend(expr);
+266:     ReplaceByGridReduceExternCall(schedule_block, num_spatial_threads);
+267:   }
+268: 

@@ -1,0 +1,76 @@
+/data/Paddle-Metax/Paddle/paddle/cinn/ir/group_schedule/tactic/tile_first_general_tactic.cc
+119:   }
+120: 
+121:   VLOG(4) << "Using ApplyContinuousDataTile";
+122:   const auto sp_thread = context_->config.tile_config.warp_num *
+123:                          context_->config.tile_config.warp_size /
+124:                          context_->config.tile_config.tree_reduce_num;
+125:   const auto sp_loop = context_->config.tile_config.spatial_inner_num;
+126:   const auto rd_thread = context_->config.tile_config.tree_reduce_num;
+127:   const auto rd_block = context_->config.tile_config.grid_reduce_num;
+128:   const auto rd_loop = context_->config.tile_config.reduce_inner_num;
+129:   VLOG(4) << "ApplyContinuousDataTile sp_thread=" << sp_thread;
+130:   VLOG(4) << "ApplyContinuousDataTile sp_loop=" << sp_loop;
+131:   VLOG(4) << "ApplyContinuousDataTile rd_thread=" << rd_thread;
+
+181:           sch->FactorizeReduction(loops[current_reduce_axis],
+182:                                   /* rf_axis = */ 0,
+183:                                   /* with_write_back_block_init = */ false);
+184:       map_rf_block_[block_id] = rf_tensor.as_tensor_ref()->name;
+185:     }
+186: 
+187:     if (rd_block > 1) {
+188:       loops = sch->GetLoops(block_id);
+189:       sch->Split(loops[current_reduce_axis], {rd_block, rd_thread});
+190: 
+191:       if (IsReductionSBlock(sch->GetBlock(block_id))) {
+192:         loops = sch->GetLoops(map_rf_block_[block_id]);
+193:         sch->Split(loops[current_reduce_axis], {rd_block, rd_thread});
+194: 
+195:         loops = sch->GetLoops(block_id);
+196:         ir::Expr rf_tensor =
+197:             sch->FactorizeReduction(loops[current_reduce_axis],
+198:                                     /* rf_axis = */ 0,
+199:                                     /* with_write_back_block_init = */ false);
+200:         std::string tensor_name = rf_tensor.as_tensor()->name;
+201:         map_global_rf_block_[block_id] = tensor_name;
+202:         rf_tensor.as_tensor()->WithBuffer("global", "_" + tensor_name);
+203:       }
+204:     }
+205:   }
+206:   VLOG(4) << "After SplitReduce on block: [" << block_id << "], loop nest:\n"
+207:           << sch->GetModule().GetExprs().front();
+208: 
+209:   // Bind CUDA info
+210:   const auto DoBind = [&](const std::vector<ir::Expr>& loops) {
+211:     std::string sp_axis_type = "threadIdx.y";
+212:     std::string rd_axis_type = "threadIdx.x";
+213:     sch->Bind(loops[0], "blockIdx.x");
+214:     if (!vec_flatten_axis_.empty() && sp_thread > 1) {
+215:       if (vec_reduce_axis_.empty()) {
+216:         // [S..S] => [S(blockIdx.x), optional(inner_loop), S(threadIdx.x)]
+217:         sch->Bind(loops[current_reduce_axis - 1], rd_axis_type);
+218:       } else {
+219:         // [S..S, R..R] =>
+220:         // [S(blockIdx.x), optional(inner_loop), S(threadIdx.y), R..R]
+221:         sch->Bind(loops[current_reduce_axis - 1], sp_axis_type);
+222:       }
+223:     }
+224:     if (!vec_reduce_axis_.empty() && current_reduce_axis > 0) {
+225:       if (rd_block > 1) {
+226:         sch->Bind(loops[current_reduce_axis], "blockIdx.y");
+227:         if (loops.size() > current_reduce_axis + 1) {
+228:           sch->Bind(loops[current_reduce_axis + 1], rd_axis_type);
+229:         }
+230:       } else {
+231:         sch->Bind(loops[current_reduce_axis], rd_axis_type);
+232:       }
+233:     }
+234:   };
+235:   DoBind(sch->GetLoops(block_id));
+236:   if (map_rf_block_.count(block_id) > 0) {
+237:     DoBind(sch->GetLoops(map_rf_block_[block_id]));
+238:   }
+239:   if (map_global_rf_block_.count(block_id) > 0) {
+240:     DoBind(sch->GetLoops(map_global_rf_block_[block_id]));
+241:   }

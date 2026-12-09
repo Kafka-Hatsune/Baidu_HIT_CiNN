@@ -1,0 +1,86 @@
+/data/Paddle-Metax/Paddle/paddle/fluid/primitive/decomp_rule/decomp_rule/composite.h
+270: std::tuple<Tensor, Tensor, Tensor, Tensor, Tensor, Tensor> batch_norm_decomp(
+271:     const Tensor& x,
+272:     const Tensor& run_mean,
+273:     const Tensor& run_var,
+274:     const paddle::optional<Tensor>& scale,
+275:     const paddle::optional<Tensor>& bias,
+276:     bool is_test,
+277:     float momentum,
+278:     float epsilon,
+279:     const std::string& data_layout,
+280:     bool use_global_stats,
+281:     bool trainable_statistics) {
+282:   auto org_dtype = x.dtype();
+283:   Tensor x_cast = ConvertToMT<T>(x);
+284: 
+285:   BatchNormDecompHelper<T> decomp_help(x, scale, bias, data_layout);
+286: 
+287:   auto reduce_axes = decomp_help.GetReduceAxis();
+288:   auto scale_bias_new_shape = decomp_help.GetScaleBiasNewShape();
+289: 
+290:   bool use_run_stat = (is_test && (!trainable_statistics)) || use_global_stats;
+291: 
+292:   Tensor y, run_mean_, run_var_, batch_mean_, inv_std_, reserve_space;
+293: 
+294:   std::vector<int64_t> x_dim = x_cast.shape();
+295:   std::vector<int64_t> stats_shape;
+296:   Tensor eps = full_scalar<T>(epsilon, x_cast.dtype(), x_cast.place());
+297: 
+298:   Tensor x_hat;
+299:   Tensor batch_mean;
+300:   Tensor inv_std;
+301:   if (!use_run_stat) {
+302:     batch_mean = mean_decomp<T>(x_cast, reduce_axes, true);
+303:     auto batch_var = variance<T>(x_cast, reduce_axes, true);
+304:     inv_std = rsqrt<T>(batch_var + eps);
+305: 
+306:     x_hat = (x_cast - batch_mean) * inv_std;
+307: 
+308:     run_mean_ = reshape<T>(run_mean, scale_bias_new_shape) * momentum +
+309:                 batch_mean * (1. - momentum);
+310:     run_var_ = reshape<T>(run_var, scale_bias_new_shape) * momentum +
+311:                batch_var * (1. - momentum);
+312: 
+313:     run_mean_ = squeeze<T>(run_mean_, reduce_axes);
+314:     run_var_ = squeeze<T>(run_var_, reduce_axes);
+315:     assign_out_<T>(run_mean_, run_mean);
+316:     assign_out_<T>(run_var_, run_var);
+317:   } else {
+318:     x_hat = (x_cast - reshape<T>(run_mean, scale_bias_new_shape)) *
+319:             rsqrt<T>(reshape<T>(run_var, scale_bias_new_shape) + eps);
+320: 
+321:     run_mean_ = run_mean;
+322:     run_var_ = run_var;
+323:   }
+324: 
+325:   y = x_hat;
+326:   if (scale) {
+327:     y = y * (scale_bias_new_shape.size() > 1
+328:                  ? reshape<T>(scale.get(), scale_bias_new_shape)
+329:                  : scale.get());
+330:   }
+331: 
+332:   if (bias) {
+333:     y = y + (scale_bias_new_shape.size() > 1
+334:                  ? reshape<T>(bias.get(), scale_bias_new_shape)
+335:                  : bias.get());
+336:   }
+337: 
+338:   y = ConvertToOrig<T>(y, org_dtype);
+339: 
+340:   if (!use_run_stat) {
+341:     batch_mean_ = squeeze<T>(batch_mean, reduce_axes);
+342:     inv_std_ = squeeze<T>(inv_std, reduce_axes);
+343:     return std::make_tuple(
+344:         y, run_mean_, run_var_, batch_mean_, inv_std_, reserve_space);
+345:   } else {
+346:     Tensor batch_mean_none;
+347:     Tensor inv_std_none;
+348:     return std::make_tuple(
+349:         y, run_mean_, run_var_, batch_mean_none, inv_std_none, reserve_space);
+350:   }
+351: }
+352: 
+353: template <typename T>
+354: Tensor softmax_decomp(const Tensor& x, const int& axis) {

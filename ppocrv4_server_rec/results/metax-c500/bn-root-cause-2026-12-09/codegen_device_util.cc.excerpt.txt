@@ -1,0 +1,29 @@
+/data/Paddle-Metax/Paddle/paddle/cinn/backends/codegen_device_util.cc
+188: bool RequiresCooperativeLaunch(const ir::LoweredFunc &func) {
+189:   for (auto &space : func->temp_spaces) {
+190:     if (space.size() != ir::Expr(0)) {
+191:       return true;
+192:     }
+193:   }
+194:   return false;
+195: }
+
+277:   cinn::common::DefaultDeviceTarget().arch.Match(
+278:       [&](std::variant<common::UnknownArch, common::X86Arch, common::ARMArch>) {
+279:         CINN_NOT_IMPLEMENTED;
+280:       },
+281:       [&](common::NVGPUArch) {
+282:         call_kernel = RequiresCooperativeLaunch(func)
+283:                           ? runtime::intrinsic::call_cuda_cooperative_kernel
+284:                           : runtime::intrinsic::call_cuda_kernel;
+285:       },
+286:       [&](common::HygonDCUArchHIP) {
+287:         call_kernel = runtime::intrinsic::call_hip_kernel;
+288:       },
+289:       [&](common::HygonDCUArchSYCL) {
+290:         call_kernel = runtime::intrinsic::call_sycl_kernel;
+291:       },
+292:       [&](common::CustomDeviceArch) {
+293:         call_kernel = runtime::intrinsic::call_custom_device_kernel;
+294:       });
+295:   // TODO(Dmovic): use new ir when backend update done.

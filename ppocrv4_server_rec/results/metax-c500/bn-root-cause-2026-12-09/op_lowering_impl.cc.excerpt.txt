@@ -1,0 +1,15 @@
+/data/Paddle-Metax/Paddle/paddle/cinn/hlir/framework/pir/op_lowering_impl.cc
+141: 
+142:   std::shared_ptr<FusionGroupInfo> fusion_group_info =
+143:       GetFusionGroupInfo(func_bodies, fusion_group_args);
+144:   // TODO(liangshuhao): grid reduce is disabled for broadcast-leaf group now,
+145:   // because grid reduce introduces extra func args that currently cannot be
+146:   // unified with other broadcast-leaf groups.
+147:   if (group->IsBroadcastLeaf()) {
+148:     fusion_group_info->can_apply_grid_reduce = false;
+149:   }
+150: 
+151:   if (!target_.get_supports_cooperative_launch()) {
+152:     fusion_group_info->can_apply_grid_reduce = false;
+153:   }
+154: 
