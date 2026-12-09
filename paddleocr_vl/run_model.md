@@ -1,5 +1,7 @@
 # PaddleOCR-VL tiny 动态图与 CINN
 
+视觉 RoPE 开关 Triton 的独立消融见 [triton_ablation.md](triton_ablation.md)，完整日志与结果单独保存在 [results/triton/](results/triton/)。
+
 ## 目录与入口
 
 | 文件或目录 | 用途 |
