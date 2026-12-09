@@ -24,7 +24,7 @@ Metax 平台（C500）与 Ampere 平台（A100）提供统一的资源记录和�
 - [GhostNetV3-x1.0](ghostnetv3/run_model.md) — 来源：PaddleClas backbone；推理依赖：PaddleClas（`to_static(backend="CINN")`）；训练依赖：PaddleClas。
 - [MobileNetV5](mobilenetv5/run_model.md) — 来源：PaddleClas backbone；推理依赖：PaddleClas；训练依赖：PaddleClas。
 - [NaFlexViT](naflexvit/run_model.md) — 来源：PaddleClas backbone；推理依赖：PaddleClas；训练依赖：PaddleClas。
-- [YOLO11-cls-n](yolo11/run_model.md) — 来源：PaddleClas backbone；推理依赖：PaddleClas；训练依赖：PaddleClas。
+- [YOLO11-cls-n 分类](yolo11/run_model.md) — 来源：PaddleClas 主仓固定提交；完整 1000 类分类网络，A100/MetaX 共用原始模型、官方权重及输入，脚本在模型目录中自包含。
 - [DINOv3 ViT-S/16 encoder](dinov3_encoder/run_model.md) — 来源：PaddleClas PR #3401 的固定提交（未合并）；完整 encoder，官方预训练权重；训练使用分类 CE 探针。
 - [YOLO11-n 目标检测](yolo11_det/run_model.md) — 来源：PaddleYOLO 固定提交；完整 80 类检测模型，原始检测损失，推理计入解码与 NMS。
 - [StarNet-S4](starnet_s4/README.md) — 来源：PaddleX 3.7 官方分类（224×224）；推理依赖：`paddle.inference`（PIR/CINN）；训练依赖：PaddleClas。
