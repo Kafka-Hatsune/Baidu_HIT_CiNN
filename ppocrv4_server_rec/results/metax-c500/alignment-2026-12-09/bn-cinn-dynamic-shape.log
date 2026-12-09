@@ -1,0 +1,29 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:38:18.728585 2200603 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 09:38:18.728638 2200603 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 09:38:18.728724 2200603 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 09:38:18.729009 2200603 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 09:38:18.729416 2200603 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 09:38:18.729476 2200603 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 09:38:19.045730 2200603 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 09:38:19.045761 2200603 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:38:19.188325 2200603 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 09:38:25.277351 2200603 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 09:38:25.277408 2200603 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 09:38:25.294190 2200603 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 09:38:25.294647 2200603 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 09:38:25.294685 2200603 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+I1209 09:38:25.865985 2200603 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2200603_0.co /tmp/cinn_metax_2200603_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2200603_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2200603_1.co /tmp/cinn_metax_2200603_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2200603_1.co
+I1209 09:38:32.830503 2200603 pir_interpreter.cc:1611] New Executor is Running ...
+I1209 09:38:32.830659 2200603 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+all prim enabled:  True
+{"mode": "cinn", "implementation": "native", "device": "metax_gpu:0", "paddle": "3.5.0.dev20261127+a5742fbc676", "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7", "shape": [5, 128, 24, 160], "dynamic_shape": true, "epsilon": 1e-05, "entry_sha256": "8c592342debaecd825562bb1160980f98678c39454f70fb33c248b229540dfa1", "fixture_sha256": "71276a62a5ac3065320b1222f3b99dcc8dfa69e872ae4c534846beeb2da1b2a7", "input_finite": true, "minimum_float64_variance": 1.7598132746182754e-78, "flags": {"FLAGS_use_cinn": "1", "FLAGS_prim_all": "true", "FLAGS_cudnn_allow_tf32": "false", "FLAGS_cublas_allow_tf32": "false", "NVIDIA_TF32_OVERRIDE": "0", "MCDNN_TF32_OVERRIDE": "0", "FLAGS_cudnn_deterministic": "true"}, "steps": [{"step": 1, "output_finite": true, "nonfinite_output_elements": 0, "gradient_finite": true, "max_abs_vs_float64": 4.493934775925112, "relative_l2_vs_float64": 0.2758763245118641}, {"step": 2, "output_finite": true, "nonfinite_output_elements": 0, "gradient_finite": true, "max_abs_vs_float64": 4.493934775925112, "relative_l2_vs_float64": 0.2706955362978595}, {"step": 3, "output_finite": false, "nonfinite_output_elements": 1855488, "gradient_finite": false, "max_abs_vs_float64": null, "relative_l2_vs_float64": null}]}

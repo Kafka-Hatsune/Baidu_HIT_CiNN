@@ -42,7 +42,15 @@ python plot_loss.py --dynamic results/dynamic-train/stdout.log \
 - `EPOCHS=1`，4468 张图；多尺度 `[320,32] / [320,48] / [320,64]`、`fix_bs=false`，实际 batch 为 8 / 5 / 4，共 789 步，含末批补齐共处理 4471 个样本。
 - 默认 `DETERMINISTIC=1` 每步打印一次，但 `log_smooth_window=20` 仍使 Loss 成为最近 20 步的**滑动中位数**。`plot_loss.py` 叠加的是已平滑的总 Loss（CTC + NRTR），不是原始逐步 CTC Loss。
 
-**2026-12-09 排查：归档训练未完成精度对齐。** 四个任务均完成，但跨平台有 537 / 789 步的 batch 大小不同。按采样源码重建，MetaX 全部 789 个 batch 大小与 dataset shuffle seed=1024 一致，A100 全部与 seed=0 一致；旧 A100 环境未保存，不能从重建结果推断其具体启动命令。22.75% 是两端 CINN 最后 50 条已平滑总 Loss 的相对差，不能单独归因于 CINN。
+**2026-12-09 续测：采样差异已修复，MetaX 动态 shape BatchNorm 异常已定位；完整训练轨迹仍未通过对齐。** A100 当前源码的 `random.seed(seed or 0)` 忽略了 `CINN_TRAIN_SEED`，已扩展 `patch.sh` 并在 A100 应用修复。两端采用相同 PaddleOCR 源码及初始 state，独立生成的 789 个训练 batch、260 个验证 batch 的全部输入张量哈希完全一致。
+
+在此条件下，MetaX 原 CINN 于第 4 步出现 NaN。逐层对比将问题缩小到 `backbone.stem[2].bn`，再以真实 `[5,128,24,160]` 输入独立复现：同一 BN 固定 shape 编译正常，动态 shape 编译出现约 27% 相对 L2 误差及 NaN；A100 同一 fixture 正常。`align_training.py --native-bn` 同时禁止 BN 前向、反向的 primitive 分解，其余部分继续使用 CINN。两端 BN 绕过版均已完成 789 步和 2077 张验证图，MetaX / A100 准确率为 61.8199% / 62.6384%，但按原始逐步 Loss 的诊断阈值 `atol=1e-3, rtol=1%` 仍未通过；不能仅凭验证准确率接近宣称全轨迹对齐。
+
+另发现 MetaX 原生动态图重复性问题：同一脚本和输入重复全轮训练，验证准确率为 57.5831% / 61.7236%；A100 的原始 Loss 和最终全部 state 张量则完全一致。`MCDNN_USE_DETERMINISTIC_ALGO=1` 消除了已测固定 batch 的首步梯度差异，但完整多尺度复验仍漂移。继续定位到 NRTR 的 `decoder.0.mlp.fc2`，并独立复现原生 FP32 Linear/MatMul 在完全相同输入下重复 10 次产生 10 份不同输出，最大差 `2.38e-7`；该原生路径仍待修复。
+
+完整复测、最小 BN 复现及逐项对照见 [排查记录](training_alignment_2026-12-09.md#5-a100-恢复后的完整续测)。大批次张量和权重留在远端，元数据、原始 Loss、验证结果及失败日志归档于两端 `results/<platform>/alignment-2026-12-09/`。本次采用严格 FP32 精度开关；张量回放包含读取、哈希和同步，不作为训练吞吐基准。
+
+旧归档的四个任务虽均完成，但跨平台有 537 / 789 步的 batch 大小不同，MetaX / A100 的序列分别匹配 dataset seed=1024 / 0。22.75% 是旧 CINN 最后 50 条已平滑总 Loss 的跨平台相对差，不能单独归因于 CINN，也不能与本次原始单步 Loss 混用。
 
 同平台 batch 大小、学习率序列相同，但未保存输入张量、标签和初始权重指纹，不能证明全部输入相同。MetaX / A100 的 Dyn/CINN 日志 Loss 差异分别在第 125 / 128 步首次超过 1%；一个 epoch 的验证准确率分别为 53.39% / 61.48% 和 61.96% / 60.86%。正常退出和单模式可复现均不能代替精度验收。
 
@@ -63,11 +71,13 @@ python audit_training.py --output results/alignment-audit-2026-12-09.json
 - `ocr_metax_device`（`PaddleOCR/tools/program.py`）：metax 设备串拼成了 `"metax:{id}"`，应为 `"metax_gpu:{id}"`，否则 `paddle.set_device` 报设备格式错误。CUDA 上不走这段代码。
 - `ocr_dataset_seed`（`PaddleOCR/ppocr/data/simple_dataset.py`）：`SimpleDataSet` 构建时 `seed=None`（这个参数兼作 epoch 编号），随后 `random.seed(None)` 从系统熵重新播种，每次训练的样本顺序都不同。补丁让 `seed=None` 时改用 `CINN_TRAIN_SEED`。
 
+该补丁同时支持 A100 旧的 `seed or 0` 版本；不设置环境变量时保留该版本原来的 seed=0 行为，`revert` 精确恢复对应原文。两种版本的 apply/check、重复 apply、显式 seed=0、环境 seed=1024 和 revert 均已验证。
+
 种子补丁只在设置了 `CINN_TRAIN_SEED` 时生效。`train.sh` 默认 `DETERMINISTIC=1`，此时会导出 `CINN_TRAIN_SEED=${SEED:-1024}`、
 `FLAGS_cudnn_deterministic=true`、`FLAGS_embedding_deterministic=1`，并传 `-o Train.log_interval=1` 逐步记 loss；
 `DETERMINISTIC=0` 时不设种子，打过补丁的仓库行为与上游一致。
 
-历史记录称补丁后 A100 的 dynamic 和 CINN 各自重复运行可得到相同的 789 个日志点；这只说明同模式重复性，不能证明 Dyn/CINN 或跨平台对齐。当前归档没有保存这些重复运行的完整输入指纹。
+历史记录称 A100 的 dynamic 和 CINN 各自可重复，但未保存当时的输入指纹。本轮在输入、权重、源码指纹齐全的条件下确认了 A100 动态图的 789 步原始 Loss 与最终 state 可重复；同模式可重复仍不能证明 Dyn/CINN 或跨平台对齐。普通 `train.sh` 尚未自动启用 BN 绕过，本轮使用 `align_training.py --native-bn`。
 
 ## 注意点
 

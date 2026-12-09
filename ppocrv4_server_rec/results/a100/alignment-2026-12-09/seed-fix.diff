@@ -1,0 +1,48 @@
+--- original/ppocr/data/simple_dataset.py
++++ patched/ppocr/data/simple_dataset.py
+@@ -23,6 +23,14 @@
+ import urllib.parse
+ import threading
+ import concurrent.futures
++
++
++def _cinn_seed_zero(seed):
++    # Baidu_HIT_CiNN patch: legacy seed=None falls back to 0; use
++    # CINN_TRAIN_SEED instead so the sample order is reproducible.
++    if seed is None and os.environ.get("CINN_TRAIN_SEED"):
++        return int(os.environ["CINN_TRAIN_SEED"])
++    return seed or 0
+ from collections import OrderedDict
+ from paddle.io import Dataset
+ from .imaug import transform, create_operators
+@@ -260,12 +268,12 @@
+             file_size = end - start
+             count = round(file_size * self.ratio_list[i])
+             if self.mode == "train" or self.ratio_list[i] < 1.0:
+-                random.seed(seed or 0)
++                random.seed(_cinn_seed_zero(seed))
+                 sampled.extend(random.sample(range(start, end), count))
+             else:
+                 sampled.extend(range(start, end))
+         if self.mode == "train" and self.do_shuffle:
+-            random.seed(seed or 0)
++            random.seed(_cinn_seed_zero(seed))
+             random.shuffle(sampled)
+         return sampled
+ 
+@@ -295,13 +303,13 @@
+             with open(file, "rb") as f:
+                 lines = f.readlines()
+                 if self.mode == "train" or ratio_list[idx] < 1.0:
+-                    random.seed(self.seed or 0)
++                    random.seed(_cinn_seed_zero(self.seed))
+                     lines = random.sample(lines, round(len(lines) * ratio_list[idx]))
+                 data_lines.extend(lines)
+         return data_lines
+ 
+     def shuffle_data_random(self):
+-        random.seed(self.seed or 0)
++        random.seed(_cinn_seed_zero(self.seed))
+         random.shuffle(self.data_lines)
+         return
+ 

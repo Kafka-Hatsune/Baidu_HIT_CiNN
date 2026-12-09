@@ -1,0 +1,31 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:26:17.422075 2159128 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 09:26:17.422137 2159128 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 09:26:17.422241 2159128 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 09:26:17.422544 2159128 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 09:26:17.422979 2159128 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 09:26:17.423035 2159128 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 09:26:18.140018 2159128 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 09:26:18.140053 2159128 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:26:18.512959 2159128 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 09:26:25.480062 2159128 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 09:26:25.480120 2159128 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 09:26:25.496096 2159128 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 09:26:25.496544 2159128 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 09:26:25.496588 2159128 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+[2026-12-09 09:26:28,714] [ WARNING] backward_utils.py:703 - input provided by inputs has no use
+I1209 09:26:28.817888 2159128 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2159128_0.co /tmp/cinn_metax_2159128_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2159128_0.co
+I1209 09:26:30.788734 2159128 pir_interpreter.cc:1611] New Executor is Running ...
+I1209 09:26:30.789033 2159128 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
+I1209 09:26:30.790727 2159128 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2159128_1.co /tmp/cinn_metax_2159128_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2159128_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2159128_2.co /tmp/cinn_metax_2159128_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2159128_2.co
+all prim enabled:  True
+{"kind": "dropout", "device": "metax_gpu:0", "paddle": "3.5.0.dev20261127+a5742fbc676", "steps": [{"step": 1, "shape": [8, 16, 2, 80], "output": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "input_gradient": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}}, {"step": 2, "shape": [5, 16, 3, 80], "output": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "input_gradient": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}}, {"step": 3, "shape": [5, 16, 3, 80], "output": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "input_gradient": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}}, {"step": 4, "shape": [4, 16, 4, 80], "output": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "input_gradient": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}}, {"step": 5, "shape": [8, 16, 2, 80], "output": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "input_gradient": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}}, {"step": 6, "shape": [5, 16, 3, 80], "output": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "input_gradient": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}}]}

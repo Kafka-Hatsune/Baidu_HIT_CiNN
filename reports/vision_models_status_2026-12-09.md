@@ -155,7 +155,9 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 - **训练测试时间**：MetaX：Dyn [2026-12-03 08:13:54](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/dynamic-train/train.log#L4)（首日志），CINN [2026-12-03 09:23:54](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/cinn-train/train.log#L5)（首日志）；A100：Dyn [2026-12-04 10:54:14](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/a100/dynamic-train/train.log#L8)（首日志），CINN [2026-12-04 10:55:45](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/a100/cinn-train/train.log#L10)（首日志）。
 - **推理测试时间**：MetaX：Dyn [2026-12-04 07:07:17](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/dynamic-infer/train.log#L2)（首日志），CINN [2026-12-04 07:08:00](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/cinn-infer/train.log#L2)（首日志）；A100：Dyn [2026-12-04 08:16:04](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/a100/dynamic-infer/train.log#L1)（首日志），CINN [2026-12-04 08:59:00](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/a100/cinn-infer/train.log#L1)（首日志）。
 - **测试说明**：PaddleX 官方 PP-OCRv4 文本识别模型，推理输入 48×320，输出为 `[1,40,6625]`。训练使用 OCR 示例集，设置 batch=8、1 epoch，实际归档 789 条 Loss；日志显示实际 batch 在 4、5、8 等大小之间变化，所以 FPS 直接统计日志 `ips`，不能用固定 8 除以步耗时。训练日志记录的是含 **CTCLoss 和 NRTRLoss 的总 Loss**；推理输出是识别概率。
-- **出现的问题与处理**：归档四个训练任务均完成、未出现 NaN 或断言，但训练精度尚未对齐。2026-12-09 排查确认两端 537 / 789 步的 batch 大小不同；实际调用 PaddleOCR DataLoader 后，dataset seed=1024 / 0 分别完整复现 MetaX / A100 的 789 个 batch 大小。日志 Loss 是窗口 20 的滑动中位数；两端 CINN 尾部均值相对差约 22.75%，不能单独归因于 CINN。同平台验证准确率为 MetaX Dyn/CINN 53.39% / 61.48%、A100 61.96% / 60.86%。本次 MetaX 固定输入、初始权重及 20 步诊断中，保留 Dropout 并关闭 TF32 后，最大原始 Loss 相对差为 0.009659%，默认精度开关下为 0.116623%；这未替代双平台完整训练验收。详见[排查记录](../ppocrv4_server_rec/training_alignment_2026-12-09.md)。
+- **旧记录的采样问题**：旧四个任务均完成，但两端 537 / 789 步的 batch 大小不同，dataset seed=1024 / 0 分别复现 MetaX / A100 的序列；旧 Loss 是窗口 20 的滑动中位数。A100 恢复后确认其当前源码使用 `seed or 0`，已修复为读取 `CINN_TRAIN_SEED`。旧跨平台 CINN 尾部均值差 22.75% 不能单独归因于 CINN。
+- **统一条件续测**：两端源码、初始 state 及所有 789 个训练 / 260 个验证 batch 张量哈希已核对一致，保留原始 Dropout、Adam 和多尺度，关闭 TF32。MetaX 原 CINN 第 4 步产生 NaN，已缩小到动态 shape BatchNorm：真实 `[5,128,24,160]` 输入单独复现，固定 shape 正常、动态 shape 出现大误差与 NaN，A100 同 fixture 正常。保留原生 BN 前向和反向后，两端均可完成全轮。MetaX 再启用 mcDNN 确定性开关后，Dyn/CINN 的尾部原始 Loss 均值为 **10.270053 / 10.233498**，只差 **0.356%**，但仍有 **544/789** 个点超出 `atol=1e-3, rtol=1%`。该组 MetaX / A100 CINN 验证准确率为 **63.2162% / 62.6384%**。
+- **重复性仍有问题**：A100 同版本动态图重复两次，789 步原始总 Loss、分量和最终全部 state 张量完全一致；MetaX 同条件复验准确率为 **57.5831% / 61.7236%**。额外启用 `MCDNN_USE_DETERMINISTIC_ALGO=1` 能消除已测固定 batch 的首步梯度差异，但完整多尺度复验仍为 **61.7718% / 64.0828%**。进一步已在原生 FP32 Linear/MatMul 上独立复现相同输入重复 10 次产生 10 份不同输出（最大差 `2.38e-7`）。因此不能仅凭尾均值接近或单次验证准确率接近标为训练精度通过，详见[续测与最小复现](../ppocrv4_server_rec/training_alignment_2026-12-09.md#5-a100-恢复后的完整续测)。
 - **推理结果**：两端 Dyn/CINN 均通过绝对误差阈值 2e-3，跨平台 Dyn/CINN 输出最大差为 3.86477e-4 / 4.23372e-4。推理精度通过与短程训练 Loss 未对齐是两个独立结论。两端训练吞吐均作参考。
 
 ## 结果
@@ -165,6 +167,8 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 10.749348 | 11.866604 | 9.892554 | 9.667219 | 0.227510 | 0.891101 | 0.891133 | 0.00040936 | 7.16 | 4.50 | 59.23% | 79.13 | 104.58 | 32.15%† |
+
+此行保留旧归档的已平滑 Loss 和历史吞吐。2026-12-09 续测采用原始逐步 Loss 与张量回放，MetaX Dyn / 修复版 CINN 尾部均值为 **10.014608 / 10.660510**，A100 Dyn / 原 CINN 为 **10.622266 / 10.287874**；回放耗时不用于替换表中性能值，历史性能也不因此获得精度通过标记。
 
 **A100 补充表（推理及性能）**
 

@@ -1,0 +1,85 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:32:06.034070 2194551 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 09:32:06.034118 2194551 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 09:32:06.034205 2194551 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 09:32:06.034487 2194551 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 09:32:06.034891 2194551 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 09:32:06.034945 2194551 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 09:32:06.354594 2194551 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 09:32:06.354616 2194551 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:32:06.498625 2194551 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 09:32:12.684681 2194551 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 09:32:12.684759 2194551 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 09:32:12.700873 2194551 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 09:32:12.701316 2194551 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 09:32:12.701357 2194551 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+all prim enabled:  True
+SHAPE_STEP 0 1 (8, 3, 32, 320) True
+SHAPE_STEP 0 2 (5, 3, 48, 320) True
+SHAPE_STEP 0 3 (5, 3, 48, 320) True
+SHAPE_STEP 0 4 (4, 3, 64, 320) True
+SHAPE_STEP 0 5 (8, 3, 32, 320) True
+SHAPE_STEP 0 6 (5, 3, 48, 320) True
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1209 09:32:21.242592 2194551 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1209 09:32:21.251289 2194551 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_0.co /tmp/cinn_metax_2194551_0.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_1.co /tmp/cinn_metax_2194551_1.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_2.co /tmp/cinn_metax_2194551_2.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_3.co /tmp/cinn_metax_2194551_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_0.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_1.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_3.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_2.co
+W1209 09:32:23.513226 2194551 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_4.co /tmp/cinn_metax_2194551_4.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_5.co /tmp/cinn_metax_2194551_5.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_6.co /tmp/cinn_metax_2194551_6.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_7.co /tmp/cinn_metax_2194551_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_4.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_6.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_5.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_7.co
+I1209 09:32:25.784958 2194551 pir_interpreter.cc:1611] New Executor is Running ...
+I1209 09:32:25.785486 2194551 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+SHAPE_STEP 1 1 (8, 3, 32, 320) True
+W1209 09:32:25.958590 2194551 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_8.co /tmp/cinn_metax_2194551_8.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_9.co /tmp/cinn_metax_2194551_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_8.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_9.co
+W1209 09:32:29.768916 2194551 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_10.co /tmp/cinn_metax_2194551_10.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_11.co /tmp/cinn_metax_2194551_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_10.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_11.co
+SHAPE_STEP 1 2 (5, 3, 48, 320) True
+SHAPE_STEP 1 3 (5, 3, 48, 320) True
+W1209 09:32:33.615537 2194551 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_13.co /tmp/cinn_metax_2194551_13.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_12.co /tmp/cinn_metax_2194551_12.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_15.co /tmp/cinn_metax_2194551_15.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_14.co /tmp/cinn_metax_2194551_14.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_15.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_14.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_12.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_13.co
+W1209 09:32:35.882995 2194551 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_16.co /tmp/cinn_metax_2194551_16.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_17.co /tmp/cinn_metax_2194551_17.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_18.co /tmp/cinn_metax_2194551_18.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2194551_19.co /tmp/cinn_metax_2194551_19.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_16.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_17.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_18.co
+[MetaX Success] Compiled: /tmp/cinn_metax_2194551_19.co
+SHAPE_STEP 1 4 (4, 3, 64, 320) True
+SHAPE_STEP 1 5 (8, 3, 32, 320) True
+SHAPE_STEP 1 6 (5, 3, 48, 320) True
+{"kind": "stem", "device": "metax_gpu:0", "paddle": "3.5.0.dev20261127+a5742fbc676", "stages": true, "entry_sha256": "0af05996b014c292f9a1062ea73bee51d6a333a60e1b1b6e4d81d6af0f6e9000", "flags": {"FLAGS_use_cinn": "1", "FLAGS_prim_all": "true", "FLAGS_cudnn_allow_tf32": "false", "FLAGS_cublas_allow_tf32": "false", "MCDNN_TF32_OVERRIDE": "0", "NVIDIA_TF32_OVERRIDE": "0", "FLAGS_cudnn_deterministic": "true"}, "steps": [{"step": 1, "shape": [8, 3, 32, 320], "conv0": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "bn0": {"finite": true, "max_abs": 1.9073486328125e-06, "relative_l2": 5.2190452206446895e-08}, "relu0": {"finite": true, "max_abs": 1.9073486328125e-06, "relative_l2": 5.719289774358327e-08}, "conv1": {"finite": true, "max_abs": 2.86102294921875e-06, "relative_l2": 8.352785071702713e-08}, "bn1": {"finite": true, "max_abs": 9.5367431640625e-06, "relative_l2": 1.8205366179831207e-07}, "relu1": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 2.1731975208378656e-07}, "conv2": {"finite": true, "max_abs": 4.76837158203125e-06, "relative_l2": 1.8550844209038216e-07}, "bn2": {"finite": true, "max_abs": 1.1444091796875e-05, "relative_l2": 2.3099430461350668e-07}, "relu2": {"finite": true, "max_abs": 9.5367431640625e-06, "relative_l2": 2.3531654659195693e-07}, "input_gradient": {"finite": true, "max_abs": 1.8917489796876907e-10, "relative_l2": 6.708801693848932e-07}}, {"step": 2, "shape": [5, 3, 48, 320], "conv0": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "bn0": {"finite": true, "max_abs": 1.9073486328125e-06, "relative_l2": 5.599652660461254e-08}, "relu0": {"finite": true, "max_abs": 1.9073486328125e-06, "relative_l2": 5.993926813174267e-08}, "conv1": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 9.084458939531239e-08}, "bn1": {"finite": true, "max_abs": 9.5367431640625e-06, "relative_l2": 1.783483763656232e-07}, "relu1": {"finite": true, "max_abs": 4.76837158203125e-06, "relative_l2": 1.8471720546870754e-07}, "conv2": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 1.8133644009372233e-07}, "bn2": {"finite": false, "max_abs": NaN, "relative_l2": NaN}, "relu2": {"finite": false, "max_abs": NaN, "relative_l2": NaN}, "input_gradient": {"finite": false, "max_abs": NaN, "relative_l2": NaN}}, {"step": 3, "shape": [5, 3, 48, 320], "conv0": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "bn0": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 6.528713783299426e-08}, "relu0": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 6.95431667426016e-08}, "conv1": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 1.0411676319448814e-07}, "bn1": {"finite": true, "max_abs": 3.24249267578125e-05, "relative_l2": 2.7551959799787124e-07}, "relu1": {"finite": true, "max_abs": 3.24249267578125e-05, "relative_l2": 3.4391322782933866e-07}, "conv2": {"finite": true, "max_abs": 1.9073486328125e-05, "relative_l2": 3.070907667206575e-07}, "bn2": {"finite": false, "max_abs": NaN, "relative_l2": NaN}, "relu2": {"finite": false, "max_abs": NaN, "relative_l2": NaN}, "input_gradient": {"finite": false, "max_abs": NaN, "relative_l2": NaN}}, {"step": 4, "shape": [4, 3, 64, 320], "conv0": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "bn0": {"finite": true, "max_abs": 2.86102294921875e-06, "relative_l2": 5.585440679473518e-08}, "relu0": {"finite": true, "max_abs": 1.9073486328125e-06, "relative_l2": 5.700350691773977e-08}, "conv1": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 9.306347613483038e-08}, "bn1": {"finite": true, "max_abs": 2.09808349609375e-05, "relative_l2": 2.7774109030837164e-07}, "relu1": {"finite": true, "max_abs": 1.33514404296875e-05, "relative_l2": 3.3003164149346675e-07}, "conv2": {"finite": true, "max_abs": 8.106231689453125e-06, "relative_l2": 2.9109861887002065e-07}, "bn2": {"finite": true, "max_abs": 1.1444091796875e-05, "relative_l2": 3.0186900539515917e-07}, "relu2": {"finite": true, "max_abs": 7.62939453125e-06, "relative_l2": 3.1545372530951753e-07}, "input_gradient": {"finite": true, "max_abs": 8.149072527885437e-10, "relative_l2": 8.535732692445525e-07}}, {"step": 5, "shape": [8, 3, 32, 320], "conv0": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "bn0": {"finite": true, "max_abs": 2.86102294921875e-06, "relative_l2": 5.687029543798237e-08}, "relu0": {"finite": true, "max_abs": 2.86102294921875e-06, "relative_l2": 6.364886346440585e-08}, "conv1": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 1.0178216069264424e-07}, "bn1": {"finite": true, "max_abs": 1.52587890625e-05, "relative_l2": 2.015398138055376e-07}, "relu1": {"finite": true, "max_abs": 5.7220458984375e-06, "relative_l2": 2.0632687369643645e-07}, "conv2": {"finite": true, "max_abs": 4.76837158203125e-06, "relative_l2": 2.0000623947942175e-07}, "bn2": {"finite": true, "max_abs": 1.6689300537109375e-05, "relative_l2": 2.5957222657175975e-07}, "relu2": {"finite": true, "max_abs": 1.1444091796875e-05, "relative_l2": 2.7274424582455776e-07}, "input_gradient": {"finite": true, "max_abs": 3.7834979593753815e-10, "relative_l2": 8.023623480749991e-07}}, {"step": 6, "shape": [5, 3, 48, 320], "conv0": {"finite": true, "max_abs": 0.0, "relative_l2": 0.0}, "bn0": {"finite": true, "max_abs": 1.9073486328125e-06, "relative_l2": 4.823819593015848e-08}, "relu0": {"finite": true, "max_abs": 1.9073486328125e-06, "relative_l2": 5.030313154303047e-08}, "conv1": {"finite": true, "max_abs": 3.814697265625e-06, "relative_l2": 8.802256803495693e-08}, "bn1": {"finite": true, "max_abs": 4.863739013671875e-05, "relative_l2": 4.0520846612695796e-07}, "relu1": {"finite": true, "max_abs": 1.4781951904296875e-05, "relative_l2": 4.078590530096652e-07}, "conv2": {"finite": true, "max_abs": 6.67572021484375e-06, "relative_l2": 2.7087438494108024e-07}, "bn2": {"finite": false, "max_abs": NaN, "relative_l2": NaN}, "relu2": {"finite": false, "max_abs": NaN, "relative_l2": NaN}, "input_gradient": {"finite": false, "max_abs": NaN, "relative_l2": NaN}}]}

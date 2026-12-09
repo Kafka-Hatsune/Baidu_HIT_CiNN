@@ -1,6 +1,8 @@
 # PP-OCRv4_server_rec 训练精度排查（2026-12-09）
 
-跨平台旧训练记录没有使用相同的采样随机状态，不能用其中的 22.75% Loss 差异判定 CINN 计算错误。同平台旧记录确有训练轨迹和验证准确率差异；本次 MetaX 固定输入、固定初始权重的小实验中，关闭 TF32 相关开关显著缩小了前向、梯度及短程 Loss 差异。**尚未完成统一条件下的双平台完整 epoch 重测，训练精度状态仍为未对齐。**
+**最新状态：A100 采样 seed 差异已修复；MetaX 动态 shape BatchNorm 的 CINN 异常已复现，保留原生 BN 前向与反向后可完成完整训练。另发现 MetaX 原生多尺度训练的重复性问题，原始 Loss 全轨迹仍未通过对齐。** [第 5 节起](#5-a100-恢复后的完整续测)记录 A100 恢复后的统一输入重测；第 1—4 节保留第一轮排查证据与当时的边界。
+
+旧跨平台记录采样随机状态不同，22.75% 的 Loss 差异不能直接归因于 CINN。第一轮 MetaX 固定 batch、固定权重的 20 步诊断表明，关闭 TF32 相关开关显著缩小了数值误差；后续完整多尺度回放揭示了单个固定 batch 无法覆盖的 BN 问题。
 
 ## 1. 跨平台采样随机状态不一致：已复现
 
@@ -87,3 +89,175 @@ python compare_probe.py --root /tmp/rec-alignment \
 本次完整 fixture 和首步张量保留在 MetaX `/data/Baidu_HIT_CiNN/ppocrv4_server_rec/results/alignment-diagnostic-2026-12-09/`；大文件不入库，小型元数据、日志、统计结果已归档。输入为 `[8,3,32,320]`，CTC logits 为 `[8,40,6625]`，不是推理概率。
 
 完整对齐重测应先统一两端代码、数据、字典和初始权重，并明确全局 seed 与数据集 seed；逐批校验增强后输入和标签指纹，必要时直接回放同一批次文件。使用上述严格精度开关和 `log_smooth_window=1` 保存原始分量 Loss，先对齐首步前向和梯度，再跑完整多尺度 epoch 并比较验证指标。当前证据不足以把归档中的训练吞吐标为精度通过后的性能结果。
+
+## 5. A100 恢复后的完整续测
+
+本次直接检查了 A100 安装的 `simple_dataset.py`：四处采样调用使用 `random.seed(seed or 0)` / `random.seed(self.seed or 0)`，没有读取 `CINN_TRAIN_SEED`。这确认了当前源码的 seed=0 来源，并与旧轨迹重建一致；仍不把当前文件指纹当作历史任务启动时的完整环境证明。`patch.sh` 已支持该变体并在 A100 应用，保留无环境变量时的原行为，支持精确回退。
+
+证据：[修复差异](results/a100/alignment-2026-12-09/seed-fix.diff)、[修复前后指纹](results/a100/alignment-2026-12-09/seed-fix.json)、[apply/check 日志](results/a100/alignment-2026-12-09/seed-patch.log)、[两种源文件变体的可逆性检查](results/a100/alignment-2026-12-09/patch-check.json)。
+
+`align_training.py capture` 在两端 CPU 上独立生成完整数据流，然后 `run` 在设备上逐批核对并回放。使用同一份 PaddleOCR 源码、字典、配置和初始 state；保留原始多尺度、CTC + NRTR、Adam、学习率计划和 Dropout。关闭 AMP 及四项 TF32 开关，记录未经平滑的 Loss。每轮单独重建模型、优化器并加载 fixture；不复用已经训练的参数。
+
+| 核验项 | 结果 |
+| --- | --- |
+| 训练集 | 4468 张图，789 批，补齐后消费 4471 个样本；全部张量相同 |
+| 验证集 | 2077 张图，260 批；全部张量相同 |
+| 训练 tensor stream SHA-256 | `6ffc4b6b99cf9f73490b5ec81208a69601e865d7c9794333748acd476a341d5d` |
+| 验证 tensor stream SHA-256 | `3e0de724940aaced698c0dd17039370574eb56a4784d5ecdeb7383e7a2927d53` |
+| 字典 `dict.txt` SHA-256 | `28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7` |
+| 加载后 initial state tensor SHA-256 | `9a10d884f06b464942334691931c29ade7e4cc363e66e429534730457cc7b83b` |
+| PaddleOCR 源码树 SHA-256 | `b3879c1af8db98fe1103671d76e30db62f608fdd0f119e1c85720928322c8037` |
+| MetaX Paddle | `3.5.0.dev20261127+a5742fbc676`；运行时 commit 字段见 metadata |
+| A100 Paddle | `3.5.0.dev20261116+10a99906f58` |
+
+两端框架构建版本不同，不能称为完全相同的软件环境。[MetaX 批次清单](results/metax-c500/alignment-2026-12-09/batch-manifest.json)、[A100 批次清单](results/a100/alignment-2026-12-09/batch-manifest.json)记录了每个 batch 的形状、dtype 和图像/标签 tensor 哈希；各完成任务还记录实际消费的训练与验证 stream 哈希。
+
+A100 四个固定 batch 20 步任务也已完成。关闭 TF32 后，保留 Dropout 的 A100 Dyn/CINN 最大原始总 Loss 相对差为 **0.004186%**，首步全参数梯度相对 L2 差为 **3.12270e-5**；MetaX Dyn 对 A100 Dyn 的对应值为 **0.014535% / 1.14133e-4**。这些短程结果没有覆盖多尺度切换，不能代替以下完整测试。证据：[固定 batch 比较](results/a100/alignment-2026-12-09/probe-comparison.json)。
+
+## 6. MetaX 动态 shape BatchNorm 问题与修复
+
+统一输入的原 CINN 任务在第 1 步与动态图接近；第 2 步切到 `[5,3,48,320]` 时，总 Loss 从参考的 **27.683779** 偏至 **30.836115**，第 4 步产生 NaN。第 1 步学习率为 0，第二步前参数没有发生优化器更新，因此这不是长程优化误差的解释范围。
+
+定位过程依次剥离了识别头、Loss、优化器和网络 stage：
+
+- 不执行任何优化器更新的 HGNet backbone 仍复现：第二批输出相对 L2 差约 **0.547**，第三批含 NaN。
+- 暴露 stem 与四个 stage 的中间结果后，第二批 stem 已有约 **0.233** 相对 L2 差。
+- stem 逐算子比较显示，第三个卷积输出仍接近参考（相对 L2 约 **1.81e-7**），其后的 `backbone.stem[2].bn` 首先产生 NaN。
+- 真实 BN 输入为 `[5,128,24,160]`，所有元素有限；该输入与 BN 权重被单独保存，直接以 float64 的均值、中心化方差公式作参考。
+
+| 单独 BN 测试 | 输出相对 L2 差（对 float64 参考） | 3 次前后向 |
+| --- | ---: | --- |
+| MetaX Dyn | 9.09346e-8 | 全部有限 |
+| MetaX CINN，固定 InputSpec | 6.83682e-8 | 全部有限 |
+| MetaX CINN，动态 InputSpec | 第 1 次 0.275876；第 2 次 0.270696 | 第 3 次输出 1,855,488 个非有限元素，梯度非有限 |
+| A100 Dyn，同一 fixture | 1.10357e-7 | 全部有限 |
+| A100 CINN，动态 InputSpec，同一 fixture | 7.41179e-8 | 全部有限 |
+
+这将当前异常缩小到 **MetaX 的动态 shape BN primitive/CINN 路径**；尚未定位到具体生成 kernel 的错误索引或归约实现，不把它描述为已经修复了底层编译器。
+
+证据：[backbone 比较](results/metax-c500/alignment-2026-12-09/shape-backbone.json)、[stem 逐算子比较](results/metax-c500/alignment-2026-12-09/shape-stem-stages.json)、[MetaX 动态 shape BN](results/metax-c500/alignment-2026-12-09/bn-cinn-dynamic-shape.json)、[固定 shape 对照](results/metax-c500/alignment-2026-12-09/bn-cinn-native.json)、[A100 同 fixture 对照](results/a100/alignment-2026-12-09/bn-cinn-dynamic-shape.json)。
+
+`align_training.py --native-bn` 提供针对性绕过：
+
+```python
+# 必须在 import paddle 前设置；实际入口会合并已有的 forward blacklist。
+os.environ["FLAGS_prim_forward_blacklist"] = "pd_op.batch_norm;pd_op.batch_norm_"
+import paddle
+paddle.base.core._set_prim_backward_blacklist(
+    "batch_norm", "batch_norm_", "batch_norm_grad"
+)
+```
+
+**前向和反向需要同时处理。** 只禁止前向分解后，stem 前向可以相同，但输入梯度仍有巨大偏差；同时禁止两者后，6 个真实多尺度 batch 的 stem 中间输出及输入梯度全部与 native 参考逐元素相同。[完整前后向对照](results/metax-c500/alignment-2026-12-09/shape-stem-native-bn-fwd-bwd.json)。CINN 保持启用，Dropout、训练中的 BN 统计更新、网络参数、优化器及学习率计划保持原配置。
+
+逐步重新设 seed、关闭 Dropout、动态 height InputSpec、关闭 inplace 优化均未解决原异常。额外叠加 `FLAGS_deny_cinn_ops=batch_norm;batch_norm_` 的定位试验触发了自定义设备插件编译阶段 SIGSEGV，未采用该设置；对应失败日志也保留在归档中。
+
+## 7. MetaX 动态图自身的重复性问题
+
+在相同入口版本、输入流、初始权重和精度开关下，另起两个独立进程重复完整动态图训练：
+
+| 条件 | 两次验证准确率 | 最终全部 state 张量哈希 | 原始总 Loss |
+| --- | --- | --- | --- |
+| A100 Dyn | 59.7496% / 59.7496% | 完全一致 | 789 / 789 逐元素一致；CTC、NRTR 分量也完全一致 |
+| MetaX Dyn，已有 `FLAGS_cudnn_deterministic=true` | 57.5831% / 61.7236% | 不同 | 787 / 789 不同，首个总 Loss 差异在第 3 步 |
+| MetaX Dyn，另加 `MCDNN_USE_DETERMINISTIC_ALGO=1` | 61.7718% / 64.0828% | 不同 | 788 / 789 不同，首个总 Loss 差异在第 2 步 |
+
+MetaX 未加 mcDNN 开关的复验中，NRTRLoss 分量在第 2 步已经出现微小差异，总 Loss 因 FP32 舍入到第 3 步才表现不同。两端每对复验都使用相同的运行入口 SHA-256，不将跨脚本版本比较当作重复性证据。
+
+针对第一批 `[8,3,32,320]` 又进行了固定输入的前后向检查：两次独立进程的三个识别输出均逐元素一致，262 组参数梯度中有 **37 组卷积权重梯度**不同，其余参数梯度相同；全参数梯度相对 L2 差为 **4.49115e-8**，最大单组差出现在 `backbone.stem.1.conv.weight`（相对 L2 **7.18938e-7**）。
+
+在当前安装的 mcDNN 库中确认存在 `MCDNN_USE_DETERMINISTIC_ALGO` 开关；设置为 1 后，该固定 batch 的全部 262 组首步参数梯度与三个前向输出逐元素一致，3 步的 CTC/NRTR/总 Loss 也一致。但上表的完整多尺度复验仍失败，说明它只能解决已测形状中的一部分非确定性，**不能把该开关列为完整修复**。完整序列第二批的 Loss 差异发生在首次非零学习率更新之前，不能全归因于优化器累积舍入误差。
+
+证据：[未加 mcDNN 开关的首步比较](results/metax-c500/alignment-2026-12-09/gradient-repeat-comparison.json)、[37 组差异梯度](results/metax-c500/alignment-2026-12-09/gradient-repeat-differing-tensors.json)、[启用开关的固定 batch 比较](results/metax-c500/alignment-2026-12-09/gradient-deterministic-comparison.json)、[相应环境与启动命令](results/metax-c500/alignment-2026-12-09/run-gradient-deterministic.sh)、[Paddle flag 实际读回与库指纹](results/metax-c500/alignment-2026-12-09/precision-runtime.json)。完整复验的逐步数据和最终 state 哈希见各 `dynamic-repeat*`、`dynamic-deterministic*` 目录。
+
+对第二批 `[5,3,48,320]` 单独做相同 fixture 的前后向复验时，即使启用 mcDNN 开关，两个 CTC 分支输出仍逐元素一致，而 NRTR logits 最大绝对差为 **6.07967e-6**，全部梯度相对 L2 差为 **1.80874e-7**。进一步在不计算梯度、不执行优化器的情况下，对 NRTR 子层记录输入、输出：首个差异位于 **`head.gtc_head.decoder.0.mlp.fc2` 的输出**，最大绝对差 **1.19209e-7**；该 Linear 的输入 `[5,16,1536]` 完全一致。差异经后续 decoder 扩大到 logits 约 **6.67572e-6**。这排除了“先由反向误差更新权重再导致前向不同”作为该最小现象的解释。层 hook 会同步设备张量，因此这里单独标记为带同步的前向定位实验。
+
+证据：[高 48 batch 前后向复验](results/metax-c500/alignment-2026-12-09/gradient48-deterministic-comparison.json)、[NRTR 层级首个差异](results/metax-c500/alignment-2026-12-09/nrtr-trace-comparison.json)、[层级跟踪脚本](probe_nrtr_repro.py)。
+
+将该 Linear 的真实输入、权重、bias 再提取为独立 fixture（`x=[5,16,1536]`、`weight=[1536,384]`、`bias=[384]`），在没有模型、BN、Dropout、反向或优化器的情况下连续重复 10 次，两个独立进程得到相同结论：
+
+| 原生 FP32 操作 | 每个进程的不同输出数 / 10 | 最大重复输出绝对差 |
+| --- | ---: | ---: |
+| `functional.linear(x, weight, bias)` | 10 / 10 | 2.38419e-7 |
+| `matmul(x, weight) + bias` | 10 / 10 | 2.38419e-7 |
+| 展平为 `[80,1536]` 后 `matmul + bias` | 10 / 10 | 2.38419e-7 |
+
+这已独立复现 **MetaX 原生 FP32 Linear/MatMul 路径的非确定性**，尚未定位到具体底层库算法或完成该路径修复。真实 fixture 的 SHA-256 为 `84cfcbab353661d354e200b4c07aba1335d01a3c37edaa481feafc7983241661`。证据：[最小复现脚本](probe_linear_repro.py)、[第一次结果](results/metax-c500/alignment-2026-12-09/linear-repeat1/result.json)、[第二次结果](results/metax-c500/alignment-2026-12-09/linear-repeat2/result.json)、[fixture 来源与指纹](results/metax-c500/alignment-2026-12-09/linear-fixture-manifest.json)。
+
+剩余问题涉及原生 MetaX 基线自身的重复性；不能把所有 Dyn/CINN 或跨平台轨迹差异都归因于 CINN。后续应先处理这一可独立复现的原生计算问题，确认多尺度基线可重复，再继续评估编译路径误差。A100 自身的 Dyn/CINN 长程轨迹差异也仍保留为独立未通过项。
+
+## 8. 完整训练验收与剩余偏差
+
+按与本仓其他模型一致的显式**诊断**容差检查每个原始 Loss 点：`abs(candidate-reference) <= 1e-3 + 0.01*abs(reference)`。该阈值不是用户预先指定的最终 OCR 业务验收标准；同时报告验证集准确率，不以尾部均值或正常退出代替逐步检查。
+
+| 平台与模式 | 完成训练 / 验证批数 | 尾部 50 步原始总 Loss 均值 | 验证准确率 |
+| --- | ---: | ---: | ---: |
+| MetaX Dyn | 789 / 260 | 10.014608 | 61.2422% |
+| MetaX 原 CINN | 第 4 步 NaN / 未验证 | N/A | N/A |
+| MetaX CINN + native BN 前后向 | 789 / 260 | 10.660510 | 61.8199% |
+| A100 Dyn | 789 / 260 | 10.622266 | 59.7496% |
+| A100 原 CINN | 789 / 260 | 10.287874 | 63.1680% |
+| A100 CINN + native BN 前后向 | 789 / 260 | 9.955534 | 62.6384% |
+| MetaX Dyn + mcDNN 确定性开关，第 1 次 | 789 / 260 | 10.270053 | 61.7718% |
+| MetaX Dyn + mcDNN 确定性开关，第 2 次 | 789 / 260 | 9.974461 | 64.0828% |
+| MetaX CINN + native BN + mcDNN 确定性开关 | 789 / 260 | 10.233498 | 63.2162% |
+
+| 原始总 Loss 比较 | 超容差步数 / 789 | 首个超容差步 | 验证准确率差（候选−参考） |
+| --- | ---: | ---: | ---: |
+| MetaX Dyn → CINN + native BN | 567 | 107 | +0.5778 个百分点 |
+| A100 Dyn → 原 CINN | 565 | 106 | +3.4184 个百分点 |
+| A100 Dyn → CINN + native BN | 555 | 94 | +2.8888 个百分点 |
+| A100 CINN + native BN → MetaX 同模式 | 573 | 107 | −0.8185 个百分点 |
+| A100 Dyn → MetaX Dyn | 562 | 118 | +1.4925 个百分点 |
+| MetaX Dyn（mcDNN 开关）→ 同条件 CINN + native BN | 544 | 108 | +1.4444 个百分点 |
+| A100 CINN + native BN → MetaX 同模式 + mcDNN 开关 | 565 | 116 | +0.5778 个百分点 |
+| MetaX Dyn（mcDNN 开关）重复两次 | 552 | 108 | +2.3110 个百分点 |
+
+关闭 Dropout 的跨平台 Dyn 对照同样未通过：564 / 789 点超容差，首次出现在第 86 步。由此不能把全部剩余误差归因于随机层。本轮已解决阻止 MetaX 完整训练的 BN 异常；MetaX 原生基线重复性问题尚未解决，约百步后逐渐放大的轨迹差异尚未完成归因，**训练精度状态仍为未对齐**。单轮训练处于 5-epoch warmup 内，未验证最终收敛，也不将这些含回放、哈希和同步的耗时计为性能结果。
+
+原始数据和分量 Loss 统计见 [完整轨迹审计](results/alignment-audit-replay-2026-12-09.json)、[MetaX 修复版完成记录](results/metax-c500/alignment-2026-12-09/cinn-native-bn/completed.json)、[A100 BN 绕过版完成记录](results/a100/alignment-2026-12-09/cinn-native-bn/completed.json)。比较器会拒绝未完成训练/验证、输入哈希不同、初始 state 不同或学习率不同的记录；这些拒绝分支已实测，[检查结果](results/a100/alignment-2026-12-09/comparator-check.json)。运行入口版本差异单独记录，模型源码、输入、权重与配置一致性仍严格核验。
+
+最近一组 MetaX Dyn/CINN 的尾部 50 步均值相对差只有 **0.356%**，但仍有 544 个原始总 Loss 点超容差；尾均值会掩盖逐步漂移。图中 MetaX 主对比使用 mcDNN 开关实验，重复性参考线使用未加该开关的两个独立动态图任务；柱图均为单次结果，不代表稳定均值。
+
+![完整训练轨迹误差及验证准确率](results/metax-c500/alignment-2026-12-09/training-trajectory.png)
+
+## 9. 复现入口
+
+完整回放使用 [align_training.py](align_training.py)。先按第 4 节用 `probe_training.py --capture` 保存共同初始 state，再独立采集并比较两端 manifest；复用同一批次目录分别运行：
+
+```bash
+source /data/env.sh
+python align_training.py capture --ocr "$OCR" --config "$CONFIG" --batches "$BATCHES"
+python align_training.py run --ocr "$OCR" --config "$CONFIG" \
+  --batches "$BATCHES" --fixture "$FIXTURE" --device metax_gpu:0 \
+  --mode dynamic --output "$RESULTS/dynamic"
+python align_training.py run --ocr "$OCR" --config "$CONFIG" \
+  --batches "$BATCHES" --fixture "$FIXTURE" --device metax_gpu:0 \
+  --mode cinn --native-bn --output "$RESULTS/cinn-native-bn"
+python compare_training.py --root "$RESULTS" \
+  --pair dynamic cinn-native-bn --output "$RESULTS/comparison.json"
+```
+
+所有输出目录必须是新目录。A100 先 `source /work/env.sh`，选择空闲卡并使用 `--device gpu:0`。`--steps 6` 只生成诊断前缀，完成状态为 `diagnostic-prefix`，不会被比较器误判成完整 epoch。
+
+单独复现 mcDNN 开关试验时，在同样的命令前设置 `MCDNN_USE_DETERMINISTIC_ALGO=1`；这是定位条件，尚不能保证完整多尺度训练可重复。
+
+最小 BN 复现使用 [probe_batchnorm.py](probe_batchnorm.py)，在同一 fixture 上只改变 InputSpec：
+
+```bash
+python probe_batchnorm.py --device metax_gpu:0 --fixture "$BN_FIXTURE" \
+  --mode cinn --output "$RESULTS/bn-fixed.json"
+python probe_batchnorm.py --device metax_gpu:0 --fixture "$BN_FIXTURE" \
+  --mode cinn --dynamic-shape --output "$RESULTS/bn-dynamic.json"
+```
+
+原生 Linear 的最小复现不需要 PaddleOCR 源码或完整模型：
+
+```bash
+python probe_linear_repro.py --device metax_gpu:0 \
+  --fixture "$REMOTE_RESULTS/linear-fixture.npz" --output "$RESULTS/linear-repro"
+```
+
+每种操作重复 10 次，输出每次哈希、与 float64 参考的误差和重复输出差异；脚本固定关闭 TF32，并启用本轮使用的确定性开关。用于抓取 NRTR 首个差异的 `probe_nrtr_repro.py` 使用与 `probe_training.py` 相同的真实 batch/初始 state fixture。
+
+真实 BN fixture SHA-256 为 `71276a62a5ac3065320b1222f3b99dcc8dfa69e872ae4c534846beeb2da1b2a7`。MetaX 完整产物在 `/data/Baidu_HIT_CiNN/ppocrv4_server_rec/results/alignment-2026-12-09/`，A100 在 `/work/rec-alignment-dec09/`；普通 `train.sh` 未自动启用本轮的 BN 绕过；复现本轮结果请使用上述回放入口。初始模型 fixture 位于 MetaX 前一轮 `alignment-diagnostic-2026-12-09/fixture/` 和 A100 `fixture/`。`probe_shape_ops.py` 可从相同源码与 fixture 复现 backbone/stem 分层对比。大文件不入库，所有用于结论的小型统计、日志和输入清单已归档。早期失败诊断中的非有限摘要在 JSON/JSONL 中规范为 `null`，原始 `NaN` 文本另存于同名 `.raw.txt`，有限性标记和原始日志保持完整。

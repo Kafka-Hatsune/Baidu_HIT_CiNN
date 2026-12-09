@@ -1,0 +1,64 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:34:02.545523 2197752 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 09:34:02.545570 2197752 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 09:34:02.545657 2197752 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 09:34:02.545948 2197752 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 09:34:02.546350 2197752 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 09:34:02.546406 2197752 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 09:34:02.860828 2197752 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 09:34:02.860850 2197752 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:34:03.006807 2197752 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 09:34:09.321810 2197752 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 09:34:09.321939 2197752 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 09:34:09.362327 2197752 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 09:34:09.364200 2197752 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 09:34:09.364272 2197752 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+all prim enabled:  True
+SHAPE_STEP 0 1 (8, 3, 32, 320) True
+SHAPE_STEP 0 2 (5, 3, 48, 320) True
+SHAPE_STEP 0 3 (5, 3, 48, 320) True
+SHAPE_STEP 0 4 (4, 3, 64, 320) True
+SHAPE_STEP 0 5 (8, 3, 32, 320) True
+SHAPE_STEP 0 6 (5, 3, 48, 320) True
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1209 09:34:18.032373 2197752 shape_optimization_pass.cc:377] cached shape is not consistent with real shape for pd_op.batch_norm_[id:90] with result index: 5
+W1209 09:34:18.034219 2197752 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1209 09:34:18.039964 2197752 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1209 09:34:18.041460 2197752 shape_optimization_pass.cc:377] cached shape is not consistent with real shape for pd_op.batch_norm_[id:480] with result index: 5
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2197752_0.co /tmp/cinn_metax_2197752_0.cu
+
+
+--------------------------------------
+C++ Traceback (most recent call last):
+--------------------------------------
+0   cinn::dialect::ir::ApplyCinnPass(pir::Program*, std::function<std::shared_ptr<pir::PassManager> ()> const&, bool)
+1   cinn::dialect::ir::ApplyCinnLowerPass(pir::Program*, std::function<std::shared_ptr<pir::PassManager> ()> const&)
+2   pir::PassManager::Run(pir::Operation*)
+3   pir::detail::PassAdaptor::RunPipeline(pir::PassManager const&, pir::Operation*, pir::AnalysisManager, unsigned char, bool)
+4   cinn::dialect::ir::details::LowerCinnDyShapeFusionOpPass::CanApplyOn(pir::Operation*) const
+5   cinn::dialect::ir::details::FusionOpAnalysis::PreCompileGroup()
+6   cinn::hlir::framework::PirCompiler::Build(std::vector<std::shared_ptr<cinn::hlir::framework::pir::OpLoweringGroup>, std::allocator<std::shared_ptr<cinn::hlir::framework::pir::OpLoweringGroup> > > const&)
+7   cinn::utils::parallel_run(std::function<void (int)> const&, cinn::utils::JobDispatcher&&, int)
+8   cinn::hlir::framework::PirCompiler::Compile(cinn::hlir::framework::GroupCompilationContext*)
+9   cinn::hlir::framework::CompilationTask::operator()()
+10  cinn::hlir::framework::CompilationTask::CodegenAndJit()
+11  cinn::hlir::framework::CompilationTask::BuildPirCINNKernelInfo(cinn::ir::Module const&, cinn::ir::Module const&, bool)
+12  cinn::backends::Compiler::EndCompile()
+13  cinn::backends::Compiler::RegisterDeviceModuleSymbol()
+14  cinn::backends::Compiler::RegisterCustomDeviceModuleSymbol()
+15  cinn::runtime::custom_device::CinnCustomDevicePlugin::GetInstance(phi::Place const&)
+16  std::__detail::_Map_base<std::string, std::pair<std::string const, std::unique_ptr<cinn::runtime::custom_device::CinnCustomDevicePlugin, std::default_delete<cinn::runtime::custom_device::CinnCustomDevicePlugin> > >, std::allocator<std::pair<std::string const, std::unique_ptr<cinn::runtime::custom_device::CinnCustomDevicePlugin, std::default_delete<cinn::runtime::custom_device::CinnCustomDevicePlugin> > > >, std::__detail::_Select1st, std::equal_to<std::string >, std::hash<std::string >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[](std::string const&)
+
+----------------------
+Error Message Summary:
+----------------------
+FatalError: `Segmentation fault` is detected by the operating system.
+  [TimeInfo: *** Aborted at 1796808858 (unix time) try "date -d @1796808858" if you are using GNU date ***]
+  [SignalInfo: *** SIGSEGV (@0x30) received by PID 2197752 (TID 0x7f5c16341740) from PID 48 ***]
+

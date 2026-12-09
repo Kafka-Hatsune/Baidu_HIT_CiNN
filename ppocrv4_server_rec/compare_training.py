@@ -42,7 +42,10 @@ def compare(root, reference, candidate, atol, rtol):
                 "streams", "optimizer", "architecture", "stochastic_layers"]:
         if ma[key] != mb[key]:
             raise ValueError(f"Different {key}: {reference}, {candidate}")
-    for key in ["source_tree_sha256", "entry_sha256"]:
+    for key, default in [("rng", "global"), ("requested_steps", None), ("dynamic_height", False)]:
+        if ma.get(key, default) != mb.get(key, default):
+            raise ValueError(f"Different {key}: {reference}, {candidate}")
+    for key in ["source_tree_sha256"]:
         if ma["environment"][key] != mb["environment"][key]:
             raise ValueError(f"Different {key}: {reference}, {candidate}")
     for key in ["FLAGS_cudnn_allow_tf32", "FLAGS_cublas_allow_tf32", "NVIDIA_TF32_OVERRIDE",
@@ -56,10 +59,13 @@ def compare(root, reference, candidate, atol, rtol):
     for key in ["loss", "CTCLoss", "NRTRLoss"]:
         absolute = [abs(y[key] - x[key]) for x, y in zip(ta, tb)]
         relative = [d / max(abs(x[key]), 1e-12) for x, d in zip(ta, absolute)]
+        different = [i + 1 for i, d in enumerate(absolute) if d != 0]
         bad = [i + 1 for i, (x, d) in enumerate(zip(ta, absolute)) if d > atol + rtol * abs(x[key])]
         tail_a = statistics.mean(r[key] for r in ta[-50:])
         tail_b = statistics.mean(r[key] for r in tb[-50:])
         losses[key] = {"atol": atol, "rtol": rtol, "passed": not bad,
+                       "different_steps": len(different),
+                       "first_different_step": different[0] if different else None,
                        "exceeding_steps": len(bad), "first_exceeding_step": bad[0] if bad else None,
                        "max_absolute_difference": max(absolute),
                        "max_relative_difference": max(relative),
@@ -69,6 +75,12 @@ def compare(root, reference, candidate, atol, rtol):
     return {"reference": reference, "candidate": candidate, "steps": len(ta),
             "input_streams_equal": True, "initial_tensors_equal": True,
             "source_tree_equal": True, "dropout": ma["dropout"],
+            "runner_entry_equal": ma["environment"]["entry_sha256"] == mb["environment"]["entry_sha256"],
+            "final_state_equal": da["final_state_sha256"] == db["final_state_sha256"],
+            "native_batchnorm": {"reference": ma.get("native_bn", False), "candidate": mb.get("native_bn", False)},
+            "mcdnn_deterministic_algorithm": {
+                "reference": ma["environment"]["flags"].get("MCDNN_USE_DETERMINISTIC_ALGO"),
+                "candidate": mb["environment"]["flags"].get("MCDNN_USE_DETERMINISTIC_ALGO")},
             "full_loss_trajectory_passed": all(v["passed"] for v in losses.values()),
             "losses": losses, "validation": {
                 "reference": {k: da["validation"][k] for k in ["acc", "norm_edit_dis"]},
@@ -85,8 +97,8 @@ def main():
     p.add_argument("--rtol", type=float, default=1e-2)
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
-    if a.atol < 0 or a.rtol < 0:
-        p.error("Tolerances must be nonnegative")
+    if not all(math.isfinite(x) and x >= 0 for x in [a.atol, a.rtol]):
+        p.error("Tolerances must be finite and nonnegative")
     pairs = [compare(a.root, ref, candidate, a.atol, a.rtol) for ref, candidate in a.pair]
     out = {"scope": "One complete epoch; explicit loss diagnostic tolerance, not final convergence or a throughput benchmark",
            "passed": all(x["full_loss_trajectory_passed"] for x in pairs), "pairs": pairs}

@@ -1,0 +1,39 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:26:42.701893 2160707 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 09:26:42.701951 2160707 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 09:26:42.702040 2160707 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 09:26:42.702344 2160707 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 09:26:42.702773 2160707 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 09:26:42.702836 2160707 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 09:26:43.026897 2160707 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 09:26:43.026929 2160707 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 09:26:43.172516 2160707 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 09:26:49.343890 2160707 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 09:26:49.344022 2160707 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 09:26:49.372066 2160707 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 09:26:49.372539 2160707 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 09:26:49.372608 2160707 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+I1209 09:26:57.206444 2160707 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2160707_0.co /tmp/cinn_metax_2160707_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2160707_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2160707_1.co /tmp/cinn_metax_2160707_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2160707_1.co
+I1209 09:27:01.926045 2160707 pir_interpreter.cc:1611] New Executor is Running ...
+I1209 09:27:01.926285 2160707 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2160707_2.co /tmp/cinn_metax_2160707_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2160707_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2160707_3.co /tmp/cinn_metax_2160707_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2160707_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2160707_4.co /tmp/cinn_metax_2160707_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2160707_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_2160707_5.co /tmp/cinn_metax_2160707_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_2160707_5.co
+all prim enabled:  True
+{"kind": "convbn", "device": "metax_gpu:0", "paddle": "3.5.0.dev20261127+a5742fbc676", "steps": [{"step": 1, "shape": [8, 16, 2, 80], "output": {"finite": true, "max_abs": 2.384185791015625e-07, "relative_l2": 3.398877168520194e-08}, "input_gradient": {"finite": true, "max_abs": 5.4569682106375694e-11, "relative_l2": 3.3744457624404736e-07}}, {"step": 2, "shape": [5, 16, 3, 80], "output": {"finite": true, "max_abs": 2.384185791015625e-07, "relative_l2": 4.8451287710290156e-08}, "input_gradient": {"finite": true, "max_abs": 7.275957614183426e-11, "relative_l2": 3.436264194138103e-07}}, {"step": 3, "shape": [5, 16, 3, 80], "output": {"finite": true, "max_abs": 4.76837158203125e-07, "relative_l2": 5.210022027534209e-08}, "input_gradient": {"finite": true, "max_abs": 6.912159733474255e-11, "relative_l2": 3.491287465586864e-07}}, {"step": 4, "shape": [4, 16, 4, 80], "output": {"finite": true, "max_abs": 4.76837158203125e-07, "relative_l2": 6.019523079793547e-08}, "input_gradient": {"finite": true, "max_abs": 5.820766091346741e-11, "relative_l2": 3.743024081187624e-07}}, {"step": 5, "shape": [8, 16, 2, 80], "output": {"finite": true, "max_abs": 4.76837158203125e-07, "relative_l2": 5.271308419363432e-08}, "input_gradient": {"finite": true, "max_abs": 5.093170329928398e-11, "relative_l2": 3.221806394576253e-07}}, {"step": 6, "shape": [5, 16, 3, 80], "output": {"finite": true, "max_abs": 4.76837158203125e-07, "relative_l2": 4.48733962056963e-08}, "input_gradient": {"finite": true, "max_abs": 5.093170329928398e-11, "relative_l2": 2.8891775657399355e-07}}]}
