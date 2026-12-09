@@ -1,73 +1,80 @@
 # PP-YOLOE_plus-S（PaddleX 官方检测模型）
 
-- **来源**：PaddleX 3.7 官方模型 `PP-YOLOE_plus-S`，COCO 目标检测，输入 640×640（另有 `scale_factor` 输入）。
-  架构来自 `paddlex/configs/modules/object_detection/PP-YOLOE_plus-S.yaml`。
-- **推理依赖**：`paddle.inference`（PIR / `enable_cinn()`），官方权重 `inference.json`+`inference.pdiparams`。
-- **训练依赖**：PaddleDetection（经 PaddleX `--install`）。
+当前 MetaX 训练数据来自 **2026-12-09 重跑**：Dyn 完成 525 步；CINN 虽记录 525 步且返回码为 0，但从**第 3 条记录（零基 step=2）起出现 NaN**，共 523 条非有限 Loss，判定为训练发散。旧的 2026-11-24 归档保存在 [history/2026-11-24](results/metax-c500/history/2026-11-24/README.md)。A100 训练和两端推理仍引用 2026-12-04 归档。
 
-单卡、FP32、关闭 TF32；设备 `metax_gpu:0`。
+## 测试说明
 
-## 环境依赖
+- 模型来自 PaddleX 官方 PP-YOLOE_plus-S，训练调用 PaddleDetection。使用 `det_coco_examples`，示例集训练配置为 **4 类**、batch=4、3 epoch、175 步/epoch，共 525 步。推理使用官方导出模型和仓库固定真实图片，输入 image 为 `[1,3,640,640]`，另有 scale_factor。
+- 本次沿用 `train.sh` 的计算配置，seed=1024，确定性相关 flags 开启；Dyn 显式关闭 `FLAGS_use_cinn`/prim，CINN 使用 `FLAGS_use_cinn=1 + FLAGS_prim_all=true + Train.dy2st=True`。没有改动网络、优化器、损失或断言，没有增加 CINN 算子屏蔽。
+- 本次未额外设置 `MCDNN_TF32_OVERRIDE`、`NVIDIA_TF32_OVERRIDE` 或 Paddle TF32 flags；不能仅凭 FP32 dtype 就认为底层库已强制关闭 TF32。实际设置见每次运行的 `launch.json`。
+- CPU governor 快照为 performance，单张 MetaX C500，GPU 0。Paddle 版本串为 `3.5.0.dev20261127+a5742fbc676`，`paddle.version.commit` 为 `e104051d09bb378120fd2416a02bb4b03b0d10b7`。PaddleX 提交为 `d4505dd6ae878c7ce73d0d35e5dddd57095e625d`，PaddleDetection 为 `65e643573a35e068c796527648f7c2166de09cce`。
+- 两种模式的数据集文件清单、源码提交和补丁差异哈希一致。已有 `ppdet_seed` 补丁在正常训练入口按 `CINN_TRAIN_SEED` 播种，修复 PaddleX 普通训练未传 `--enable_ce` 时不固定随机种子的问题。随机种子一致不等于已经逐批核验实际输入张量或保证 GPU 运算完全确定。
+
+## 本次训练结果
+
+Loss 为最后 50 条日志 Loss 的算术均值，FPS 为日志 `ips` 去掉前 5 条后的中位数。CINN 的 NaN 阶段吞吐不作为有效训练性能，也不计算训练提升。
+
+| 平台 / 模式 | 测试日期 | 已记录 / 计划步数 | 状态 | 尾部 50 条 Loss 均值 | 有效 FPS |
+| --- | --- | ---: | --- | ---: | ---: |
+| MetaX Dyn | 2026-12-09 | 525 / 525 | 完成 | 1.5936115 | 49.31850 |
+| MetaX CINN | 2026-12-09 | 525 / 525 | 第 3 条起 NaN，训练发散 | NaN | N/A |
+| A100 Dyn | 2026-12-04 | 525 / 525 | 完成，轨迹未对齐 | 1.6997028 | 50.25655 |
+| A100 CINN | 2026-12-04 | 525 / 525 | 完成，轨迹未对齐 | 1.6170031 | 50.91870 |
+
+MetaX Dyn 末步 Loss 为 1.441272。CINN 前两条 Loss 为 4.761501、4.709795；第 3 条开始直到最后共 523 条均为 NaN。本次没有出现旧日志中的 BCE device-side assert，但继续训练、评估和导出不代表数值有效，**返回码 0 不能替代 finiteness/精度检查**。记录中的观察吞吐 58.60750 图/秒包含 NaN 阶段，仅保存在原始诊断数据中，不用于宣称加速。
+
+按显式诊断阈值 `atol=1e-3, rtol=1%`，MetaX 有 523/525 个 Loss 点未通过，整条轨迹失败；A100 旧记录有 441/525 个点超出容差。该阈值用于本仓数值诊断，不是上游官方精度保证，也不能仅凭跨平台 Loss 差异定位某个 CINN 算子。
+
+曲线保留全部记录；NaN 不替换为零，虚线标明首次非有限 Loss：
+
+![MetaX 训练 Loss](results/metax-c500/training-loss.png)
+
+UTC 起止时间（北京时间加 8 小时）：
+
+- Dyn：`2026-12-09 07:07:55.285915` → `07:10:19.304646`，返回码 0。
+- CINN：`2026-12-09 07:10:33.003222` → `07:17:42.111829`，返回码 0，但训练发散。
+
+该区间含启动、编译、评估、导出和归档；日志 FPS 是另一种统计口径，不能用其反推全程耗时。
+
+## 与旧记录的区别
+
+旧 MetaX CINN 运行仅记录 260 步，归档退出码为 137，日志明确显示 BCE 收到 NaN 后触发设备断言。本次记录到 525 步，但首次 NaN 提前至 step=2，且没有相同断言。故不能继续将当前结果描述为“260 步后中断”，也不能因进程正常退出就称问题修复。NaN 最初产生在哪个前向或反向算子，当前证据仍未定位。
+
+`train.sh` 每次调用 `patch.sh apply`；`patch.sh check` 检查，`patch.sh revert` 还原。此次 PaddleDetection 的已跟踪源码改动仅为已有的 `tools/train.py` seed 补丁，源码差异哈希保存在运行记录中。两个训练模式串行执行，避免争用 PaddleX 目录下的 `bbox.json`。
+
+## 复现
+
+在现有 MetaX 环境中，从模型目录执行。重跑入口拒绝覆盖已有目录，并串行运行两个模式：
 
 ```bash
 source /data/env.sh
-paddlex --install PaddleDetection --no_deps -y
-pip install -c <(echo "numpy==1.26.4") pycocotools==2.0.8 typeguard shapely terminaltables Cython pyclipper "setuptools<81" scikit-image imageio six
-pip install --no-deps imgaug
+cd /data/Baidu_HIT_CiNN/ppyoloe_plus_s
+export RESULTS_DIR="$PWD/results/retest-$(date -u +%Y%m%dT%H%M%SZ)"
+bash retest_train.sh
+python compare_train.py --metax-dir "$RESULTS_DIR/metax-c500" \
+  --a100-dir results/a100 --plot
 ```
 
-## 推理流程（eager baseline vs CINN）
+`retest_train.sh` 调用已有 `train.sh`，`train_metadata.py` 保存 UTC 起止时间、返回码、代码哈希、数据集清单及环境版本。完整产物在新目录的 `dynamic-train/`、`cinn-train/`，小型归档在新目录的 `metax-c500/`。入口返回码反映子命令退出情况；还必须查看 `train.json.status`、Loss 是否有限和比较 JSON。本次 CINN 就是退出码为 0、`status=diverged(nan)` 的实例。
 
-```bash
-./run_model.sh        # dynamic
-./run_model_cinn.sh   # cinn, 自动生成 results/comparison.json
-```
+单项任务仍可用 `MODE=dynamic ./train.sh`、`MODE=cinn ./train.sh`，指定新的 `RESULTS_DIR`。已入库数据的数值对照可用 `python compare_train.py --plot` 重建，脚本先校验日志及 Loss 数组 SHA-256，再生成结果和曲线。
 
-- 输入 `image:[1,3,640,640]` + `scale_factor:[1,2]`；用真实图片（`data/image_640.npz`），合成噪声会放大 dynamic/CINN 差异。
-- 检测输出 `fetch_name_0=[300,6]`（class,score,x1,y1,x2,y2）本机 NMS 对并列分数行序不稳定，故比对**检测数**
-  （`fetch_name_1`）+ **分数最高 50 框的排序分数分布**（atol 1e-3），不比原始行。
-- CINN 生效判定：`Compiling subgraph with CINN backend`。
+## 推理归档（未在本次重跑）
 
-实测（metax_gpu:0，CPU performance 调频，eager baseline）：检测数与排序分数分布比对 **PASS**
-（`fetch_name_1` 逐元素差 0.0）；eager 13.38 ms，CINN 8.77 ms，**1.53x** 加速。
+入口为 `./run_model.sh`、`./run_model_cinn.sh`。官方导出图通过 `paddle.jit.load()` 加载为 `TranslatedLayer`；Dyn 在 eager / no_grad 下直接调用，CINN 对同一模型执行 `to_static(full_graph=True, backend="CINN")`。输入使用真实图片 `data/image_640.npz`，预热 5 次、计时 50 次。
 
-实测（A100 GPU，CPU performance 调频，eager baseline，2026-12-04）：eager 9.66 ms、CINN 6.47 ms，**1.49x**；
-检测数与排序分数分布比对 PASS（top-50 分数差 5.7e-7，检测数 300/300）。与 MetaX 比 top-50 分数差
-2.1e-3 略超 1e-3 阈值（检测数一致），判定见 results/a100/comparison.json。
+| 平台 | Dyn ms | CINN ms | 提升 | top-50 分数最大差 | 同平台判据 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| MetaX | 13.3820 | 8.7664 | 52.65% | 0.0003186166 | PASS，atol=1e-3 |
+| A100 | 9.6612 | 6.4743 | 49.22% | 5.66244e-7 | PASS，atol=1e-3 |
 
-## 训练流程（dynamic 成功；CINN 训练发散，见注意点）
+两端各模式均输出 300 个框。既有比较只核验检测数和排序后的 top-50 分数，没有完成类别、坐标的一对一匹配，也不是 COCO mAP 测试。跨平台 Dyn/CINN 分数最大差分别为 0.002119668 / 0.002009518，均超过 1e-3；因此跨平台推理仍未对齐。推理使用初始官方权重，不是本次训练产物。
 
-```bash
-MODE=dynamic ./train.sh    # PaddleX+PaddleDetection, det_coco_examples, ~525 步
-MODE=cinn    ./train.sh     # FLAGS_use_cinn=1 + FLAGS_prim_all + Train.dy2st=True
-python plot_loss.py --dynamic results/dynamic-train/stdout.log \
-    --cinn results/cinn-train/stdout.log --out results/train --title "PP-YOLOE_plus-S"
-```
+## 结果文件
 
-- `EPOCHS=3`（det_coco_examples 175 iters/epoch @bs4，≈525 步），日志每 10 iters 记一次。
-- **dynamic 训练正常**：loss 4.79 → 1.44（见 `results/train/loss_curve.png`，含导出的 `best_model/inference`）。
-
-## 源码补丁（patch.sh）
-
-`train.sh` 每次训练前执行 `patch.sh apply`：逐项检查 PaddleX 安装的仓库（`$PADDLEX/paddlex/repo_manager/repos`）是否已打补丁，
-未打则按原文精确替换后再打上，已打则跳过；上游代码对不上时报错退出，需要手工处理。
-`./patch.sh check` 只检查（未全部打上时返回 1），`./patch.sh revert` 还原成上游代码。
-
-- `ppdet_seed`（`PaddleDetection/tools/train.py`）：PaddleDetection 只有在传 `--enable_ce` 时才固定种子，而 PaddleX 只在 benchmark 模式下才传，正常训练时什么都不播种：新的 4 类分类头随机初始化，增强也不固定，第 0 步（lr=0）的 loss 都不一样。补丁在没传 `--enable_ce` 时改用 `CINN_TRAIN_SEED` 调 `set_random_seed`。
-
-种子补丁只在设置了 `CINN_TRAIN_SEED` 时生效。`train.sh` 默认 `DETERMINISTIC=1`，此时会导出 `CINN_TRAIN_SEED=${SEED:-1024}`、
-`FLAGS_cudnn_deterministic=true`、`FLAGS_embedding_deterministic=1`，并传 `-o Train.log_interval=1` 逐步记 loss；
-`DETERMINISTIC=0` 时不设种子，打过补丁的仓库行为与上游一致。
-
-补丁后 A100 实测（EPOCHS=1，同配置跑两次）：前 2 步逐位一致，之后受 GPU 原子加反向（插值、gather、gather_nd、take_along_axis、bce）影响分叉，标签分配器会放大差异，每步相对差中位数仍有 3% 至 5%（两轮实测）。注意不要同时跑两个 YOLO 训练，它们会抢写 PaddleX 目录下的 `bbox.json`。
-
-## 注意点
-
-- **CINN 训练在 MetaX 上数值发散为 NaN**：开 CINN 后训练首个 epoch 内 loss 变 NaN，触发
-  `bce_loss_kernel.cu` 的 device-side assert（`输入须在 [0,1]`）后崩溃。去掉 `FLAGS_prim_all` 更早发散
-  （step 10 即 NaN）。失败证据见 `results/cinn-train/`。因此本目录 loss 曲线**只含 dynamic**，CINN 训练标注为
-  发散（不编造曲线）。PaddleClas 分类模型没有此问题，差异在检测 loss（sigmoid/BCE）在 CINN+prim 下数值不稳。
-- 推理侧 CINN 正常（见上），仅**训练侧** CINN 不可用。
-- PaddleDetection 依赖 `pkg_resources`（需 `setuptools`）、`imgaug`（用 `--no-deps` 装避免拉非 headless opencv）。
-- 不在 METAX_GPU_WHITELIST，`train.sh` 已设 `PADDLE_PDX_DISABLE_DEV_MODEL_WL=true`。
-- `results/` 下的完整产物只留本地；`train.sh` / `run_model*.sh` 跑完自动把小型对齐结果（train.log、losses.npz、train.json、inference.json、≤2 MiB 的 outputs.npz、comparison.*）归档到 `results/<platform>/` 入库。platform 自动识别（CUDA 取 GPU 型号如 `a100`，`metax_gpu`→`metax-c500`），`CINN_PLATFORM` 可覆盖。
+- [训练比较 JSON](results/metax-c500/training-comparison.json)、[曲线 CSV](results/metax-c500/training-loss.csv)、[曲线 PNG](results/metax-c500/training-loss.png)。
+- MetaX Dyn：[完整日志](results/metax-c500/dynamic-train/train.log)、[训练摘要](results/metax-c500/dynamic-train/train.json)、[运行记录](results/metax-c500/dynamic-train/launch.json)。
+- MetaX CINN：[完整日志](results/metax-c500/cinn-train/train.log)、[训练摘要](results/metax-c500/cinn-train/train.json)、[运行记录](results/metax-c500/cinn-train/launch.json)。
+- 本次入库时另存 `losses.npz`、`driver.log`、`exit_code`、`dataset-files.json`、设备快照、实际配置；`artifacts.json` 记录文件和初始 checkpoint 的 SHA-256。
+- [A100 训练数据](results/a100/)、[MetaX 推理比较](results/metax-c500/comparison.json)、[A100 推理比较](results/a100/comparison.json)。
+- [七个视觉模型汇总](../reports/vision_models_status_2026-12-09.md)、[旧训练归档](results/metax-c500/history/2026-11-24/README.md)。
