@@ -1,0 +1,292 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 04:04:39.889241 1230856 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 04:04:39.889290 1230856 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 04:04:39.889380 1230856 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 04:04:39.889667 1230856 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 04:04:39.890091 1230856 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 04:04:39.890146 1230856 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 04:04:40.189761 1230856 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 04:04:40.189781 1230856 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 04:04:40.331806 1230856 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 04:04:46.479059 1230856 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 04:04:46.479103 1230856 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 04:04:46.495476 1230856 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 04:04:46.495916 1230856 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 04:04:46.495945 1230856 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-09 04:04:47,791] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-09 04:04:48,383] [ WARNING][0m - use GQA - num_heads: 4- num_key_value_heads: 2[0m
+[32m[2026-12-09 04:04:48,394] [    INFO][0m - loss_subbatch_sequence_length: -1 , use_fused_head_and_loss_fn: False, use_filtered_label_loss: False[0m
+W1209 04:04:56.270750 1230856 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+I1209 04:04:56.562419 1230856 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1209 04:04:56.565675 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:04:56.567632 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_0.co /tmp/cinn_metax_1230856_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_1.co /tmp/cinn_metax_1230856_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_2.co /tmp/cinn_metax_1230856_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_3.co /tmp/cinn_metax_1230856_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_4.co /tmp/cinn_metax_1230856_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_5.co /tmp/cinn_metax_1230856_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_6.co /tmp/cinn_metax_1230856_6.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_6.co
+I1209 04:05:10.614034 1230856 pir_interpreter.cc:1611] New Executor is Running ...
+I1209 04:05:10.614933 1230856 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+W1209 04:05:11.556974 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:05:11.558887 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+W1209 04:05:11.973477 1230856 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:05:11.973503 1230856 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:2514], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1209 04:05:11.973515 1230856 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[2514], with results index 1
+W1209 04:05:11.974823 1230856 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:05:11.975584 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:05:11.978323 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_7.co /tmp/cinn_metax_1230856_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_7.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_8.co /tmp/cinn_metax_1230856_8.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_8.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_9.co /tmp/cinn_metax_1230856_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_9.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_10.co /tmp/cinn_metax_1230856_10.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_10.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_11.co /tmp/cinn_metax_1230856_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_11.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1230856_12.co /tmp/cinn_metax_1230856_12.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1230856_12.co
+W1209 04:05:23.932638 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+W1209 04:05:24.192942 1230856 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:05:24.192965 1230856 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:3566], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1209 04:05:24.192975 1230856 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[3566], with results index 1
+W1209 04:05:24.194337 1230856 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:05:24.195080 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:05:24.197875 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:05:24.218605 1230856 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+{"step": 1, "warmup": true, "elapsed_ms": 35605.43276835233, "loss": null}
+{"step": 2, "warmup": true, "elapsed_ms": 10.591067373752594, "loss": null}
+{"step": 3, "warmup": true, "elapsed_ms": 8.475624024868011, "loss": null}
+{"step": 4, "warmup": true, "elapsed_ms": 8.255242370069027, "loss": null}
+{"step": 5, "warmup": true, "elapsed_ms": 8.1868227571249, "loss": null}
+{"step": 6, "warmup": true, "elapsed_ms": 8.169769309461117, "loss": null}
+{"step": 7, "warmup": true, "elapsed_ms": 8.1048384308815, "loss": null}
+{"step": 8, "warmup": true, "elapsed_ms": 8.088761940598488, "loss": null}
+{"step": 9, "warmup": true, "elapsed_ms": 8.11151135712862, "loss": null}
+{"step": 10, "warmup": true, "elapsed_ms": 8.228328078985214, "loss": null}
+{"step": 11, "warmup": false, "elapsed_ms": 8.116992190480232, "loss": null}
+{"step": 12, "warmup": false, "elapsed_ms": 8.069080300629139, "loss": null}
+{"step": 13, "warmup": false, "elapsed_ms": 8.0955158919096, "loss": null}
+{"step": 14, "warmup": false, "elapsed_ms": 8.09971522539854, "loss": null}
+{"step": 15, "warmup": false, "elapsed_ms": 8.122245781123638, "loss": null}
+{"step": 16, "warmup": false, "elapsed_ms": 8.107056841254234, "loss": null}
+{"step": 17, "warmup": false, "elapsed_ms": 8.054462261497974, "loss": null}
+{"step": 18, "warmup": false, "elapsed_ms": 8.092198520898819, "loss": null}
+{"step": 19, "warmup": false, "elapsed_ms": 8.060877211391926, "loss": null}
+{"step": 20, "warmup": false, "elapsed_ms": 8.144083432853222, "loss": null}
+{"step": 21, "warmup": false, "elapsed_ms": 8.111833594739437, "loss": null}
+{"step": 22, "warmup": false, "elapsed_ms": 8.422979153692722, "loss": null}
+{"step": 23, "warmup": false, "elapsed_ms": 8.2388399168849, "loss": null}
+{"step": 24, "warmup": false, "elapsed_ms": 8.139890618622303, "loss": null}
+{"step": 25, "warmup": false, "elapsed_ms": 8.145453408360481, "loss": null}
+{"step": 26, "warmup": false, "elapsed_ms": 8.168505504727364, "loss": null}
+{"step": 27, "warmup": false, "elapsed_ms": 8.163533173501492, "loss": null}
+{"step": 28, "warmup": false, "elapsed_ms": 8.13091266900301, "loss": null}
+{"step": 29, "warmup": false, "elapsed_ms": 8.101358078420162, "loss": null}
+{"step": 30, "warmup": false, "elapsed_ms": 8.16748384386301, "loss": null}
+{"step": 31, "warmup": false, "elapsed_ms": 8.115436881780624, "loss": null}
+{"step": 32, "warmup": false, "elapsed_ms": 8.120725862681866, "loss": null}
+{"step": 33, "warmup": false, "elapsed_ms": 8.173100650310516, "loss": null}
+{"step": 34, "warmup": false, "elapsed_ms": 8.120435290038586, "loss": null}
+{"step": 35, "warmup": false, "elapsed_ms": 8.108043111860752, "loss": null}
+{"step": 36, "warmup": false, "elapsed_ms": 8.115465752780437, "loss": null}
+{"step": 37, "warmup": false, "elapsed_ms": 8.088667877018452, "loss": null}
+{"step": 38, "warmup": false, "elapsed_ms": 8.110133931040764, "loss": null}
+{"step": 39, "warmup": false, "elapsed_ms": 8.115023374557495, "loss": null}
+{"step": 40, "warmup": false, "elapsed_ms": 8.06067232042551, "loss": null}
+{"step": 41, "warmup": false, "elapsed_ms": 8.067978546023369, "loss": null}
+{"step": 42, "warmup": false, "elapsed_ms": 8.07217601686716, "loss": null}
+{"step": 43, "warmup": false, "elapsed_ms": 8.09223111718893, "loss": null}
+{"step": 44, "warmup": false, "elapsed_ms": 8.092759177088737, "loss": null}
+{"step": 45, "warmup": false, "elapsed_ms": 8.072121068835258, "loss": null}
+{"step": 46, "warmup": false, "elapsed_ms": 8.091578260064125, "loss": null}
+{"step": 47, "warmup": false, "elapsed_ms": 8.263779804110527, "loss": null}
+{"step": 48, "warmup": false, "elapsed_ms": 8.13145749270916, "loss": null}
+{"step": 49, "warmup": false, "elapsed_ms": 8.099624887108803, "loss": null}
+{"step": 50, "warmup": false, "elapsed_ms": 8.109141141176224, "loss": null}
+{"step": 51, "warmup": false, "elapsed_ms": 8.139239624142647, "loss": null}
+{"step": 52, "warmup": false, "elapsed_ms": 8.107956498861313, "loss": null}
+{"step": 53, "warmup": false, "elapsed_ms": 8.156134746968746, "loss": null}
+{"step": 54, "warmup": false, "elapsed_ms": 8.150603622198105, "loss": null}
+{"step": 55, "warmup": false, "elapsed_ms": 8.127279579639435, "loss": null}
+{"step": 56, "warmup": false, "elapsed_ms": 8.100530132651329, "loss": null}
+{"step": 57, "warmup": false, "elapsed_ms": 8.075295016169548, "loss": null}
+{"step": 58, "warmup": false, "elapsed_ms": 8.128770627081394, "loss": null}
+{"step": 59, "warmup": false, "elapsed_ms": 8.187729865312576, "loss": null}
+{"step": 60, "warmup": false, "elapsed_ms": 8.12613032758236, "loss": null}
+{"step": 61, "warmup": false, "elapsed_ms": 8.191204629838467, "loss": null}
+{"step": 62, "warmup": false, "elapsed_ms": 8.176942355930805, "loss": null}
+{"step": 63, "warmup": false, "elapsed_ms": 8.22184607386589, "loss": null}
+{"step": 64, "warmup": false, "elapsed_ms": 8.174102753400803, "loss": null}
+{"step": 65, "warmup": false, "elapsed_ms": 8.17492138594389, "loss": null}
+{"step": 66, "warmup": false, "elapsed_ms": 8.132562972605228, "loss": null}
+{"step": 67, "warmup": false, "elapsed_ms": 8.126691915094852, "loss": null}
+{"step": 68, "warmup": false, "elapsed_ms": 8.123127743601799, "loss": null}
+{"step": 69, "warmup": false, "elapsed_ms": 8.139054290950298, "loss": null}
+{"step": 70, "warmup": false, "elapsed_ms": 8.112426847219467, "loss": null}
+{"step": 71, "warmup": false, "elapsed_ms": 8.160780183970928, "loss": null}
+{"step": 72, "warmup": false, "elapsed_ms": 8.07889737188816, "loss": null}
+{"step": 73, "warmup": false, "elapsed_ms": 8.134919218719006, "loss": null}
+{"step": 74, "warmup": false, "elapsed_ms": 8.133617229759693, "loss": null}
+{"step": 75, "warmup": false, "elapsed_ms": 8.219349198043346, "loss": null}
+{"step": 76, "warmup": false, "elapsed_ms": 8.162724785506725, "loss": null}
+{"step": 77, "warmup": false, "elapsed_ms": 8.149748668074608, "loss": null}
+{"step": 78, "warmup": false, "elapsed_ms": 8.153594098985195, "loss": null}
+{"step": 79, "warmup": false, "elapsed_ms": 8.149667643010616, "loss": null}
+{"step": 80, "warmup": false, "elapsed_ms": 8.20035208016634, "loss": null}
+{"step": 81, "warmup": false, "elapsed_ms": 8.140088990330696, "loss": null}
+{"step": 82, "warmup": false, "elapsed_ms": 8.149046450853348, "loss": null}
+{"step": 83, "warmup": false, "elapsed_ms": 8.100996725261211, "loss": null}
+{"step": 84, "warmup": false, "elapsed_ms": 8.140458725392818, "loss": null}
+{"step": 85, "warmup": false, "elapsed_ms": 8.137459866702557, "loss": null}
+{"step": 86, "warmup": false, "elapsed_ms": 8.15681740641594, "loss": null}
+{"step": 87, "warmup": false, "elapsed_ms": 8.134722709655762, "loss": null}
+{"step": 88, "warmup": false, "elapsed_ms": 8.229929022490978, "loss": null}
+{"step": 89, "warmup": false, "elapsed_ms": 8.124910295009613, "loss": null}
+{"step": 90, "warmup": false, "elapsed_ms": 8.121325634419918, "loss": null}
+{"step": 91, "warmup": false, "elapsed_ms": 8.153541013598442, "loss": null}
+{"step": 92, "warmup": false, "elapsed_ms": 8.110187947750092, "loss": null}
+{"step": 93, "warmup": false, "elapsed_ms": 8.131178095936775, "loss": null}
+{"step": 94, "warmup": false, "elapsed_ms": 8.25413502752781, "loss": null}
+{"step": 95, "warmup": false, "elapsed_ms": 8.208133280277252, "loss": null}
+{"step": 96, "warmup": false, "elapsed_ms": 8.150598965585232, "loss": null}
+{"step": 97, "warmup": false, "elapsed_ms": 8.1905797123909, "loss": null}
+{"step": 98, "warmup": false, "elapsed_ms": 8.198818191885948, "loss": null}
+{"step": 99, "warmup": false, "elapsed_ms": 8.147617802023888, "loss": null}
+{"step": 100, "warmup": false, "elapsed_ms": 8.179969154298306, "loss": null}
+{"step": 101, "warmup": false, "elapsed_ms": 8.131898939609528, "loss": null}
+{"step": 102, "warmup": false, "elapsed_ms": 8.170925080776215, "loss": null}
+{"step": 103, "warmup": false, "elapsed_ms": 8.116105571389198, "loss": null}
+{"step": 104, "warmup": false, "elapsed_ms": 8.134896866977215, "loss": null}
+{"step": 105, "warmup": false, "elapsed_ms": 8.133943192660809, "loss": null}
+{"step": 106, "warmup": false, "elapsed_ms": 8.094895631074905, "loss": null}
+{"step": 107, "warmup": false, "elapsed_ms": 8.108108304440975, "loss": null}
+{"step": 108, "warmup": false, "elapsed_ms": 8.141952566802502, "loss": null}
+{"step": 109, "warmup": false, "elapsed_ms": 8.143539540469646, "loss": null}
+{"step": 110, "warmup": false, "elapsed_ms": 8.11481848359108, "loss": null}
+{"step": 111, "warmup": false, "elapsed_ms": 8.115716278553009, "loss": null}
+{"step": 112, "warmup": false, "elapsed_ms": 8.157084695994854, "loss": null}
+{"step": 113, "warmup": false, "elapsed_ms": 8.131279610097408, "loss": null}
+{"step": 114, "warmup": false, "elapsed_ms": 8.198249153792858, "loss": null}
+{"step": 115, "warmup": false, "elapsed_ms": 8.13716184347868, "loss": null}
+{"step": 116, "warmup": false, "elapsed_ms": 8.151349611580372, "loss": null}
+{"step": 117, "warmup": false, "elapsed_ms": 8.107747882604599, "loss": null}
+{"step": 118, "warmup": false, "elapsed_ms": 8.1804059445858, "loss": null}
+{"step": 119, "warmup": false, "elapsed_ms": 8.11879988759756, "loss": null}
+{"step": 120, "warmup": false, "elapsed_ms": 8.08875635266304, "loss": null}
+{"step": 121, "warmup": false, "elapsed_ms": 8.137977682054043, "loss": null}
+{"step": 122, "warmup": false, "elapsed_ms": 8.159250020980835, "loss": null}
+{"step": 123, "warmup": false, "elapsed_ms": 8.157989010214806, "loss": null}
+{"step": 124, "warmup": false, "elapsed_ms": 8.150134235620499, "loss": null}
+{"step": 125, "warmup": false, "elapsed_ms": 8.199368603527546, "loss": null}
+{"step": 126, "warmup": false, "elapsed_ms": 8.108154870569706, "loss": null}
+{"step": 127, "warmup": false, "elapsed_ms": 8.143032900989056, "loss": null}
+{"step": 128, "warmup": false, "elapsed_ms": 8.12222808599472, "loss": null}
+{"step": 129, "warmup": false, "elapsed_ms": 8.123095147311687, "loss": null}
+{"step": 130, "warmup": false, "elapsed_ms": 8.098132908344269, "loss": null}
+{"step": 131, "warmup": false, "elapsed_ms": 8.197846822440624, "loss": null}
+{"step": 132, "warmup": false, "elapsed_ms": 8.088293485343456, "loss": null}
+{"step": 133, "warmup": false, "elapsed_ms": 8.128941990435123, "loss": null}
+{"step": 134, "warmup": false, "elapsed_ms": 8.175915107131004, "loss": null}
+{"step": 135, "warmup": false, "elapsed_ms": 8.106226101517677, "loss": null}
+{"step": 136, "warmup": false, "elapsed_ms": 8.130445145070553, "loss": null}
+{"step": 137, "warmup": false, "elapsed_ms": 8.134275674819946, "loss": null}
+{"step": 138, "warmup": false, "elapsed_ms": 8.121443912386894, "loss": null}
+{"step": 139, "warmup": false, "elapsed_ms": 8.108164183795452, "loss": null}
+{"step": 140, "warmup": false, "elapsed_ms": 8.116022683680058, "loss": null}
+{"step": 141, "warmup": false, "elapsed_ms": 8.14385712146759, "loss": null}
+{"step": 142, "warmup": false, "elapsed_ms": 8.105829358100891, "loss": null}
+{"step": 143, "warmup": false, "elapsed_ms": 8.13573319464922, "loss": null}
+{"step": 144, "warmup": false, "elapsed_ms": 8.124947547912598, "loss": null}
+{"step": 145, "warmup": false, "elapsed_ms": 8.117344230413437, "loss": null}
+{"step": 146, "warmup": false, "elapsed_ms": 8.065666072070599, "loss": null}
+{"step": 147, "warmup": false, "elapsed_ms": 8.07838886976242, "loss": null}
+{"step": 148, "warmup": false, "elapsed_ms": 8.070923388004303, "loss": null}
+{"step": 149, "warmup": false, "elapsed_ms": 8.12405813485384, "loss": null}
+{"step": 150, "warmup": false, "elapsed_ms": 8.112038485705853, "loss": null}
+{"step": 151, "warmup": false, "elapsed_ms": 8.060969412326813, "loss": null}
+{"step": 152, "warmup": false, "elapsed_ms": 8.077087812125683, "loss": null}
+{"step": 153, "warmup": false, "elapsed_ms": 8.055598475039005, "loss": null}
+{"step": 154, "warmup": false, "elapsed_ms": 8.122039027512074, "loss": null}
+{"step": 155, "warmup": false, "elapsed_ms": 8.106059394776821, "loss": null}
+{"step": 156, "warmup": false, "elapsed_ms": 8.136292919516563, "loss": null}
+{"step": 157, "warmup": false, "elapsed_ms": 8.079481311142445, "loss": null}
+{"step": 158, "warmup": false, "elapsed_ms": 8.08816310018301, "loss": null}
+{"step": 159, "warmup": false, "elapsed_ms": 8.062323555350304, "loss": null}
+{"step": 160, "warmup": false, "elapsed_ms": 8.115559816360474, "loss": null}
+{"step": 161, "warmup": false, "elapsed_ms": 8.097401820123196, "loss": null}
+{"step": 162, "warmup": false, "elapsed_ms": 8.13654437661171, "loss": null}
+{"step": 163, "warmup": false, "elapsed_ms": 8.090073242783546, "loss": null}
+{"step": 164, "warmup": false, "elapsed_ms": 8.06441530585289, "loss": null}
+{"step": 165, "warmup": false, "elapsed_ms": 8.107060566544533, "loss": null}
+{"step": 166, "warmup": false, "elapsed_ms": 8.10809526592493, "loss": null}
+{"step": 167, "warmup": false, "elapsed_ms": 8.080586791038513, "loss": null}
+{"step": 168, "warmup": false, "elapsed_ms": 8.085276000201702, "loss": null}
+{"step": 169, "warmup": false, "elapsed_ms": 8.105781860649586, "loss": null}
+{"step": 170, "warmup": false, "elapsed_ms": 8.112622424960136, "loss": null}
+{"step": 171, "warmup": false, "elapsed_ms": 8.107727393507957, "loss": null}
+{"step": 172, "warmup": false, "elapsed_ms": 8.115395903587341, "loss": null}
+{"step": 173, "warmup": false, "elapsed_ms": 8.128831163048744, "loss": null}
+{"step": 174, "warmup": false, "elapsed_ms": 8.06555524468422, "loss": null}
+{"step": 175, "warmup": false, "elapsed_ms": 8.062724024057388, "loss": null}
+{"step": 176, "warmup": false, "elapsed_ms": 8.107849396765232, "loss": null}
+{"step": 177, "warmup": false, "elapsed_ms": 8.100420236587524, "loss": null}
+{"step": 178, "warmup": false, "elapsed_ms": 8.376628160476685, "loss": null}
+{"step": 179, "warmup": false, "elapsed_ms": 8.11087992042303, "loss": null}
+{"step": 180, "warmup": false, "elapsed_ms": 8.141803555190563, "loss": null}
+{"step": 181, "warmup": false, "elapsed_ms": 8.13454482704401, "loss": null}
+{"step": 182, "warmup": false, "elapsed_ms": 8.10618232935667, "loss": null}
+{"step": 183, "warmup": false, "elapsed_ms": 8.086972869932652, "loss": null}
+{"step": 184, "warmup": false, "elapsed_ms": 8.10163002461195, "loss": null}
+{"step": 185, "warmup": false, "elapsed_ms": 8.073283359408379, "loss": null}
+{"step": 186, "warmup": false, "elapsed_ms": 8.163855411112309, "loss": null}
+{"step": 187, "warmup": false, "elapsed_ms": 8.1151332706213, "loss": null}
+{"step": 188, "warmup": false, "elapsed_ms": 8.091660216450691, "loss": null}
+{"step": 189, "warmup": false, "elapsed_ms": 8.142933249473572, "loss": null}
+{"step": 190, "warmup": false, "elapsed_ms": 8.070417679846287, "loss": null}
+{"step": 191, "warmup": false, "elapsed_ms": 8.180392906069756, "loss": null}
+{"step": 192, "warmup": false, "elapsed_ms": 8.149202913045883, "loss": null}
+{"step": 193, "warmup": false, "elapsed_ms": 8.110848255455494, "loss": null}
+{"step": 194, "warmup": false, "elapsed_ms": 8.148416876792908, "loss": null}
+{"step": 195, "warmup": false, "elapsed_ms": 8.12471006065607, "loss": null}
+{"step": 196, "warmup": false, "elapsed_ms": 8.077451959252357, "loss": null}
+{"step": 197, "warmup": false, "elapsed_ms": 8.19838885217905, "loss": null}
+{"step": 198, "warmup": false, "elapsed_ms": 8.162668906152248, "loss": null}
+{"step": 199, "warmup": false, "elapsed_ms": 8.106103166937828, "loss": null}
+{"step": 200, "warmup": false, "elapsed_ms": 8.112702518701553, "loss": null}
+{"step": 201, "warmup": false, "elapsed_ms": 8.254560641944408, "loss": null}
+{"step": 202, "warmup": false, "elapsed_ms": 8.195866830646992, "loss": null}
+{"step": 203, "warmup": false, "elapsed_ms": 9.462224319577217, "loss": null}
+{"step": 204, "warmup": false, "elapsed_ms": 8.197500370442867, "loss": null}
+{"step": 205, "warmup": false, "elapsed_ms": 8.144990541040897, "loss": null}
+{"step": 206, "warmup": false, "elapsed_ms": 8.124162442982197, "loss": null}
+{"step": 207, "warmup": false, "elapsed_ms": 8.097704499959946, "loss": null}
+{"step": 208, "warmup": false, "elapsed_ms": 8.099889382719994, "loss": null}
+{"step": 209, "warmup": false, "elapsed_ms": 8.124228566884995, "loss": null}
+{"step": 210, "warmup": false, "elapsed_ms": 8.082558400928974, "loss": null}
+completed model native cinn infer

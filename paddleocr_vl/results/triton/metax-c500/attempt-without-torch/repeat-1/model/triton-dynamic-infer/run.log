@@ -1,0 +1,99 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 03:55:45.315934 1210172 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 03:55:45.315984 1210172 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 03:55:45.316071 1210172 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 03:55:45.316358 1210172 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 03:55:45.316778 1210172 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 03:55:45.316833 1210172 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 03:55:45.615432 1210172 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 03:55:45.615453 1210172 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 03:55:45.759533 1210172 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 03:55:51.880296 1210172 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 03:55:51.880347 1210172 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 03:55:51.897243 1210172 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 03:55:51.897683 1210172 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 03:55:51.897713 1210172 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-09 03:55:53,187] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-09 03:55:54,046] [ WARNING][0m - use GQA - num_heads: 4- num_key_value_heads: 2[0m
+[32m[2026-12-09 03:55:54,057] [    INFO][0m - loss_subbatch_sequence_length: -1 , use_fused_head_and_loss_fn: False, use_filtered_label_loss: False[0m
+No module named 'torch', we will use_triton_in_paddle as torch inside triton
+Traceback (most recent call last):
+  File "/data/Baidu_HIT_CiNN/paddleocr_vl/triton_worker.py", line 203, in <module>
+    main()
+  File "/data/Baidu_HIT_CiNN/paddleocr_vl/triton_worker.py", line 135, in main
+    outputs = net(*inputs)
+              ^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/Baidu_HIT_CiNN/paddleocr_vl/run_model.py", line 29, in forward
+    return self.model(input_ids=ids, pixel_values=pixels, image_grid_thw=grid,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/transformers/paddleocr_vl/modeling.py", line 2021, in forward
+    vision_outputs = self.visual(
+                     ^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/transformers/paddleocr_vl/modeling.py", line 821, in forward
+    return self.vision_model(
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/transformers/paddleocr_vl/modeling.py", line 698, in forward
+    encoder_outputs: BaseModelOutput = self.encoder(
+                                       ^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/transformers/paddleocr_vl/modeling.py", line 624, in forward
+    layer_outputs = encoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/transformers/paddleocr_vl/modeling.py", line 366, in forward
+    x, attn_w = self.self_attn(
+                ^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/transformers/paddleocr_vl/modeling.py", line 188, in forward
+    q, k = apply_rotary_pos_emb_vision(q, k, cos, sin)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/utils/tools.py", line 30, in wrapper
+    return dispatch_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/triton_kernels/rope_triton.py", line 311, in apply_rotary_pos_emb_vision
+    return ApplyRotaryPosEmbVision.apply(q, k, cos, sin)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/triton_kernels/rope_triton.py", line 283, in forward
+    q_out = apply_rotary(q, cos, sin, conjugate=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ocr-rope-za_i4o79/triton/paddleformers/triton_kernels/rope_triton.py", line 193, in apply_rotary
+    _rotary_kernel[grid](
+  File "/data/ocr-triton-dec09/deps/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ocr-triton-dec09/deps/triton/runtime/jit.py", line 703, in run
+    device = driver.active.get_current_device()
+             ^^^^^^^^^^^^^
+  File "/data/ocr-triton-dec09/deps/triton/runtime/driver.py", line 33, in active
+    self._active = self.default
+                   ^^^^^^^^^^^^
+  File "/data/ocr-triton-dec09/deps/triton/runtime/driver.py", line 27, in default
+    self._default = _create_driver()
+                    ^^^^^^^^^^^^^^^^
+  File "/data/ocr-triton-dec09/deps/triton/runtime/driver.py", line 9, in _create_driver
+    active_drivers = [x.driver for x in backends.values() if x.driver.is_active()]
+                                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/data/ocr-triton-dec09/deps/triton/backends/metax/driver.py", line 523, in is_active
+    import torch
+ModuleNotFoundError: No module named 'torch'

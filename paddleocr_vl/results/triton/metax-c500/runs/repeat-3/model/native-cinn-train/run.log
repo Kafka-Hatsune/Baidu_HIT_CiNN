@@ -1,0 +1,670 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 04:23:18.307817 1545721 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 04:23:18.307863 1545721 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 04:23:18.307960 1545721 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 04:23:18.308243 1545721 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 04:23:18.308661 1545721 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 04:23:18.308715 1545721 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 04:23:18.610891 1545721 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 04:23:18.610911 1545721 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 04:23:18.756742 1545721 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 04:23:24.963811 1545721 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 04:23:24.963948 1545721 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 04:23:25.002688 1545721 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 04:23:25.004390 1545721 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 04:23:25.004457 1545721 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-09 04:23:26,347] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-09 04:23:26,938] [ WARNING][0m - use GQA - num_heads: 4- num_key_value_heads: 2[0m
+[32m[2026-12-09 04:23:26,950] [    INFO][0m - loss_subbatch_sequence_length: -1 , use_fused_head_and_loss_fn: False, use_filtered_label_loss: False[0m
+W1209 04:23:34.793282 1545721 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+[2026-12-09 04:23:35,084] [ WARNING] backward_utils.py:703 - input provided by inputs has no use
+W1209 04:23:35.287497 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1209 04:23:35.297971 1545721 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1209 04:23:35.301152 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:23:35.303474 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_0.co /tmp/cinn_metax_1545721_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_1.co /tmp/cinn_metax_1545721_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_2.co /tmp/cinn_metax_1545721_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_3.co /tmp/cinn_metax_1545721_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_4.co /tmp/cinn_metax_1545721_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_5.co /tmp/cinn_metax_1545721_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_6.co /tmp/cinn_metax_1545721_6.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_6.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_7.co /tmp/cinn_metax_1545721_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_7.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_8.co /tmp/cinn_metax_1545721_8.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_8.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_9.co /tmp/cinn_metax_1545721_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_9.co
+W1209 04:23:54.975729 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:23:54.977923 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_10.co /tmp/cinn_metax_1545721_10.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_10.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_11.co /tmp/cinn_metax_1545721_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_11.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_12.co /tmp/cinn_metax_1545721_12.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_12.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_13.co /tmp/cinn_metax_1545721_13.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_13.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_14.co /tmp/cinn_metax_1545721_14.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_14.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_15.co /tmp/cinn_metax_1545721_15.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_15.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_16.co /tmp/cinn_metax_1545721_16.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_16.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_17.co /tmp/cinn_metax_1545721_17.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_17.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_18.co /tmp/cinn_metax_1545721_18.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_18.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_19.co /tmp/cinn_metax_1545721_19.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_19.co
+I1209 04:24:15.498996 1545721 pir_interpreter.cc:1611] New Executor is Running ...
+I1209 04:24:15.500918 1545721 pir_interpreter.cc:1635] pir interpreter is running by multi-thread mode ...
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1209 04:24:16.626678 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:16.640141 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:16.642380 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:16.674660 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:16.676766 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1209 04:24:17.175699 1545721 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:24:17.175717 1545721 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:4706], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1209 04:24:17.175730 1545721 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[4706], with results index 1
+W1209 04:24:17.176826 1545721 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:24:17.178602 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:17.186900 1545721 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:24:17.186918 1545721 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:5305], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1209 04:24:17.186929 1545721 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[5305], with results index 1
+W1209 04:24:17.188194 1545721 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:24:17.188938 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:17.192683 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_20.co /tmp/cinn_metax_1545721_20.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_20.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_21.co /tmp/cinn_metax_1545721_21.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_21.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_22.co /tmp/cinn_metax_1545721_22.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_22.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_23.co /tmp/cinn_metax_1545721_23.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_23.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_24.co /tmp/cinn_metax_1545721_24.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_24.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_25.co /tmp/cinn_metax_1545721_25.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_25.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_26.co /tmp/cinn_metax_1545721_26.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_26.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_27.co /tmp/cinn_metax_1545721_27.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_27.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_28.co /tmp/cinn_metax_1545721_28.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_28.co
+W1209 04:24:34.776831 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:34.782845 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:34.784356 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_29.co /tmp/cinn_metax_1545721_29.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_29.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_30.co /tmp/cinn_metax_1545721_30.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_30.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_31.co /tmp/cinn_metax_1545721_31.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_31.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_32.co /tmp/cinn_metax_1545721_32.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_32.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_33.co /tmp/cinn_metax_1545721_33.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_33.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_34.co /tmp/cinn_metax_1545721_34.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_34.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_35.co /tmp/cinn_metax_1545721_35.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_35.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_36.co /tmp/cinn_metax_1545721_36.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_36.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_1545721_37.co /tmp/cinn_metax_1545721_37.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_1545721_37.co
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1209 04:24:52.496198 1545721 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:24:52.496222 1545721 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:7056], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1209 04:24:52.496234 1545721 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[7056], with results index 1
+W1209 04:24:52.497390 1545721 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:24:52.499212 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:52.507562 1545721 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:24:52.507582 1545721 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:7655], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1209 04:24:52.507593 1545721 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[7655], with results index 1
+W1209 04:24:52.508852 1545721 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1209 04:24:52.509629 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:52.513427 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:52.543208 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:52.547598 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1209 04:24:52.548959 1545721 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+{"step": 1, "warmup": true, "elapsed_ms": 85527.8637483716, "loss": 2.3272111415863037}
+{"step": 2, "warmup": true, "elapsed_ms": 22.401902824640274, "loss": 2.1801609992980957}
+{"step": 3, "warmup": true, "elapsed_ms": 19.019844010472298, "loss": 2.1346678733825684}
+{"step": 4, "warmup": true, "elapsed_ms": 18.62786617130041, "loss": 2.076411724090576}
+{"step": 5, "warmup": true, "elapsed_ms": 18.407870084047318, "loss": 2.099234104156494}
+{"step": 6, "warmup": false, "elapsed_ms": 18.35948135703802, "loss": 2.0800957679748535}
+{"step": 7, "warmup": false, "elapsed_ms": 18.286805599927902, "loss": 2.080763339996338}
+{"step": 8, "warmup": false, "elapsed_ms": 18.383503891527653, "loss": 2.1049184799194336}
+{"step": 9, "warmup": false, "elapsed_ms": 18.283896148204803, "loss": 2.0791029930114746}
+{"step": 10, "warmup": false, "elapsed_ms": 18.34232732653618, "loss": 1.985635757446289}
+{"step": 11, "warmup": false, "elapsed_ms": 18.30029021948576, "loss": 2.076772689819336}
+{"step": 12, "warmup": false, "elapsed_ms": 18.406515009701252, "loss": 1.9877703189849854}
+{"step": 13, "warmup": false, "elapsed_ms": 18.21977272629738, "loss": 1.9700398445129395}
+{"step": 14, "warmup": false, "elapsed_ms": 18.21690797805786, "loss": 1.8863301277160645}
+{"step": 15, "warmup": false, "elapsed_ms": 18.200134858489037, "loss": 1.8939127922058105}
+{"step": 16, "warmup": false, "elapsed_ms": 18.26256327331066, "loss": 1.935725212097168}
+{"step": 17, "warmup": false, "elapsed_ms": 18.16718652844429, "loss": 1.9322052001953125}
+{"step": 18, "warmup": false, "elapsed_ms": 18.069724552333355, "loss": 1.947776198387146}
+{"step": 19, "warmup": false, "elapsed_ms": 18.23345571756363, "loss": 1.9570775032043457}
+{"step": 20, "warmup": false, "elapsed_ms": 18.214584328234196, "loss": 1.8967552185058594}
+{"step": 21, "warmup": false, "elapsed_ms": 18.2896526530385, "loss": 1.9064998626708984}
+{"step": 22, "warmup": false, "elapsed_ms": 18.121237866580486, "loss": 1.8889565467834473}
+{"step": 23, "warmup": false, "elapsed_ms": 18.08075327426195, "loss": 1.8636465072631836}
+{"step": 24, "warmup": false, "elapsed_ms": 18.633796833455563, "loss": 1.7582907676696777}
+{"step": 25, "warmup": false, "elapsed_ms": 18.51652469485998, "loss": 1.7875312566757202}
+{"step": 26, "warmup": false, "elapsed_ms": 18.336471170186996, "loss": 1.8180944919586182}
+{"step": 27, "warmup": false, "elapsed_ms": 18.285179510712624, "loss": 1.824605107307434}
+{"step": 28, "warmup": false, "elapsed_ms": 18.291911110281944, "loss": 1.8572990894317627}
+{"step": 29, "warmup": false, "elapsed_ms": 18.372767604887486, "loss": 1.8993215560913086}
+{"step": 30, "warmup": false, "elapsed_ms": 18.438097089529037, "loss": 1.8148677349090576}
+{"step": 31, "warmup": false, "elapsed_ms": 18.338939175009727, "loss": 1.8305976390838623}
+{"step": 32, "warmup": false, "elapsed_ms": 18.403672613203526, "loss": 1.8297297954559326}
+{"step": 33, "warmup": false, "elapsed_ms": 18.35994329303503, "loss": 1.8084982633590698}
+{"step": 34, "warmup": false, "elapsed_ms": 18.293061293661594, "loss": 1.6885285377502441}
+{"step": 35, "warmup": false, "elapsed_ms": 18.397817388176918, "loss": 1.7061686515808105}
+{"step": 36, "warmup": false, "elapsed_ms": 18.36043130606413, "loss": 1.7708669900894165}
+{"step": 37, "warmup": false, "elapsed_ms": 18.45778524875641, "loss": 1.7539340257644653}
+{"step": 38, "warmup": false, "elapsed_ms": 18.348154611885548, "loss": 1.7871683835983276}
+{"step": 39, "warmup": false, "elapsed_ms": 18.277930095791817, "loss": 1.833763837814331}
+{"step": 40, "warmup": false, "elapsed_ms": 18.261205404996872, "loss": 1.7620508670806885}
+{"step": 41, "warmup": false, "elapsed_ms": 18.253634683787823, "loss": 1.7664713859558105}
+{"step": 42, "warmup": false, "elapsed_ms": 18.34033615887165, "loss": 1.784580945968628}
+{"step": 43, "warmup": false, "elapsed_ms": 18.284255638718605, "loss": 1.7583385705947876}
+{"step": 44, "warmup": false, "elapsed_ms": 18.312244676053524, "loss": 1.6352293491363525}
+{"step": 45, "warmup": false, "elapsed_ms": 18.243763595819473, "loss": 1.6668474674224854}
+{"step": 46, "warmup": false, "elapsed_ms": 18.217431381344795, "loss": 1.7149794101715088}
+{"step": 47, "warmup": false, "elapsed_ms": 18.21279525756836, "loss": 1.7048640251159668}
+{"step": 48, "warmup": false, "elapsed_ms": 18.295717425644398, "loss": 1.7463600635528564}
+{"step": 49, "warmup": false, "elapsed_ms": 18.299059942364693, "loss": 1.8057957887649536}
+{"step": 50, "warmup": false, "elapsed_ms": 18.154951743781567, "loss": 1.712011694908142}
+{"step": 51, "warmup": false, "elapsed_ms": 18.306413665413857, "loss": 1.734764575958252}
+{"step": 52, "warmup": false, "elapsed_ms": 18.383150920271873, "loss": 1.7455244064331055}
+{"step": 53, "warmup": false, "elapsed_ms": 18.24489515274763, "loss": 1.7342267036437988}
+{"step": 54, "warmup": false, "elapsed_ms": 18.380319699645042, "loss": 1.6049773693084717}
+{"step": 55, "warmup": false, "elapsed_ms": 18.355059437453747, "loss": 1.6235747337341309}
+{"step": 56, "warmup": false, "elapsed_ms": 18.186320550739765, "loss": 1.69317626953125}
+{"step": 57, "warmup": false, "elapsed_ms": 18.154135905206203, "loss": 1.6654284000396729}
+{"step": 58, "warmup": false, "elapsed_ms": 18.195166252553463, "loss": 1.7047817707061768}
+{"step": 59, "warmup": false, "elapsed_ms": 18.28606240451336, "loss": 1.758188009262085}
+{"step": 60, "warmup": false, "elapsed_ms": 18.25906988233328, "loss": 1.6792545318603516}
+{"step": 61, "warmup": false, "elapsed_ms": 18.32291018217802, "loss": 1.6996877193450928}
+{"step": 62, "warmup": false, "elapsed_ms": 18.403368070721626, "loss": 1.7147330045700073}
+{"step": 63, "warmup": false, "elapsed_ms": 18.337626941502094, "loss": 1.7034497261047363}
+{"step": 64, "warmup": false, "elapsed_ms": 18.254699185490608, "loss": 1.5765695571899414}
+{"step": 65, "warmup": false, "elapsed_ms": 18.239866942167282, "loss": 1.6023719310760498}
+{"step": 66, "warmup": false, "elapsed_ms": 18.316018395125866, "loss": 1.653125286102295}
+{"step": 67, "warmup": false, "elapsed_ms": 18.26650183647871, "loss": 1.6368249654769897}
+{"step": 68, "warmup": false, "elapsed_ms": 18.22753343731165, "loss": 1.6806447505950928}
+{"step": 69, "warmup": false, "elapsed_ms": 18.18201132118702, "loss": 1.7455168962478638}
+{"step": 70, "warmup": false, "elapsed_ms": 18.269003368914127, "loss": 1.6466002464294434}
+{"step": 71, "warmup": false, "elapsed_ms": 18.242886289954185, "loss": 1.679357647895813}
+{"step": 72, "warmup": false, "elapsed_ms": 18.230470828711987, "loss": 1.6850422620773315}
+{"step": 73, "warmup": false, "elapsed_ms": 18.15737783908844, "loss": 1.683144450187683}
+{"step": 74, "warmup": false, "elapsed_ms": 18.135582096874714, "loss": 1.5570271015167236}
+{"step": 75, "warmup": false, "elapsed_ms": 18.26831791549921, "loss": 1.5719177722930908}
+{"step": 76, "warmup": false, "elapsed_ms": 18.287875689566135, "loss": 1.639575481414795}
+{"step": 77, "warmup": false, "elapsed_ms": 18.31586752086878, "loss": 1.610168695449829}
+{"step": 78, "warmup": false, "elapsed_ms": 18.245174549520016, "loss": 1.6519250869750977}
+{"step": 79, "warmup": false, "elapsed_ms": 18.264624290168285, "loss": 1.709519386291504}
+{"step": 80, "warmup": false, "elapsed_ms": 18.300536088645458, "loss": 1.624790906906128}
+{"step": 81, "warmup": false, "elapsed_ms": 18.083199858665466, "loss": 1.6506876945495605}
+{"step": 82, "warmup": false, "elapsed_ms": 18.196326680481434, "loss": 1.6621845960617065}
+{"step": 83, "warmup": false, "elapsed_ms": 18.12738925218582, "loss": 1.658139944076538}
+{"step": 84, "warmup": false, "elapsed_ms": 18.202433362603188, "loss": 1.5361521244049072}
+{"step": 85, "warmup": false, "elapsed_ms": 18.00746377557516, "loss": 1.5550976991653442}
+{"step": 86, "warmup": false, "elapsed_ms": 18.188122659921646, "loss": 1.606830358505249}
+{"step": 87, "warmup": false, "elapsed_ms": 18.050508573651314, "loss": 1.590749740600586}
+{"step": 88, "warmup": false, "elapsed_ms": 18.066727556288242, "loss": 1.6346055269241333}
+{"step": 89, "warmup": false, "elapsed_ms": 18.08192953467369, "loss": 1.7033026218414307}
+{"step": 90, "warmup": false, "elapsed_ms": 18.1641336530447, "loss": 1.600435733795166}
+{"step": 91, "warmup": false, "elapsed_ms": 18.129631876945496, "loss": 1.6328766345977783}
+{"step": 92, "warmup": false, "elapsed_ms": 18.06778460741043, "loss": 1.637324571609497}
+{"step": 93, "warmup": false, "elapsed_ms": 17.977265641093254, "loss": 1.6374025344848633}
+{"step": 94, "warmup": false, "elapsed_ms": 18.08313839137554, "loss": 1.519698977470398}
+{"step": 95, "warmup": false, "elapsed_ms": 18.492541275918484, "loss": 1.5282323360443115}
+{"step": 96, "warmup": false, "elapsed_ms": 18.488007597625256, "loss": 1.5971403121948242}
+{"step": 97, "warmup": false, "elapsed_ms": 18.062039278447628, "loss": 1.5689221620559692}
+{"step": 98, "warmup": false, "elapsed_ms": 18.06825678795576, "loss": 1.610184669494629}
+{"step": 99, "warmup": false, "elapsed_ms": 17.974686808884144, "loss": 1.66927170753479}
+{"step": 100, "warmup": false, "elapsed_ms": 17.9720064625144, "loss": 1.581418514251709}
+{"step": 101, "warmup": false, "elapsed_ms": 17.977125011384487, "loss": 1.6073015928268433}
+{"step": 102, "warmup": false, "elapsed_ms": 18.04350782185793, "loss": 1.6166822910308838}
+{"step": 103, "warmup": false, "elapsed_ms": 17.923450097441673, "loss": 1.6133899688720703}
+{"step": 104, "warmup": false, "elapsed_ms": 18.098633736371994, "loss": 1.500748634338379}
+{"step": 105, "warmup": false, "elapsed_ms": 17.95178558677435, "loss": 1.511253833770752}
+{"step": 106, "warmup": false, "elapsed_ms": 17.980877310037613, "loss": 1.5678577423095703}
+{"step": 107, "warmup": false, "elapsed_ms": 18.104986287653446, "loss": 1.552699327468872}
+{"step": 108, "warmup": false, "elapsed_ms": 18.12467910349369, "loss": 1.594670057296753}
+{"step": 109, "warmup": false, "elapsed_ms": 18.138933926820755, "loss": 1.6650387048721313}
+{"step": 110, "warmup": false, "elapsed_ms": 18.063392490148544, "loss": 1.5588855743408203}
+{"step": 111, "warmup": false, "elapsed_ms": 18.06287933140993, "loss": 1.5889158248901367}
+{"step": 112, "warmup": false, "elapsed_ms": 20.78039664775133, "loss": 1.592318058013916}
+{"step": 113, "warmup": false, "elapsed_ms": 18.030193634331226, "loss": 1.5892181396484375}
+{"step": 114, "warmup": false, "elapsed_ms": 18.028986640274525, "loss": 1.4838056564331055}
+{"step": 115, "warmup": false, "elapsed_ms": 17.971727065742016, "loss": 1.4855849742889404}
+{"step": 116, "warmup": false, "elapsed_ms": 18.022275529801846, "loss": 1.5598797798156738}
+{"step": 117, "warmup": false, "elapsed_ms": 17.981630750000477, "loss": 1.5315804481506348}
+{"step": 118, "warmup": false, "elapsed_ms": 17.972989939153194, "loss": 1.5714547634124756}
+{"step": 119, "warmup": false, "elapsed_ms": 18.014518544077873, "loss": 1.6305959224700928}
+{"step": 120, "warmup": false, "elapsed_ms": 18.01115646958351, "loss": 1.5388003587722778}
+{"step": 121, "warmup": false, "elapsed_ms": 18.286151811480522, "loss": 1.5634013414382935}
+{"step": 122, "warmup": false, "elapsed_ms": 17.981110140681267, "loss": 1.5706658363342285}
+{"step": 123, "warmup": false, "elapsed_ms": 17.871862277388573, "loss": 1.564129114151001}
+{"step": 124, "warmup": false, "elapsed_ms": 18.01187824457884, "loss": 1.4639637470245361}
+{"step": 125, "warmup": false, "elapsed_ms": 17.937619239091873, "loss": 1.4663426876068115}
+{"step": 126, "warmup": false, "elapsed_ms": 17.939706332981586, "loss": 1.5305157899856567}
+{"step": 127, "warmup": false, "elapsed_ms": 17.892383970320225, "loss": 1.5157374143600464}
+{"step": 128, "warmup": false, "elapsed_ms": 17.9892061278224, "loss": 1.5556772947311401}
+{"step": 129, "warmup": false, "elapsed_ms": 17.898614518344402, "loss": 1.6272640228271484}
+{"step": 130, "warmup": false, "elapsed_ms": 18.02577916532755, "loss": 1.5151714086532593}
+{"step": 131, "warmup": false, "elapsed_ms": 17.911573871970177, "loss": 1.5420820713043213}
+{"step": 132, "warmup": false, "elapsed_ms": 17.960036173462868, "loss": 1.5448675155639648}
+{"step": 133, "warmup": false, "elapsed_ms": 17.98742450773716, "loss": 1.5356056690216064}
+{"step": 134, "warmup": false, "elapsed_ms": 18.252547830343246, "loss": 1.4464483261108398}
+{"step": 135, "warmup": false, "elapsed_ms": 18.23724154382944, "loss": 1.4415829181671143}
+{"step": 136, "warmup": false, "elapsed_ms": 18.27208884060383, "loss": 1.5224425792694092}
+{"step": 137, "warmup": false, "elapsed_ms": 18.028857186436653, "loss": 1.4933027029037476}
+{"step": 138, "warmup": false, "elapsed_ms": 18.221909180283546, "loss": 1.5312025547027588}
+{"step": 139, "warmup": false, "elapsed_ms": 18.004069104790688, "loss": 1.5889167785644531}
+{"step": 140, "warmup": false, "elapsed_ms": 17.935961484909058, "loss": 1.4920734167099}
+{"step": 141, "warmup": false, "elapsed_ms": 18.135959282517433, "loss": 1.516059160232544}
+{"step": 142, "warmup": false, "elapsed_ms": 17.942090518772602, "loss": 1.5201584100723267}
+{"step": 143, "warmup": false, "elapsed_ms": 18.063261173665524, "loss": 1.5064008235931396}
+{"step": 144, "warmup": false, "elapsed_ms": 18.13171338289976, "loss": 1.4227824211120605}
+{"step": 145, "warmup": false, "elapsed_ms": 17.988357692956924, "loss": 1.4183018207550049}
+{"step": 146, "warmup": false, "elapsed_ms": 21.534069441258907, "loss": 1.4903258085250854}
+{"step": 147, "warmup": false, "elapsed_ms": 18.26278120279312, "loss": 1.4767601490020752}
+{"step": 148, "warmup": false, "elapsed_ms": 18.046997487545013, "loss": 1.5134416818618774}
+{"step": 149, "warmup": false, "elapsed_ms": 17.94398482888937, "loss": 1.584585428237915}
+{"step": 150, "warmup": false, "elapsed_ms": 17.968221567571163, "loss": 1.463456392288208}
+{"step": 151, "warmup": false, "elapsed_ms": 17.940090037882328, "loss": 1.4906256198883057}
+{"step": 152, "warmup": false, "elapsed_ms": 17.963586375117302, "loss": 1.4916456937789917}
+{"step": 153, "warmup": false, "elapsed_ms": 18.0265624076128, "loss": 1.4748475551605225}
+{"step": 154, "warmup": false, "elapsed_ms": 17.91980117559433, "loss": 1.4082629680633545}
+{"step": 155, "warmup": false, "elapsed_ms": 17.92493835091591, "loss": 1.3942604064941406}
+{"step": 156, "warmup": false, "elapsed_ms": 18.050547689199448, "loss": 1.4812431335449219}
+{"step": 157, "warmup": false, "elapsed_ms": 18.0537486448884, "loss": 1.4518747329711914}
+{"step": 158, "warmup": false, "elapsed_ms": 18.039853312075138, "loss": 1.4854981899261475}
+{"step": 159, "warmup": false, "elapsed_ms": 18.123037181794643, "loss": 1.5387203693389893}
+{"step": 160, "warmup": false, "elapsed_ms": 18.087992444634438, "loss": 1.4381141662597656}
+{"step": 161, "warmup": false, "elapsed_ms": 18.06020177900791, "loss": 1.4637336730957031}
+{"step": 162, "warmup": false, "elapsed_ms": 18.065876327455044, "loss": 1.4628100395202637}
+{"step": 163, "warmup": false, "elapsed_ms": 17.969452776014805, "loss": 1.4369548559188843}
+{"step": 164, "warmup": false, "elapsed_ms": 18.093387596309185, "loss": 1.3754997253417969}
+{"step": 165, "warmup": false, "elapsed_ms": 18.03565863519907, "loss": 1.366668701171875}
+{"step": 166, "warmup": false, "elapsed_ms": 18.06889194995165, "loss": 1.4443684816360474}
+{"step": 167, "warmup": false, "elapsed_ms": 18.034344539046288, "loss": 1.4345322847366333}
+{"step": 168, "warmup": false, "elapsed_ms": 18.009916879236698, "loss": 1.4649658203125}
+{"step": 169, "warmup": false, "elapsed_ms": 18.113614059984684, "loss": 1.5306971073150635}
+{"step": 170, "warmup": false, "elapsed_ms": 18.06684583425522, "loss": 1.4005427360534668}
+{"step": 171, "warmup": false, "elapsed_ms": 18.028627149760723, "loss": 1.4329416751861572}
+{"step": 172, "warmup": false, "elapsed_ms": 18.00820603966713, "loss": 1.4297022819519043}
+{"step": 173, "warmup": false, "elapsed_ms": 17.9872689768672, "loss": 1.4065560102462769}
+{"step": 174, "warmup": false, "elapsed_ms": 18.03442742675543, "loss": 1.3675930500030518}
+{"step": 175, "warmup": false, "elapsed_ms": 18.069184385240078, "loss": 1.341651201248169}
+{"step": 176, "warmup": false, "elapsed_ms": 18.06715875864029, "loss": 1.4332714080810547}
+{"step": 177, "warmup": false, "elapsed_ms": 18.02203245460987, "loss": 1.4073505401611328}
+{"step": 178, "warmup": false, "elapsed_ms": 17.991206608712673, "loss": 1.432563066482544}
+{"step": 179, "warmup": false, "elapsed_ms": 17.972036264836788, "loss": 1.4770965576171875}
+{"step": 180, "warmup": false, "elapsed_ms": 18.186764791607857, "loss": 1.3762850761413574}
+{"step": 181, "warmup": false, "elapsed_ms": 18.106160685420036, "loss": 1.4052278995513916}
+{"step": 182, "warmup": false, "elapsed_ms": 18.03238783031702, "loss": 1.3983204364776611}
+{"step": 183, "warmup": false, "elapsed_ms": 18.15053541213274, "loss": 1.3590891361236572}
+{"step": 184, "warmup": false, "elapsed_ms": 17.92050153017044, "loss": 1.3257265090942383}
+{"step": 185, "warmup": false, "elapsed_ms": 17.972431145608425, "loss": 1.3145997524261475}
+{"step": 186, "warmup": false, "elapsed_ms": 17.947454936802387, "loss": 1.391593098640442}
+{"step": 187, "warmup": false, "elapsed_ms": 17.949817702174187, "loss": 1.389998197555542}
+{"step": 188, "warmup": false, "elapsed_ms": 18.002807162702084, "loss": 1.4095457792282104}
+{"step": 189, "warmup": false, "elapsed_ms": 17.99936592578888, "loss": 1.4622855186462402}
+{"step": 190, "warmup": false, "elapsed_ms": 17.959636636078358, "loss": 1.3355557918548584}
+{"step": 191, "warmup": false, "elapsed_ms": 17.91947800666094, "loss": 1.3690004348754883}
+{"step": 192, "warmup": false, "elapsed_ms": 17.992219887673855, "loss": 1.3617253303527832}
+{"step": 193, "warmup": false, "elapsed_ms": 18.068616278469563, "loss": 1.330612063407898}
+{"step": 194, "warmup": false, "elapsed_ms": 18.236123025417328, "loss": 1.3163385391235352}
+{"step": 195, "warmup": false, "elapsed_ms": 17.938719131052494, "loss": 1.2874751091003418}
+{"step": 196, "warmup": false, "elapsed_ms": 18.115444108843803, "loss": 1.377661943435669}
+{"step": 197, "warmup": false, "elapsed_ms": 17.976720817387104, "loss": 1.3611791133880615}
+{"step": 198, "warmup": false, "elapsed_ms": 18.1106049567461, "loss": 1.372639775276184}
+{"step": 199, "warmup": false, "elapsed_ms": 18.006855621933937, "loss": 1.4089999198913574}
+{"step": 200, "warmup": false, "elapsed_ms": 17.931128852069378, "loss": 1.3117167949676514}
+{"step": 201, "warmup": false, "elapsed_ms": 18.014580011367798, "loss": 1.3434388637542725}
+{"step": 202, "warmup": false, "elapsed_ms": 17.96941179782152, "loss": 1.3316161632537842}
+{"step": 203, "warmup": false, "elapsed_ms": 17.932568676769733, "loss": 1.285074234008789}
+{"step": 204, "warmup": false, "elapsed_ms": 18.019260838627815, "loss": 1.279388666152954}
+{"step": 205, "warmup": false, "elapsed_ms": 17.95930787920952, "loss": 1.2645131349563599}
+{"step": 206, "warmup": false, "elapsed_ms": 18.019783310592175, "loss": 1.3337574005126953}
+{"step": 207, "warmup": false, "elapsed_ms": 17.924311570823193, "loss": 1.3450493812561035}
+{"step": 208, "warmup": false, "elapsed_ms": 17.92955957353115, "loss": 1.3502756357192993}
+{"step": 209, "warmup": false, "elapsed_ms": 17.86550134420395, "loss": 1.3880257606506348}
+{"step": 210, "warmup": false, "elapsed_ms": 17.93911959975958, "loss": 1.277273178100586}
+{"step": 211, "warmup": false, "elapsed_ms": 17.89950020611286, "loss": 1.3041565418243408}
+{"step": 212, "warmup": false, "elapsed_ms": 17.940690740942955, "loss": 1.2942227125167847}
+{"step": 213, "warmup": false, "elapsed_ms": 18.097272142767906, "loss": 1.2607250213623047}
+{"step": 214, "warmup": false, "elapsed_ms": 18.117528408765793, "loss": 1.2670974731445312}
+{"step": 215, "warmup": false, "elapsed_ms": 18.05295329540968, "loss": 1.2375898361206055}
+{"step": 216, "warmup": false, "elapsed_ms": 18.06638389825821, "loss": 1.321029543876648}
+{"step": 217, "warmup": false, "elapsed_ms": 17.98606850206852, "loss": 1.3181354999542236}
+{"step": 218, "warmup": false, "elapsed_ms": 18.19511689245701, "loss": 1.3135123252868652}
+{"step": 219, "warmup": false, "elapsed_ms": 17.992940731346607, "loss": 1.337881088256836}
+{"step": 220, "warmup": false, "elapsed_ms": 18.09937134385109, "loss": 1.2537992000579834}
+{"step": 221, "warmup": false, "elapsed_ms": 18.096810206770897, "loss": 1.2855854034423828}
+{"step": 222, "warmup": false, "elapsed_ms": 18.06685049086809, "loss": 1.2670133113861084}
+{"step": 223, "warmup": false, "elapsed_ms": 20.822844468057156, "loss": 1.2220513820648193}
+{"step": 224, "warmup": false, "elapsed_ms": 18.153478391468525, "loss": 1.2384247779846191}
+{"step": 225, "warmup": false, "elapsed_ms": 18.01394857466221, "loss": 1.2174851894378662}
+{"step": 226, "warmup": false, "elapsed_ms": 17.977979965507984, "loss": 1.2794559001922607}
+{"step": 227, "warmup": false, "elapsed_ms": 18.140818923711777, "loss": 1.3023748397827148}
+{"step": 228, "warmup": false, "elapsed_ms": 17.97342859208584, "loss": 1.2878365516662598}
+{"step": 229, "warmup": false, "elapsed_ms": 18.050956539809704, "loss": 1.3177800178527832}
+{"step": 230, "warmup": false, "elapsed_ms": 18.071466125547886, "loss": 1.2264158725738525}
+{"step": 231, "warmup": false, "elapsed_ms": 17.98611879348755, "loss": 1.2461419105529785}
+{"step": 232, "warmup": false, "elapsed_ms": 18.00473127514124, "loss": 1.2335801124572754}
+{"step": 233, "warmup": false, "elapsed_ms": 17.950281500816345, "loss": 1.202845811843872}
+{"step": 234, "warmup": false, "elapsed_ms": 18.021235242486, "loss": 1.2219278812408447}
+{"step": 235, "warmup": false, "elapsed_ms": 18.03360879421234, "loss": 1.190334677696228}
+{"step": 236, "warmup": false, "elapsed_ms": 17.98003353178501, "loss": 1.269763708114624}
+{"step": 237, "warmup": false, "elapsed_ms": 17.998000606894493, "loss": 1.2773975133895874}
+{"step": 238, "warmup": false, "elapsed_ms": 17.991422675549984, "loss": 1.2587273120880127}
+{"step": 239, "warmup": false, "elapsed_ms": 17.969454638659954, "loss": 1.2750306129455566}
+{"step": 240, "warmup": false, "elapsed_ms": 18.023055978119373, "loss": 1.203932762145996}
+{"step": 241, "warmup": false, "elapsed_ms": 17.993532121181488, "loss": 1.2348699569702148}
+{"step": 242, "warmup": false, "elapsed_ms": 18.088183365762234, "loss": 1.2104235887527466}
+{"step": 243, "warmup": false, "elapsed_ms": 18.125508911907673, "loss": 1.1700950860977173}
+{"step": 244, "warmup": false, "elapsed_ms": 17.970005050301552, "loss": 1.1978026628494263}
+{"step": 245, "warmup": false, "elapsed_ms": 18.130467273294926, "loss": 1.172149658203125}
+{"step": 246, "warmup": false, "elapsed_ms": 18.60095653682947, "loss": 1.2331368923187256}
+{"step": 247, "warmup": false, "elapsed_ms": 18.28830875456333, "loss": 1.2615571022033691}
+{"step": 248, "warmup": false, "elapsed_ms": 18.26194580644369, "loss": 1.2352875471115112}
+{"step": 249, "warmup": false, "elapsed_ms": 18.008925020694733, "loss": 1.2606631517410278}
+{"step": 250, "warmup": false, "elapsed_ms": 18.08694936335087, "loss": 1.1831923723220825}
+{"step": 251, "warmup": false, "elapsed_ms": 18.114582635462284, "loss": 1.2020068168640137}
+{"step": 252, "warmup": false, "elapsed_ms": 18.092093989253044, "loss": 1.184196949005127}
+{"step": 253, "warmup": false, "elapsed_ms": 18.067763186991215, "loss": 1.1565114259719849}
+{"step": 254, "warmup": false, "elapsed_ms": 18.122890032827854, "loss": 1.1760140657424927}
+{"step": 255, "warmup": false, "elapsed_ms": 18.018921837210655, "loss": 1.1466774940490723}
+{"step": 256, "warmup": false, "elapsed_ms": 18.048658967018127, "loss": 1.224092721939087}
+{"step": 257, "warmup": false, "elapsed_ms": 18.141920678317547, "loss": 1.240278720855713}
+{"step": 258, "warmup": false, "elapsed_ms": 18.122315406799316, "loss": 1.2073967456817627}
+{"step": 259, "warmup": false, "elapsed_ms": 18.12049839645624, "loss": 1.2264771461486816}
+{"step": 260, "warmup": false, "elapsed_ms": 18.062579445540905, "loss": 1.1637977361679077}
+{"step": 261, "warmup": false, "elapsed_ms": 18.06172914803028, "loss": 1.2000365257263184}
+{"step": 262, "warmup": false, "elapsed_ms": 18.12149118632078, "loss": 1.1674202680587769}
+{"step": 263, "warmup": false, "elapsed_ms": 18.015779554843903, "loss": 1.1283726692199707}
+{"step": 264, "warmup": false, "elapsed_ms": 17.967065796256065, "loss": 1.1622891426086426}
+{"step": 265, "warmup": false, "elapsed_ms": 18.07438675314188, "loss": 1.1290656328201294}
+{"step": 266, "warmup": false, "elapsed_ms": 17.954671755433083, "loss": 1.1924434900283813}
+{"step": 267, "warmup": false, "elapsed_ms": 18.06012261658907, "loss": 1.2234292030334473}
+{"step": 268, "warmup": false, "elapsed_ms": 18.141726963222027, "loss": 1.1949266195297241}
+{"step": 269, "warmup": false, "elapsed_ms": 18.034355714917183, "loss": 1.2159007787704468}
+{"step": 270, "warmup": false, "elapsed_ms": 17.93211605399847, "loss": 1.1490272283554077}
+{"step": 271, "warmup": false, "elapsed_ms": 17.91275478899479, "loss": 1.1742660999298096}
+{"step": 272, "warmup": false, "elapsed_ms": 17.99813099205494, "loss": 1.1506937742233276}
+{"step": 273, "warmup": false, "elapsed_ms": 17.900551669299603, "loss": 1.121983528137207}
+{"step": 274, "warmup": false, "elapsed_ms": 17.915346659719944, "loss": 1.1398602724075317}
+{"step": 275, "warmup": false, "elapsed_ms": 17.91184674948454, "loss": 1.109337568283081}
+{"step": 276, "warmup": false, "elapsed_ms": 18.533374182879925, "loss": 1.1840455532073975}
+{"step": 277, "warmup": false, "elapsed_ms": 18.022550269961357, "loss": 1.205875039100647}
+{"step": 278, "warmup": false, "elapsed_ms": 17.892425879836082, "loss": 1.1640617847442627}
+{"step": 279, "warmup": false, "elapsed_ms": 18.002905882894993, "loss": 1.1841846704483032}
+{"step": 280, "warmup": false, "elapsed_ms": 17.869699746370316, "loss": 1.136368751525879}
+{"step": 281, "warmup": false, "elapsed_ms": 17.988085746765137, "loss": 1.1783294677734375}
+{"step": 282, "warmup": false, "elapsed_ms": 17.857969738543034, "loss": 1.1441636085510254}
+{"step": 283, "warmup": false, "elapsed_ms": 17.836189828813076, "loss": 1.1041897535324097}
+{"step": 284, "warmup": false, "elapsed_ms": 17.85145327448845, "loss": 1.1431699991226196}
+{"step": 285, "warmup": false, "elapsed_ms": 17.88508892059326, "loss": 1.101211667060852}
+{"step": 286, "warmup": false, "elapsed_ms": 17.916460521519184, "loss": 1.157630205154419}
+{"step": 287, "warmup": false, "elapsed_ms": 17.861505039036274, "loss": 1.1887191534042358}
+{"step": 288, "warmup": false, "elapsed_ms": 17.804931849241257, "loss": 1.1615748405456543}
+{"step": 289, "warmup": false, "elapsed_ms": 17.966363579034805, "loss": 1.1865699291229248}
+{"step": 290, "warmup": false, "elapsed_ms": 17.87382084876299, "loss": 1.1179981231689453}
+{"step": 291, "warmup": false, "elapsed_ms": 17.916463315486908, "loss": 1.1574944257736206}
+{"step": 292, "warmup": false, "elapsed_ms": 17.856130376458168, "loss": 1.1300708055496216}
+{"step": 293, "warmup": false, "elapsed_ms": 17.865780740976334, "loss": 1.1046068668365479}
+{"step": 294, "warmup": false, "elapsed_ms": 17.972389236092567, "loss": 1.1352299451828003}
+{"step": 295, "warmup": false, "elapsed_ms": 17.894810996949673, "loss": 1.0920034646987915}
+{"step": 296, "warmup": false, "elapsed_ms": 17.848750576376915, "loss": 1.1810142993927002}
+{"step": 297, "warmup": false, "elapsed_ms": 17.887546680867672, "loss": 1.176748275756836}
+{"step": 298, "warmup": false, "elapsed_ms": 17.92518049478531, "loss": 1.1190056800842285}
+{"step": 299, "warmup": false, "elapsed_ms": 17.94898323714733, "loss": 1.1475887298583984}
+{"step": 300, "warmup": false, "elapsed_ms": 17.78985746204853, "loss": 1.118329644203186}
+{"step": 301, "warmup": false, "elapsed_ms": 17.871215008199215, "loss": 1.149060845375061}
+{"step": 302, "warmup": false, "elapsed_ms": 17.922631464898586, "loss": 1.1095460653305054}
+{"step": 303, "warmup": false, "elapsed_ms": 18.085218034684658, "loss": 1.0855493545532227}
+{"step": 304, "warmup": false, "elapsed_ms": 17.92851835489273, "loss": 1.1434358358383179}
+{"step": 305, "warmup": false, "elapsed_ms": 17.910439521074295, "loss": 1.0967707633972168}
+{"step": 306, "warmup": false, "elapsed_ms": 17.91570335626602, "loss": 1.1463314294815063}
+{"step": 307, "warmup": false, "elapsed_ms": 17.89278443902731, "loss": 1.178859829902649}
+{"step": 308, "warmup": false, "elapsed_ms": 17.927431501448154, "loss": 1.123094916343689}
+{"step": 309, "warmup": false, "elapsed_ms": 17.79337879270315, "loss": 1.1671733856201172}
+{"step": 310, "warmup": false, "elapsed_ms": 17.890199087560177, "loss": 1.0865923166275024}
+{"step": 311, "warmup": false, "elapsed_ms": 17.768746241927147, "loss": 1.1232097148895264}
+{"step": 312, "warmup": false, "elapsed_ms": 17.84538570791483, "loss": 1.1039173603057861}
+{"step": 313, "warmup": false, "elapsed_ms": 17.75573194026947, "loss": 1.0997519493103027}
+{"step": 314, "warmup": false, "elapsed_ms": 17.793224193155766, "loss": 1.109985113143921}
+{"step": 315, "warmup": false, "elapsed_ms": 17.78078731149435, "loss": 1.0719627141952515}
+{"step": 316, "warmup": false, "elapsed_ms": 17.751834355294704, "loss": 1.1827610731124878}
+{"step": 317, "warmup": false, "elapsed_ms": 17.790423706173897, "loss": 1.1545445919036865}
+{"step": 318, "warmup": false, "elapsed_ms": 17.766112461686134, "loss": 1.1202356815338135}
+{"step": 319, "warmup": false, "elapsed_ms": 17.760219052433968, "loss": 1.141523838043213}
+{"step": 320, "warmup": false, "elapsed_ms": 17.765005119144917, "loss": 1.097244381904602}
+{"step": 321, "warmup": false, "elapsed_ms": 17.844464629888535, "loss": 1.133498191833496}
+{"step": 322, "warmup": false, "elapsed_ms": 17.831389792263508, "loss": 1.0983129739761353}
+{"step": 323, "warmup": false, "elapsed_ms": 17.72281527519226, "loss": 1.0679951906204224}
+{"step": 324, "warmup": false, "elapsed_ms": 17.789543606340885, "loss": 1.134705901145935}
+{"step": 325, "warmup": false, "elapsed_ms": 17.841155640780926, "loss": 1.0696241855621338}
+{"step": 326, "warmup": false, "elapsed_ms": 17.81545951962471, "loss": 1.1174660921096802}
+{"step": 327, "warmup": false, "elapsed_ms": 17.762011848390102, "loss": 1.1469957828521729}
+{"step": 328, "warmup": false, "elapsed_ms": 17.824159935116768, "loss": 1.0828115940093994}
+{"step": 329, "warmup": false, "elapsed_ms": 17.808186821639538, "loss": 1.0985829830169678}
+{"step": 330, "warmup": false, "elapsed_ms": 17.86869578063488, "loss": 1.0747292041778564}
+{"step": 331, "warmup": false, "elapsed_ms": 17.796432599425316, "loss": 1.097469449043274}
+{"step": 332, "warmup": false, "elapsed_ms": 18.07696931064129, "loss": 1.0906987190246582}
+{"step": 333, "warmup": false, "elapsed_ms": 17.9296862334013, "loss": 1.0753768682479858}
+{"step": 334, "warmup": false, "elapsed_ms": 17.894976772367954, "loss": 1.109856367111206}
+{"step": 335, "warmup": false, "elapsed_ms": 17.81865954399109, "loss": 1.0777628421783447}
+{"step": 336, "warmup": false, "elapsed_ms": 17.848895862698555, "loss": 1.1163971424102783}
+{"step": 337, "warmup": false, "elapsed_ms": 19.840114749968052, "loss": 1.1299554109573364}
+{"step": 338, "warmup": false, "elapsed_ms": 17.9045544937253, "loss": 1.076068639755249}
+{"step": 339, "warmup": false, "elapsed_ms": 17.781374044716358, "loss": 1.1064443588256836}
+{"step": 340, "warmup": false, "elapsed_ms": 17.848034389317036, "loss": 1.0585857629776}
+{"step": 341, "warmup": false, "elapsed_ms": 17.781353555619717, "loss": 1.0741716623306274}
+{"step": 342, "warmup": false, "elapsed_ms": 17.841912806034088, "loss": 1.065503716468811}
+{"step": 343, "warmup": false, "elapsed_ms": 17.74696260690689, "loss": 1.0310888290405273}
+{"step": 344, "warmup": false, "elapsed_ms": 17.75159500539303, "loss": 1.065215826034546}
+{"step": 345, "warmup": false, "elapsed_ms": 17.825906164944172, "loss": 1.0215409994125366}
+{"step": 346, "warmup": false, "elapsed_ms": 17.790640704333782, "loss": 1.1164677143096924}
+{"step": 347, "warmup": false, "elapsed_ms": 17.77021959424019, "loss": 1.1318769454956055}
+{"step": 348, "warmup": false, "elapsed_ms": 17.760680988430977, "loss": 1.0437583923339844}
+{"step": 349, "warmup": false, "elapsed_ms": 17.80038606375456, "loss": 1.080745816230774}
+{"step": 350, "warmup": false, "elapsed_ms": 17.795497551560402, "loss": 1.0272436141967773}
+{"step": 351, "warmup": false, "elapsed_ms": 17.83067174255848, "loss": 1.051076054573059}
+{"step": 352, "warmup": false, "elapsed_ms": 17.721553333103657, "loss": 1.0283926725387573}
+{"step": 353, "warmup": false, "elapsed_ms": 17.7821796387434, "loss": 1.020801067352295}
+{"step": 354, "warmup": false, "elapsed_ms": 17.719590105116367, "loss": 1.0431019067764282}
+{"step": 355, "warmup": false, "elapsed_ms": 17.752526327967644, "loss": 1.0033782720565796}
+{"step": 356, "warmup": false, "elapsed_ms": 17.75855105370283, "loss": 1.0822780132293701}
+{"step": 357, "warmup": false, "elapsed_ms": 17.82144047319889, "loss": 1.1032662391662598}
+{"step": 358, "warmup": false, "elapsed_ms": 18.20269413292408, "loss": 1.025598168373108}
+{"step": 359, "warmup": false, "elapsed_ms": 18.631480634212494, "loss": 1.0518778562545776}
+{"step": 360, "warmup": false, "elapsed_ms": 19.085830077528954, "loss": 1.0060067176818848}
+{"step": 361, "warmup": false, "elapsed_ms": 17.89710856974125, "loss": 1.0297472476959229}
+{"step": 362, "warmup": false, "elapsed_ms": 17.82388426363468, "loss": 1.019264817237854}
+{"step": 363, "warmup": false, "elapsed_ms": 17.827867530286312, "loss": 1.0077853202819824}
+{"step": 364, "warmup": false, "elapsed_ms": 17.884761095046997, "loss": 1.017925500869751}
+{"step": 365, "warmup": false, "elapsed_ms": 17.87200476974249, "loss": 0.9869511127471924}
+{"step": 366, "warmup": false, "elapsed_ms": 17.877687700092793, "loss": 1.0479707717895508}
+{"step": 367, "warmup": false, "elapsed_ms": 18.092110753059387, "loss": 1.0843112468719482}
+{"step": 368, "warmup": false, "elapsed_ms": 17.97203253954649, "loss": 1.0252165794372559}
+{"step": 369, "warmup": false, "elapsed_ms": 19.501732662320137, "loss": 1.0338451862335205}
+{"step": 370, "warmup": false, "elapsed_ms": 19.616005942225456, "loss": 0.9879944324493408}
+{"step": 371, "warmup": false, "elapsed_ms": 18.059738911688328, "loss": 1.0437276363372803}
+{"step": 372, "warmup": false, "elapsed_ms": 18.028770573437214, "loss": 1.010284423828125}
+{"step": 373, "warmup": false, "elapsed_ms": 17.947996966540813, "loss": 0.9915990829467773}
+{"step": 374, "warmup": false, "elapsed_ms": 18.03232729434967, "loss": 1.0098271369934082}
+{"step": 375, "warmup": false, "elapsed_ms": 18.032582476735115, "loss": 0.9741853475570679}
+{"step": 376, "warmup": false, "elapsed_ms": 18.90829484909773, "loss": 1.0351159572601318}
+{"step": 377, "warmup": false, "elapsed_ms": 19.210347905755043, "loss": 1.0671076774597168}
+{"step": 378, "warmup": false, "elapsed_ms": 18.198137171566486, "loss": 1.0152536630630493}
+{"step": 379, "warmup": false, "elapsed_ms": 17.977735958993435, "loss": 1.0239653587341309}
+{"step": 380, "warmup": false, "elapsed_ms": 17.96604134142399, "loss": 0.9842197895050049}
+{"step": 381, "warmup": false, "elapsed_ms": 17.871164716780186, "loss": 1.0271034240722656}
+{"step": 382, "warmup": false, "elapsed_ms": 17.83206034451723, "loss": 1.0116488933563232}
+{"step": 383, "warmup": false, "elapsed_ms": 17.818784341216087, "loss": 0.9862059950828552}
+{"step": 384, "warmup": false, "elapsed_ms": 17.892813310027122, "loss": 0.985102653503418}
+{"step": 385, "warmup": false, "elapsed_ms": 17.882115207612514, "loss": 0.9611210823059082}
+{"step": 386, "warmup": false, "elapsed_ms": 17.8499948233366, "loss": 1.014121174812317}
+{"step": 387, "warmup": false, "elapsed_ms": 17.89749786257744, "loss": 1.0593581199645996}
+{"step": 388, "warmup": false, "elapsed_ms": 17.85433478653431, "loss": 0.998603343963623}
+{"step": 389, "warmup": false, "elapsed_ms": 17.91221834719181, "loss": 1.0119006633758545}
+{"step": 390, "warmup": false, "elapsed_ms": 17.81720668077469, "loss": 0.9693213105201721}
+{"step": 391, "warmup": false, "elapsed_ms": 17.932310700416565, "loss": 1.0239953994750977}
+{"step": 392, "warmup": false, "elapsed_ms": 17.837664112448692, "loss": 0.9861119389533997}
+{"step": 393, "warmup": false, "elapsed_ms": 17.93834287673235, "loss": 0.9754511117935181}
+{"step": 394, "warmup": false, "elapsed_ms": 17.904737032949924, "loss": 0.9834594130516052}
+{"step": 395, "warmup": false, "elapsed_ms": 17.983525060117245, "loss": 0.9508098363876343}
+{"step": 396, "warmup": false, "elapsed_ms": 17.94413849711418, "loss": 1.0093837976455688}
+{"step": 397, "warmup": false, "elapsed_ms": 17.993861809372902, "loss": 1.0363941192626953}
+{"step": 398, "warmup": false, "elapsed_ms": 17.93763041496277, "loss": 0.9785593748092651}
+{"step": 399, "warmup": false, "elapsed_ms": 17.94214267283678, "loss": 0.9946287870407104}
+{"step": 400, "warmup": false, "elapsed_ms": 18.259737640619278, "loss": 0.9559062719345093}
+{"step": 401, "warmup": false, "elapsed_ms": 18.16803775727749, "loss": 1.0166215896606445}
+{"step": 402, "warmup": false, "elapsed_ms": 17.988632433116436, "loss": 0.990753173828125}
+{"step": 403, "warmup": false, "elapsed_ms": 17.9835706949234, "loss": 0.9671614170074463}
+{"step": 404, "warmup": false, "elapsed_ms": 17.982423305511475, "loss": 0.9776401519775391}
+{"step": 405, "warmup": false, "elapsed_ms": 18.014829605817795, "loss": 0.9385635852813721}
+{"step": 406, "warmup": false, "elapsed_ms": 17.85567495971918, "loss": 0.9938689470291138}
+{"step": 407, "warmup": false, "elapsed_ms": 17.939007841050625, "loss": 1.033139705657959}
+{"step": 408, "warmup": false, "elapsed_ms": 17.983206547796726, "loss": 0.9762448668479919}
+{"step": 409, "warmup": false, "elapsed_ms": 18.039890564978123, "loss": 0.9814893007278442}
+{"step": 410, "warmup": false, "elapsed_ms": 17.89058092981577, "loss": 0.9482032060623169}
+{"step": 411, "warmup": false, "elapsed_ms": 17.96812377870083, "loss": 0.992949366569519}
+{"step": 412, "warmup": false, "elapsed_ms": 17.771482467651367, "loss": 0.9683303833007812}
+{"step": 413, "warmup": false, "elapsed_ms": 18.10957584530115, "loss": 0.9567638635635376}
+{"step": 414, "warmup": false, "elapsed_ms": 17.92938821017742, "loss": 0.9788113832473755}
+{"step": 415, "warmup": false, "elapsed_ms": 18.116818740963936, "loss": 0.9403963088989258}
+{"step": 416, "warmup": false, "elapsed_ms": 18.019055016338825, "loss": 1.0155029296875}
+{"step": 417, "warmup": false, "elapsed_ms": 17.931809648871422, "loss": 1.0304518938064575}
+{"step": 418, "warmup": false, "elapsed_ms": 17.95256696641445, "loss": 0.959024965763092}
+{"step": 419, "warmup": false, "elapsed_ms": 17.978686839342117, "loss": 0.9842514991760254}
+{"step": 420, "warmup": false, "elapsed_ms": 18.03356781601906, "loss": 0.9562615156173706}
+{"step": 421, "warmup": false, "elapsed_ms": 17.982018180191517, "loss": 0.9872665405273438}
+{"step": 422, "warmup": false, "elapsed_ms": 17.955713905394077, "loss": 0.9613162279129028}
+{"step": 423, "warmup": false, "elapsed_ms": 18.024425953626633, "loss": 0.945755124092102}
+{"step": 424, "warmup": false, "elapsed_ms": 17.94901117682457, "loss": 0.9549484252929688}
+{"step": 425, "warmup": false, "elapsed_ms": 17.976611852645874, "loss": 0.9231722354888916}
+{"step": 426, "warmup": false, "elapsed_ms": 17.93087087571621, "loss": 0.9800053834915161}
+{"step": 427, "warmup": false, "elapsed_ms": 18.05362943559885, "loss": 1.0190178155899048}
+{"step": 428, "warmup": false, "elapsed_ms": 18.00122670829296, "loss": 0.947899580001831}
+{"step": 429, "warmup": false, "elapsed_ms": 18.02306342869997, "loss": 0.9808967709541321}
+{"step": 430, "warmup": false, "elapsed_ms": 17.932194285094738, "loss": 0.9348509311676025}
+{"step": 431, "warmup": false, "elapsed_ms": 17.853897996246815, "loss": 0.9528413414955139}
+{"step": 432, "warmup": false, "elapsed_ms": 17.9105456918478, "loss": 0.9364137649536133}
+{"step": 433, "warmup": false, "elapsed_ms": 17.979366704821587, "loss": 0.9369724988937378}
+{"step": 434, "warmup": false, "elapsed_ms": 17.975407652556896, "loss": 0.9412819147109985}
+{"step": 435, "warmup": false, "elapsed_ms": 17.98616349697113, "loss": 0.9169769287109375}
+{"step": 436, "warmup": false, "elapsed_ms": 17.983601428568363, "loss": 0.9669432640075684}
+{"step": 437, "warmup": false, "elapsed_ms": 17.838929779827595, "loss": 0.9940416812896729}
+{"step": 438, "warmup": false, "elapsed_ms": 17.873480916023254, "loss": 0.9393668174743652}
+{"step": 439, "warmup": false, "elapsed_ms": 17.84512773156166, "loss": 0.9529790878295898}
+{"step": 440, "warmup": false, "elapsed_ms": 17.93271955102682, "loss": 0.9220453500747681}
+{"step": 441, "warmup": false, "elapsed_ms": 17.882630228996277, "loss": 0.9532938003540039}
+{"step": 442, "warmup": false, "elapsed_ms": 18.074721097946167, "loss": 0.9397279024124146}
+{"step": 443, "warmup": false, "elapsed_ms": 17.888165079057217, "loss": 0.9296240210533142}
+{"step": 444, "warmup": false, "elapsed_ms": 17.938481643795967, "loss": 0.9341475963592529}
+{"step": 445, "warmup": false, "elapsed_ms": 17.914457246661186, "loss": 0.9076095819473267}
+{"step": 446, "warmup": false, "elapsed_ms": 17.967628315091133, "loss": 0.9521849155426025}
+{"step": 447, "warmup": false, "elapsed_ms": 17.90519431233406, "loss": 0.9898926615715027}
+{"step": 448, "warmup": false, "elapsed_ms": 17.917039804160595, "loss": 0.9238176941871643}
+{"step": 449, "warmup": false, "elapsed_ms": 17.98373367637396, "loss": 0.9376563429832458}
+{"step": 450, "warmup": false, "elapsed_ms": 17.897934652864933, "loss": 0.8994516134262085}
+{"step": 451, "warmup": false, "elapsed_ms": 17.9129745811224, "loss": 0.9395583271980286}
+{"step": 452, "warmup": false, "elapsed_ms": 17.77802500873804, "loss": 0.9418861865997314}
+{"step": 453, "warmup": false, "elapsed_ms": 17.907162196934223, "loss": 0.9321311116218567}
+{"step": 454, "warmup": false, "elapsed_ms": 17.900779843330383, "loss": 0.9370129108428955}
+{"step": 455, "warmup": false, "elapsed_ms": 17.864003777503967, "loss": 0.9125572443008423}
+{"step": 456, "warmup": false, "elapsed_ms": 17.878533340990543, "loss": 0.9497599601745605}
+{"step": 457, "warmup": false, "elapsed_ms": 17.816531471908092, "loss": 0.9790579080581665}
+{"step": 458, "warmup": false, "elapsed_ms": 17.99140591174364, "loss": 0.913947343826294}
+{"step": 459, "warmup": false, "elapsed_ms": 17.87096355110407, "loss": 0.9352452754974365}
+{"step": 460, "warmup": false, "elapsed_ms": 20.077580586075783, "loss": 0.8963531851768494}
+{"step": 461, "warmup": false, "elapsed_ms": 18.021732568740845, "loss": 0.9326605200767517}
+{"step": 462, "warmup": false, "elapsed_ms": 18.081760965287685, "loss": 0.9312102794647217}
+{"step": 463, "warmup": false, "elapsed_ms": 17.95648131519556, "loss": 0.911957859992981}
+{"step": 464, "warmup": false, "elapsed_ms": 17.871644347906113, "loss": 0.9207677245140076}
+{"step": 465, "warmup": false, "elapsed_ms": 17.833291552960873, "loss": 0.8946099281311035}
+{"step": 466, "warmup": false, "elapsed_ms": 17.83861592411995, "loss": 0.9420984983444214}
+{"step": 467, "warmup": false, "elapsed_ms": 17.846569418907166, "loss": 0.9883520603179932}
+{"step": 468, "warmup": false, "elapsed_ms": 17.933258786797523, "loss": 0.9075573682785034}
+{"step": 469, "warmup": false, "elapsed_ms": 17.98129454255104, "loss": 0.9340275526046753}
+{"step": 470, "warmup": false, "elapsed_ms": 18.36930587887764, "loss": 0.8805986046791077}
+{"step": 471, "warmup": false, "elapsed_ms": 18.30533053725958, "loss": 0.9226750135421753}
+{"step": 472, "warmup": false, "elapsed_ms": 17.936469987034798, "loss": 0.9041687250137329}
+{"step": 473, "warmup": false, "elapsed_ms": 18.393611535429955, "loss": 0.8967634439468384}
+{"step": 474, "warmup": false, "elapsed_ms": 17.981448210775852, "loss": 0.8913484811782837}
+{"step": 475, "warmup": false, "elapsed_ms": 18.31088401377201, "loss": 0.8724052906036377}
+{"step": 476, "warmup": false, "elapsed_ms": 18.81327200680971, "loss": 0.9231240749359131}
+{"step": 477, "warmup": false, "elapsed_ms": 18.36524438112974, "loss": 0.9607061743736267}
+{"step": 478, "warmup": false, "elapsed_ms": 18.11249740421772, "loss": 0.8944239020347595}
+{"step": 479, "warmup": false, "elapsed_ms": 18.143117427825928, "loss": 0.9374294281005859}
+{"step": 480, "warmup": false, "elapsed_ms": 18.163184635341167, "loss": 0.8836342692375183}
+{"step": 481, "warmup": false, "elapsed_ms": 18.179545179009438, "loss": 0.9095085859298706}
+{"step": 482, "warmup": false, "elapsed_ms": 17.95690506696701, "loss": 0.9022036790847778}
+{"step": 483, "warmup": false, "elapsed_ms": 17.95960497111082, "loss": 0.8934183716773987}
+{"step": 484, "warmup": false, "elapsed_ms": 18.063935451209545, "loss": 0.8905043601989746}
+{"step": 485, "warmup": false, "elapsed_ms": 17.95238070189953, "loss": 0.8730494976043701}
+{"step": 486, "warmup": false, "elapsed_ms": 17.98571553081274, "loss": 0.901687741279602}
+{"step": 487, "warmup": false, "elapsed_ms": 17.94989127665758, "loss": 0.9483880996704102}
+{"step": 488, "warmup": false, "elapsed_ms": 17.937895841896534, "loss": 0.8855956792831421}
+{"step": 489, "warmup": false, "elapsed_ms": 17.98923872411251, "loss": 0.9037269353866577}
+{"step": 490, "warmup": false, "elapsed_ms": 18.16391944885254, "loss": 0.8657227754592896}
+{"step": 491, "warmup": false, "elapsed_ms": 19.187252037227154, "loss": 0.9199100732803345}
+{"step": 492, "warmup": false, "elapsed_ms": 18.677071668207645, "loss": 0.8977643251419067}
+{"step": 493, "warmup": false, "elapsed_ms": 18.208463676273823, "loss": 0.8918272256851196}
+{"step": 494, "warmup": false, "elapsed_ms": 18.157287500798702, "loss": 0.885534405708313}
+{"step": 495, "warmup": false, "elapsed_ms": 18.302859738469124, "loss": 0.8653229475021362}
+{"step": 496, "warmup": false, "elapsed_ms": 17.99616776406765, "loss": 0.8997038006782532}
+{"step": 497, "warmup": false, "elapsed_ms": 17.953090369701385, "loss": 0.936485767364502}
+{"step": 498, "warmup": false, "elapsed_ms": 17.871202901005745, "loss": 0.8793234825134277}
+{"step": 499, "warmup": false, "elapsed_ms": 17.877180129289627, "loss": 0.9028065800666809}
+{"step": 500, "warmup": false, "elapsed_ms": 18.038256093859673, "loss": 0.847722053527832}
+{"step": 501, "warmup": false, "elapsed_ms": 18.041448667645454, "loss": 0.8931541442871094}
+{"step": 502, "warmup": false, "elapsed_ms": 17.977950163185596, "loss": 0.8863277435302734}
+{"step": 503, "warmup": false, "elapsed_ms": 17.904450185596943, "loss": 0.8808577060699463}
+{"step": 504, "warmup": false, "elapsed_ms": 18.142334185540676, "loss": 0.8787566423416138}
+{"step": 505, "warmup": false, "elapsed_ms": 18.071776255965233, "loss": 0.8604494333267212}
+completed model native cinn train

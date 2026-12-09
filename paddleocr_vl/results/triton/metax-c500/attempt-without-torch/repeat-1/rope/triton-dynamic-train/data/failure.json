@@ -1,0 +1,53 @@
+{
+  "variant": "triton",
+  "scope": "rope",
+  "mode": "dynamic",
+  "task": "train",
+  "output": "/data/Baidu_HIT_CiNN/paddleocr_vl/results/triton/metax-c500/runs/repeat-1/rope/triton-dynamic-train/data",
+  "warmup": 5,
+  "iterations": 500,
+  "paddle": "3.5.0.dev20261127+a5742fbc676",
+  "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7",
+  "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+  "seed": 20260922,
+  "device": "metax_gpu:0",
+  "stage": "forward_backward",
+  "triton": "3.6.0+metax3.8.3.1",
+  "use-triton-in-paddle": "0.1.0",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "NVIDIA_TF32_OVERRIDE": "0",
+    "MCDNN_TF32_OVERRIDE": "0",
+    "OMP_NUM_THREADS": "1",
+    "FLAGS_cudnn_deterministic": "true",
+    "FLAGS_cublas_allow_tf32": "false",
+    "FLAGS_cudnn_allow_tf32": "false",
+    "FLAGS_cinn_compile_thread_num": "1",
+    "FLAGS_deny_cinn_ops": "",
+    "TRITON_CACHE_DIR": "/data/Baidu_HIT_CiNN/paddleocr_vl/results/triton/metax-c500/runs/repeat-1/rope/triton-dynamic-train/triton-cache"
+  },
+  "cpu_governors": [
+    "performance"
+  ],
+  "runtime_flags": {
+    "FLAGS_cublas_allow_tf32": false,
+    "FLAGS_cudnn_allow_tf32": false,
+    "FLAGS_deny_cinn_ops": ""
+  },
+  "paddleformers_commit": "37661f1c716bcb98a7163722430210ddb30576a4",
+  "modeling_sha256": "fbf62a4a81a7dfe0eca430dcd903ac49c3a8f187a828a30e5c392cd75986566d",
+  "triton_dispatch_available": true,
+  "samples_hash": "3ca82fb4e4b237aa19637113671366e4168db7849b5e7d2652ea1f1a2f400382",
+  "initial_hash": "no-parameters",
+  "shape": [
+    1,
+    4,
+    4,
+    36
+  ],
+  "parameters": 0,
+  "status": "failed",
+  "exception_type": "ModuleNotFoundError",
+  "error": "No module named 'torch'",
+  "traceback": "Traceback (most recent call last):\n  File \"/data/Baidu_HIT_CiNN/paddleocr_vl/triton_worker.py\", line 135, in main\n    outputs = net(*inputs)\n              ^^^^^^^^^^^^\n  File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2150, in __call__\n    return self.forward(*inputs, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/Baidu_HIT_CiNN/paddleocr_vl/triton_worker.py\", line 21, in forward\n    return apply_rotary_pos_emb_vision(q, k, cos, sin)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ocr-rope-za_i4o79/triton/paddleformers/utils/tools.py\", line 30, in wrapper\n    return dispatch_fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ocr-rope-za_i4o79/triton/paddleformers/triton_kernels/rope_triton.py\", line 311, in apply_rotary_pos_emb_vision\n    return ApplyRotaryPosEmbVision.apply(q, k, cos, sin)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ocr-rope-za_i4o79/triton/paddleformers/triton_kernels/rope_triton.py\", line 283, in forward\n    q_out = apply_rotary(q, cos, sin, conjugate=False)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ocr-rope-za_i4o79/triton/paddleformers/triton_kernels/rope_triton.py\", line 193, in apply_rotary\n    _rotary_kernel[grid](\n  File \"/data/ocr-triton-dec09/deps/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/ocr-triton-dec09/deps/triton/runtime/jit.py\", line 703, in run\n    device = driver.active.get_current_device()\n             ^^^^^^^^^^^^^\n  File \"/data/ocr-triton-dec09/deps/triton/runtime/driver.py\", line 33, in active\n    self._active = self.default\n                   ^^^^^^^^^^^^\n  File \"/data/ocr-triton-dec09/deps/triton/runtime/driver.py\", line 27, in default\n    self._default = _create_driver()\n                    ^^^^^^^^^^^^^^^^\n  File \"/data/ocr-triton-dec09/deps/triton/runtime/driver.py\", line 9, in _create_driver\n    active_drivers = [x.driver for x in backends.values() if x.driver.is_active()]\n                                                             ^^^^^^^^^^^^^^^^^^^^\n  File \"/data/ocr-triton-dec09/deps/triton/backends/metax/driver.py\", line 523, in is_active\n    import torch\nModuleNotFoundError: No module named 'torch'\n"
+}

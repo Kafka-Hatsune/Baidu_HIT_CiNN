@@ -1,0 +1,53 @@
+{
+  "variant": "triton",
+  "scope": "rope",
+  "mode": "cinn",
+  "task": "infer",
+  "output": "/work/ocr-triton-dec09/results/runs/repeat-1/rope/triton-cinn-infer/data",
+  "warmup": 10,
+  "iterations": 200,
+  "paddle": "3.5.0.dev20261116+10a99906f58",
+  "paddle_commit": "10a99906f58b72c55c0948b0309c9d430a390780",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "seed": 20260922,
+  "device": "gpu:0",
+  "stage": "forward_backward",
+  "triton": "3.6.0",
+  "use-triton-in-paddle": "0.1.0",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "5",
+    "NVIDIA_TF32_OVERRIDE": "0",
+    "MCDNN_TF32_OVERRIDE": "0",
+    "OMP_NUM_THREADS": "1",
+    "FLAGS_cudnn_deterministic": "true",
+    "FLAGS_cublas_allow_tf32": "false",
+    "FLAGS_cudnn_allow_tf32": "false",
+    "FLAGS_cinn_compile_thread_num": "1",
+    "FLAGS_deny_cinn_ops": "",
+    "TRITON_CACHE_DIR": "/work/ocr-triton-dec09/results/runs/repeat-1/rope/triton-cinn-infer/triton-cache"
+  },
+  "cpu_governors": [
+    "performance"
+  ],
+  "runtime_flags": {
+    "FLAGS_cublas_allow_tf32": false,
+    "FLAGS_cudnn_allow_tf32": false,
+    "FLAGS_deny_cinn_ops": ""
+  },
+  "paddleformers_commit": "37661f1c716bcb98a7163722430210ddb30576a4",
+  "modeling_sha256": "fbf62a4a81a7dfe0eca430dcd903ac49c3a8f187a828a30e5c392cd75986566d",
+  "triton_dispatch_available": true,
+  "samples_hash": "3ca82fb4e4b237aa19637113671366e4168db7849b5e7d2652ea1f1a2f400382",
+  "initial_hash": "no-parameters",
+  "shape": [
+    1,
+    4,
+    4,
+    36
+  ],
+  "parameters": 0,
+  "status": "failed",
+  "exception_type": "AttributeError",
+  "error": "In transformed code:\n\n    File \"/work/ocr-triton-dec09/paddleocr_vl/triton_worker.py\", line 21, in forward\n        def forward(self, q, k, cos, sin):\n            from paddleformers.transformers.paddleocr_vl.modeling import apply_rotary_pos_emb_vision\n            return apply_rotary_pos_emb_vision(q, k, cos, sin)\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n\n    File \"/tmp/ocr-rope-uz6n3a14/triton/paddleformers/utils/tools.py\", line 30, in wrapper\n\treturn dispatch_fn(*args, **kwargs)\n    File \"/tmp/ocr-rope-uz6n3a14/triton/paddleformers/triton_kernels/rope_triton.py\", line 311, in apply_rotary_pos_emb_vision\n\treturn ApplyRotaryPosEmbVision.apply(q, k, cos, sin)\n    File \"/tmp/ocr-rope-uz6n3a14/triton/paddleformers/triton_kernels/rope_triton.py\", line 283, in forward\n\tq_out = apply_rotary(q, cos, sin, conjugate=False)\n    File \"/tmp/ocr-rope-uz6n3a14/triton/paddleformers/triton_kernels/rope_triton.py\", line 201, in apply_rotary\n\tout.strides[0],\n\n    AttributeError: 'paddle.base.libpaddle.pir.Value' object has no attribute 'strides'\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/work/ocr-triton-dec09/paddleocr_vl/triton_worker.py\", line 135, in main\n    outputs = net(*inputs)\n  File \"/work/.venv/lib/python3.10/site-packages/paddle/nn/layer/layers.py\", line 2150, in __call__\n    return self.forward(*inputs, **kwargs)\n  File \"/work/.venv/lib/python3.10/site-packages/paddle/jit/dy2static/program_translator.py\", line 553, in __call__\n    return self._perform_call(*args, **kwargs)\n  File \"/work/.venv/lib/python3.10/site-packages/paddle/jit/dy2static/program_translator.py\", line 862, in _perform_call\n    error_data.raise_new_exception()\n  File \"/work/.venv/lib/python3.10/site-packages/paddle/jit/dy2static/error.py\", line 454, in raise_new_exception\n    raise new_exception from None\nAttributeError: In transformed code:\n\n    File \"/work/ocr-triton-dec09/paddleocr_vl/triton_worker.py\", line 21, in forward\n        def forward(self, q, k, cos, sin):\n            from paddleformers.transformers.paddleocr_vl.modeling import apply_rotary_pos_emb_vision\n            return apply_rotary_pos_emb_vision(q, k, cos, sin)\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n\n    File \"/tmp/ocr-rope-uz6n3a14/triton/paddleformers/utils/tools.py\", line 30, in wrapper\n\treturn dispatch_fn(*args, **kwargs)\n    File \"/tmp/ocr-rope-uz6n3a14/triton/paddleformers/triton_kernels/rope_triton.py\", line 311, in apply_rotary_pos_emb_vision\n\treturn ApplyRotaryPosEmbVision.apply(q, k, cos, sin)\n    File \"/tmp/ocr-rope-uz6n3a14/triton/paddleformers/triton_kernels/rope_triton.py\", line 283, in forward\n\tq_out = apply_rotary(q, cos, sin, conjugate=False)\n    File \"/tmp/ocr-rope-uz6n3a14/triton/paddleformers/triton_kernels/rope_triton.py\", line 201, in apply_rotary\n\tout.strides[0],\n\n    AttributeError: 'paddle.base.libpaddle.pir.Value' object has no attribute 'strides'\n\n"
+}
