@@ -20,6 +20,8 @@
 
 启动时在临时源码副本应用 [MiniCPM3 跟踪补丁](patches/trace-forward.patch)，移除影响 dy2static 的前向文档装饰器，并用 `astype` 执行两处同设备 FP32 转换。
 
+装饰器的影响已于 2026-12-09 做五组独立进程隔离复现：固定 `astype` 改写，仅改变三处装饰器是否保留。全部 eager 输出逐位一致；任意一处装饰器单独保留，CPU `to_static(full_graph=True)` 都报装饰器参数数量错误；全部删除后通过，静态输出与 eager 的最大绝对差为 0。该失败发生在 CINN 编译之前，原因是当前 dy2static 对接受可变参数的装饰器工厂进行了错误的调用重建。见 [原因、复现命令和完整日志](results/decorator-audit-20261209/README.md)。这项诊断不更新原双平台性能结果。
+
 在 MXC500 使用 `source /data/env.sh`，在 A100 使用 `source /work/env.sh`。该次运行的 Paddle 构建分别为 `3.5.0.dev20261127` 和 `3.5.0.dev20261116`。将 `PADDLEFORMERS_DIR` 指向 [PaddleFormers 固定版本](https://github.com/yicycyc/PaddleFormers/tree/37661f1c716bcb98a7163722430210ddb30576a4)，入口会校验本目录的 [paddleformers.commit](paddleformers.commit)。
 
 ```bash

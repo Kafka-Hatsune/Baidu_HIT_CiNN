@@ -1,0 +1,23 @@
+{
+  "variant": "all_kept",
+  "kept_decorators": [
+    "lm_return",
+    "lm_start",
+    "model_start"
+  ],
+  "paddle": "3.5.0.dev20261127+a5742fbc676",
+  "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7",
+  "device": "cpu",
+  "backend": "default static executor; CINN not enabled",
+  "source_model_sha256": "577e592a3d886254035d92a41eef8f05d4dcaada0d93352928b4a0c588b179af",
+  "shape": [
+    1,
+    64
+  ],
+  "seed": 20260922,
+  "eager_sha256": "3f50b7befa906f63b2f031bc9c802b8a1fe9f96a3f6ae592d09699ba6e7148c3",
+  "eager_ok": true,
+  "static_ok": false,
+  "exception_type": "TypeError",
+  "exception": "In transformed code:\n\n    File \"/data/four-model-dec08/decorator-audit-AAWmtv/reproduce.py\", line 48, in forward\n            def forward(self, ids):\n                return self.model(input_ids=ids, use_cache=False, return_dict=False)[0]\n                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n\n        paddle.seed(20260922)\n\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/convert_call_func.py\", line 193, in __call__\n\treturn self.layer(*args, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2152, in __call__\n\treturn self._dygraph_call_func(*inputs, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2112, in _dygraph_call_func\n\treturn inner()\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2068, in inner\n\toutputs = self.forward(*inputs, **kwargs)\n    File \"/root/.cache/paddle/to_static_tmp/1173270/MiniCPM3ForCausalLM_forwardt9szpmbj.py\", line 89, in forward\n\treturn _jst.Ld(_decoedby_add_start_docstrings_to_model_forward)(_jst.Ld(self), _jst.Ld(input_ids), _jst.Ld(attention_mask), _jst.Ld(position_ids), _jst.Ld(past_key_values), _jst.Ld(inputs_embeds), _jst.Ld(labels), _jst.Ld(use_cache), _jst.Ld(output_attentions), _jst.Ld(output_hidden_states), _jst.Ld(return_dict))\n\n    TypeError: create_add_start_docstrings_to_model_forward.<locals>.add_start_docstrings_to_model_forward.<locals>.docstring_decorator() takes 1 positional argument but 11 were given\n"
+}

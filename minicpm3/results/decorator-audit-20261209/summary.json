@@ -1,0 +1,117 @@
+{
+  "input_model_sha256": "b37858aa6488c0cfea54af4810b305e27bf618ddf38dc2c0b8b46734550fe4fc",
+  "runs": {
+    "all_kept": {
+      "variant": "all_kept",
+      "kept_decorators": [
+        "lm_return",
+        "lm_start",
+        "model_start"
+      ],
+      "paddle": "3.5.0.dev20261127+a5742fbc676",
+      "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7",
+      "device": "cpu",
+      "backend": "default static executor; CINN not enabled",
+      "source_model_sha256": "577e592a3d886254035d92a41eef8f05d4dcaada0d93352928b4a0c588b179af",
+      "shape": [
+        1,
+        64
+      ],
+      "seed": 20260922,
+      "eager_sha256": "3f50b7befa906f63b2f031bc9c802b8a1fe9f96a3f6ae592d09699ba6e7148c3",
+      "eager_ok": true,
+      "static_ok": false,
+      "exception_type": "TypeError",
+      "exception": "In transformed code:\n\n    File \"/data/four-model-dec08/decorator-audit-AAWmtv/reproduce.py\", line 48, in forward\n            def forward(self, ids):\n                return self.model(input_ids=ids, use_cache=False, return_dict=False)[0]\n                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n\n        paddle.seed(20260922)\n\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/convert_call_func.py\", line 193, in __call__\n\treturn self.layer(*args, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2152, in __call__\n\treturn self._dygraph_call_func(*inputs, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2112, in _dygraph_call_func\n\treturn inner()\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2068, in inner\n\toutputs = self.forward(*inputs, **kwargs)\n    File \"/root/.cache/paddle/to_static_tmp/1173270/MiniCPM3ForCausalLM_forwardt9szpmbj.py\", line 89, in forward\n\treturn _jst.Ld(_decoedby_add_start_docstrings_to_model_forward)(_jst.Ld(self), _jst.Ld(input_ids), _jst.Ld(attention_mask), _jst.Ld(position_ids), _jst.Ld(past_key_values), _jst.Ld(inputs_embeds), _jst.Ld(labels), _jst.Ld(use_cache), _jst.Ld(output_attentions), _jst.Ld(output_hidden_states), _jst.Ld(return_dict))\n\n    TypeError: create_add_start_docstrings_to_model_forward.<locals>.add_start_docstrings_to_model_forward.<locals>.docstring_decorator() takes 1 positional argument but 11 were given\n",
+      "exit_code": 0
+    },
+    "model_start_only": {
+      "variant": "model_start_only",
+      "kept_decorators": [
+        "model_start"
+      ],
+      "paddle": "3.5.0.dev20261127+a5742fbc676",
+      "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7",
+      "device": "cpu",
+      "backend": "default static executor; CINN not enabled",
+      "source_model_sha256": "e0d50e665d97c2d9160a4463a5a221be9f394e4819221c94ccf252b4d7ca009d",
+      "shape": [
+        1,
+        64
+      ],
+      "seed": 20260922,
+      "eager_sha256": "3f50b7befa906f63b2f031bc9c802b8a1fe9f96a3f6ae592d09699ba6e7148c3",
+      "eager_ok": true,
+      "static_ok": false,
+      "exception_type": "TypeError",
+      "exception": "In transformed code:\n\n    File \"/data/four-model-dec08/decorator-audit-AAWmtv/reproduce.py\", line 48, in forward\n\treturn self.model(input_ids=ids, use_cache=False, return_dict=False)[0]\n    File \"/tmp/minicpm-decorators-76t32hde/paddleformers/transformers/minicpm3/modeling.py\", line 1553, in forward\n        )\n        return_dict = return_dict if return_dict is not None else self.config.use_return_dict\n        outputs = self.model(\n        ~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n            input_ids=input_ids,\n            attention_mask=attention_mask,\n\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/convert_call_func.py\", line 193, in __call__\n\treturn self.layer(*args, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2152, in __call__\n\treturn self._dygraph_call_func(*inputs, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2112, in _dygraph_call_func\n\treturn inner()\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2068, in inner\n\toutputs = self.forward(*inputs, **kwargs)\n    File \"/root/.cache/paddle/to_static_tmp/1173306/MiniCPM3Model_forward5zgrakla.py\", line 360, in forward\n\treturn _jst.Ld(_decoedby_add_start_docstrings_to_model_forward)(_jst.Ld(self), _jst.Ld(input_ids), _jst.Ld(attention_mask), _jst.Ld(position_ids), _jst.Ld(past_key_values), _jst.Ld(inputs_embeds), _jst.Ld(use_cache), _jst.Ld(output_attentions), _jst.Ld(output_hidden_states), _jst.Ld(return_dict))\n\n    TypeError: create_add_start_docstrings_to_model_forward.<locals>.add_start_docstrings_to_model_forward.<locals>.docstring_decorator() takes 1 positional argument but 10 were given\n",
+      "exit_code": 0
+    },
+    "lm_start_only": {
+      "variant": "lm_start_only",
+      "kept_decorators": [
+        "lm_start"
+      ],
+      "paddle": "3.5.0.dev20261127+a5742fbc676",
+      "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7",
+      "device": "cpu",
+      "backend": "default static executor; CINN not enabled",
+      "source_model_sha256": "5b02273ae6942e367139bb73112eff7eff9b95b512a7821b6ea092c4b15e2ceb",
+      "shape": [
+        1,
+        64
+      ],
+      "seed": 20260922,
+      "eager_sha256": "3f50b7befa906f63b2f031bc9c802b8a1fe9f96a3f6ae592d09699ba6e7148c3",
+      "eager_ok": true,
+      "static_ok": false,
+      "exception_type": "TypeError",
+      "exception": "In transformed code:\n\n    File \"/data/four-model-dec08/decorator-audit-AAWmtv/reproduce.py\", line 48, in forward\n            def forward(self, ids):\n                return self.model(input_ids=ids, use_cache=False, return_dict=False)[0]\n                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n\n        paddle.seed(20260922)\n\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/convert_call_func.py\", line 193, in __call__\n\treturn self.layer(*args, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2152, in __call__\n\treturn self._dygraph_call_func(*inputs, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2112, in _dygraph_call_func\n\treturn inner()\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2068, in inner\n\toutputs = self.forward(*inputs, **kwargs)\n    File \"/root/.cache/paddle/to_static_tmp/1173340/MiniCPM3ForCausalLM_forward7d8d_skb.py\", line 85, in forward\n\treturn _jst.Ld(_decoedby_add_start_docstrings_to_model_forward)(_jst.Ld(self), _jst.Ld(input_ids), _jst.Ld(attention_mask), _jst.Ld(position_ids), _jst.Ld(past_key_values), _jst.Ld(inputs_embeds), _jst.Ld(labels), _jst.Ld(use_cache), _jst.Ld(output_attentions), _jst.Ld(output_hidden_states), _jst.Ld(return_dict))\n\n    TypeError: create_add_start_docstrings_to_model_forward.<locals>.add_start_docstrings_to_model_forward.<locals>.docstring_decorator() takes 1 positional argument but 11 were given\n",
+      "exit_code": 0
+    },
+    "lm_return_only": {
+      "variant": "lm_return_only",
+      "kept_decorators": [
+        "lm_return"
+      ],
+      "paddle": "3.5.0.dev20261127+a5742fbc676",
+      "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7",
+      "device": "cpu",
+      "backend": "default static executor; CINN not enabled",
+      "source_model_sha256": "0a3c39b1d599c104046fd180e60ea22c46a9b0458feea3c227e5ce0e98300872",
+      "shape": [
+        1,
+        64
+      ],
+      "seed": 20260922,
+      "eager_sha256": "3f50b7befa906f63b2f031bc9c802b8a1fe9f96a3f6ae592d09699ba6e7148c3",
+      "eager_ok": true,
+      "static_ok": false,
+      "exception_type": "TypeError",
+      "exception": "In transformed code:\n\n    File \"/data/four-model-dec08/decorator-audit-AAWmtv/reproduce.py\", line 48, in forward\n            def forward(self, ids):\n                return self.model(input_ids=ids, use_cache=False, return_dict=False)[0]\n                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n\n        paddle.seed(20260922)\n\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/convert_call_func.py\", line 193, in __call__\n\treturn self.layer(*args, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2152, in __call__\n\treturn self._dygraph_call_func(*inputs, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2112, in _dygraph_call_func\n\treturn inner()\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2068, in inner\n\toutputs = self.forward(*inputs, **kwargs)\n    File \"/root/.cache/paddle/to_static_tmp/1173382/MiniCPM3ForCausalLM_forwardasb_0heq.py\", line 85, in forward\n\treturn _jst.Ld(_decoedby_replace_return_docstrings)(_jst.Ld(self), _jst.Ld(input_ids), _jst.Ld(attention_mask), _jst.Ld(position_ids), _jst.Ld(past_key_values), _jst.Ld(inputs_embeds), _jst.Ld(labels), _jst.Ld(use_cache), _jst.Ld(output_attentions), _jst.Ld(output_hidden_states), _jst.Ld(return_dict))\n\n    TypeError: create_replace_return_docstrings.<locals>.replace_return_docstrings.<locals>.docstring_decorator() takes 1 positional argument but 11 were given\n",
+      "exit_code": 0
+    },
+    "all_removed": {
+      "variant": "all_removed",
+      "kept_decorators": [],
+      "paddle": "3.5.0.dev20261127+a5742fbc676",
+      "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7",
+      "device": "cpu",
+      "backend": "default static executor; CINN not enabled",
+      "source_model_sha256": "e18058737d1f6d92161d7162140202fb4e326bdeb12ed0bbd6ecda70ad43adea",
+      "shape": [
+        1,
+        64
+      ],
+      "seed": 20260922,
+      "eager_sha256": "3f50b7befa906f63b2f031bc9c802b8a1fe9f96a3f6ae592d09699ba6e7148c3",
+      "eager_ok": true,
+      "static_ok": true,
+      "max_abs_diff": 0.0,
+      "allclose_atol_1e-6_rtol_1e-5": true,
+      "exit_code": 0
+    }
+  },
+  "all_eager_identical": true,
+  "expected_decorator_failure_pattern": true
+}

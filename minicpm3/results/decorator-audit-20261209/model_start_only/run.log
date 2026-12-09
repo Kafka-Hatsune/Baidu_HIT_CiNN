@@ -1,0 +1,58 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 02:39:09.854262 1173306 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 02:39:09.854310 1173306 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 02:39:09.854396 1173306 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 02:39:09.854686 1173306 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 02:39:09.855099 1173306 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 02:39:09.855155 1173306 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 02:39:10.176986 1173306 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 02:39:10.177012 1173306 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 02:39:10.319692 1173306 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 02:39:16.418293 1173306 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 02:39:16.418347 1173306 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 02:39:16.435209 1173306 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 02:39:16.435642 1173306 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 02:39:16.435673 1173306 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-09 02:39:17,714] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+Traceback (most recent call last):
+  File "/data/four-model-dec08/decorator-audit-AAWmtv/reproduce.py", line 77, in child
+    actual = static_net(ids).numpy()
+             ^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/program_translator.py", line 553, in __call__
+    return self._perform_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/program_translator.py", line 862, in _perform_call
+    error_data.raise_new_exception()
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/error.py", line 454, in raise_new_exception
+    raise new_exception from None
+TypeError: In transformed code:
+
+    File "/data/four-model-dec08/decorator-audit-AAWmtv/reproduce.py", line 48, in forward
+	return self.model(input_ids=ids, use_cache=False, return_dict=False)[0]
+    File "/tmp/minicpm-decorators-76t32hde/paddleformers/transformers/minicpm3/modeling.py", line 1553, in forward
+        )
+        return_dict = return_dict if return_dict is not None else self.config.use_return_dict
+        outputs = self.model(
+        ~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+
+    File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/convert_call_func.py", line 193, in __call__
+	return self.layer(*args, **kwargs)
+    File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2152, in __call__
+	return self._dygraph_call_func(*inputs, **kwargs)
+    File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2112, in _dygraph_call_func
+	return inner()
+    File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2068, in inner
+	outputs = self.forward(*inputs, **kwargs)
+    File "/root/.cache/paddle/to_static_tmp/1173306/MiniCPM3Model_forward5zgrakla.py", line 360, in forward
+	return _jst.Ld(_decoedby_add_start_docstrings_to_model_forward)(_jst.Ld(self), _jst.Ld(input_ids), _jst.Ld(attention_mask), _jst.Ld(position_ids), _jst.Ld(past_key_values), _jst.Ld(inputs_embeds), _jst.Ld(use_cache), _jst.Ld(output_attentions), _jst.Ld(output_hidden_states), _jst.Ld(return_dict))
+
+    TypeError: create_add_start_docstrings_to_model_forward.<locals>.add_start_docstrings_to_model_forward.<locals>.docstring_decorator() takes 1 positional argument but 10 were given
+
+AUDIT_RESULT {"variant": "model_start_only", "kept_decorators": ["model_start"], "paddle": "3.5.0.dev20261127+a5742fbc676", "paddle_commit": "e104051d09bb378120fd2416a02bb4b03b0d10b7", "device": "cpu", "backend": "default static executor; CINN not enabled", "source_model_sha256": "e0d50e665d97c2d9160a4463a5a221be9f394e4819221c94ccf252b4d7ca009d", "shape": [1, 64], "seed": 20260922, "eager_sha256": "3f50b7befa906f63b2f031bc9c802b8a1fe9f96a3f6ae592d09699ba6e7148c3", "eager_ok": true, "static_ok": false, "exception_type": "TypeError", "exception": "In transformed code:\n\n    File \"/data/four-model-dec08/decorator-audit-AAWmtv/reproduce.py\", line 48, in forward\n\treturn self.model(input_ids=ids, use_cache=False, return_dict=False)[0]\n    File \"/tmp/minicpm-decorators-76t32hde/paddleformers/transformers/minicpm3/modeling.py\", line 1553, in forward\n        )\n        return_dict = return_dict if return_dict is not None else self.config.use_return_dict\n        outputs = self.model(\n        ~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n            input_ids=input_ids,\n            attention_mask=attention_mask,\n\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/convert_call_func.py\", line 193, in __call__\n\treturn self.layer(*args, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2152, in __call__\n\treturn self._dygraph_call_func(*inputs, **kwargs)\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2112, in _dygraph_call_func\n\treturn inner()\n    File \"/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py\", line 2068, in inner\n\toutputs = self.forward(*inputs, **kwargs)\n    File \"/root/.cache/paddle/to_static_tmp/1173306/MiniCPM3Model_forward5zgrakla.py\", line 360, in forward\n\treturn _jst.Ld(_decoedby_add_start_docstrings_to_model_forward)(_jst.Ld(self), _jst.Ld(input_ids), _jst.Ld(attention_mask), _jst.Ld(position_ids), _jst.Ld(past_key_values), _jst.Ld(inputs_embeds), _jst.Ld(use_cache), _jst.Ld(output_attentions), _jst.Ld(output_hidden_states), _jst.Ld(return_dict))\n\n    TypeError: create_add_start_docstrings_to_model_forward.<locals>.add_start_docstrings_to_model_forward.<locals>.docstring_decorator() takes 1 positional argument but 10 were given\n"}

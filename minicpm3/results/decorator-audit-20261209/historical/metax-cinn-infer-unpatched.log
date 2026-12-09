@@ -1,0 +1,54 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 05:37:19.567549 263741 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1208 05:37:19.567574 263741 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1208 05:37:19.567656 263741 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1208 05:37:19.567945 263741 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1208 05:37:19.568343 263741 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1208 05:37:19.568408 263741 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1208 05:37:19.881477 263741 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1208 05:37:19.881490 263741 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1208 05:37:20.024398 263741 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1208 05:37:26.284068 263741 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1208 05:37:26.284116 263741 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1208 05:37:26.301260 263741 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1208 05:37:26.301693 263741 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1208 05:37:26.301733 263741 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-08 05:37:27,589] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+Traceback (most recent call last):
+  File "/data/four-model-dec08/suite/benchmarks/transformers/run.py", line 123, in <module>
+    main()
+  File "/data/four-model-dec08/suite/benchmarks/transformers/run.py", line 93, in main
+    logits = net(*inputs)
+             ^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/program_translator.py", line 553, in __call__
+    return self._perform_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/program_translator.py", line 862, in _perform_call
+    error_data.raise_new_exception()
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/error.py", line 454, in raise_new_exception
+    raise new_exception from None
+TypeError: In transformed code:
+
+    File "/data/four-model-dec08/suite/benchmarks/transformers/cases.py", line 25, in forward
+        def forward(self, ids):
+            return self.model(input_ids=ids, use_cache=False, return_dict=False)[0]
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+
+    File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/convert_call_func.py", line 193, in __call__
+	return self.layer(*args, **kwargs)
+    File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2152, in __call__
+	return self._dygraph_call_func(*inputs, **kwargs)
+    File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2112, in _dygraph_call_func
+	return inner()
+    File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2068, in inner
+	outputs = self.forward(*inputs, **kwargs)
+    File "/root/.cache/paddle/to_static_tmp/263741/MiniCPM3ForCausalLM_forwardneow_lbx.py", line 89, in forward
+	return _jst.Ld(_decoedby_add_start_docstrings_to_model_forward)(_jst.Ld(self), _jst.Ld(input_ids), _jst.Ld(attention_mask), _jst.Ld(position_ids), _jst.Ld(past_key_values), _jst.Ld(inputs_embeds), _jst.Ld(labels), _jst.Ld(use_cache), _jst.Ld(output_attentions), _jst.Ld(output_hidden_states), _jst.Ld(return_dict))
+
+    TypeError: create_add_start_docstrings_to_model_forward.<locals>.add_start_docstrings_to_model_forward.<locals>.docstring_decorator() takes 1 positional argument but 11 were given
+
