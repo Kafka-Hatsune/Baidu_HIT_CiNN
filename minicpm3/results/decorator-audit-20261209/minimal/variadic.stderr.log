@@ -1,0 +1,38 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 02:49:52.300735 1175666 custom_device_backend_api.cc:421] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1209 02:49:52.300757 1175666 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1209 02:49:52.300841 1175666 custom_device_intrinsics.cc:74] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1209 02:49:52.301126 1175666 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1209 02:49:52.301537 1175666 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1209 02:49:52.301590 1175666 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1209 02:49:52.679421 1175666 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1209 02:49:52.679435 1175666 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1209 02:49:52.821684 1175666 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1209 02:49:58.931201 1175666 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1209 02:49:58.931234 1175666 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1209 02:49:58.948096 1175666 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1209 02:49:58.948542 1175666 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1209 02:49:58.948570 1175666 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+Traceback (most recent call last):
+  File "/data/four-model-dec08/decorator-audit-AAWmtv/minimal-j3s1lxmf/variadic.py", line 24, in <module>
+    print("static:", static_model(x).numpy().tolist(), flush=True)
+                     ^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/nn/layer/layers.py", line 2150, in __call__
+    return self.forward(*inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/program_translator.py", line 553, in __call__
+    return self._perform_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/program_translator.py", line 862, in _perform_call
+    error_data.raise_new_exception()
+  File "/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/jit/dy2static/error.py", line 454, in raise_new_exception
+    raise new_exception from None
+TypeError: In transformed code:
+
+
+    File "/root/.cache/paddle/to_static_tmp/1175666/Model_forwardat_sea5f.py", line 22, in forward
+	return _jst.Ld(_decoedby_doc_only)(_jst.Ld(self), _jst.Ld(x))
+
+    TypeError: create_doc_only.<locals>.doc_only.<locals>.decorate() takes 1 positional argument but 2 were given
+

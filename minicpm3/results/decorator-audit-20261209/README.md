@@ -18,6 +18,31 @@ PaddleFormers：`37661f1c716bcb98a7163722430210ddb30576a4`；输入源码 `minic
 
 五组 eager 输出逐位一致。结果见 [summary.json](summary.json)；每组目录保存 `run.log`、`result.json`、`eager.npy` 及实际生成的 `transformed/*.py`。通过组另有 `static.npy`。各变体 `result.json` 记录修改后的模型文件哈希。
 
+## 最小复现：只依赖 Paddle
+
+[minimal_doc_decorator.py](../../diagnostics/minimal_doc_decorator.py) 仅有一个空操作装饰器工厂和一个执行 `x + 1` 的 Layer。无需 PaddleFormers、模型权重、GPU 或 CINN。需要保存为 `.py` 文件供 dy2static 读取源码。
+
+从本仓根目录执行：
+
+```bash
+source /data/env.sh
+python minicpm3/diagnostics/minimal_doc_decorator.py
+```
+
+在上述 Paddle 构建中，eager 输出 `[2.0]`，首次调用静态模型时出现 `decorate() takes 1 positional argument but 2 were given`，进程以退出码 1 结束。这是复现目标。
+
+三个独立进程的实测对照：
+
+| 变体 | eager | 静态调用 | 退出码 |
+| --- | --- | --- | --- |
+| `def doc_only(*docs)`，保留装饰器 | `[2.0]` | `TypeError`：只接受 1 个参数，却收到 2 个 | 1 |
+| 只删除 `@doc_only("just documentation")` | `[2.0]` | `[2.0]` | 0 |
+| 保留装饰器，只将工厂改成 `def doc_only(doc)` | `[2.0]` | `[2.0]` | 0 |
+
+固定签名的对照尤其说明问题：当转换器额外塞入 `original_forward` 时，固定签名立即拒绝多余参数，触发转换器的正确回退分支；可变参数签名吞下这个额外参数，返回了尚未应用到前向函数的 `decorate(fn)`。三组完整源码、stdout、stderr 和汇总见 [minimal/](minimal/)；标准最小脚本与 `minimal/variadic.py` 逐字节一致。
+
+这是对本次构建的验证，不代表所有 Paddle 版本均存在相同问题。
+
 ## 具体原因
 
 这两个装饰器工厂在 eager 下确实只处理文档或返回原函数；它们的返回值都是接受单个 `fn` 参数的 `docstring_decorator`。但 dy2static 会重新处理源码中的装饰器表达式。
