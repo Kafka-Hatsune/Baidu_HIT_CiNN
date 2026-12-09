@@ -56,10 +56,21 @@ def main():
     p.add_argument("--device", default="cpu")
     p.add_argument("--mode", choices=["dynamic", "cinn"], default="dynamic")
     p.add_argument("--dropout", choices=["keep", "off"], default="keep")
+    p.add_argument("--rng", choices=["global", "per-step"], default="global",
+                   help="Reset the Paddle/NumPy/Python seed before each step to isolate shape-specific RNG state")
+    p.add_argument("--steps", type=int, help="Diagnostic prefix only; omit for a complete epoch")
+    p.add_argument("--check-gradients", action="store_true",
+                   help="Record per-parameter gradient statistics and stop before a nonfinite update")
+    p.add_argument("--dynamic-height", action="store_true",
+                   help="Declare the multi-scale image height dynamic in PaddleOCR's InputSpec")
+    p.add_argument("--native-bn", action="store_true",
+                   help="Keep BatchNorm forward and backward outside primitive decomposition")
     p.add_argument("--output", type=Path)
     a = p.parse_args()
     if a.action == "run" and (a.fixture is None or a.output is None):
         p.error("run requires --fixture and --output")
+    if a.steps is not None and a.steps < 1:
+        p.error("steps must be positive")
     os.environ.update({
         "CINN_TRAIN_SEED": str(a.seed),
         "FLAGS_use_cinn": "1" if a.action == "run" and a.mode == "cinn" else "0",
@@ -68,10 +79,15 @@ def main():
         "FLAGS_cudnn_allow_tf32": "false", "FLAGS_cublas_allow_tf32": "false",
         "NVIDIA_TF32_OVERRIDE": "0", "MCDNN_TF32_OVERRIDE": "0",
     })
+    if a.native_bn:
+        blocked = set(filter(None, os.environ.get("FLAGS_prim_forward_blacklist", "").split(";")))
+        os.environ["FLAGS_prim_forward_blacklist"] = ";".join(sorted(blocked | {"pd_op.batch_norm", "pd_op.batch_norm_"}))
     sys.path.insert(0, str(a.ocr.resolve()))
     import numpy as np
     import cv2
     import paddle
+    if a.native_bn:
+        paddle.base.core._set_prim_backward_blacklist("batch_norm", "batch_norm_", "batch_norm_grad")
     import yaml
     from ppocr.data import build_dataloader
     from ppocr.utils.logging import get_logger
@@ -89,7 +105,7 @@ def main():
     environment = {"python": sys.version, "numpy": np.__version__, "opencv": cv2.__version__,
                    "paddle": paddle.__version__, "paddle_commit": paddle.version.commit,
                    "source_tree_sha256": source_hash, "entry_sha256": file_sha(__file__),
-                   "flags": {k: v for k, v in os.environ.items() if k.startswith("FLAGS_") or k in
+                   "flags": {k: v for k, v in os.environ.items() if k.startswith(("FLAGS_", "MCDNN_")) or k in
                              ["NVIDIA_TF32_OVERRIDE", "MCDNN_TF32_OVERRIDE", "CINN_TRAIN_SEED", "CUDA_VISIBLE_DEVICES"]}}
     if a.action == "capture":
         a.batches.mkdir(parents=True, exist_ok=False)
@@ -139,6 +155,8 @@ def main():
                               "pretrained_model": None, "checkpoints": "",
                               "use_gpu": a.device.startswith("gpu"),
                               "use_metax_gpu": a.device.startswith("metax_gpu")})
+    if a.dynamic_height:
+        config["Global"]["d2s_train_image_shape"][1] = -1
     device = paddle.set_device(a.device)
     set_seed(a.seed)
     import tools.train as train
@@ -190,6 +208,9 @@ def main():
                 if a.dropout == "off":
                     layer.drop_prob = 0.0
         metadata = {"mode": a.mode, "device": a.device, "dropout": a.dropout, "seed": a.seed,
+                    "rng": a.rng, "requested_steps": a.steps,
+                    "check_gradients": a.check_gradients, "dynamic_height": a.dynamic_height,
+                    "native_bn": a.native_bn,
                     "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
                     "environment": environment, "initial_state_file_sha256": fixture["initial_state_sha256"],
                     "loaded_initial_state_sha256": state_sha(model), "stochastic_layers": stochastic,
@@ -203,10 +224,26 @@ def main():
         rows = []
         with (a.output / "trace.jsonl").open("w") as log:
             for index, batch in enumerate(train_loader):
+                if a.rng == "per-step":
+                    set_seed(a.seed + index)
                 start = time.monotonic()
                 preds = model(batch[0], data=batch[1:])
                 losses = loss_class(preds, batch)
                 losses["loss"].backward()
+                if a.check_gradients:
+                    stats = []
+                    for name, param in model.named_parameters():
+                        if param.grad is None:
+                            continue
+                        value = param.grad.numpy()
+                        stats.append({"name": name, "finite": bool(np.isfinite(value).all()),
+                                      "max_abs": float(np.max(np.abs(value))),
+                                      "l2": float(np.linalg.norm(value.astype(np.float64)))})
+                    with (a.output / "gradients.jsonl").open("a") as gradients:
+                        gradients.write(json.dumps({"step": index + 1, "parameters": stats}) + "\n")
+                    bad = [r["name"] for r in stats if not r["finite"]]
+                    if bad:
+                        raise ValueError(f"Nonfinite gradients before optimizer step {index + 1}: {bad}")
                 row = {"step": index + 1, "lr": optimizer.get_lr(), "batch_size": int(batch[0].shape[0]),
                        "input_sha256": train_loader.seen[-1],
                        **{k: float(v.numpy().reshape(-1)[0]) for k, v in losses.items()}}
@@ -220,9 +257,14 @@ def main():
                 log.write(json.dumps(row) + "\n")
                 log.flush()
                 print("ALIGN_STEP " + json.dumps(row), flush=True)
+                if a.steps is not None and len(rows) >= a.steps:
+                    break
+        write_json(a.output / "trace.json", rows)
+        if a.steps is not None and len(rows) < manifest["splits"]["Train"]["batches"]:
+            write_json(a.output / "completed.json", {"status": "diagnostic-prefix", "steps": len(rows)})
+            return
         if len(rows) != manifest["splits"]["Train"]["batches"]:
             raise ValueError("Incomplete epoch")
-        write_json(a.output / "trace.json", rows)
         paddle.save(model.state_dict(), str(a.output / "final.pdparams"))
         metrics = program.eval(model, valid_loader, post_process_class, eval_class,
                                model_type="rec", extra_input=True)
