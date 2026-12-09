@@ -1,18 +1,18 @@
-视觉模型 Dyn / CINN 双平台测试汇总（整理日期：2026-12-09）。依据仓库 `main` 的归档数据，数据基线提交为 [`ed6197e`](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/ed6197e1caac4da092045b92b75bf0e720e3eaae)。本次整理已有测试，不代表当日重新跑了一轮 GPU 测试。
+视觉模型 Dyn / CINN 双平台测试汇总（更新日期：2026-12-09）。**PP-OCRv4_server_det 与 PP-YOLOE_plus-S 的 MetaX Dyn/CINN 训练已于当日重跑并更新**，沿用 [`a461ef6`](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/a461ef6792b280ea52b0209f386e40c81ee23daf) 的 `train.sh` 及已有补丁，新增记录脚本的 SHA-256 见 `launch.json`。其余训练、A100 数据和两端推理沿用先前归档，原数据基线为 [`ed6197e`](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/ed6197e1caac4da092045b92b75bf0e720e3eaae)。
 
 当前状态：七个模型的同平台推理均通过各自已有比较判据；PP-YOLOE 的跨平台分数比较仍超阈值。DINOv3 的训练全轨迹已通过；YOLO11、StarNet、OCR 检测和 PP-YOLOE 在 MetaX CINN 训练存在失败，其余训练差异和验证范围见各模型说明。
 
 表格口径：
 
 - **测试日期与时间**：以下记录对应本报告实际引用的归档，不使用 Git 提交日期、报告生成日期或文件复制时间代替测试时间。每个模型的“说明”已列出两端训练/推理的 Dyn、CINN 时间，并直接链接到证据行。
-- **时间精度与时区**：MetaX 的 DINOv3/YOLO11 有 `launch.json.started_utc`，所列为 UTC 启动时间（北京时间加 8 小时）；其余条目是日志中的第一条带时间戳记录，不是严格的进程启动或结束时间。旧日志未统一记录时区，保留原始时刻，不擅自转为北京时间；仅含月日的 GLOG 时间按本批归档的 2026 年列示。没有完整起止时间的运行，不能以日志最后一个时间戳推算总运行时长。
+- **时间精度与时区**：带 `launch.json.started_utc` 的条目使用 UTC 启动时间（北京时间加 8 小时）；本次重跑另存 `finished_utc`，完整起止区间包含编译、评估、导出和归档。其余条目是日志中的第一条带时间戳记录，不是严格的进程启动或结束时间。旧日志未统一记录时区，保留原始时刻，不擅自转为北京时间；仅含月日的 GLOG 时间按本批归档的 2026 年列示。没有完整起止时间的运行，不能以日志最后一个时间戳推算总运行时长。
 
 - **主表按约定格式展示**：前四列保留 MetaX、NV 的 Dyn/CINN 训练 Loss；“训练误差”为两端 CINN Loss 的相对差。主表其余推理、耗时、FPS 和提升列均为 **MetaX C500** 的结果。每个模型随后单列 **A100 补充表**，展示主表未列出的 A100 推理及性能数据。各表均为一行标题、一行数据。
 - **训练 Loss**：DINOv3、YOLO11 沿用其正式报告的**末步 Loss**；其余五个模型沿用之前汇总的**最后 50 条日志 Loss 的算术均值**。训练误差为 `abs(MetaX CINN Loss − NV CINN Loss) / abs(NV CINN Loss)`，以小数表示；它只概括表中 Loss 差异，不能代替全训练轨迹通过判定。中断运行不与完成运行计算该误差。
 - **推理 Dyn / CINN 值**为主输出的最大绝对值；两类 YOLO 取分数输出。推理误差为同平台 Dyn/CINN 的逐元素最大绝对差，PP-YOLOE 例外，取排序后的 top-50 分数最大差。这里衡量数值一致性，不是分类准确率、mAP 或 OCR 识别率；推理使用初始官方权重，不能据此认定失败训练的产物可用。
 - DINOv3、YOLO11 的推理耗时为 10 次预热后 200 次同步计时的中位数；训练 FPS 为 `4×1000/稳态步耗时中位数`，排除前 5 步，计时 500 步。其余五个模型的推理耗时取归档 `steady_batch_ms`，即 5 次预热后 50 次执行的平均耗时；训练 FPS 取原日志 `ips` 去掉前 5 条后的中位数，单位为图像/秒，保留实际 batch 大小。
-- 推理提升为 `(Dyn_ms/CINN_ms−1)×100%`，训练提升为 `(CINN_FPS/Dyn_FPS−1)×100%`。**† 表示训练性能仅作耗时参考：该组尚未通过完整训练数值对齐，或归档没有全轨迹阈值验证。**失败运行的 CINN FPS 和训练提升不报告。`N/A` 的具体原因在模型说明中给出。
-- 当前推理 JSON 及 DINOv3/YOLO11 正式记录中的 Paddle 版本为：A100 `3.5.0.dev20261116+10a99906f58`，MetaX `3.5.0.dev20261127+a5742fbc676`。旧五个模型的训练 JSON 没有逐次 Paddle 版本字段，不能用较新的推理版本反推早期训练环境。不同版本、测试批次、计时方式和时钟状态限制了跨硬件性能归因；优先比较同一平台的 Dyn/CINN。DINOv3/YOLO11 使用已核验的库级 TF32 关闭设置，其余五个历史记录不能据此推定也经过相同验证。
+- 推理提升为 `(Dyn_ms/CINN_ms−1)×100%`，训练提升为 `(CINN_FPS/Dyn_FPS−1)×100%`。**† 表示训练性能仅作耗时参考：该组尚未通过完整训练数值对齐，或归档没有全轨迹阈值验证。**中断或出现 NaN 的运行，其 CINN FPS 和训练提升不报告；进程返回码为 0 也不能替代数值检查。`N/A` 的具体原因在模型说明中给出。
+- 当前推理 JSON 及 DINOv3/YOLO11 正式记录中的 Paddle 版本为：A100 `3.5.0.dev20261116+10a99906f58`，MetaX `3.5.0.dev20261127+a5742fbc676`。旧五个模型早期训练的 JSON 没有逐次 Paddle 版本字段，不能用较新的推理版本反推早期环境。本次两模型 MetaX 训练补存了运行记录：版本串仍为 `3.5.0.dev20261127+a5742fbc676`，`paddle.version.commit` 实测为 `e104051d09bb378120fd2416a02bb4b03b0d10b7`，两项均原样记录。不同版本、测试批次、计时方式和时钟状态限制了跨硬件性能归因；优先比较同一平台的 Dyn/CINN。DINOv3/YOLO11 使用已核验的库级 TF32 关闭设置，其余五个历史记录不能据此推定也经过相同验证。
 - 后五个 PaddleX 模型的推理基线：官方导出模型通过 `paddle.jit.load()` 加载为 `TranslatedLayer`，Dyn 在 `no_grad` 下直接调用，CINN 对同一模型执行 `to_static(full_graph=True, backend="CINN")`。训练则调用 PaddleClas、PaddleOCR 或 PaddleDetection 的对应模型源码。
 
 # DINOv3 (encoder)
@@ -125,11 +125,12 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 
 ## 说明
 
-- **训练测试时间**：MetaX：Dyn [2026-11-24 08:41:38](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/dynamic-train/train.log#L4)（首日志），CINN [2026-11-24 08:51:49](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/cinn-train/train.log#L5)（首日志）；A100：Dyn [2026-12-04 10:38:47](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/dynamic-train/train.log#L8)（首日志），CINN [2026-12-04 10:42:16](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/cinn-train/train.log#L10)（首日志）。
+- **训练测试时间**：本次 MetaX Dyn [2026-12-09 06:50:36 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/dynamic-train/launch.json#L70) → [2026-12-09 06:59:13 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/dynamic-train/launch.json#L71)；CINN [2026-12-09 06:59:27 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/cinn-train/launch.json#L70) → [2026-12-09 07:07:41 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/cinn-train/launch.json#L71)。A100 沿用 2026-12-04 的归档（Dyn 首日志 10:38:47，CINN 首日志 10:42:16，旧日志时区未标注）。
 - **推理测试时间**：MetaX：Dyn [2026-12-04 07:10:40](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/dynamic-infer/train.log#L2)（首日志），CINN [2026-12-04 07:11:24](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/cinn-infer/train.log#L2)（首日志）；A100：Dyn [2026-12-04 09:21:15](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/dynamic-infer/train.log#L1)（首日志），CINN [2026-12-04 08:45:47](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/cinn-infer/train.log#L1)（首日志）。
-- **测试说明**：PaddleX 官方 PP-OCRv4 DB 文本检测模型，PaddleOCR 训练；示例数据 200 张，batch=4，训练图 640×640，10 epoch，计划 500 步；推理图 960×960。CINN 训练通过 `FLAGS_use_cinn=1`、prim 和 `Train.dy2st=True` 启用。当前复现脚本含 MetaX 设备名修正、数据集 seed 以及 albumentations 独立随机源的 seed 补丁。
-- **训练问题**：当前 MetaX CINN 归档只有 254 条 Loss，栈回溯落在 `det_basic_loss.py` 的 `assert loss <= 1`。日志没有保存触发断言时该分量的具体值，不能据此确定只是轻微浮点越界，或断言本身过严。中断前最后 50 条日志均值为 1.904391，是旧表该数字的来源；它不能与完成 500 步的结果比较，故本表标为中断。Dyn 和 A100 的两种模式均完成 500 步，但跨平台首条 Dyn Loss 已为 1.810325 / 2.269067，尚不能认定是严格配对的跨平台训练精度验证。
-- **推理与归档**：同平台 Dyn/CINN 最大差均低于 2e-3。960×960 概率图超出原归档脚本的 2 MiB 限额，原 `outputs.npz` 未入库。本次从 MetaX 保留的原始文件恢复了最大值和 SHA-256，核验其 `inference.json` 与归档完全一致，且重算误差与 `comparison.json` 相同，补存 `inference-output-summary.json`。A100 最大值目前缺少可核验原始输出，填 N/A；已有同平台误差及计时 JSON 仍可引用。当前归档不足以重算该模型跨平台整图输出误差。
+- **测试说明**：PaddleX 官方 PP-OCRv4 DB 检测模型，PaddleOCR 训练；200 张训练图、batch=4、640×640、10 epoch，计划 500 步；推理图为 960×960。本次沿用原训练计算配置，seed=1024，已有设备名、数据集和增强随机源补丁均生效；CINN 仍采用 `FLAGS_use_cinn=1 + FLAGS_prim_all=true + Train.dy2st=True`。CPU governor 快照为 performance，未额外设置 TF32 override。实际版本、环境、源码与数据集指纹保存在各次 `launch.json` 和 `dataset-files.json`。
+- **本次训练结果**：Dyn 完成 500 步、返回码 0，最后 50 条 Loss 均值为 **1.453409**，训练 FPS 为 **35.28094**。CINN 记录 **403/500 步**后再次触发 `det_basic_loss.py:136` 的 `assert loss <= 1`，返回码 1。旧记录中断于 254 条，本次仍未完成；中断前 50 条均值 1.734863、最后记录值 1.758121 只描述失败前缀。触发断言的分量值未记录，不能认定只是轻微越界，也不能排除 NaN；有效 CINN 训练 FPS、加速比和跨平台 CINN Loss 误差均不报告。
+- **轨迹对照**：按新增的显式诊断阈值 `atol=1e-3, rtol=1%`，MetaX 共同前缀有 327/403 个日志 Loss 点超出容差，A100 旧数据有 419/500 个点超出容差。两端首条 Dyn Loss 为 1.810366 / 2.269067，实际增强后 minibatch 张量尚未逐批核验，不能把跨平台差异单独归因于 CINN。旧训练数据完整保存在 `results/metax-c500/history/2026-11-24/`。
+- **推理与归档**：同平台 Dyn/CINN 最大差均低于 2e-3。完整 960×960 概率图超过旧归档的 2 MiB 限额；MetaX 已从原始文件恢复最大值摘要并核对误差，A100 最大值仍缺少可核验归档，填 N/A；当前归档不足以重算该模型跨平台整图输出误差。推理使用初始官方权重，不能据此认定失败训练的产物可用。
 
 ## 结果
 
@@ -137,7 +138,7 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 
 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.449501 | 中断（254/500） | 1.736522 | 1.563521 | N/A | 0.021633 | 0.021638 | 4.3166e-05 | 43.42 | 31.81 | 36.51% | 20.61 | N/A | N/A |
+| 1.453409 | 中断（403/500） | 1.736522 | 1.563521 | N/A | 0.021633 | 0.021638 | 4.3166e-05 | 43.42 | 31.81 | 36.51% | 35.28 | N/A | N/A |
 
 **A100 补充表（推理及性能）**
 
@@ -145,7 +146,7 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | N/A | N/A | 6.7055e-08 | 84.87 | 80.68 | 5.19% | 24.46 | 26.63 | 8.88%† |
 
-GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/README.md) · [推理实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/infer_impl.py) · [训练脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/train.sh) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/comparison.json) · [MetaX CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/cinn-train/train.log) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/cinn-train/train.log) · [恢复的 MetaX 输出摘要](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/inference-output-summary.json)。
+GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/README.md) · [重跑脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/retest_train.sh) · [训练对照脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/compare_train.py) · [最新训练比较 JSON](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/training-comparison.json) · [训练曲线](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/training-loss.png) · [MetaX Dyn 完整日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/dynamic-train/train.log) · [MetaX CINN 完整日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/cinn-train/train.log) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/comparison.json) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/a100/cinn-train/train.log) · [旧训练归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/history/2026-11-24/README.md) · [恢复的 MetaX 输出摘要](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/inference-output-summary.json)。
 
 # PP-OCRv4_server_rec
 
@@ -177,11 +178,12 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 
 ## 说明
 
-- **训练测试时间**：MetaX：Dyn [2026-11-24 09:00:36](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/dynamic-train/train.log#L4)（首日志），CINN [2026-11-24 09:04:03](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/cinn-train/train.log#L5)（首日志）；A100：Dyn [2026-12-04 11:16:16](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/dynamic-train/train.log#L8)（首日志），CINN [2026-12-04 11:32:31](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/cinn-train/train.log#L11)（首日志）。
+- **训练测试时间**：本次 MetaX Dyn [2026-12-09 07:07:55 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/dynamic-train/launch.json#L70) → [2026-12-09 07:10:19 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/dynamic-train/launch.json#L71)；CINN [2026-12-09 07:10:33 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/cinn-train/launch.json#L70) → [2026-12-09 07:17:42 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/cinn-train/launch.json#L71)。A100 沿用 2026-12-04 归档：[Dyn 首日志 11:16:16](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/dynamic-train/train.log#L8)、[CINN 首日志 11:32:31](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/cinn-train/train.log#L11)，旧日志时区未标注。
 - **推理测试时间**：MetaX：Dyn [2026-12-04 07:16:34](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/dynamic-infer/train.log#L2)（首日志），CINN [2026-12-04 07:17:16](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/cinn-infer/train.log#L2)（首日志）；A100：Dyn [2026-12-04 08:18:58](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/dynamic-infer/train.log#L1)（首日志），CINN [2026-12-04 08:56:49](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/cinn-infer/train.log#L1)（首日志）。
-- **测试说明**：PaddleX 官方 PP-YOLOE_plus-S 检测模型，PaddleDetection 训练；COCO 示例集、batch=4、3 epoch，共 525 步，训练任务使用示例集类别配置。推理使用官方模型和仓库固定真实图 `data/image_640.npz`，输入 image 为 `[1,3,640,640]`，另有 scale_factor。当前脚本加入训练 seed 补丁，避免 PaddleDetection 普通训练入口未设置随机种子。
-- **训练问题**：MetaX CINN 仅记录 260 条 Loss，归档状态为 `failed(rc=137)`；完整日志明确显示 `bce_loss_kernel.cu:43` 的输入区间断言收到了 **NaN**，随后出现 device-side assert、SIGABRT 和同步异常。BCE 是发现无效输入的位置，日志尚不能确定 NaN 最初由哪个算子产生，也不能仅凭 rc=137 判成 OOM。中断前最后 50 条 Loss 均值为 4.222998（最后一个已记录值 7.956526），属于失败前缀，故不列作完整训练 Loss 或计算训练加速。其余三组完成 525 步；A100 的训练轨迹仍缺少全程精度通过证明。
-- **推理结果与比较边界**：NMS 输出同为 300 个框，但行序可能变化；既有比较脚本只核验检测数和排序后的 top-50 分数，未完成类别及坐标的一对一匹配，也不是 COCO mAP 验证。同平台均通过 1e-3 分数阈值；跨平台 Dyn/CINN 分数最大差分别为 **0.002119668 / 0.002009518**，均超出该阈值，因此跨平台推理尚未对齐。表中输出值取最大分数，误差取 top-50 排序分数差，不使用原始输出行相减得到的坐标差。
+- **测试说明**：PaddleX 官方 PP-YOLOE_plus-S，PaddleDetection 训练；COCO 示例集的 4 类训练配置，batch=4，3 epoch，共 525 步，seed=1024。已有训练 seed 补丁生效，CINN 使用 `FLAGS_use_cinn=1 + FLAGS_prim_all=true + Train.dy2st=True`；未改动网络、优化器、损失和断言。CPU governor 为 performance，未额外设置 TF32 override。两模式的数据集文件清单、源码提交及补丁哈希一致，实际增强后 minibatch 张量未逐批核验。
+- **本次训练结果**：Dyn 完成 525 步、返回码 0，尾部 50 条 Loss 均值为 **1.5936115**，FPS 为 **49.31850**。CINN 前两条 Loss 为 4.761501 / 4.709795，从**第 3 条记录（零基 step=2）起共 523 条均为 NaN**；虽然记录到 525 步且返回码为 0，仍判为训练发散。本次没有旧日志中的 BCE 设备断言；不能再将当前运行描述为 260 步后中断，也不能按进程正常退出来认定训练成功。NaN 最初产生的算子尚未定位；NaN 阶段的观察吞吐 58.60750 不作为有效训练性能，CINN FPS、训练提升及跨平台 CINN Loss 误差均不报告。
+- **轨迹对照与历史**：按显式诊断阈值 `atol=1e-3, rtol=1%`，MetaX 有 523/525 个 Loss 点未通过，A100 旧记录有 441/525 个点超阈值；A100 性能仍仅作参考。旧 MetaX 260 条记录、rc=137、BCE 收到 NaN 后设备断言的证据已完整保存在 `results/metax-c500/history/2026-11-24/`。
+- **推理结果与比较边界**：输入使用固定真实图 `data/image_640.npz` 和 scale_factor。NMS 输出同为 300 个框，既有判据只核验检测数及排序后的 top-50 分数，未完成类别、坐标一对一匹配，也不是 COCO mAP。两端同平台均通过 1e-3；跨平台 Dyn/CINN 分数最大差为 **0.002119668 / 0.002009518**，均超阈值，因此跨平台推理仍未对齐。表中推理值取最大分数，误差取 top-50 排序分数差；推理使用初始官方权重，不是此次训练产物。
 
 ## 结果
 
@@ -189,7 +191,7 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 
 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.634104 | NaN 中断（260/525） | 1.699703 | 1.617003 | N/A | 0.405248 | 0.404972 | 0.00031862 | 13.38 | 8.77 | 52.65% | 36.54 | N/A | N/A |
+| 1.5936115 | NaN（第 3 条起，525 条记录） | 1.699703 | 1.617003 | N/A | 0.405248 | 0.404972 | 0.00031862 | 13.38 | 8.77 | 52.65% | 49.32 | N/A | N/A |
 
 **A100 补充表（推理及性能）**
 
@@ -197,4 +199,4 @@ GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.405124 | 0.405125 | 5.6624e-07 | 9.66 | 6.47 | 49.22% | 50.26 | 50.92 | 1.32%† |
 
-GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/README.md) · [推理实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/infer_impl.py) · [训练脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/train.sh) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/comparison.json) · [MetaX CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/cinn-train/train.log) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/cinn-train/train.log)。
+GitHub 对应文件：[模型说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/README.md) · [推理实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/infer_impl.py) · [训练脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/train.sh) · [MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/comparison.json) · [A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/comparison.json) · [MetaX CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/cinn-train/train.log) · [A100 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/a100/cinn-train/train.log) · [重跑脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/retest_train.sh) · [训练对照脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/compare_train.py) · [最新训练比较 JSON](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/training-comparison.json) · [训练曲线](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/training-loss.png) · [MetaX Dyn 完整日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/dynamic-train/train.log) · [旧训练归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/history/2026-11-24/README.md)。
