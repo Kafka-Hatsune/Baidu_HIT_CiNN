@@ -46,7 +46,7 @@ python plot_loss.py --dynamic results/dynamic-train/stdout.log \
 
 在此条件下，MetaX 原 CINN 于第 4 步出现 NaN。逐层对比将问题缩小到 `backbone.stem[2].bn`，再以真实 `[5,128,24,160]` 输入独立复现：同一 BN 固定 shape 编译正常，动态 shape 编译出现约 27% 相对 L2 误差及 NaN；A100 同一 fixture 正常。`align_training.py --native-bn` 同时禁止 BN 前向、反向的 primitive 分解，其余部分继续使用 CINN。两端 BN 绕过版均已完成 789 步和 2077 张验证图，MetaX / A100 准确率为 61.8199% / 62.6384%，但按原始逐步 Loss 的诊断阈值 `atol=1e-3, rtol=1%` 仍未通过；不能仅凭验证准确率接近宣称全轨迹对齐。
 
-BN 独立复核中，原生动态图、显式 PHI 静态图和固定 shape CINN 都正常；动态 CINN 仅前向也会出错。实际生成 kernel 用 4 个 block 分担同一通道的归约，读取其他块的部分结果前缺少同步。设置 `FLAGS_cinn_enable_grid_reduce=0` 后，三次独立进程的前向/输入梯度误差均降至 `6.84e-8 / 7.52e-8`，所有前向和梯度张量哈希与固定 shape CINN 一致。该开关仅通过 BN 最小复现，尚未替代底层修复或完整训练验收，见[归约代码证据与对照](training_alignment_2026-12-09.md#62-生成-kernel-的跨块同步缺失及开关对照)。
+BN 独立复核中，原生动态图、显式 PHI 静态图和固定 shape CINN 都正常；动态 CINN 仅前向也会出错。根因进一步定位到 `GetSupportsCooperativeLaunchImpl(CustomDeviceArch)` 硬编码返回 true，而 MetaX 实际采用普通 kernel launch 且没有 grid sync。动态分桶选中跨块归约后便出现读写竞态：本例归约长度 16000 正常，16800 跨过 16384 阈值后错误。保持 `FLAGS_cinn_enable_grid_reduce=1`，仅在进程中修正能力查询，三次独立复验的前向/输入梯度误差恢复至 `6.84e-8 / 7.52e-8`，且所有前向和梯度张量哈希与固定 shape CINN 一致。真实 6 个多尺度 batch 的 stem 和完整 backbone 均完成前后向、全部有限；backbone 最大前向/输入梯度相对 L2 为 `3.77e-6 / 1.46e-3`，仍保留梯度差异。已准备[源码补丁](patches/cinn-custom-device-capability.patch)，尚未构建安装或完成整轮训练复验，见[完整根因与对照](training_alignment_2026-12-09.md#63-根因customdevice-能力上报与-runtime-同步协议不匹配)。
 
 另发现 MetaX 原生动态图重复性差异：同一脚本和输入重复全轮训练，验证准确率为 57.5831% / 61.7236%；A100 的原始 Loss 和最终全部 state 张量则完全一致。`MCDNN_USE_DETERMINISTIC_ALGO=1` 消除了已测固定 batch 的首步梯度差异，但完整多尺度复验仍漂移。继续定位到 NRTR 的 `decoder.0.mlp.fc2`，并独立复现原生 FP32 Linear/MatMul 在完全相同输入下重复 10 次产生 10 份不同输出，最大差 `2.38e-7`。这个量级可能来自浮点归约顺序，现有证据不足以认定为实现错误或完整训练偏差主因；优先处理已确认的 BN 大幅数值错误。
 

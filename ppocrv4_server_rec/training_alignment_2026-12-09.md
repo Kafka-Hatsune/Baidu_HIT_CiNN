@@ -1,6 +1,6 @@
 # PP-OCRv4_server_rec 训练精度排查（2026-12-09）
 
-**最新状态：MetaX 动态 shape BatchNorm 异常已缩小到 CINN 跨线程块归约；生成 kernel 在读取其他块的部分结果前缺少同步。关闭 grid reduce 后，三次独立进程的 BN 前后向均恢复到约 1e-7 误差，且与固定 shape 结果逐元素一致。** A100 采样 seed 差异已修复；此前保留原生 BN 前后向的方案可完成整轮训练，但完整 Loss 轨迹仍未通过对齐。Linear 的约 2.38e-7 重复输出差异可能来自浮点归约顺序，现有证据不足以认定为实现错误或训练偏差主因。[第 6 节](#6-metax-动态-shape-batchnorm-问题归约定位与绕过验证)记录本次 BN 复核；第 1—4 节保留第一轮排查证据与当时的边界。
+**最新状态：根因已定位到 CINN CustomDevice 的 cooperative launch 能力上报与 MetaX runtime 不匹配。`target.cc` 硬编码返回 true，允许需要全局同步的跨块归约；实际 MetaX 路径仍调用普通 `cuLaunchKernel`，归约 runtime 也没有 grid sync。** 保持 grid reduce 开关开启，仅在测试进程中将能力查询改为 false，BN 前后向便恢复到约 1e-7 误差。已准备源码补丁，尚未替换框架库或完成整轮训练复验。A100 采样差异已修复；完整 Loss 轨迹仍未通过对齐。Linear 的约 2.38e-7 重复输出差异可能来自浮点归约顺序，尚不足以认定为实现错误或训练偏差主因。[第 6.3 节](#63-根因customdevice-能力上报与-runtime-同步协议不匹配)记录源码定位；第 1—4 节保留第一轮证据。
 
 旧跨平台记录采样随机状态不同，22.75% 的 Loss 差异不能直接归因于 CINN。第一轮 MetaX 固定 batch、固定权重的 20 步诊断表明，关闭 TF32 相关开关显著缩小了数值误差；后续完整多尺度回放揭示了单个固定 batch 无法覆盖的 BN 问题。
 
@@ -182,6 +182,61 @@ paddle.base.core._set_prim_backward_blacklist(
 这个开关是全局调度绕过，可能影响其他算子的性能，**本轮只验证了 BN 最小复现，未用它重跑完整训练**；不能据此将完整精度对齐标为通过，也不能把全局关闭 grid reduce 当作底层同步逻辑的修复。后续修复应保证跨块部分结果就绪后再消费，例如拆分 kernel 或实现正确的同步与消费调度；仅加入块内 `__syncthreads()` 不足以处理该依赖。原有 `--native-bn` 的整轮验证仍有效。
 
 本次实际执行 Paddle 为 `3.5.0.dev20261127+a5742fbc676`，安装包报告 commit `e104051d09bb378120fd2416a02bb4b03b0d10b7`。远端源码 checkout 与 wheel 的 commit 不同，因此代码证据以**实际捕获的编译输入**为准；本地源码定位和指纹另存于 [source-metadata.json](results/metax-c500/bn-confirmation-2026-12-09/source-metadata.json)，未将 checkout 状态冒充 wheel 的完整构建来源。
+
+### 6.3 根因：CustomDevice 能力上报与 runtime 同步协议不匹配
+
+BN 的 primitive 分解使用均值、方差、`rsqrt(var + epsilon)` 及 affine 计算，见 [batch_norm_decomp 源码](results/metax-c500/bn-root-cause-2026-12-09/batch_norm_decomp.h.excerpt.txt)。错误发生在这些归约被 CINN 调度、降级到 CustomDevice 的过程中，定位链如下：
+
+| 环节 | 具体位置 | 已确认的行为 |
+| --- | --- | --- |
+| 设备能力 | `paddle/cinn/common/target.cc:564` | `GetSupportsCooperativeLaunchImpl(CustomDeviceArch)` **无条件返回 true** |
+| 调度入口 | `hlir/framework/pir/op_lowering_impl.cc:151` | 只有能力为 false 才禁止 grid reduce，错误的 true 使该保护失效 |
+| 动态 shape 分桶 | `ir/group_schedule/config/group_tile_config.cc:1010` | 当前通道数和设备配置下，归约长度大于 `4 * 4 * 1024 = 16384` 时选用 4 个 block |
+| host launch 生成 | `backends/codegen_device_util.cc:282–294` | NVIDIA 按需求选择 cooperative launch；CustomDevice 总是走普通 custom-device launch，未区分同步需求 |
+| MetaX host/runtime | `cinn/runtime/cinn_runtime.cc:70`、`cinn/compiler/compiler.cc:783` | 前者调用普通 `cuLaunchKernel`；后者的 `CINN_GRID_REDUCE_IMPL` 直接读取部分结果，没有全局同步 |
+
+相应源码片段：[能力上报](results/metax-c500/bn-root-cause-2026-12-09/target.cc.excerpt.txt)、[调度保护](results/metax-c500/bn-root-cause-2026-12-09/op_lowering_impl.cc.excerpt.txt)、[分桶阈值](results/metax-c500/bn-root-cause-2026-12-09/group_tile_config.cc.excerpt.txt)、[host launch 分支](results/metax-c500/bn-root-cause-2026-12-09/codegen_device_util.cc.excerpt.txt)、[MetaX launch](results/metax-c500/bn-root-cause-2026-12-09/cinn_runtime.cc.excerpt.txt)、[MetaX 归约 runtime](results/metax-c500/bn-root-cause-2026-12-09/compiler.cc.excerpt.txt)。
+
+CINN 在提交 `2cd86ea55f` 中已将跨块归约从 semaphore 机制迁移到 **cooperative groups**，删除旧 semaphore 插入逻辑，并在 CUDA 的归约 runtime 中加入 `cooperative_groups::this_grid().sync()`，host 端配套使用 `cuLaunchCooperativeKernel`。因此当前生成代码不调用旧 semaphore helper 符合新的 lowering 设计；MetaX 适配没有补齐这套同步机制，却在能力查询中放行了它。`853a4666f44` 将 CustomDevice 的能力从 false 改为 true。证据：[同步机制变更](results/metax-c500/bn-root-cause-2026-12-09/2cd86ea55f.diff)、[能力变更](results/metax-c500/bn-root-cause-2026-12-09/853a4666f44.diff)、[CUDA grid sync](results/metax-c500/bn-root-cause-2026-12-09/cuda-runtime.cuh.excerpt.txt)、[CUDA cooperative launch](results/metax-c500/bn-root-cause-2026-12-09/cuda_util.cc.excerpt.txt)。本结论针对当前软件适配链路，不推断 C500 硬件是否具备 cooperative launch 能力。
+
+进一步消除了前述源码/wheel 版本边界：涉及的 10 个 Paddle 文件与安装包报告的 commit **逐字节一致**；已安装 `libcinnapi.so` 的反汇编也确认 CustomDevice 能力函数返回常量 1。MetaX runtime 源字符串与实际捕获的 `.cu` 前缀完全一致。[来源审计](results/metax-c500/bn-root-cause-2026-12-09/source-audit.json)、[已安装二进制反汇编](results/metax-c500/bn-root-cause-2026-12-09/installed-capability-disassembly.txt)。
+
+### 6.4 能力查询和形状阈值的因果对照
+
+新增进程级 [能力查询探针](probe_cinn_capability.cc)，通过 `LD_PRELOAD` 将 `Target::get_supports_cooperative_launch()` 的返回值设为 false；仅用于独立 MetaX 测试进程，未替换系统库。所有组都显式保持 **`FLAGS_cinn_enable_grid_reduce=1`**，不加入 BN primitive blacklist，且日志验证探针实际被调用。最终源码补丁只修改 `CustomDeviceArch` 的实现，不改变 NVIDIA 等其他 target。
+
+| 条件 | 实际输入 / 每通道归约长度 | 首次前向相对 L2 | 后续两次 |
+| --- | --- | ---: | --- |
+| 原始能力 true | `[5,128,24,160]` / 19200 | 0.274248 | NaN |
+| 能力 false，三个独立进程 | 同一 fixture / 19200 | **6.83682e-8** | 全部正常 |
+| 原始能力 true，阈值以下 | `[5,128,20,160]` / 16000 | **7.13297e-8** | 全部正常 |
+| 原始能力 true，阈值以上 | `[5,128,21,160]` / 16800 | **0.280430** | NaN |
+| 能力 false，阈值以上 | 同一 16800 fixture | **6.98256e-8** | 全部正常 |
+
+三个原始 fixture 的能力修正进程中，九次前向与输入/weight/bias 梯度均和固定 shape CINN 对照**逐元素一致**。生成 kernel 中不再出现跨块归约调用。手写中心化 BN 同样恢复，前向/输入梯度误差为 `6.98458e-8 / 7.02405e-8`。这组实验验证了具体能力保护条件，并解释了动态 shape 分桶为什么会触发错误。[结果审计](results/metax-c500/bn-root-cause-2026-12-09/audit.json)、[运行脚本及每组参数](results/metax-c500/bn-root-cause-2026-12-09/run-root-cause.py)。
+
+真实 OCR stem 的 6 个 batch（包含高 32/48/64、batch 8/5/4）在能力修正、保留 BN primitive 分解的情况下完成前后向，全部有限；9 个中间输出的最大相对 L2 为 **4.07859e-7**，输入梯度最大为 **9.16203e-7**。[stem 结果](results/metax-c500/bn-root-cause-2026-12-09/stem-capability-false-serial.json)。
+
+完整 backbone 的相同 6 个 batch 也已完成：stem、4 个 stage、池化输出和输入梯度全部有限。所有前向中间结果最大相对 L2 为 **3.77271e-6**，最终池化输出最大为 **2.78663e-6**，输入梯度最大为 **1.46180e-3（0.14618%）**。相较修正前的约 0.547 前向误差和 NaN，异常已消除；仍保留上述梯度差异，未将本实验标为全模型逐元素一致或整轮训练通过。[backbone 结果](results/metax-c500/bn-root-cause-2026-12-09/backbone-capability-false-serial.json)。本轮没有优化器更新，沿用 `MCDNN_USE_DETERMINISTIC_ALGO=1` 隔离已知的部分原生卷积非确定性。
+
+首次扩大到 stem 时，默认并行编译在 `cdrtc::Compiler::operator()` 内发生 SIGSEGV，尚未进入本次 CINN kernel 的厂商编译或运行。安装包对应的 `CinnCustomDevicePlugin::GetInstance` 缺少 map 并发保护，当前源码 HEAD 已增加加锁；崩溃位置与这个首次初始化竞态相符，但本轮未单独完成崩溃根因验证。后续设置 `FLAGS_cinn_compile_thread_num=1` 和 `FLAGS_cinn_parallel_compile_thread=1` 隔离编译并发，再进行数值复验。原始崩溃及串行运行日志均保留，不把编译期崩溃计为 BN 数值失败。[原始失败](results/metax-c500/bn-root-cause-2026-12-09/stem-capability-false.log)、[串行命令](results/metax-c500/bn-root-cause-2026-12-09/run-shape-control-serial.sh)。
+
+### 6.5 修复范围与复现
+
+最小保守修复已整理为 [cinn-custom-device-capability.patch](patches/cinn-custom-device-capability.patch)，通过远端源码的 `git apply --check`：在当前 custom-device ABI 尚未接通 cooperative launch 和 grid sync 时，能力返回 false，使 CINN 使用已有的块内归约路径。这修正了能力上报，BN 仍可走 primitive/CINN；全局 `FLAGS_cinn_enable_grid_reduce` 可以保持开启。若要保留跨块归约的性能，需要完整实现设备能力查询、host dispatch、驱动协同启动和 device grid sync，再开放该能力。单独补 `__syncthreads()` 或只在 runtime 加 grid barrier 都不构成完整修复。
+
+**当前验证方式是进程级能力探针，源码补丁尚未重新构建、安装；完整训练尚未复验，也未评估性能。** 因此此处完成的是根因定位、源码修复方案及针对性验证。
+
+```bash
+# MetaX：source /data/env.sh 后，位于 ppocrv4_server_rec 目录。
+c++ -shared -fPIC -O2 probe_cinn_capability.cc -o /tmp/bn-capability-probe.so
+BN_FIXTURE=results/alignment-2026-12-09/bn-fixture.npz
+LD_PRELOAD=/tmp/bn-capability-probe.so FLAGS_cinn_enable_grid_reduce=1 \
+  python confirm_batchnorm.py --fixture "$BN_FIXTURE" --backend cinn \
+  --output /tmp/bn-capability-check
+# 本地仓库归档检查（位于 ppocrv4_server_rec 目录）：
+python audit_bn_root_cause.py --results results/metax-c500/bn-root-cause-2026-12-09
+```
 
 ## 7. MetaX 动态图自身的重复性问题
 
