@@ -143,7 +143,7 @@ export PADDLE_PSCI_DIR=/data/PaddleScience          # HEAD=34819214b3f616b111201
 - PaddleX 训练（2026-11-20，`metax_gpu:0`，dynamic vs CINN loss 叠加，详见各目录 `README.md`）：
   - StarNet-S4：dynamic/CINN 均跑满 512 步，loss 5.04→2.22 / 5.04→1.93，曲线贴合。
   - MobileNetV4_hybrid_large：512 步（**训练用 224 裁剪**，384/448 触发 MCDNN 不支持），loss 4.90→4.62 / 4.90→4.61。
-  - PP-OCRv4_server_rec：2026-12-09 已修复 A100 采样 seed 差异；BN 根因定位到 CINN CustomDevice 错报 cooperative launch 能力，MetaX runtime 缺少对应的协同启动和 grid sync。修正能力查询的进程级实验恢复 BN 及多尺度 stem 数值，已准备源码补丁，尚未构建安装或完成整轮复验。完整 Loss 轨迹仍未通过对齐；Linear 的微小重复输出差异尚不能认定为实现错误，见 [排查记录](ppocrv4_server_rec/training_alignment_2026-12-09.md)。
+  - PP-OCRv4_server_rec：已修复 A100 采样 seed 差异。2026-12-10 实测确认 C500 支持 cooperative launch；BN 故障来自 MetaX 软件路径缺少协同启动和 grid sync，且动态调度生成 512 个 block，超过实际驻留上限 208。真实 BN 前向 kernel 配齐合法 grid、协同启动和屏障后，5 次结果一致，相对 L2 为 `7.28e-8`。此前能力返回 false 仅为临时保护；协同修复尚未集成框架、验证反向或复验整轮训练。完整 Loss 轨迹仍未通过对齐；Linear 的微小重复差异尚不能认定为实现错误，见 [排查记录](ppocrv4_server_rec/training_alignment_2026-12-09.md)。
   - PP-OCRv4_server_det：dynamic 跑满（2.18→1.43），CINN 到 ~step400 被 `assert loss<=1` 中断（非 NaN）。
   - PP-YOLOE_plus-S：dynamic 跑满（4.79→1.44），**CINN 训练 NaN 发散**（检测 BCE loss 在 CINN+prim 下不稳）。
 - PaddleX A100（2026-11-23，`gpu:0`，新版脚本 + 训练可复现补丁，产物 `results/a100/`）：

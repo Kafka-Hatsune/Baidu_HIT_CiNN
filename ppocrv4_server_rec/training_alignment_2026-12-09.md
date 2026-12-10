@@ -1,6 +1,6 @@
 # PP-OCRv4_server_rec 训练精度排查（2026-12-09）
 
-**最新状态：根因已定位到 CINN CustomDevice 的 cooperative launch 能力上报与 MetaX runtime 不匹配。`target.cc` 硬编码返回 true，允许需要全局同步的跨块归约；实际 MetaX 路径仍调用普通 `cuLaunchKernel`，归约 runtime 也没有 grid sync。** 保持 grid reduce 开关开启，仅在测试进程中将能力查询改为 false，BN 前后向便恢复到约 1e-7 误差。已准备源码补丁，尚未替换框架库或完成整轮训练复验。A100 采样差异已修复；完整 Loss 轨迹仍未通过对齐。Linear 的约 2.38e-7 重复输出差异可能来自浮点归约顺序，尚不足以认定为实现错误或训练偏差主因。[第 6.3 节](#63-根因customdevice-能力上报与-runtime-同步协议不匹配)记录源码定位；第 1—4 节保留第一轮证据。
+**最新状态（2026-12-10）：C500 确实支持 Cooperative Launch，原生 MACA 和 cu-bridge Driver API 均已实测成功。BN 故障来自软件链路的三处缺口：普通 launch、缺少 grid sync、动态调度生成的 grid 超出协同驻留上限。** 原始 BN 为 512 个 block × 1024 线程，实际只能同时驻留 208 个 block；直接改用协同启动会返回 720。对捕获的真实 BN 前向 kernel 手动调整为 256 个 block × 512 线程，并配套协同启动和 grid sync 后，5 次结果哈希一致，相对 L2 为 **7.28256e-8**。详见[第 6.6 节](#66-c500-协同启动实测与调度容量错误2026-12-10)。此前能力返回 false 的补丁仅是暂时关闭未接通的软件路径，不能理解为硬件不支持。尚未集成框架、验证协同版反向或完成全轮训练复验；A100 采样差异已修复，完整 Loss 轨迹仍未通过对齐。Linear 的约 2.38e-7 重复输出差异可能来自浮点归约顺序，尚不足以认定为实现错误或训练偏差主因。第 1—4 节保留第一轮证据。
 
 旧跨平台记录采样随机状态不同，22.75% 的 Loss 差异不能直接归因于 CINN。第一轮 MetaX 固定 batch、固定权重的 20 步诊断表明，关闭 TF32 相关开关显著缩小了数值误差；后续完整多尺度回放揭示了单个固定 batch 无法覆盖的 BN 问题。
 
@@ -190,20 +190,20 @@ BN 的 primitive 分解使用均值、方差、`rsqrt(var + epsilon)` 及 affine
 | 环节 | 具体位置 | 已确认的行为 |
 | --- | --- | --- |
 | 设备能力 | `paddle/cinn/common/target.cc:564` | `GetSupportsCooperativeLaunchImpl(CustomDeviceArch)` **无条件返回 true** |
-| 调度入口 | `hlir/framework/pir/op_lowering_impl.cc:151` | 只有能力为 false 才禁止 grid reduce，错误的 true 使该保护失效 |
+| 调度入口 | `hlir/framework/pir/op_lowering_impl.cc:151` | 只有能力为 false 才禁止 grid reduce；true 放行了尚未接通同步协议的 MetaX 软件路径 |
 | 动态 shape 分桶 | `ir/group_schedule/config/group_tile_config.cc:1010` | 当前通道数和设备配置下，归约长度大于 `4 * 4 * 1024 = 16384` 时选用 4 个 block |
 | host launch 生成 | `backends/codegen_device_util.cc:282–294` | NVIDIA 按需求选择 cooperative launch；CustomDevice 总是走普通 custom-device launch，未区分同步需求 |
 | MetaX host/runtime | `cinn/runtime/cinn_runtime.cc:70`、`cinn/compiler/compiler.cc:783` | 前者调用普通 `cuLaunchKernel`；后者的 `CINN_GRID_REDUCE_IMPL` 直接读取部分结果，没有全局同步 |
 
 相应源码片段：[能力上报](results/metax-c500/bn-root-cause-2026-12-09/target.cc.excerpt.txt)、[调度保护](results/metax-c500/bn-root-cause-2026-12-09/op_lowering_impl.cc.excerpt.txt)、[分桶阈值](results/metax-c500/bn-root-cause-2026-12-09/group_tile_config.cc.excerpt.txt)、[host launch 分支](results/metax-c500/bn-root-cause-2026-12-09/codegen_device_util.cc.excerpt.txt)、[MetaX launch](results/metax-c500/bn-root-cause-2026-12-09/cinn_runtime.cc.excerpt.txt)、[MetaX 归约 runtime](results/metax-c500/bn-root-cause-2026-12-09/compiler.cc.excerpt.txt)。
 
-CINN 在提交 `2cd86ea55f` 中已将跨块归约从 semaphore 机制迁移到 **cooperative groups**，删除旧 semaphore 插入逻辑，并在 CUDA 的归约 runtime 中加入 `cooperative_groups::this_grid().sync()`，host 端配套使用 `cuLaunchCooperativeKernel`。因此当前生成代码不调用旧 semaphore helper 符合新的 lowering 设计；MetaX 适配没有补齐这套同步机制，却在能力查询中放行了它。`853a4666f44` 将 CustomDevice 的能力从 false 改为 true。证据：[同步机制变更](results/metax-c500/bn-root-cause-2026-12-09/2cd86ea55f.diff)、[能力变更](results/metax-c500/bn-root-cause-2026-12-09/853a4666f44.diff)、[CUDA grid sync](results/metax-c500/bn-root-cause-2026-12-09/cuda-runtime.cuh.excerpt.txt)、[CUDA cooperative launch](results/metax-c500/bn-root-cause-2026-12-09/cuda_util.cc.excerpt.txt)。本结论针对当前软件适配链路，不推断 C500 硬件是否具备 cooperative launch 能力。
+CINN 在提交 `2cd86ea55f` 中已将跨块归约从 semaphore 机制迁移到 **cooperative groups**，删除旧 semaphore 插入逻辑，并在 CUDA 的归约 runtime 中加入 `cooperative_groups::this_grid().sync()`，host 端配套使用 `cuLaunchCooperativeKernel`。因此当前生成代码不调用旧 semaphore helper 符合新的 lowering 设计；MetaX 适配没有补齐这套同步机制，却在能力查询中放行了它。`853a4666f44` 将 CustomDevice 的能力从 false 改为 true。证据：[同步机制变更](results/metax-c500/bn-root-cause-2026-12-09/2cd86ea55f.diff)、[能力变更](results/metax-c500/bn-root-cause-2026-12-09/853a4666f44.diff)、[CUDA grid sync](results/metax-c500/bn-root-cause-2026-12-09/cuda-runtime.cuh.excerpt.txt)、[CUDA cooperative launch](results/metax-c500/bn-root-cause-2026-12-09/cuda_util.cc.excerpt.txt)。本结论针对当前软件适配链路；后续第 6.6 节已实测确认 C500 硬件和驱动支持 cooperative launch。
 
 进一步消除了前述源码/wheel 版本边界：涉及的 10 个 Paddle 文件与安装包报告的 commit **逐字节一致**；已安装 `libcinnapi.so` 的反汇编也确认 CustomDevice 能力函数返回常量 1。MetaX runtime 源字符串与实际捕获的 `.cu` 前缀完全一致。[来源审计](results/metax-c500/bn-root-cause-2026-12-09/source-audit.json)、[已安装二进制反汇编](results/metax-c500/bn-root-cause-2026-12-09/installed-capability-disassembly.txt)。
 
 ### 6.4 能力查询和形状阈值的因果对照
 
-新增进程级 [能力查询探针](probe_cinn_capability.cc)，通过 `LD_PRELOAD` 将 `Target::get_supports_cooperative_launch()` 的返回值设为 false；仅用于独立 MetaX 测试进程，未替换系统库。所有组都显式保持 **`FLAGS_cinn_enable_grid_reduce=1`**，不加入 BN primitive blacklist，且日志验证探针实际被调用。最终源码补丁只修改 `CustomDeviceArch` 的实现，不改变 NVIDIA 等其他 target。
+新增进程级 [能力查询探针](probe_cinn_capability.cc)，通过 `LD_PRELOAD` 将 `Target::get_supports_cooperative_launch()` 的返回值设为 false；仅用于独立 MetaX 测试进程，未替换系统库。所有组都显式保持 **`FLAGS_cinn_enable_grid_reduce=1`**，不加入 BN primitive blacklist，且日志验证探针实际被调用。对应临时源码补丁只修改 `CustomDeviceArch` 的实现，不改变 NVIDIA 等其他 target。本节的“能力修正”指阻止未完成的软件适配路径被选中，不表示 C500 硬件能力为 false。
 
 | 条件 | 实际输入 / 每通道归约长度 | 首次前向相对 L2 | 后续两次 |
 | --- | --- | ---: | --- |
@@ -223,7 +223,7 @@ CINN 在提交 `2cd86ea55f` 中已将跨块归约从 semaphore 机制迁移到 *
 
 ### 6.5 修复范围与复现
 
-最小保守修复已整理为 [cinn-custom-device-capability.patch](patches/cinn-custom-device-capability.patch)，通过远端源码的 `git apply --check`：在当前 custom-device ABI 尚未接通 cooperative launch 和 grid sync 时，能力返回 false，使 CINN 使用已有的块内归约路径。这修正了能力上报，BN 仍可走 primitive/CINN；全局 `FLAGS_cinn_enable_grid_reduce` 可以保持开启。若要保留跨块归约的性能，需要完整实现设备能力查询、host dispatch、驱动协同启动和 device grid sync，再开放该能力。单独补 `__syncthreads()` 或只在 runtime 加 grid barrier 都不构成完整修复。
+临时保护方案已整理为 [cinn-custom-device-capability.patch](patches/cinn-custom-device-capability.patch)，通过远端源码的 `git apply --check`：在当前 custom-device ABI 尚未接通 cooperative launch 和 grid sync 时，能力返回 false，使 CINN 使用已有的块内归约路径。BN 仍可走 primitive/CINN，全局 `FLAGS_cinn_enable_grid_reduce` 可以保持开启；这并非对 C500 硬件能力的真实查询。完整修复需要接通 host dispatch、驱动协同启动和 device grid sync，并校验调度 grid 的实际驻留容量；第 6.6 节已验证保留跨块归约的修复方向。单独补 `__syncthreads()` 或只在 runtime 加 grid barrier 都不构成完整修复。
 
 **当前验证方式是进程级能力探针，源码补丁尚未重新构建、安装；完整训练尚未复验，也未评估性能。** 因此此处完成的是根因定位、源码修复方案及针对性验证。
 
@@ -236,6 +236,86 @@ LD_PRELOAD=/tmp/bn-capability-probe.so FLAGS_cinn_enable_grid_reduce=1 \
   --output /tmp/bn-capability-check
 # 本地仓库归档检查（位于 ppocrv4_server_rec 目录）：
 python audit_bn_root_cause.py --results results/metax-c500/bn-root-cause-2026-12-09
+```
+
+### 6.6 C500 协同启动实测与调度容量错误（2026-12-10）
+
+**C500 支持 Cooperative Launch。** 当前设备通过 MACA 返回 `mcDeviceAttributeCooperativeLaunch=1`、`mcDeviceProp_t.cooperativeLaunch=1`，cu-bridge Driver API 也返回 `CU_DEVICE_ATTRIBUTE_COOPERATIVE_LAUNCH=1`。设备为 104 个 SM、每 SM 最多 2048 线程、每 block 最多 1024 线程、warp size 64。这里既检查了属性，也执行了原生协同 kernel 和真实 BN kernel；不是仅凭 API 符号存在推断支持。[原生实测](results/metax-c500/cooperative-launch-2026-12-10/probe.jsonl)、[Driver API 与 BN 实测](results/metax-c500/cooperative-launch-2026-12-10/replay-linked/result.json)。官方[曦云系列通用计算 GPU 运行时 API 编程指南](https://developer.metax-tech.com/api/client/document/preview/378/C500_RuntimeAPIProgrammingGuide_CN.html)也给出了 `mcLaunchCooperativeKernel` 使用示例。
+
+#### 原生 API：协同启动不会自动插入全局屏障
+
+[最小探针](probe_cooperative_launch.cu)使用 8 个 block × 128 线程，每块先写自己的部分和，再读全部部分和；人为延迟最后一个 block，让缺失同步稳定暴露。各成功条件重复 5 次：
+
+| 启动方式 | 显式 `grid.sync()` | `this_grid().is_valid()` | 结果 |
+| --- | --- | --- | --- |
+| 普通 | 无 | 8 块均为 false | 每次 7 / 8 个和错误 |
+| 协同 | 无 | 8 块均为 true | 每次 7 / 8 个和错误 |
+| 协同 | 有 | 8 块均为 true | **5 次全部正确** |
+
+因此只替换 host launch API 不能修复缺少屏障的 BN。反过来，普通启动下的 grid group 无效，也不能只加入 `grid.sync()`。已安装 [MACA grid group 实现](results/metax-c500/cooperative-launch-2026-12-10/sdk-grid-sync.excerpt.txt)依赖协同启动提供的隐式 barrier 指针。
+
+#### 动态调度：按 256 线程估算驻留，却生成 1024 线程的 block
+
+`group_tile_config.cc:983–994` 的 CustomDevice 分支用 `small_warp_num=max_warp_cnt/4` 估算每 SM 可驻留 block 数；但 `1022–1030` 的大归约分桶使用 `max_warp_num` 和 `max_threads`。对本次 C500 和 128 通道 BN，展开为：
+
+```text
+small_warp_num = (1024 / 64) / 4 = 4
+est_thr_per_block = 4 * 64 = 256
+estimated_blocks_per_sm = 2048 / 256 = 8
+rd_block_num = FloorPow2(104 * 8 / 128) = 4
+rd_threshold = 4 * 4 * 1024 = 16384
+
+N*H*W = 19200 > 16384 → 选中大归约分桶
+实际生成：grid=(128,4,1)，block=(1024,1,1)，总共 512 个 block
+实际 occupancy：2 blocks/SM * 104 SM = 208 blocks
+512 > 208 → CooperativeLaunchTooLarge（720）
+```
+
+原始 BN kernel 的 208 上限由 **`cuOccupancyMaxActiveBlocksPerMultiprocessor` 对实际已编译函数查询**得到，该 kernel 报告 33 registers、动态共享内存 512 bytes；不是单凭线程数估计。原生最小探针以相同 launch shape 也返回 720。SDK 明确规定 cooperative grid 不能超过“实际 kernel occupancy × SM 数”。[调度源码](results/metax-c500/cooperative-launch-2026-12-10/scheduler.excerpt.txt)、[SDK 限制](results/metax-c500/cooperative-launch-2026-12-10/sdk-cooperative-launch.excerpt.txt)。调度文件与安装包报告 commit 的内容逐字节一致，见[源码指纹](results/metax-c500/cooperative-launch-2026-12-10/source-evidence.json)。这解释了为什么补齐 launch 和 sync 后仍会失败。
+
+另外，mxcc 明确警告 `__launch_bounds__(1024,2)` 的最小 block 数参数会被忽略，见[构建日志](results/metax-c500/cooperative-launch-2026-12-10/build.log)。它不能代替真实 occupancy 查询；这是额外的适配约束，不将其单独认定为本例容量错误的原因。
+
+#### 捕获的真实 BN：三个条件同时满足后恢复
+
+[回放脚本](replay_bn_cooperative.py)通过 [cu-bridge Driver API 适配器](probe_cooperative_driver.cc)直接运行此前捕获的 BN 前向 kernel。输入仍为真实 `[5,128,24,160]` fixture，源文件与前一轮捕获逐字节一致。四个源码变体仅控制是否加入 grid sync、是否手动调整当前分支的划分：由每通道 4 块 × 1024 线程改为 2 块 × 512 线程，并同步修改归约和输出循环步长。调整后实际 occupancy 为 4 blocks/SM，总容量 416；256 个 block 在限制内，报告 37 registers、动态共享内存仍为 512 bytes。
+
+每次都恢复同一输入、参数及 running stats，并将临时缓冲区清零，与 FP64 BN 前向公式比较。清零只是统一初始条件，不是同步修复；因此本次原始版本表现为有限的大误差，不要求重现原 Paddle 分配器状态下后续的 NaN。
+
+| 划分 / 启动 / 屏障 | 总 block 数 / 驻留上限 | 5 次前向相对 L2 或启动结果 |
+| --- | ---: | --- |
+| 原始 / 普通 / 无 | 512 / 208 | 0.27205–0.27692 |
+| 原始 / 协同 / 无 | 512 / 208 | 720，未执行 |
+| 原始 / 协同 / 有 | 512 / 208 | 720，未执行 |
+| 调整划分 / 普通 / 无 | 256 / 416 | 0.20967–0.21490 |
+| 调整划分 / 协同 / 无 | 256 / 416 | 0.20745–0.21222 |
+| **调整划分 / 协同 / 有** | **256 / 416** | **5 次均为 7.28256e-8** |
+
+最后一组全部有限，最大绝对误差 `4.59600e-6`，5 次输出 SHA-256 均为 `71563a4693356d43adae0bd3c15f9629355c9d434e62a2218da3145fcdcca3e5`。[原始结果](results/metax-c500/cooperative-launch-2026-12-10/replay-linked/result.json)、[结果审计](results/metax-c500/cooperative-launch-2026-12-10/audit.json)。这组实验保留了跨块归约，直接证明 C500 能正确执行这一 BN 前向；之前将能力返回 false 只是在绕开尚未接通的路径。
+
+#### 框架修复应覆盖的范围
+
+1. **Host dispatch**：将 CINN 的协同启动需求通过 CustomDevice ABI 传给 MetaX，对需要全局同步的 kernel 调用 `cuLaunchCooperativeKernel`。不能仅用 `grid.y > 1` 猜测，也不宜把所有普通 kernel 都改为协同启动。
+2. **Device runtime**：在对应 grid reduce 实现中补齐与上游匹配的 `cooperative_groups::this_grid().sync()`，保证所有参与线程到达屏障。
+3. **调度与容量检查**：用实际选择的 block 大小估算配置，编译后依据实际 registers/shared memory 的 occupancy 校验总 grid；超限时重新划分或退回不需要全局同步的归约方案。
+4. **能力查询**：区分设备能力与软件链路是否就绪。C500 的硬件查询应为 true；实现未接通前可以保留临时保护，不能把返回 false 当成最终硬件适配。
+
+**本轮完成的是隔离环境中真实前向 kernel 的因果验证。** 手动划分不等于通用调度器补丁；未替换 Paddle 库，未验证协同版 BN 反向、running stats 更新、全模型训练或性能。上一节能力保护路径的前后向通过，也不能替代协同路径的反向验证。首次回放的 harness 仅链接 `libsymbol_cu` 时因缺少 `libruntime_cu` 符号而未进入 GPU 执行；补齐依赖后得到表中结果，失败日志仍保留，不计作数值对照。
+
+复现（MetaX，先 `source /data/env.sh`，位于模型目录；`COOP_RUN` 选择新路径）：
+
+```bash
+COOP_RUN=/tmp/ppocr-cooperative-check
+mkdir "$COOP_RUN"
+/opt/maca/mxgpu_llvm/bin/mxcc -x maca -O2 probe_cooperative_launch.cu \
+  -o "$COOP_RUN/probe" >"$COOP_RUN/build.log" 2>&1
+"$COOP_RUN/probe" >"$COOP_RUN/probe.jsonl" 2>"$COOP_RUN/probe.stderr.log"
+python replay_bn_cooperative.py \
+  --source results/bn-confirmation-2026-12-09/cinn-code-generated/cinn_metax_2492339_0.cu \
+  --fixture results/alignment-2026-12-09/bn-fixture.npz \
+  --output "$COOP_RUN/replay-linked"
+# 本地归档的审计，不需要 Paddle/GPU：
+python audit_cooperative_launch.py \
+  --results results/metax-c500/cooperative-launch-2026-12-10
 ```
 
 ## 7. MetaX 动态图自身的重复性问题
