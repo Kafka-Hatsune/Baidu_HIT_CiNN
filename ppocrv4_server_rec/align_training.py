@@ -59,6 +59,8 @@ def main():
     p.add_argument("--rng", choices=["global", "per-step"], default="global",
                    help="Reset the Paddle/NumPy/Python seed before each step to isolate shape-specific RNG state")
     p.add_argument("--steps", type=int, help="Diagnostic prefix only; omit for a complete epoch")
+    p.add_argument("--benchmark", action="store_true",
+                   help="Measure training throughput on a balanced set of device-resident replay batches")
     p.add_argument("--check-gradients", action="store_true",
                    help="Record per-parameter gradient statistics and stop before a nonfinite update")
     p.add_argument("--dynamic-height", action="store_true",
@@ -71,6 +73,8 @@ def main():
         p.error("run requires --fixture and --output")
     if a.steps is not None and a.steps < 1:
         p.error("steps must be positive")
+    if a.benchmark and (a.action != "run" or a.steps is not None or a.check_gradients or a.rng != "global"):
+        p.error("--benchmark requires a run with global RNG and without prefix or gradient diagnostics")
     os.environ.update({
         "CINN_TRAIN_SEED": str(a.seed),
         "FLAGS_use_cinn": "1" if a.action == "run" and a.mode == "cinn" else "0",
@@ -218,9 +222,17 @@ def main():
                                 for k, v in manifest["splits"].items()},
                     "optimizer": config["Optimizer"], "architecture": config["Architecture"],
                     "scope": "Complete one-epoch tensor replay with original multi-scale batches, MultiLoss, Adam and validation; not a throughput benchmark"}
+        if a.benchmark:
+            metadata["scope"] = "Training throughput with real multi-scale inputs preloaded on the device"
         write_json(a.output / "metadata.json", metadata)
         (a.output / "config.yaml").write_text(yaml.safe_dump(config, sort_keys=False))
         set_seed(a.seed)
+        if a.benchmark:
+            from benchmark_training import measure_training
+            result = measure_training(train_loader, model, loss_class, optimizer, lr_scheduler)
+            write_json(a.output / "benchmark.json", result)
+            print("BENCHMARK_COMPLETE " + json.dumps(result), flush=True)
+            return
         rows = []
         with (a.output / "trace.jsonl").open("w") as log:
             for index, batch in enumerate(train_loader):

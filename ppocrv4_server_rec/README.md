@@ -42,7 +42,7 @@ python plot_loss.py --dynamic results/dynamic-train/stdout.log \
 - `EPOCHS=1`，4468 张图；多尺度 `[320,32] / [320,48] / [320,64]`、`fix_bs=false`，实际 batch 为 8 / 5 / 4，共 789 步，含末批补齐共处理 4471 个样本。
 - 默认 `DETERMINISTIC=1` 每步打印一次，但 `log_smooth_window=20` 仍使 Loss 成为最近 20 步的**滑动中位数**。`plot_loss.py` 叠加的是已平滑的总 Loss（CTC + NRTR），不是原始逐步 CTC Loss。
 
-**2026-12-10 修复后整轮复测**　C500 加载了含 grid sync 和 FP32 argmax 修复的 CINN 库及 MetaX 插件。保留 CINN BatchNorm 后，三次训练均跑完 789 步，三项原始 loss 全程有限。和 A100 的逐步精度对齐结果、C500 原版入口的两次重复及进程退出情况见[完整复测](training_alignment_retest_2026-12-10.md)。
+**2026-12-10 修复后整轮复测**　C500 加载了含 grid sync 和 FP32 argmax 修复的 CINN 库及 MetaX 插件。保留 CINN BatchNorm 后，三次训练均跑完 789 步，三项原始 loss 全程有限。和 A100 的逐步精度对齐结果、C500 原版入口的两次重复及进程退出情况见[完整复测](training_alignment_retest_2026-12-10.md)。 标准 PaddleX 入口的两次 CINN 训练均正常导出模型。相同多尺度 FP32 输入上，C500 预热后动态图为 64.23 张/秒，CINN 为 71.57 张/秒，见[标准训练与吞吐](training_alignment_retest_2026-12-10.md#标准训练入口与单卡吞吐)。
 
 **2026-12-09 续测：采样差异已修复，MetaX 动态 shape BatchNorm 异常已定位到 CINN 跨块归约；完整训练轨迹仍未通过对齐。** A100 当前源码的 `random.seed(seed or 0)` 忽略了 `CINN_TRAIN_SEED`，已扩展 `patch.sh` 并在 A100 应用修复。两端采用相同 PaddleOCR 源码及初始 state，独立生成的 789 个训练 batch、260 个验证 batch 的全部输入张量哈希完全一致。
 
