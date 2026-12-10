@@ -17,16 +17,22 @@
 先在对应远端 shell 激活已安装的 Paddle 环境：MetaX `source /data/env.sh`，A100 `source /work/env.sh`。然后在仓库根目录执行：
 
 ```bash
-# MetaX；设备自动识别为 metax_gpu:0
-RESULTS_DIR="$PWD/yolo11/results/metax-c500" bash yolo11/run_model.sh
-RESULTS_DIR="$PWD/yolo11/results/metax-c500" bash yolo11/run_model_cinn.sh
+# 两端使用同一个新实验名。在相应设备上运行对应的两条命令。
+run_root="$PWD/yolo11/results/replay-01"
 
-# A100；GPU_ID 选择空闲物理卡，逻辑设备为 gpu:0
-GPU_ID=0 RESULTS_DIR="$PWD/yolo11/results/a100" bash yolo11/run_model.sh
-GPU_ID=0 RESULTS_DIR="$PWD/yolo11/results/a100" bash yolo11/run_model_cinn.sh
+# MetaX C500
+RESULTS_DIR="$run_root/metax-c500" bash yolo11/run_model.sh
+RESULTS_DIR="$run_root/metax-c500" bash yolo11/run_model_cinn.sh
 
-# 两端结果放到同一仓库后重新计算比较
-python yolo11/compare.py --report yolo11/results/comparison.json
+# A100，GPU_ID 按机器上的空闲卡选择
+GPU_ID=0 RESULTS_DIR="$run_root/a100" bash yolo11/run_model.sh
+GPU_ID=0 RESULTS_DIR="$run_root/a100" bash yolo11/run_model_cinn.sh
+
+# 两端结果收集到同一 run_root 后执行
+python yolo11/compare.py "$run_root/metax-c500" "$run_root/a100" --report "$run_root/comparison.json"
+
+# 直接复核仓库中 2026-12-10 的原始记录
+python yolo11/compare.py
 ```
 
 入口自动下载官方 checkpoint 到 `.cache/`，也可设置 `CHECKPOINT_PATH` 使用已下载文件；启动时核验权重、原始源码、数据包及 manifest 的 SHA-256。`CHECKPOINT_DIR/initial.pdparams` 旧设置仍可用。无需安装完整 PaddleClas，也无需修改已有 PaddleClas 工作树。可用 `PYTHON_BIN`、`PADDLE_DEVICE`、`GPU_ID` 指定解释器及设备。
@@ -40,6 +46,7 @@ python yolo11/compare.py --report yolo11/results/comparison.json
 - `launch.json`：UTC 起止时间、实际退出码、墙钟用时、Git 提交、脚本哈希、环境变量。
 - `run.log`、`exit_code`、成功任务的 `complete`：完整标准输出/错误及 CINN 编译证据；失败保存 `data/failure.json`。
 - `data/run.json`、`data/metrics.json`、`data/steps.jsonl`：框架版本、初始参数哈希、输入哈希、逐步 loss / 耗时、计时汇总。
+- `data/runtime.json` 记录该进程实际加载的 Paddle、CINN 和设备插件库的路径与 SHA-256，以及 grid reduce 环境变量的显式取值。
 - `data/batch_indices.npy`：每步原始图片索引。推理还保存 `data/outputs.npz` 中所有 16×1000 logits、softmax 概率和标签。
 - `data/hardware-{before,after}.json`：GPU 状态、CPU governor 和进程 CPU affinity。
 
@@ -47,4 +54,4 @@ python yolo11/compare.py --report yolo11/results/comparison.json
 
 表中训练值为末步 Loss，推理值为 logits 最大绝对值，推理误差为全部 logits 最大绝对差。耗时取同步计时中位数，训练计时包含前向、CE、反向和优化器更新，推理计时仅含网络前向；预处理、H2D、输入索引选择、日志以及预热/编译不计入稳态耗时。训练 FPS=`16×1000/训练步中位耗时`；推理提升=`Dyn_ms/CINN_ms−1`，训练提升=`CINN_FPS/Dyn_FPS−1`。数据来自单次进程内采样，不等同多次独立重复实验。
 
-正式数据完成后汇总到 [视觉模型报告](../reports/vision_models_status_2026-12-09.md)。旧 2026-10-07 短测备注和旧入口可在 Git 历史查看，不用其数值填充本次 A100/MetaX 对比。
+2026-12-10 的八次运行均从官方权重开始。逐步 Loss、原始输出和计时可在两端归档中复核。[MetaX C500 原始记录](results/metax-c500/) · [A100 原始记录](results/a100/) · [双平台比较 JSON](results/comparison.json) · [视觉模型报告](../reports/vision_models_status_2026-12-09.md#yolo11-cls-n)
