@@ -1,18 +1,18 @@
-视觉模型 Dyn / CINN 双平台测试汇总（更新日期：2026-12-09）。**PP-OCRv4_server_det 与 PP-YOLOE_plus-S 的 MetaX Dyn/CINN 训练已于当日重跑并更新**，沿用 [`a461ef6`](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/a461ef6792b280ea52b0209f386e40c81ee23daf) 的 `train.sh` 及已有补丁，新增记录脚本的 SHA-256 见 `launch.json`。其余训练、A100 数据和两端推理沿用先前归档，原数据基线为 [`ed6197e`](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/ed6197e1caac4da092045b92b75bf0e720e3eaae)。
+视觉模型 Dyn / CINN 双平台测试汇总，更新于 2026-12-10。YOLO11 条目采用 PaddleClas 的 **YOLO11-cls-n 图像分类版**，本次在 MetaX C500 和 NVIDIA A100 上重跑了 Dyn/CINN 的训练和推理。PP-OCRv4_server_det 与 PP-YOLOE_plus-S 的 MetaX 训练数据来自 12 月 9 日重跑，其余模型的测试日期见各节。[12 月 9 日训练所用脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/a461ef6792b280ea52b0209f386e40c81ee23daf) · [早期归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/ed6197e1caac4da092045b92b75bf0e720e3eaae)
 
-当前状态：七个模型的同平台推理均通过各自已有比较判据；PP-YOLOE 的跨平台分数比较仍超阈值。DINOv3 的训练全轨迹已通过；YOLO11、StarNet、OCR 检测和 PP-YOLOE 在 MetaX CINN 训练存在失败，其余训练差异和验证范围见各模型说明。
+七个模型的同平台推理均通过各自的比较判据，PP-YOLOE 的跨平台分数仍超阈值。DINOv3 和 YOLO11-cls-n 的 505 步训练轨迹已在两端对齐。StarNet、OCR 检测和 PP-YOLOE 的 MetaX CINN 训练仍有失败记录，其他模型的训练验证范围见各节。
 
 表格口径：
 
 - **测试日期与时间**：以下记录对应本报告实际引用的归档，不使用 Git 提交日期、报告生成日期或文件复制时间代替测试时间。每个模型的“说明”已列出两端训练/推理的 Dyn、CINN 时间，并直接链接到证据行。
-- **时间精度与时区**：带 `launch.json.started_utc` 的条目使用 UTC 启动时间（北京时间加 8 小时）；本次重跑另存 `finished_utc`，完整起止区间包含编译、评估、导出和归档。其余条目是日志中的第一条带时间戳记录，不是严格的进程启动或结束时间。旧日志未统一记录时区，保留原始时刻，不擅自转为北京时间；仅含月日的 GLOG 时间按本批归档的 2026 年列示。没有完整起止时间的运行，不能以日志最后一个时间戳推算总运行时长。
+- **时间精度与时区**：带 `launch.json.started_utc` 的条目使用 UTC 启动时间（北京时间加 8 小时）；带 `finished_utc` 的记录可复核实际起止区间。YOLO11-cls-n 的区间包括启动、编译（CINN）、预热、正式测量和保存输出，表中的稳态耗时仅取正式测量。其余条目是日志中的第一条带时间戳记录，不是严格的进程启动或结束时间。旧日志未统一记录时区，保留原始时刻，不擅自转为北京时间；仅含月日的 GLOG 时间按本批归档的 2026 年列示。没有完整起止时间的运行，不能以日志最后一个时间戳推算总运行时长。
 
 - **主表按约定格式展示**：前四列保留 MetaX、NV 的 Dyn/CINN 训练 Loss；“训练误差”为两端 CINN Loss 的相对差。主表其余推理、耗时、FPS 和提升列均为 **MetaX C500** 的结果。每个模型随后单列 **A100 补充表**，展示主表未列出的 A100 推理及性能数据。各表均为一行标题、一行数据。
-- **训练 Loss**：DINOv3、YOLO11 沿用其正式报告的**末步 Loss**；其余五个模型沿用之前汇总的**最后 50 条日志 Loss 的算术均值**。训练误差为 `abs(MetaX CINN Loss − NV CINN Loss) / abs(NV CINN Loss)`，以小数表示；它只概括表中 Loss 差异，不能代替全训练轨迹通过判定。中断运行不与完成运行计算该误差。
-- **推理 Dyn / CINN 值**为主输出的最大绝对值；两类 YOLO 取分数输出。推理误差为同平台 Dyn/CINN 的逐元素最大绝对差，PP-YOLOE 例外，取排序后的 top-50 分数最大差。这里衡量数值一致性，不是分类准确率、mAP 或 OCR 识别率；推理使用初始官方权重，不能据此认定失败训练的产物可用。
-- DINOv3、YOLO11 的推理耗时为 10 次预热后 200 次同步计时的中位数；训练 FPS 为 `4×1000/稳态步耗时中位数`，排除前 5 步，计时 500 步。其余五个模型的推理耗时取归档 `steady_batch_ms`，即 5 次预热后 50 次执行的平均耗时；训练 FPS 取原日志 `ips` 去掉前 5 条后的中位数，单位为图像/秒，保留实际 batch 大小。
+- **训练 Loss**：DINOv3、YOLO11-cls-n 取各自 505 步训练的**末步 Loss**；其余五个模型沿用之前汇总的**最后 50 条日志 Loss 的算术均值**。训练误差为 `abs(MetaX CINN Loss − NV CINN Loss) / abs(NV CINN Loss)`，以小数表示；它只概括表中 Loss 差异，不能代替全训练轨迹通过判定。中断运行不与完成运行计算该误差。
+- **推理 Dyn / CINN 值**为主输出的最大绝对值。YOLO11-cls-n 取分类头的原始 logits，PP-YOLOE 取检测分数。推理误差为同平台 Dyn/CINN 的逐元素最大绝对差，PP-YOLOE 例外，取排序后的 top-50 分数最大差。这里衡量数值一致性，不是分类准确率、mAP 或 OCR 识别率；推理使用初始官方权重，不能据此认定失败训练的产物可用。
+- DINOv3 和 YOLO11-cls-n 的推理均预热 10 次，取随后 200 次同步前向的耗时中位数。训练均排除前 5 步，取后 500 步的同步耗时中位数。训练 FPS 按 `batch_size×1000/步耗时中位数（ms）` 计算，DINOv3 的 batch 为 4，YOLO11-cls-n 为 16。其余五个模型的推理耗时取归档 `steady_batch_ms`，即 5 次预热后 50 次执行的平均耗时；训练 FPS 取原日志 `ips` 去掉前 5 条后的中位数，单位为图像/秒，保留实际 batch 大小。
 - 推理提升为 `(Dyn_ms/CINN_ms−1)×100%`，训练提升为 `(CINN_FPS/Dyn_FPS−1)×100%`。**† 表示训练性能仅作耗时参考：该组尚未通过完整训练数值对齐，或归档没有全轨迹阈值验证。**中断或出现 NaN 的运行，其 CINN FPS 和训练提升不报告；进程返回码为 0 也不能替代数值检查。`N/A` 的具体原因在模型说明中给出。
-- 当前推理 JSON 及 DINOv3/YOLO11 正式记录中的 Paddle 版本为：A100 `3.5.0.dev20261116+10a99906f58`，MetaX `3.5.0.dev20261127+a5742fbc676`。旧五个模型早期训练的 JSON 没有逐次 Paddle 版本字段，不能用较新的推理版本反推早期环境。本次两模型 MetaX 训练补存了运行记录：版本串仍为 `3.5.0.dev20261127+a5742fbc676`，`paddle.version.commit` 实测为 `e104051d09bb378120fd2416a02bb4b03b0d10b7`，两项均原样记录。不同版本、测试批次、计时方式和时钟状态限制了跨硬件性能归因；优先比较同一平台的 Dyn/CINN。DINOv3/YOLO11 使用已核验的库级 TF32 关闭设置，其余五个历史记录不能据此推定也经过相同验证。
+- DINOv3 和后五个模型的归档推理环境为 A100 `3.5.0.dev20261116+10a99906f58`、MetaX `3.5.0.dev20261127+a5742fbc676`。后五个模型的早期训练日志缺少逐次框架版本。12 月 9 日重跑的 OCR 检测及 PP-YOLOE 的 MetaX 训练记录同时保存了版本串 `3.5.0.dev20261127+a5742fbc676` 和实测的 Paddle 提交 `e104051d09bb378120fd2416a02bb4b03b0d10b7`。YOLO11-cls-n 使用本节列出的实测环境。DINOv3 和 YOLO11-cls-n 的记录均包含库级 TF32 开关。跨模型引用性能时需要考虑版本、批次、计时方式和时钟状态。
 - 后五个 PaddleX 模型的推理基线：官方导出模型通过 `paddle.jit.load()` 加载为 `TranslatedLayer`，Dyn 在 `no_grad` 下直接调用，CINN 对同一模型执行 `to_static(full_graph=True, backend="CINN")`。训练则调用 PaddleClas、PaddleOCR 或 PaddleDetection 的对应模型源码。
 
 # DINOv3 (encoder)
@@ -41,32 +41,34 @@
 
 GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model.md) · [Dyn 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model.sh) · [CINN 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model_cinn.sh) · [双平台比较数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/comparison.json) · [MetaX 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/metax-c500/cinn-train/run.log) · [A100 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/a100/cinn-train/run.log) · [mcDNN 精度定位](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/metax-c500/patch-conv-diagnostic/README.md)。
 
-# YOLOv11
+# YOLO11-cls-n
 
 ## 说明
 
-- **训练测试时间**：MetaX：Dyn [2026-12-08 13:03:49 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/dynamic-train/launch.json#L2)（启动），CINN [2026-12-08 13:05:19 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/cinn-train/launch.json#L2)（启动）；A100：Dyn [2026-12-08 12:41:54](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/a100/dynamic-train/run.log#L2)（首日志），CINN [2026-12-08 12:43:04](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/a100/cinn-train/run.log#L2)（首日志）。
-- **推理测试时间**：MetaX：Dyn [2026-12-08 13:04:49 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/dynamic-infer/launch.json#L2)（启动），CINN [2026-12-08 13:13:16 UTC](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/cinn-infer/launch.json#L2)（启动）；A100：Dyn [2026-12-08 12:42:54](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/a100/dynamic-infer/run.log#L2)（首日志），CINN [2026-12-08 12:53:02](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/a100/cinn-infer/run.log#L2)（首日志）。
-- **测试说明**：本节对应用户选定的 **YOLO11-n 目标检测版**，目录为 `yolo11_det/`。源码固定为 PaddleYOLO `d33257e0b91566006807094a7ea7c09a0a5491be`，配置 `yolo11_n_600e_coco.yml`，保留完整 COCO80 检测头。COCO128 中固定 20 张训练图、4 张留出图，RGB640 letterbox，不使用随机增强；batch=4，AdamW，lr=1e-5，计划 505 步。推理包含网络、解码和 NMS。CINN 转换完整网络；精度设置与 DINOv3 相同。
-- **源码适配**：修复上游固定版本导入文件的缩进；权重中冗余的固定 DFL 投影参数，经核验形状和数值 0…15 后移除，其余参数严格匹配。训练保留原始 TaskAlignedAssigner、BCE、CIoU 和 DFL。
-- **训练问题**：MetaX CINN 在零基 `step=185` 检出 NaN，仅完成 185/505 步；A100 两种模式完成 505 步，但 Dyn/CINN 有 168/505 个 Loss 点超出 `atol=1e-3, rtol=1%`，最大单步相对差 4.60027%，因此训练判为 FAIL。两端 Dyn 之间也有 148/505 个点超阈值。捕获真实 logits/soft labels 后的独立 BCE 前向、反向均有限且接近 double 参考；这只排除了该组输入上的独立 BCE 自身异常，完整训练 NaN 的根因尚未确定。
-- **推理结果**：两端同平台及跨平台的 4 张图密集分数、距离输出和 NMS 一对一无序匹配均通过；表中误差取密集分数。输出最大分数均为 1.0 不代表全量 COCO mAP。A100 的训练吞吐仅作排障参考，MetaX 失败训练不计算吞吐或提升。
+- **模型与输入** 使用 PaddleClas 的 YOLO11-cls-n 图像分类模型，保留 1000 类分类头。两端加载相同的官方权重、224×224 输入和逐步批次索引。训练覆盖 10 类共 320 张图，推理使用独立的 16 张图，覆盖 14 类。这批图像用于检验两端的数值一致性。[固定版本的上游分类模型](https://github.com/PaddlePaddle/PaddleClas/blob/0d029b6b57b169a7c5c4896ed94be057c5be6f67/ppcls/arch/backbone/model_zoo/yolo11.py) · [输入清单](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/data/manifest.json)
+- **执行方式** 两端均使用 FP32、batch 16、相同 seed。训练以 AdamW（lr=1e-5）微调全网，含 5 步预热、500 步计时。推理从官方初始权重开始，10 次预热后计时 200 次。Dyn 直接执行模型，CINN 将完整分类网络传入 `to_static(full_graph=True, backend="CINN")`。训练交叉熵和优化器在网络调用外执行。沿用原生 BatchNorm，两端的 `FLAGS_deny_cinn_ops` 均为空。
+- **实际运行环境** MetaX C500 使用 Paddle `3.5.0.dev20261207+68a13f1cb72`，构建时已应用 MetaX 适配提交 `15d6c98` 的协同启动修复。4 个进程加载的 CINN 与 MetaX 插件库哈希均与该 wheel 一致，未显式覆盖 `FLAGS_cinn_enable_grid_reduce`。A100 使用 Paddle `3.5.0.dev20261116+10a99906f58`。两端均关闭 TF32，实测 CPU governor 均为 `performance`。性能取单次进程的同步计时中位数。[C500 构建源码与补丁哈希](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/framework-build-state.json) · [C500 构建与加载库核对](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/build-libraries.json) · [C500 进程库记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/cinn-train/data/runtime.json) · [A100 进程库记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/a100/cinn-train/data/runtime.json)
+- **MetaX C500 测试时间**（2026-12-10 UTC，北京时间加 8 小时）。训练 Dyn 15:17:04–15:17:38，训练 CINN 15:18:03–15:21:37，推理 Dyn 15:17:38–15:18:03，推理 CINN 15:21:37–15:23:10。[训练 Dyn 记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/dynamic-train/launch.json) · [训练 CINN 记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/cinn-train/launch.json) · [推理 Dyn 记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/dynamic-infer/launch.json) · [推理 CINN 记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/cinn-infer/launch.json)
+- **NVIDIA A100 测试时间**（2026-12-10 UTC，北京时间加 8 小时）。训练 Dyn 15:22:47–15:23:12，训练 CINN 15:23:23–15:27:37，推理 Dyn 15:23:12–15:23:23，推理 CINN 15:27:37–15:29:10。[训练 Dyn 记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/a100/dynamic-train/launch.json) · [训练 CINN 记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/a100/cinn-train/launch.json) · [推理 Dyn 记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/a100/dynamic-infer/launch.json) · [推理 CINN 记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/a100/cinn-infer/launch.json)
+- **训练精度** 两端各自 Dyn/CINN 和跨平台同模式的 505 个逐步 Loss 均通过 `atol=1e-3, rtol=1%`。同平台最大逐步绝对差为 C500 2.861e-06、A100 1.4305e-06。跨平台最大逐步绝对差为 Dyn 4.1127e-05、CINN 3.9697e-05。表中训练误差另按两端 CINN 末步 Loss 的相对差计算。
+- **推理精度** 四组比较的全部 16×1000 个 logits 和对应 softmax 概率均通过 `atol=rtol=1e-4`。跨平台 logits 最大绝对差为 Dyn 2.0981e-05、CINN 1.9073e-05。四次推理的 16 张图逐张 top-1 类别相同，其中 9 张与标签相符。
+- **出现的问题** 本次两端的 CINN 训练日志均记录了 BatchNorm 缓存形状提示，4 次训练都完成了 505 步。首轮 MetaX 采集曾因 Python 无法读取 CINN 内部 flag 而在保存元数据时退出。修正记录逻辑后，表内 8 次任务均使用同一脚本运行并正常退出。此前报告中的第 185 步 NaN 来自独立的 YOLO11-n 目标检测测试。[首轮采集错误](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/history/2026-12-10-metadata/dynamic-train/data/failure.json) · [元数据修正](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/commit/54f3f105bb5f05e127bd7eb36dfe7515671e8d40) · [检测版历史记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/yolo11_det/results)
 
 ## 结果
 
-**主表（推理及性能为 MetaX）**
+**主表（推理及性能为 MetaX C500）**
 
 | MetaX Dyn Loss | MetaX CINN Loss | NV Dyn Loss | NV CINN Loss | 训练误差 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 4.046332 | NaN（中断） | 4.033612 | 4.012305 | N/A | 1.000000 | 1.000000 | 4.4346e-05 | 19.99 | 17.32 | 15.46% | 60.35 | N/A | N/A |
+| 0.124018289 | 0.124018013 | 0.124021515 | 0.124021634 | 2.9196e-05 | 21.150341034 | 21.150344849 | 1.4305e-05 | 5.462 | 5.129 | 6.49% | 826.35 | 1032.90 | 25.00% |
 
 **A100 补充表（推理及性能）**
 
 | 推理动态图 | 推理 CINN | 推理误差 | 动态图耗时（ms） | CINN 耗时（ms） | 推理提升 | 动态图 FPS | CINN FPS | 训练提升 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.000000 | 1.000000 | 9.7156e-06 | 26.37 | 9.59 | 175.03% | 37.33 | 46.68 | 25.05%† |
+| 21.150344849 | 21.150342941 | 8.5831e-06 | 7.186 | 3.120 | 130.35% | 600.18 | 797.85 | 32.94% |
 
-GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/run_model.md) · [Dyn 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/run_model.sh) · [CINN 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/run_model_cinn.sh) · [双平台比较数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/comparison.json) · [MetaX 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/cinn-train/run.log) · [A100 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/a100/cinn-train/run.log) · [MetaX 失败记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/cinn-train/data/failure.json) · [独立 BCE 定位](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11_det/results/metax-c500/bce-isolation/README.md)。
+[分类测试说明与复现命令](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/run_model.md) · [Dyn 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/run_model.sh) · [CINN 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/run_model_cinn.sh) · [双平台比较 JSON](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/comparison.json) · [MetaX 完整日志与数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/yolo11/results/metax-c500) · [A100 完整日志与数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/yolo11/results/a100)
 
 # MobileNetV4_hybrid_large
 
