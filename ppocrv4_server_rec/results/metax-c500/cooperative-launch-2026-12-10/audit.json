@@ -1,0 +1,155 @@
+{
+  "checks_passed": true,
+  "device": {
+    "kind": "device",
+    "name": "MetaX C500",
+    "cooperative_attribute": 1,
+    "cooperative_property": 1,
+    "sm_count": 104,
+    "max_threads_per_sm": 2048,
+    "max_threads_per_block": 1024,
+    "warp_size": 64
+  },
+  "micro": {
+    "ordinary_without_sync": {
+      "repeats": 5,
+      "bad_sums": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "cooperative_without_sync": {
+      "repeats": 5,
+      "bad_sums": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "cooperative_with_sync": {
+      "repeats": 5,
+      "bad_sums": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bn_forward": {
+    "ordinary-original": {
+      "blocks": 512,
+      "threads": 1024,
+      "registers": 33,
+      "resident_limit": 208,
+      "launch_status": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "relative_l2": [
+        0.2769196633229188,
+        0.27205472063872227,
+        0.2737105679726301,
+        0.27435707504390205,
+        0.2736606450693966
+      ]
+    },
+    "cooperative-original": {
+      "blocks": 512,
+      "threads": 1024,
+      "registers": 33,
+      "resident_limit": 208,
+      "launch_status": [
+        720
+      ],
+      "relative_l2": [
+        null
+      ]
+    },
+    "cooperative-sync": {
+      "blocks": 512,
+      "threads": 1024,
+      "registers": 33,
+      "resident_limit": 208,
+      "launch_status": [
+        720
+      ],
+      "relative_l2": [
+        null
+      ]
+    },
+    "ordinary-retile": {
+      "blocks": 256,
+      "threads": 512,
+      "registers": 37,
+      "resident_limit": 416,
+      "launch_status": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "relative_l2": [
+        0.21258946306207674,
+        0.20966826977625247,
+        0.2100588137608461,
+        0.21489831322416394,
+        0.21185961276227253
+      ]
+    },
+    "cooperative-retile": {
+      "blocks": 256,
+      "threads": 512,
+      "registers": 37,
+      "resident_limit": 416,
+      "launch_status": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "relative_l2": [
+        0.20908876076511085,
+        0.20744889412706552,
+        0.21082199735838641,
+        0.2122164442593064,
+        0.20972566468120135
+      ]
+    },
+    "cooperative-retile-sync": {
+      "blocks": 256,
+      "threads": 512,
+      "registers": 37,
+      "resident_limit": 416,
+      "launch_status": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "relative_l2": [
+        7.282561028013757e-08,
+        7.282561028013757e-08,
+        7.282561028013757e-08,
+        7.282561028013757e-08,
+        7.282561028013757e-08
+      ]
+    }
+  },
+  "scope": "Isolated captured BN forward kernel, manually retiled; not a framework patch or backward/full-training test.",
+  "framework_patch_installed": false,
+  "backward_revalidated_with_cooperative_launch": false,
+  "full_training_revalidated": false
+}

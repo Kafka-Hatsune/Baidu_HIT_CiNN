@@ -1,0 +1,101 @@
+948: #endif
+949:   BucketInfo bucket_info{1, sp_upper_bound, 1, rd_upper_bound};
+950:   TileConfig tile_config{warp_num,
+951:                          warp_size,
+952:                          /* tree_reduce_num = */ rd_thread_num,
+953:                          /* grid_reduce_num = */ rd_block_num,
+954:                          /* spatial_inner_num = */ sp_inner_num,
+955:                          /* vectorize_factor = */ 1,
+956:                          /* reduce_inner_num = */ -1,
+957:                          reduce_method};
+958:   return {{bucket_info, tile_config}};
+959: }
+960: 
+961: TileConfigMap BuildStaticSpatialConfig(
+962:     const std::shared_ptr<ScheduleConfig::BaseInfo>& base_info,
+963:     const common::Target& target) {
+964:   int warp_size = GetWarpSize(target);
+965:   int max_threads = target.max_num_threads();
+966:   int max_warp_cnt = max_threads / warp_size;
+967:   int small_bucket_threshold = warp_size * 8;
+968:   int medium_bucket_threshold = max_threads * 2;
+969:   const auto& last_dim = base_info->iter_space_type.back().first;
+970:   const int sm_count = target.get_multi_processor_count();
+971:   const int64_t spatial_numel = base_info->spatial_numel;
+972:   const int64_t min_loops = 4;
+973: 
+974:   TileConfigCollector collector;
+975:   // { sp_lower, sp_upper, rb_lower, rb_upper },
+976:   // { warp_num, tree_reduce, grid_reduce, spatial_inner, reduce_method }
+977: 
+978:   if (last_dim == "R") {
+979:     int64_t sp_block_num = std::max(spatial_numel, int64_t(1));
+980:     int64_t rd_block_num = FloorPow2(sm_count / sp_block_num);  // NV baseline
+981: 
+982: #ifdef CINN_WITH_CUSTOM_DEVICE
+983:     int small_warp_num = std::max(1, max_warp_cnt / 4);
+984:     int max_thr_per_sm = target.get_max_threads_per_sm();
+985:     int est_thr_per_block = small_warp_num * warp_size;
+986:     int blocks_per_sm = (max_thr_per_sm > 0 && est_thr_per_block > 0)
+987:                             ? max_thr_per_sm / est_thr_per_block
+988:                             : 1;
+989:     int hw_max_bps = target.get_max_blocks_per_sm();
+990:     if (hw_max_bps > 0) blocks_per_sm = std::min(blocks_per_sm, hw_max_bps);
+991:     blocks_per_sm = std::max(1, blocks_per_sm);
+992:     rd_block_num = std::max(int64_t(1),
+993:                             FloorPow2(static_cast<int64_t>(sm_count) *
+994:                                       blocks_per_sm / sp_block_num));
+995: 
+996:     collector({1, kMaxNumel, 1, medium_bucket_threshold},
+997:               {small_warp_num,
+998:                warp_size,
+999:                small_bucket_threshold,
+1000:                1,
+1001:                1,
+1002:                1,
+1003:                -1,
+1004:                BlockReduceMethod()});
+1005: #else
+1006:     collector({1, kMaxNumel, 1, 2048},
+1007:               {8, warp_size, 256, 1, 1, 1, -1, BlockReduceMethod()});
+1008: #endif
+1009:     int max_warp_num = max_warp_cnt;
+1010:     if (rd_block_num > 1 && base_info->can_apply_grid_reduce) {
+1011: #ifdef CINN_WITH_CUSTOM_DEVICE
+1012:       int64_t rd_threshold = rd_block_num * min_loops * max_threads;
+1013:       collector({1, kMaxNumel, medium_bucket_threshold + 1, rd_threshold},
+1014:                 {max_warp_num,
+1015:                  warp_size,
+1016:                  max_threads,
+1017:                  1,
+1018:                  1,
+1019:                  1,
+1020:                  -1,
+1021:                  BlockReduceMethod()});
+1022:       collector({1, kMaxNumel, rd_threshold + 1, kMaxNumel},
+1023:                 {max_warp_num,
+1024:                  warp_size,
+1025:                  max_threads,
+1026:                  rd_block_num,
+1027:                  1,
+1028:                  1,
+1029:                  -1,
+1030:                  BlockReduceMethod()});
+1031: #else
+1032:       int64_t rd_threshold = rd_block_num * min_loops * 1024;
+1033:       collector({1, kMaxNumel, 2049, rd_threshold},
+1034:                 {32, warp_size, 1024, 1, 1, 1, -1, BlockReduceMethod()});
+1035:       collector(
+1036:           {1, kMaxNumel, rd_threshold + 1, kMaxNumel},
+1037:           {32, warp_size, 1024, rd_block_num, 1, 1, -1, BlockReduceMethod()});
+1038: #endif
+1039:     } else {
+1040: #ifdef CINN_WITH_CUSTOM_DEVICE
+1041:       collector({1, kMaxNumel, medium_bucket_threshold + 1, kMaxNumel},
+1042:                 {max_warp_num,
+1043:                  warp_size,
+1044:                  max_threads,
+1045:                  1,
+1046:                  1,
+1047:                  1,
+1048:                  -1,

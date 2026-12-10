@@ -1,0 +1,69 @@
+100: };
+101: 
+102: template <unsigned int TyId> struct thread_group_base : public thread_group {
+103:   __CG_QUALIFIER__ thread_group_base() : thread_group(TyId) {}
+104:   _CG_STATIC_CONST_DECL_ unsigned int id = TyId;
+105: };
+106: 
+107: class grid_group : public thread_group_base<details::grid_group_id> {
+108:   // Only these friend functions are allowed co construct an object of this
+109:   // class and access its resources
+110:   _CG_STATIC_CONST_DECL_ unsigned int _group_id = details::grid_group_id;
+111:   friend __CG_QUALIFIER__ grid_group this_grid();
+112: 
+113: protected:
+114:   // Construct grid thread group(through the API this_grid())
+115:   explicit __CG_QUALIFIER__ grid_group(unsigned int *bar) {
+116:     _data.grid._bar = bar;
+117:   }
+118: 
+119: public:
+120:   __CG_STATIC_QUALIFIER__ uint64_t size() { return details::grid::size(); }
+121:   __CG_QUALIFIER__ uint64_t thread_rank() const {
+122:     return details::grid::thread_rank();
+123:   }
+124: 
+125:   __CG_QUALIFIER__ bool is_valid() const { return _data.grid._bar != nullptr; }
+126: 
+127:   __CG_QUALIFIER__ void sync() const {
+128:     if (!is_valid()) {
+129:       details::abort();
+130:     }
+131:     details::grid::sync(_data.grid._bar);
+132:   }
+133: 
+134:   __CG_STATIC_QUALIFIER__ dim3 group_dim() { return details::grid::grid_dim(); }
+135: 
+136:   __CG_STATIC_QUALIFIER__ uint64_t num_threads() {
+137:     return details::grid::num_threads();
+138:   }
+139: 
+140:   __CG_STATIC_QUALIFIER__ dim3 dim_blocks() {
+141:     return details::grid::dim_blocks();
+142:   }
+143: 
+144:   __CG_STATIC_QUALIFIER__ unsigned long long num_blocks() {
+145:     return details::grid::num_blocks();
+146:   }
+147: 
+148:   __CG_STATIC_QUALIFIER__ dim3 block_index() {
+149:     return details::grid::block_index();
+150:   }
+151: 
+152:   __CG_STATIC_QUALIFIER__ unsigned long long block_rank() {
+153:     return details::grid::block_rank();
+154:   }
+155: };
+156: 
+157: __CG_QUALIFIER__ grid_group this_grid() {
+158:   unsigned long long *imp_ptr =
+159:       (unsigned long long *)(__builtin_mxc_implicitarg_ptr());
+160:   unsigned long long addr =
+161:       imp_ptr ? __maca_atomic_load(imp_ptr + MACA_GRIDSYNC, __ATOMIC_RELAXED,
+162:                                    memory_scope_device)
+163:               : 0;
+164:   grid_group gg((unsigned int *)addr);
+165:   return gg;
+166: }
+167: 
+168: #if defined(__CG_CPP11_FEATURES) && defined(__CG_EXPERIMENTAL)

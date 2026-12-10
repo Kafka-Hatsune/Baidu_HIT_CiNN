@@ -1,0 +1,44 @@
+1549: /**
+1550:  * @brief launches kernel f with launch parameters and shared memory on stream with arguments passed
+1551:  * to kernelparams or extra, where thread blocks can cooperate and synchronize as they execute
+1552:  *
+1553:  * @param [in] f         Kernel to launch.
+1554:  * @param [in] gridDim   Grid dimensions specified as multiple of blockDim.
+1555:  * @param [in] blockDim  Block dimensions specified in work-items
+1556:  * @param [in] kernelParams A list of kernel arguments
+1557:  * @param [in] sharedMemBytes Amount of dynamic shared memory to allocate for this kernel. The
+1558:  * Clang compiler provides support for extern shared declarations.
+1559:  * @param [in] stream    Stream where the kernel should be dispatched.  May be 0, in which case th
+1560:  * default stream is used with associated synchronization rules.
+1561:  *
+1562:  * @return mcSuccess, mcInvalidDevice, mcErrorInitializationError, mcErrorInvalidValue,
+1563:  * mcErrorCooperativeLaunchTooLarge
+1564:  *
+1565:  * The function invokes kernel func on gridDim (gridDim.x gridDim.y gridDim.z) grid of blocks. Each
+1566:  * block contains blockDim (blockDim.x blockDim.y blockDim.z) threads. The device on which this
+1567:  * kernel is invoked must have a non-zero value for the device attribute
+1568:  * mcDevAttrCooperativeLaunch.
+1569:  *
+1570:  * The total number of blocks launched cannot exceed the maximum number of blocks per multiprocessor
+1571:  * as returned by mcOccupancyMaxActiveBlocksPerMultiprocessor (or
+1572:  * mcOccupancyMaxActiveBlocksPerMultiprocessorWithFlags) times the number of multiprocessors as
+1573:  * specified by the device attribute mcDevAttrMultiProcessorCount.
+1574:  *
+1575:  * The kernel cannot make use of dynamic parallelism.
+1576:  *
+1577:  * If the kernel has N parameters the args should point to array of N pointers. Each pointer, from
+1578:  * args[0] to args[N - 1], point to the region of memory from which the actual parameter will be
+1579:  * copied.
+1580:  *
+1581:  * For templated functions, pass the function symbol as follows:
+1582:  *
+1583:  * func_name<template_arg_0,...,template_arg_N>
+1584:  *
+1585:  * sharedMem sets the amount of dynamic shared memory that will be available to each thread block.
+1586:  *
+1587:  * (stream specifies a stream the invocation is associated to.
+1588:  */
+1589: mcError_t mcLaunchCooperativeKernel(const void *f, dim3 gridDim, dim3 blockDim,
+1590:                                     void **kernelParams, unsigned int sharedMemBytes,
+1591:                                     mcStream_t stream);
+1592: 
