@@ -1,0 +1,33 @@
+--- a/ppocrv4_server_rec/align_training.py
++++ b/ppocrv4_server_rec/align_training.py
+@@ -232,2 +232,22 @@
+                 losses["loss"].backward()
++                if index == 0:
++                    def tensor_leaves(value, path):
++                        if isinstance(value, paddle.Tensor):
++                            yield path, value.numpy()
++                        elif isinstance(value, dict):
++                            for k, v in value.items():
++                                yield from tensor_leaves(v, path + '.' + str(k))
++                        elif isinstance(value, (list, tuple)):
++                            for i, v in enumerate(value):
++                                yield from tensor_leaves(v, path + '.' + str(i))
++                    fg = dict(tensor_leaves(preds, 'pred'))
++                    fg.update({'grad.' + n: p.grad.numpy() for n,p in model.named_parameters() if p.grad is not None})
++                    np.savez(a.output / 'first-fg.npz', **fg)
++                    del fg
++                    if Path('/proc/self/maps').is_file():
++                        libs = sorted({l.split()[-1] for l in Path('/proc/self/maps').read_text().splitlines() if l.endswith(('/libcinnapi.so', '/libpaddle-metax-gpu.so'))})
++                        write_json(a.output / 'loaded-libraries.json',libs)
++                if index in (0,1):
++                    before = {n:p.numpy().copy() for n,p in model.named_parameters() if p.grad is not None}
++
+                 if a.check_gradients:
+@@ -252,2 +272,7 @@
+                 optimizer.step()
++                if index in (0,1):
++                    delta = {n:p.numpy()-before[n] for n,p in model.named_parameters() if n in before}
++                    np.savez(a.output / ('step%d-updates.npz' % (index+1)), **delta)
++                    del before, delta
++
+                 optimizer.clear_grad()
