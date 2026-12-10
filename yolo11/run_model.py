@@ -100,6 +100,25 @@ def hardware():
             'cpu_affinity': sorted(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else None}
 
 
+def loaded_runtime():
+    """Identify the binaries in this process even when two builds report the same version."""
+    maps = Path('/proc/self/maps')
+    names = {'libpaddle.so', 'libcinnapi.so', 'libpaddle-metax-gpu.so'}
+    paths = set()
+    if maps.is_file():
+        for row in maps.read_text().splitlines():
+            fields = row.split(maxsplit=5)
+            if len(fields) == 6 and Path(fields[5]).name in names:
+                paths.add(Path(fields[5]))
+    return {
+        'paddle_package': paddle.__file__,
+        'paddle_version': paddle.__version__,
+        'paddle_commit': paddle.version.commit,
+        'grid_reduce': paddle.get_flags(['FLAGS_cinn_enable_grid_reduce'])['FLAGS_cinn_enable_grid_reduce'],
+        'libraries': [{'path': str(path), 'sha256': digest(path)} for path in sorted(paths)],
+    }
+
+
 def main():
     global output_created
     args.output.mkdir(parents=True, exist_ok=False)
@@ -211,6 +230,7 @@ def main():
                        top1=float(np.mean(logits.argmax(-1) == labels)))
     metrics['finished_utc'] = utc_now()
     write_json(args.output / 'hardware-after.json', hardware())
+    write_json(args.output / 'runtime.json', loaded_runtime())
     write_json(args.output / 'metrics.json', metrics)
     print(f"completed {args.task} {args.mode}, median_ms={metrics['median_ms']:.6f}", flush=True)
 
