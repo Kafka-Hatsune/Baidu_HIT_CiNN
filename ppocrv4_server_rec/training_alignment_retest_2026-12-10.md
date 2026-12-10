@@ -55,3 +55,27 @@ python compare_training.py --root results \
     --pair a100/alignment-6fc1074-2026-12-10/cinn metax-c500/alignment-6fc1074-2026-12-10/cinn-repeat \
     --output /tmp/ppocrv4-cross-cinn.json
 ```
+
+## 标准训练入口与单卡吞吐
+
+在 C500 上从仓库的 `train.sh` 启动 PaddleX，使用真实数据加载器和官方预训练权重，各跑两次动态图和 CINN。每次完成 789 个训练步和 260 个验证批次，处理 2077 张验证图，退出码均为 0。四次都生成了最佳权重、优化器状态和推理模型。重新在 C500 加载首次 CINN 导出的模型，通过一个真实验证 batch 得到形状为 `[8,40,6625]` 的 FP32 输出，全部 212 万个值有限。[导出模型重载记录](results/metax-c500/training-performance-6fc1074-2026-12-10/standard/first/cinn/reload.json)
+
+| C500 标准入口 | 第一次验证准确率 | 第二次验证准确率 | 第一次整轮耗时 | 第二次整轮耗时 | 第 31 至 789 步训练吞吐（两次，张/秒） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 动态图 | 46.32% | 62.98% | 144.0 秒 | 146.3 秒 | 61.93、59.36 |
+| CINN | 61.82% | 62.45% | 262.8 秒 | 260.2 秒 | 65.67、65.65 |
+
+整轮耗时从启动 `bash train.sh` 计到进程退出，包含首次编译、数据加载、验证、保存和导出。表中训练吞吐按对应步骤的总图数除以日志记录的总 batch 时间计算。四次运行的 batch 大小序列一致。标准入口在线生成增强后的输入，跨卡逐步精度采用前文逐张量校验的回放结果。两次标准动态图验证准确率相差 16.66 个百分点，单轮验证的波动需要与模型最终收敛精度分别解读。[第一次运行记录](results/metax-c500/training-performance-6fc1074-2026-12-10/standard/first/summary.json) · [第二次运行记录](results/metax-c500/training-performance-6fc1074-2026-12-10/standard/repeat/summary.json)
+
+### 相同输入的稳态训练吞吐
+
+用 `align_training.py run --benchmark` 从已校验的回放流中按原顺序取三种尺寸各 24 个真实 batch。单窗 72 步、408 张图，在设备上预加载。首次完整执行一窗，随后计时三个窗口，吞吐取 1224 张图除以三个窗口总时间。每个窗口前后都同步设备，计时区包含模型前向、CTC 与 NRTR 损失、反向、Adam 更新及学习率调度。数据读取、主机到设备的拷贝和验证在计时区外。两端均保留 Dropout，关闭 AMP 和 TF32，所选张量流、初始权重和基准代码的哈希均一致。[计时代码](benchmark_training.py)
+
+| 平台 | 动态图（张/秒） | CINN 模式（张/秒） | CINN 吞吐提升 | 首次 72 步耗时，动态图 / CINN |
+| --- | ---: | ---: | ---: | ---: |
+| MetaX C500 | 64.23 | 71.57 | 11.4% | 11.9 秒 / 120.5 秒 |
+| NVIDIA A100-SXM4-40GB | 84.56 | 91.22 | 7.9% | 5.9 秒 / 1116.2 秒 |
+
+在这组 FP32 小 batch 上，C500 CINN 的稳态吞吐为 A100 CINN 模式的 78.5%。首次窗口计入后端初始化、按需编译和 72 次实际训练。C500 的三个计时窗口分别为 71.63、71.62、71.45 张/秒。[C500 动态图](results/metax-c500/training-performance-6fc1074-2026-12-10/dynamic/benchmark.json) · [C500 CINN](results/metax-c500/training-performance-6fc1074-2026-12-10/cinn/benchmark.json) · [A100 动态图](results/a100/training-performance-6fc1074-2026-12-10/dynamic/benchmark.json) · [A100 CINN](results/a100/training-performance-6fc1074-2026-12-10/cinn/benchmark.json)
+
+A100 的 CINN 模式确实编译了子图。吞吐测试和前文的精度回放中，Paddle 的 SOT 都记录了超过 900 秒累计编译预算的事件，随后新函数回退到动态图。C500 两项实验均未记录这条回退。跨卡结果对应各自版本的 Paddle 以及这些实际执行路径。[A100 日志摘录](results/a100/training-performance-6fc1074-2026-12-10/runtime.json) · [C500 运行记录](results/metax-c500/training-performance-6fc1074-2026-12-10/runtime.json)
