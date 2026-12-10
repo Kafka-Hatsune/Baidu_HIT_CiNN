@@ -114,7 +114,7 @@ def loaded_runtime():
         'paddle_package': paddle.__file__,
         'paddle_version': paddle.__version__,
         'paddle_commit': paddle.version.commit,
-        'grid_reduce': paddle.get_flags(['FLAGS_cinn_enable_grid_reduce'])['FLAGS_cinn_enable_grid_reduce'],
+        'grid_reduce_env': os.environ.get('FLAGS_cinn_enable_grid_reduce'),
         'libraries': [{'path': str(path), 'sha256': digest(path)} for path in sorted(paths)],
     }
 
