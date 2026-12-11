@@ -6,7 +6,7 @@
 
 - **主表按约定格式展示**：前四列保留 MetaX、NV 的 Dyn/CINN 训练 Loss；“训练误差”为两端 CINN Loss 的相对差。主表其余推理、耗时、FPS 和提升列均为 **MetaX C500** 的结果。每个模型随后单列 **A100 补充表**，展示主表未列出的 A100 推理及性能数据。各表均为一行标题、一行数据。有两次 MetaX 推理测量的模型，主表取首次测量，说明中并列两次结果。
 - **训练 Loss**：DINOv3、YOLO11-cls-n 取各自 505 步训练的**末步 Loss**；其余五个模型沿用之前汇总的**最后 50 条日志 Loss 的算术均值**。训练误差为 `abs(MetaX CINN Loss − NV CINN Loss) / abs(NV CINN Loss)`，以小数表示；它只概括表中 Loss 差异，不能代替全训练轨迹通过判定。中断运行不与完成运行计算该误差。
-- **训练 Loss 曲线** 每幅图取主表对应的 MetaX C500、A100 各两次训练。四组记录均完整且未出现 NaN。横轴沿用日志步号，细线为逐步日志值，粗线从第 25 条记录起显示当前步及此前 24 步的平均 Loss。
+- **训练 Loss 曲线** 每个模型在同一坐标轴上叠加 MetaX Dyn、MetaX CINN、A100 Dyn、A100 CINN 四条逐步训练 Loss，数据与主表对应。四组均跑满计划步数，Loss 全部有限。横轴沿用日志步号，曲线直接使用日志记录值。两个 OCR 标准入口的日志本身使用 20 步平滑窗口，OCR 识别的纵轴采用对数刻度。
 - **推理 Dyn / CINN 值**为主输出的最大绝对值。YOLO11-cls-n 取分类头的原始 logits，PP-YOLOE 取检测分数。推理误差为同平台 Dyn/CINN 的逐元素最大绝对差，PP-YOLOE 例外，取排序后的 top-50 分数最大差。这里衡量数值一致性，不是分类准确率、mAP 或 OCR 识别率；推理使用初始官方权重，不能据此认定失败训练的产物可用。
 - DINOv3 和 YOLO11-cls-n 的推理均预热 10 次，取随后 200 次同步前向的耗时中位数。训练均排除前 5 步，取后 500 步的同步耗时中位数。训练 FPS 按 `batch_size×1000/步耗时中位数（ms）` 计算，DINOv3 的 batch 为 4，YOLO11-cls-n 为 16。其余五个模型的推理耗时取归档 `steady_batch_ms`，即 5 次预热后 50 次执行的平均耗时；训练 FPS 取原日志 `ips` 去掉前 5 条后的中位数，单位为图像/秒，保留实际 batch 大小。
 - 推理提升为 `(Dyn_ms/CINN_ms−1)×100%`，训练提升为 `(CINN_FPS/Dyn_FPS−1)×100%`。**† 表示训练性能仅作耗时参考：该组尚未通过完整训练数值对齐，或归档没有全轨迹阈值验证。**中断或出现 NaN 的运行，其 CINN FPS 和训练提升不报告；进程返回码为 0 也不能替代数值检查。`N/A` 的具体原因在模型说明中给出。
@@ -21,6 +21,7 @@
 
 - **出现的问题与处理**：最初跨平台 encoder 输出最大差约 0.01243；逐层定位到首个 patch Conv2D。独立卷积对照显示，仅关闭 Paddle TF32 flags 仍未关闭该 legacy 路径的 mcDNN TF32；增加 `MCDNN_TF32_OVERRIDE=0` 后，卷积相对 FP64 的最大差由 0.00490084 降至 9.18812e-6。正式结果使用修正后的配置；未改变卷积表达式，也未屏蔽 CINN 算子。
 - **当前结果**：两端 Dyn/CINN 及跨平台同模式的全部 505 步训练均通过 `atol=1e-3, rtol=1%`；4 张图的完整推理输出通过 `atol=rtol=1e-4`。跨平台 Dyn/CINN 推理最大差分别为 6.55651e-6 / 6.25849e-6。此处使用正式结果，不混入 `default-math` 或 `paddle-flags-only` 定位实验。性能来自单次进程内采样，未锁 GPU 时钟。
+- **四组训练轨迹** 四条曲线同步下降，前 50 步均值都约为 6.84，末 50 步均值为 5.369–5.381。各步最高与最低 Loss 的最大差为 0.01707（步 405，MetaX Dyn 与 A100 Dyn），四条曲线两两比较均通过原逐步容差。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/dinov3_encoder/results/metax-c500) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/dinov3_encoder/results/a100)
 
 ## 结果
 
@@ -36,9 +37,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 9.129636 | 9.129639 | 4.2021e-06 | 13.58 | 3.10 | 337.71% | 72.78 | 199.77 | 174.47% |
 
-![DINOv3 (encoder) 在 MetaX C500 和 A100 上的 Dyn 与 CINN 训练 Loss 曲线](../dinov3_encoder/results/metax-c500/training-loss-metax-a100.png)
-
-四条曲线随监督微调持续下降，前 50 步 Loss 均值均约为 6.84。末 50 步均值在 MetaX 上为 5.381 / 5.374（Dyn / CINN），在 A100 上为 5.369 / 5.375。第 505 步结束时，下降趋势仍在持续。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/dinov3_encoder/results/metax-c500) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/dinov3_encoder/results/a100)
+![DINOv3 (encoder) 的 MetaX Dyn、MetaX CINN、A100 Dyn、A100 CINN 四条逐步训练 Loss（同一坐标轴）](../dinov3_encoder/results/metax-c500/training-loss-metax-a100.png)
 
 GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model.md) · [Dyn 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model.sh) · [CINN 入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/run_model_cinn.sh) · [双平台比较数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/comparison.json) · [MetaX 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/metax-c500/cinn-train/run.log) · [A100 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/a100/cinn-train/run.log) · [mcDNN 精度定位](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/dinov3_encoder/results/metax-c500/patch-conv-diagnostic/README.md)。
 
@@ -54,6 +53,7 @@ GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hat
 - **黑名单对性能的影响** 从保留切到关闭时，MetaX C500 的 CINN 训练吞吐从 1032.71 到 1080.40 张/秒（+4.62%），推理从 5.127 到 3.926 ms/批（速度 +30.59%）。A100 的 CINN 训练吞吐从 797.43 到 819.98 张/秒（+2.83%），推理从 3.153 到 2.412 ms/批（速度 +30.72%）。每种配置各测一次，A100 Dyn 训练吞吐也变动了 +9.57%，小幅训练增益需结合该波动解读。[开关直接对比](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/bn-forward-blacklist-2026-12-11/README.md#黑名单对精度与性能的影响)
 - **MetaX 执行路径** 关闭黑名单后，训练一步中 39 个 BN 方差计算分布于 37 次前向统计量 kernel 启动，其中 7 次执行修复后的跨 block grid reduce，另有 7 次协同启动带 BN 反向来源。保留黑名单时 BN 前向归约的协同启动为 0。关闭黑名单的推理使用运行均值和方差，两次前向共 92 次 JIT 启动，均为普通启动。 [执行证据与诊断日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/bn-forward-blacklist-2026-12-11/README.md#metax-上-bn-与-grid_reduce-的执行证据)
 - **日志提示** BN 缓存形状提示的次数及原始日志已按平台、策略归档，8 次正式训练均完成。此前元数据采集遇到的内部 flag 读取异常也保留在历史目录中。[本轮详细归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/bn-forward-blacklist-2026-12-11/README.md) · [历史元数据异常](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/metax-c500/history/2026-12-10-metadata/dynamic-train/data/failure.json)
+- **四组训练轨迹** 在主表关闭 BN 前向黑名单的配置下，四条曲线从前 50 步均值 3.137 降至末 50 步均值 0.234，显示时几乎完全重合。步 291 的四组间距最大，MetaX Dyn 与 A100 Dyn 相差 4.1127e-05，全部 505 步的两两比较均通过原逐步容差。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/yolo11/results/bn-forward-blacklist-2026-12-11/off/metax-c500) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/yolo11/results/bn-forward-blacklist-2026-12-11/off/a100)
 
 ## 结果
 
@@ -69,9 +69,7 @@ GitHub 对应文件：[测试说明与运行命令](https://github.com/Kafka-Hat
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 21.150344849 | 21.150341034 | 9.5367e-06 | 7.000 | 2.412 | 190.24% | 596.20 | 819.98 | 37.53% |
 
-![YOLO11-cls-n 在 MetaX C500 和 A100 上的 Dyn 与 CINN 训练 Loss 曲线](../yolo11/results/bn-forward-blacklist-2026-12-11/off/training-loss-metax-a100.png)
-
-图中采用主表关闭 BN 前向黑名单的配置。MetaX 和 A100 各自的 Dyn、CINN 曲线几乎重合。四组的前 50 步均值均约为 3.137，末 50 步均约为 0.234，最后一步约为 0.124。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/yolo11/results/bn-forward-blacklist-2026-12-11/off/metax-c500) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/yolo11/results/bn-forward-blacklist-2026-12-11/off/a100)
+![YOLO11-cls-n 的 MetaX Dyn、MetaX CINN、A100 Dyn、A100 CINN 四条逐步训练 Loss（同一坐标轴）](../yolo11/results/bn-forward-blacklist-2026-12-11/off/training-loss-metax-a100.png)
 
 [本轮黑名单对照与 MetaX 执行证据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/bn-forward-blacklist-2026-12-11/README.md) · [关闭黑名单双平台比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/bn-forward-blacklist-2026-12-11/off/comparison.json) · [保留黑名单双平台比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/bn-forward-blacklist-2026-12-11/on/comparison.json) · [原始基线](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/yolo11/results/comparison.json)
 
@@ -85,6 +83,7 @@ PaddleX 官方分类模型，PaddleClas 训练。flowers 102 类示例集，batc
 - **训练精度** Dyn、CINN 均正常完成 512 步，全部 Loss 有限。按 `0.001 + 0.01 × abs(Dyn Loss)`，本轮有 322/512 步超限，按相同口径复核旧 MetaX 归档为 288/512 步。增强后的训练输入未逐批核验。[新旧训练轨迹比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11/training-retest.json)
 - **推理精度与性能** 同卡逐元素最大绝对差为 9.6463e-05，对照 A100 的 Dyn、CINN 最大差为 0.0003994 和 0.00039057，均低于 `2e-3`。历史 Dyn / CINN 为 17.085 / 7.574 ms，本轮首次为 15.302 / 9.318 ms，另起进程复测为 12.511 / 7.834 ms。CINN 相对同次 Dyn 的推理提升，历史为 125.57%，本轮两次为 64.21%、59.71%。[第二次推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11/inference-repeat/inference-retest.json)
 - **计时波动** 本轮两次 CINN 相对 Dyn 的提升都小于历史一次测量。第二次的两种模式都比第一次快，CINN 绝对耗时也接近历史值。历史 A100 归档记录中 GPU 时钟在 1095 和 1410 MHz 间变化，本表沿用当次测量值。[模型及历史测试说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/README.md)
+- **四组训练轨迹** **A100 Dyn 的中段峰值最高**（步 112，48.78）。MetaX CINN 在步 145 达到 44.96，MetaX Dyn 在步 151 达到 36.36，A100 CINN 在步 177 达到 37.54。四组尖峰错开，末 50 步均值回到 4.616–4.638，接近 102 类均匀预测的交叉熵 `ln(102) ≈ 4.625`。训练阶段关闭了验证，分类效果仍待核验。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/mobilenetv4_hybrid_large/results/a100)
 
 ## 结果
 
@@ -100,9 +99,7 @@ PaddleX 官方分类模型，PaddleClas 训练。flowers 102 类示例集，batc
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.163492 | 0.163492 | 4.4703e-08 | 11.70 | 9.87 | 18.53% | 371.71 | 420.64 | 13.16%† |
 
-![MobileNetV4_hybrid_large 在 MetaX C500 和 A100 上的 Dyn 与 CINN 训练 Loss 曲线](../mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
-
-两端在训练中段都出现 Loss 峰值，MetaX 的 Dyn / CINN 为 36.36 / 44.96，A100 为 48.78 / 37.54。随后四条曲线回落，末 50 步均值集中在 4.616–4.638，接近 102 类均匀预测的交叉熵 `ln(102) ≈ 4.625`。训练配置关闭了验证，分类学习效果仍待核验。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/mobilenetv4_hybrid_large/results/a100)
+![MobileNetV4_hybrid_large 的 MetaX Dyn、MetaX CINN、A100 Dyn、A100 CINN 四条逐步训练 Loss（同一坐标轴）](../mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
 
 [MetaX 详细归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11) · [训练对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11/training-retest.json) · [推理对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/results/metax-c500/retest-2026-12-11/inference-retest.json) · [训练入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/mobilenetv4_hybrid_large/train.sh) · [A100 归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/mobilenetv4_hybrid_large/results/a100)
 
@@ -115,6 +112,7 @@ PaddleX 官方 StarNet-S4 分类模型，PaddleClas 训练。输入 224×224，f
 - **训练变化** 旧版 MetaX CINN 从零基 step 63 起出现 NaN，共 449 条。本轮使用仓库原训练入口，Dyn、CINN 均正常退出，512 个日志 Loss 全为有限值。最后 50 条均值分别为 1.785242 和 1.821082。本轮更换了框架构建，现有运行证据只能确认旧症状消失。[本轮 CINN 训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/metax-c500/retest-2026-12-11/cinn-train/train.log) · [旧版 NaN 日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/metax-c500/cinn-train/train.log)
 - **训练精度** 以本轮 Dyn 为参考，362/512 步超出 `0.001 + 0.01 × abs(Dyn Loss)`，首次在零基 step 32，最大绝对差 0.32753。在线增强后的 minibatch 未逐批校验。A100 旧版同卡逐步 Loss 也超限。表中训练吞吐带 †，表示轨迹尚未对齐。[完整训练轨迹比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/metax-c500/retest-2026-12-11/training-retest.json)
 - **推理精度** 同卡 Dyn/CINN 最大绝对差 9.1065e-06。分别对照历史 A100 的 Dyn、CINN，最大差为 3.1045e-05 和 3.168e-05，三组均通过 `2e-3` 阈值。[推理输出比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/metax-c500/retest-2026-12-11/inference-retest.json)
+- **四组训练轨迹** **A100 Dyn 持续高于另外三组**。四组起初均下降，随后 A100 Dyn 回升。从日志步 64 到 511，连续 448 步的 A100 Dyn Loss 都比另外三组中最高的值还高 1 以上。到末 50 步，A100 Dyn 均值仍为 3.209，MetaX Dyn、MetaX CINN、A100 CINN 分别为 1.785、1.821、1.798。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/starnet_s4/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/starnet_s4/results/a100)
 
 ## 结果
 
@@ -130,9 +128,7 @@ PaddleX 官方 StarNet-S4 分类模型，PaddleClas 训练。输入 224×224，f
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.112752 | 0.112752 | 2.0489e-08 | 9.09 | 5.11 | 77.95% | 495.90 | 568.74 | 14.69%† |
 
-![StarNet-S4 在 MetaX C500 和 A100 上的 Dyn 与 CINN 训练 Loss 曲线](../starnet_s4/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
-
-四组起初均下降。A100 Dyn 随后回升，再缓慢回落，末 50 步均值为 3.209。A100 CINN 同期为 1.798，与 MetaX 的 Dyn / CINN（1.785 / 1.821）更接近。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/starnet_s4/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/starnet_s4/results/a100)
+![StarNet-S4 的 MetaX Dyn、MetaX CINN、A100 Dyn、A100 CINN 四条逐步训练 Loss（同一坐标轴）](../starnet_s4/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
 
 [MetaX 详细归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/starnet_s4/results/metax-c500/retest-2026-12-11) · [训练对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/metax-c500/retest-2026-12-11/training-retest.json) · [推理对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/results/metax-c500/retest-2026-12-11/inference-retest.json) · [训练入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/starnet_s4/train.sh) · [A100 归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/starnet_s4/results/a100)
 
@@ -146,6 +142,7 @@ PaddleX 官方 StarNet-S4 分类模型，PaddleClas 训练。输入 224×224，f
 - **训练精度** 按原 `compare_train.py` 的判据（绝对容差 `0.001`、相对容差 `1%`，同卡比较以 CINN 日志值计算容差），418/500 步超限，首次在 step 39。标准入口按批在线增强，现有数据指纹覆盖原始文件，未逐批记录增强后的张量。吞吐按完整训练统计，精度仍待对齐。[逐步对照与超限步号](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11/training-comparison.json)
 - **推理精度** 归档了完整的 MetaX 960×960 概率图。Dyn/CINN 逐元素最大绝对差 4.5093e-05，通过 `2e-3` 阈值。历史 A100 仅保留统计量，跨平台整图比较仍缺少 A100 原始输出。[推理对照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11/inference-retest.json) · [MetaX 概率图](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11/cinn-infer/outputs.npz)
 - **训练后验证** 最后一轮在示例验证集上的检测 Hmean，Dyn 为 0.6555，CINN 为 0.6723。下表推理误差另用初始官方权重测量。[Dyn 训练与验证日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11/dynamic-train/train.log) · [CINN 训练与验证日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11/cinn-train/train.log)
+- **四组训练轨迹** 最大间距出现在步 308，两条 MetaX 轨迹同时高于两条 A100 轨迹。MetaX Dyn / CINN 为 2.143 / 2.224，A100 Dyn / CINN 为 1.336 / 1.542。进入尾段后高低顺序发生变化，末 50 步均值最高的是 A100 Dyn（1.737），最低的是 MetaX CINN（1.348）。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_det/results/a100)
 
 ## 结果
 
@@ -161,9 +158,7 @@ PaddleX 官方 StarNet-S4 分类模型，PaddleClas 训练。输入 224×224，f
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | N/A | N/A | 6.7055e-08 | 84.87 | 80.68 | 5.19% | 24.46 | 26.63 | 8.88%† |
 
-![PP-OCRv4_server_det 在 MetaX C500 和 A100 上的 Dyn 与 CINN 训练 Loss 曲线](../ppocrv4_server_det/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
-
-MetaX 的 Dyn、CINN 在训练中段有波动，后段回落，末 50 步均值为 1.441 / 1.348。A100 两种模式在后段仍有反复，末 50 步为 1.737 / 1.564。细线沿用 PaddleOCR 日志的 20 步平滑窗口。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_det/results/a100)
+![PP-OCRv4_server_det 的 MetaX Dyn、MetaX CINN、A100 Dyn、A100 CINN 四条逐步训练 Loss（同一坐标轴）](../ppocrv4_server_det/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
 
 [MetaX 详细归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11) · [训练对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11/training-retest.json) · [推理对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/results/metax-c500/retest-2026-12-11/inference-retest.json) · [训练入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_det/train.sh) · [A100 归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_det/results/a100)
 
@@ -179,6 +174,7 @@ MetaX 的 Dyn、CINN 在训练中段有波动，后段回落，末 50 步均值�
 - **固定输入的训练精度** 以本轮 MetaX Dyn 为参考，原始总 Loss 有 552/789 步超限，首次在第 94 步。Dyn / CINN 验证准确率为 62.16% / 63.46%。以归档的 A100 CINN 回放为参考，本轮 MetaX CINN 有 570/789 步超限，首次在第 107 步。阈值均为 `0.001 + 0.01 × abs(参考 Loss)`。[原始逐步 Loss、分量与验证比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/retest-2026-12-11/replay/comparison.json)
 - **固定输入的稳态训练吞吐** 每窗 72 个真实 batch、408 张图，预热一窗后计时三窗。MetaX Dyn / CINN 为 64.89 / 71.78 张/秒，CINN 提升 10.62%。此前同张量流的吞吐为 64.23 / 71.57 张/秒。此测量在设备上预加载输入，计时范围与主表的在线训练不同。[计时窗口与吞吐对照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/retest-2026-12-11/benchmark/comparison.json)
 - **推理精度与耗时** MetaX Dyn/CINN 最大绝对差为 0.00057399，对照历史 A100 的 Dyn、CINN 分别为 0.00049752 和 0.00059283，均低于 `2e-3`。历史 Dyn / CINN 为 7.158 / 4.496 ms，本轮首次为 6.099 / 5.136 ms，另起进程复测为 6.074 / 4.610 ms。CINN 相对同次 Dyn 的推理提升，历史为 59.23%，本轮两次为 18.76%、31.77%。[第二次推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/retest-2026-12-11/inference-repeat/inference-retest.json)
+- **四组训练轨迹** 主表所用的标准训练日志在前段按平台分开。步 2 的 MetaX Dyn / CINN 为 43.169 / 43.167，A100 Dyn / CINN 为 78.737 / 78.745。同卡两种模式在这一步很接近。MetaX 两条曲线在后半程触底回升，末 50 步均值为 10.765 / 10.362，A100 为 9.893 / 9.667。两端标准训练的批次顺序存在差异，固定输入的对照见上文回放结果。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_rec/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_rec/results/a100)
 
 ## 结果
 
@@ -194,9 +190,7 @@ MetaX 的 Dyn、CINN 在训练中段有波动，后段回落，末 50 步均值�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.891042 | 0.891042 | 5.3644e-07 | 5.13 | 4.68 | 9.74% | 68.07 | 73.53 | 8.02%† |
 
-![PP-OCRv4_server_rec 在 MetaX C500 和 A100 上的 Dyn 与 CINN 训练 Loss 曲线](../ppocrv4_server_rec/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
-
-图中使用主表标准训练入口记录的总 Loss。两端都在前段快速下降，MetaX 两条曲线在后半程触底后略有回升。末 50 步均值在 MetaX 为 10.765 / 10.362（Dyn / CINN），A100 为 9.893 / 9.667。纵轴采用对数刻度，细线沿用 PaddleOCR 日志的 20 步平滑窗口。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_rec/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_rec/results/a100)
+![PP-OCRv4_server_rec 的 MetaX Dyn、MetaX CINN、A100 Dyn、A100 CINN 四条逐步训练 Loss（同一坐标轴）](../ppocrv4_server_rec/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
 
 [MetaX 详细归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_rec/results/metax-c500/retest-2026-12-11) · [训练对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/retest-2026-12-11/training-retest.json) · [推理对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/results/metax-c500/retest-2026-12-11/inference-retest.json) · [训练入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppocrv4_server_rec/train.sh) · [A100 归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppocrv4_server_rec/results/a100)
 
@@ -211,6 +205,7 @@ MetaX 的 Dyn、CINN 在训练中段有波动，后段回落，末 50 步均值�
 - **推理性能** 历史 Dyn / CINN 为 13.382 / 8.766 ms，本轮首次为 14.169 / 10.114 ms，另起进程复测为 12.719 / 8.834 ms。CINN 相对同次 Dyn 的推理提升，历史为 52.65%，本轮两次为 40.10%、43.98%。[第二次推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/retest-2026-12-11/inference-repeat/inference-retest.json)
 - **历史故障与本轮计时** 早期训练还曾在 260 条日志后因 BCE 收到 NaN 触发设备断言。本轮训练全程有限。推理第二次的 CINN 耗时接近旧值，第一轮观察到的绝对耗时增加未稳定复现。[早期训练日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppyoloe_plus_s/results/metax-c500/history/2026-11-24)
 - **训练后验证** 最后一轮在示例验证集上的 bbox AP（IoU 0.50–0.95），Dyn 为 0.6610，CINN 为 0.6710。下表推理误差另用初始官方权重测量。[Dyn 训练与验证日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/retest-2026-12-11/dynamic-train/train.log) · [CINN 训练与验证日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/retest-2026-12-11/cinn-train/train.log)
+- **四组训练轨迹** 四组总体下降，期间多次交叉。步 282 的 A100 Dyn 最高（3.386）、MetaX Dyn 最低（1.785），两条 CINN 在该步接近（MetaX 2.704，A100 2.699）。末 50 步均值在 MetaX 为 1.6084 / 1.6088（Dyn / CINN），A100 为 1.6997 / 1.6170。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppyoloe_plus_s/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppyoloe_plus_s/results/a100)
 
 ## 结果
 
@@ -226,8 +221,6 @@ MetaX 的 Dyn、CINN 在训练中段有波动，后段回落，末 50 步均值�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.405124 | 0.405125 | 5.6624e-07 | 9.66 | 6.47 | 49.22% | 50.26 | 50.92 | 1.32%† |
 
-![PP-YOLOE_plus-S 在 MetaX C500 和 A100 上的 Dyn 与 CINN 训练 Loss 曲线](../ppyoloe_plus_s/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
-
-前 50 步的平均 Loss 在四组中都约为 3.50，随后下降并伴有逐步波动。末 50 步均值在 MetaX 为 1.6084 / 1.6088（Dyn / CINN），A100 为 1.6997 / 1.6170。MetaX 两种模式的尾段均值很接近，逐步 Loss 仍有差异。 [MetaX 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppyoloe_plus_s/results/metax-c500/retest-2026-12-11) · [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppyoloe_plus_s/results/a100)
+![PP-YOLOE_plus-S 的 MetaX Dyn、MetaX CINN、A100 Dyn、A100 CINN 四条逐步训练 Loss（同一坐标轴）](../ppyoloe_plus_s/results/metax-c500/retest-2026-12-11/training-loss-metax-a100.png)
 
 [MetaX 详细归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppyoloe_plus_s/results/metax-c500/retest-2026-12-11) · [训练对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/retest-2026-12-11/training-retest.json) · [推理对照数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/results/metax-c500/retest-2026-12-11/inference-retest.json) · [训练入口](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/main/ppyoloe_plus_s/train.sh) · [A100 归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/main/ppyoloe_plus_s/results/a100)
