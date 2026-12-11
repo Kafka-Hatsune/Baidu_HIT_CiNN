@@ -24,6 +24,7 @@ parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--checkpoint', type=Path, required=True)
 parser.add_argument('--warmup', type=int, required=True)
 parser.add_argument('--iterations', type=int, required=True)
+parser.add_argument('--bn-forward-blacklist', choices=('off', 'on'), default='off')
 args = parser.parse_args()
 if args.warmup < 0 or args.iterations <= 0:
     parser.error('warmup must be nonnegative and iterations positive')
@@ -130,7 +131,14 @@ def main():
     paddle.seed(SEED)
     np.random.seed(SEED)
     random.seed(SEED)
-    core._set_prim_forward_blacklist('pd_op.batch_norm', 'pd_op.batch_norm_')
+    bn_ops = {'pd_op.batch_norm', 'pd_op.batch_norm_'}
+    if args.bn_forward_blacklist == 'on':
+        core._set_prim_forward_blacklist(*sorted(bn_ops))
+    prim_blacklist = sorted(core.prim_config['forward_blacklist'])
+    active_bn_blacklist = sorted(bn_ops.intersection(prim_blacklist))
+    expected_bn_blacklist = sorted(bn_ops) if args.bn_forward_blacklist == 'on' else []
+    if active_bn_blacklist != expected_bn_blacklist:
+        raise RuntimeError(f'Unexpected effective BN forward blacklist: {active_bn_blacklist}')
     math_flags = paddle.get_flags(['FLAGS_cublas_allow_tf32', 'FLAGS_cudnn_allow_tf32'])
     if any(math_flags.values()):
         raise ValueError(f'TF32 flags are not disabled: {math_flags}')
@@ -167,7 +175,8 @@ def main():
         scope='full 1000-class YOLO11-cls-n, fixed 320-train/16-val ImageNet regression subset; not full ImageNet accuracy',
         preprocessing='RGB 224 center crop from archived inputs; FP32 /255 only; no augmentation',
         paddle=paddle.__version__, paddle_commit=paddle.version.commit,
-        python=platform.python_version(), numpy=np.__version__, native_batch_norm=True,
+        python=platform.python_version(), numpy=np.__version__,
+        bn_forward_blacklist=active_bn_blacklist, prim_forward_blacklist=prim_blacklist,
         math_flags=math_flags, deny_cinn_ops=paddle.get_flags(['FLAGS_deny_cinn_ops'])['FLAGS_deny_cinn_ops'],
         flags={key: os.environ.get(key) for key in (
             'CUDA_VISIBLE_DEVICES', 'NVIDIA_TF32_OVERRIDE', 'MCDNN_TF32_OVERRIDE', 'FLAGS_use_cinn',

@@ -11,6 +11,8 @@ export FLAGS_cublas_allow_tf32=false FLAGS_cudnn_allow_tf32=false FLAGS_cudnn_ex
 export FLAGS_cinn_compile_thread_num=${FLAGS_cinn_compile_thread_num:-1}
 # This classification benchmark needs no operator-level CINN exclusions.
 export FLAGS_deny_cinn_ops=''
+export YOLO11_BN_FORWARD_BLACKLIST=${YOLO11_BN_FORWARD_BLACKLIST:-off}
+case "$YOLO11_BN_FORWARD_BLACKLIST" in on|off) ;; *) echo 'Expected YOLO11_BN_FORWARD_BLACKLIST=on or off' >&2; exit 2 ;; esac
 python_bin=${PYTHON_BIN:-python}
 export CHECKPOINT_PATH=${CHECKPOINT_PATH:-${CHECKPOINT_DIR:+$CHECKPOINT_DIR/initial.pdparams}}
 export CHECKPOINT_PATH=${CHECKPOINT_PATH:-$here/.cache/YOLO11_cls_n_pretrained.pdparams}
@@ -28,7 +30,8 @@ run() (
     "$python_bin" "$here/run_metadata.py" start "$dest/launch.json" "$mode" "$task" "$warmup" "$iterations" || return $?
     set +e
     "$python_bin" -u "$here/run_model.py" --mode "$mode" --task "$task" --output "$dest/data" \
-        --checkpoint "$CHECKPOINT_PATH" --warmup "$warmup" --iterations "$iterations" 2>&1 | tee "$dest/run.log"
+        --checkpoint "$CHECKPOINT_PATH" --warmup "$warmup" --iterations "$iterations" \
+        --bn-forward-blacklist "$YOLO11_BN_FORWARD_BLACKLIST" 2>&1 | tee "$dest/run.log"
     local pipeline_status=("${PIPESTATUS[@]}")
     local rc=${pipeline_status[0]}
     [[ ${pipeline_status[1]} == 0 ]] || rc=5

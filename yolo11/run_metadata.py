@@ -14,7 +14,8 @@ if operation == 'start':
     mode, task, warmup, iterations = sys.argv[3:]
     keys = ('CUDA_VISIBLE_DEVICES', 'NVIDIA_TF32_OVERRIDE', 'MCDNN_TF32_OVERRIDE',
             'FLAGS_cublas_allow_tf32', 'FLAGS_cudnn_allow_tf32', 'FLAGS_cudnn_deterministic',
-            'FLAGS_cinn_compile_thread_num', 'FLAGS_deny_cinn_ops', 'OMP_NUM_THREADS')
+            'FLAGS_cinn_compile_thread_num', 'FLAGS_deny_cinn_ops', 'OMP_NUM_THREADS',
+            'FLAGS_cudnn_exhaustive_search', 'FLAGS_cinn_enable_grid_reduce', 'YOLO11_BN_FORWARD_BLACKLIST')
     result = subprocess.run(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True, capture_output=True)
     record = {'started_utc': now, 'mode': mode, 'task': task, 'warmup': int(warmup),
               'iterations': int(iterations), 'repository_commit': result.stdout.strip() or None,

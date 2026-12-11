@@ -39,7 +39,7 @@ def read(root, mode, task):
     return record, path / "data"
 
 
-def compare(root_a, mode_a, root_b, mode_b, task):
+def compare(root_a, mode_a, root_b, mode_b, task, *, bn_ablation=False):
     a, pa = read(root_a, mode_a, task)
     b, pb = read(root_b, mode_b, task)
     for key in ("model", "task", "seed", "batch_size", "warmup", "iterations", "parameters", "initial_hash",
@@ -47,6 +47,19 @@ def compare(root_a, mode_a, root_b, mode_b, task):
                 "source_sha256", "patched_source_sha256", "data_manifest_sha256", "native_batch_norm", "preprocessing", "loss"):
         if a.get(key) != b.get(key):
             raise ValueError(f"Mismatched {key}: {a.get(key)} vs {b.get(key)}")
+    if bn_ablation:
+        bn_ops = ["pd_op.batch_norm", "pd_op.batch_norm_"]
+        if mode_a != mode_b or a.get("bn_forward_blacklist") != bn_ops or b.get("bn_forward_blacklist") != []:
+            raise ValueError("Expected matching execution modes with BN forward blacklist on then off")
+        if sorted(set(a["prim_forward_blacklist"]) - set(bn_ops)) != b["prim_forward_blacklist"]:
+            raise ValueError("Other primitive decomposition settings differ")
+        for key in ("device", "paddle", "paddle_commit", "python", "numpy", "flags"):
+            if a[key] != b[key]:
+                raise ValueError(f"Mismatched ablation setting: {key}")
+        if json.loads((pa / "runtime.json").read_text()) != json.loads((pb / "runtime.json").read_text()):
+            raise ValueError("Ablation runs used different runtime libraries or grid-reduce settings")
+    elif a.get("prim_forward_blacklist") != b.get("prim_forward_blacklist"):
+        raise ValueError("Forward blacklists differ between benchmark runs")
     if a["deny_cinn_ops"] or b["deny_cinn_ops"]:
         raise ValueError("Unexpected CINN operator exclusion")
     for key in ("NVIDIA_TF32_OVERRIDE", "MCDNN_TF32_OVERRIDE", "FLAGS_cudnn_deterministic", "OMP_NUM_THREADS"):
@@ -97,13 +110,21 @@ def main():
     parser.add_argument("second", nargs="?", type=Path)
     parser.add_argument("--task", choices=("train", "infer", "all"), default="all")
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--bn-ablation", action="store_true",
+                        help="compare blacklist on (first) with off (second) on the same device")
     args = parser.parse_args()
+    if args.bn_ablation and (args.first is None or args.second is None):
+        parser.error("--bn-ablation requires the on and off result directories")
     if args.first is None:
         root = Path(__file__).resolve().parent / "results"
         args.first, args.second = root / "metax-c500", root / "a100"
     tasks = ("train", "infer") if args.task == "all" else (args.task,)
-    report = {"dynamic-cinn": {task: compare(args.first, "dynamic", args.first, "cinn", task) for task in tasks}}
-    if args.second is not None:
+    if args.bn_ablation:
+        report = {mode: {task: compare(args.first, mode, args.second, mode, task, bn_ablation=True)
+                         for task in tasks} for mode in ("dynamic", "cinn")}
+    else:
+        report = {"dynamic-cinn": {task: compare(args.first, "dynamic", args.first, "cinn", task) for task in tasks}}
+    if not args.bn_ablation and args.second is not None:
         report["second_dynamic-cinn"] = {task: compare(args.second, "dynamic", args.second, "cinn", task) for task in tasks}
         for mode in ("dynamic", "cinn"):
             report["cross_" + mode] = {task: compare(args.first, mode, args.second, mode, task) for task in tasks}
