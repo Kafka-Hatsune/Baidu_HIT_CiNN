@@ -1,0 +1,247 @@
+CSPResNet:
+  channels:
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  layers:
+  - 3
+  - 6
+  - 6
+  - 3
+  return_idx:
+  - 1
+  - 2
+  - 3
+  use_alpha: true
+  use_large_stem: true
+CustomCSPPAN:
+  act: swish
+  block_num: 3
+  out_channels:
+  - 768
+  - 384
+  - 192
+  spp: true
+  stage_num: 1
+EvalDataset:
+  allow_empty: true
+  anno_path: annotations/instance_val.json
+  dataset_dir: /data/paddlex_train/datasets/det_coco_examples
+  image_dir: images
+  name: COCODetDataset
+EvalReader:
+  batch_size: 2
+  sample_transforms:
+  - Decode: {}
+  - Resize:
+      interp: 2
+      keep_ratio: false
+      target_size:
+      - 640
+      - 640
+  - NormalizeImage:
+      mean:
+      - 0.0
+      - 0.0
+      - 0.0
+      norm_type: none
+      std:
+      - 1.0
+      - 1.0
+      - 1.0
+  - Permute: {}
+LearningRate:
+  base_lr: 0.0001
+  schedulers:
+  - max_epochs: 300
+    name: CosineDecay
+  - epochs_first: false
+    name: LinearWarmup
+    start_factor: 0.0
+    steps: 100
+OptimizerBuilder:
+  optimizer:
+    momentum: 0.9
+    type: Momentum
+  regularizer:
+    factor: 0.0005
+    type: L2
+PPYOLOEHead:
+  assigner:
+    alpha: 1.0
+    beta: 6.0
+    name: TaskAlignedAssigner
+    topk: 13
+  fpn_strides:
+  - 32
+  - 16
+  - 8
+  grid_cell_offset: 0.5
+  grid_cell_scale: 5.0
+  loss_weight:
+    class: 1.0
+    dfl: 0.5
+    iou: 2.5
+  nms:
+    keep_top_k: 300
+    name: MultiClassNMS
+    nms_threshold: 0.7
+    nms_top_k: 1000
+    score_threshold: 0.01
+  static_assigner:
+    name: ATSSAssigner
+    topk: 9
+  static_assigner_epoch: 100
+  use_varifocal_loss: true
+TestDataset: !ImageFolder
+  anno_path: annotations/instance_val.json
+  dataset_dir: /data/paddlex_train/datasets/det_coco_examples
+  image_dir: ''
+  sample_num: -1
+  use_default_label: null
+TestReader:
+  batch_size: 1
+  inputs_def:
+    image_shape:
+    - 3
+    - 640
+    - 640
+  sample_transforms:
+  - Decode: {}
+  - Resize:
+      interp: 2
+      keep_ratio: false
+      target_size:
+      - 640
+      - 640
+  - NormalizeImage:
+      mean:
+      - 0.0
+      - 0.0
+      - 0.0
+      norm_type: none
+      std:
+      - 1.0
+      - 1.0
+      - 1.0
+  - Permute: {}
+TrainDataset:
+  anno_path: annotations/instance_train.json
+  data_fields:
+  - image
+  - gt_bbox
+  - gt_class
+  - is_crowd
+  dataset_dir: /data/paddlex_train/datasets/det_coco_examples
+  image_dir: images
+  name: COCODetDataset
+TrainReader:
+  batch_size: 4
+  batch_transforms:
+  - BatchRandomResize:
+      keep_ratio: false
+      random_interp: true
+      random_size: true
+      target_size:
+      - 320
+      - 352
+      - 384
+      - 416
+      - 448
+      - 480
+      - 512
+      - 544
+      - 576
+      - 608
+      - 640
+      - 672
+      - 704
+      - 736
+      - 768
+  - NormalizeImage:
+      mean:
+      - 0.0
+      - 0.0
+      - 0.0
+      norm_type: none
+      std:
+      - 1.0
+      - 1.0
+      - 1.0
+  - Permute: {}
+  - PadGT: {}
+  collate_batch: true
+  drop_last: true
+  sample_transforms:
+  - Decode: {}
+  - RandomDistort: {}
+  - RandomExpand:
+      fill_value:
+      - 123.675
+      - 116.28
+      - 103.53
+  - RandomCrop: {}
+  - RandomFlip: {}
+  shuffle: true
+  use_shared_memory: true
+YOLOv3:
+  backbone: CSPResNet
+  neck: CustomCSPPAN
+  post_process: null
+  yolo_head: PPYOLOEHead
+amp: false
+architecture: YOLOv3
+custom_black_list:
+- reduce_mean
+depth_mult: 0.33
+ema_black_list:
+- proj_conv.weight
+ema_decay: 0.9998
+enable_ce: false
+epoch: 3
+eval: true
+eval_height: 640
+eval_size:
+- 640
+- 640
+eval_width: 640
+export:
+  benchmark: false
+  fuse_conv_bn: false
+  nms: true
+  post_process: true
+export_with_pir: true
+filename: detmodel_PP-YOLOE_plus-S
+find_unused_parameters: false
+fleet: false
+log_iter: 1
+metric: COCO
+norm_type: sync_bn
+num_classes: 4
+pdx_model_name: PP-YOLOE_plus-S
+pretrain_weights: https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PP-YOLOE_plus-S_obj365_pretrained.pdparams
+print_flops: false
+print_params: false
+profiler_options: null
+proposals_path: sniper/proposals.json
+resume: null
+save_dir: /tmp/vision-followup-20261211.zdMwc2/precision/ppyoloe_plus_s/default/cinn/work/cinn-train
+save_prediction_only: false
+save_proposals: false
+snapshot_epoch: 1
+to_static: true
+uniform_output_enabled: true
+use_ema: true
+use_gpu: false
+use_iluvatar_gpu: false
+use_metax_gpu: true
+use_mlu: false
+use_npu: false
+use_vdl: true
+use_wandb: false
+use_xpu: false
+vdl_log_dir: /tmp/vision-followup-20261211.zdMwc2/precision/ppyoloe_plus_s/default/cinn/work/cinn-train
+width_mult: 0.5
+worker_num: 4

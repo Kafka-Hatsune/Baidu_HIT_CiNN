@@ -1,0 +1,180 @@
+Global:
+  debug: false
+  use_gpu: false
+  epoch_num: 10
+  log_smooth_window: 20
+  print_batch_step: 1
+  save_model_dir: /tmp/vision-followup-20261211.zdMwc2/precision/ppocrv4_server_det/default/cinn/work/cinn-train
+  save_epoch_step: 1
+  eval_batch_step:
+  - 0
+  - 100
+  cal_metric_during_train: false
+  checkpoints: ''
+  pretrained_model: https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PP-OCRv4_server_det_pretrained.pdparams
+  save_inference_dir: null
+  use_visualdl: true
+  distributed: true
+  d2s_train_image_shape:
+  - 3
+  - 640
+  - 640
+  eval_batch_epoch: 1
+  use_xpu: false
+  use_npu: false
+  use_mlu: false
+  use_gcu: false
+  use_iluvatar_gpu: false
+  use_metax_gpu: true
+  to_static: true
+  use_amp: false
+  amp_level: 'OFF'
+  uniform_output_enabled: true
+  model_name: PP-OCRv4_server_det
+  export_with_pir: true
+Architecture:
+  model_type: det
+  algorithm: DB
+  Transform: null
+  Backbone:
+    name: PPHGNet_small
+    det: true
+  Neck:
+    name: LKPAN
+    out_channels: 256
+    intracl: true
+  Head:
+    name: PFHeadLocal
+    k: 50
+    mode: large
+    fix_nan: true
+Loss:
+  name: DBLoss
+  balance_loss: true
+  main_loss_type: DiceLoss
+  alpha: 5
+  beta: 10
+  ohem_ratio: 3
+Optimizer:
+  name: Adam
+  beta1: 0.9
+  beta2: 0.999
+  lr:
+    name: Cosine
+    learning_rate: 0.001
+    warmup_epoch: 2
+  regularizer:
+    name: L2
+    factor: 1e-6
+PostProcess:
+  name: DBPostProcess
+  thresh: 0.3
+  box_thresh: 0.6
+  max_candidates: 1000
+  unclip_ratio: 1.5
+Metric:
+  name: DetMetric
+  main_indicator: hmean
+Train:
+  dataset:
+    name: TextDetDataset
+    data_dir: /data/paddlex_train/datasets/ocr_det_dataset_examples
+    label_file_list:
+    - /data/paddlex_train/datasets/ocr_det_dataset_examples/train.txt
+    transforms:
+    - DecodeImage:
+        img_mode: BGR
+        channel_first: false
+    - DetLabelEncode: null
+    - CopyPaste: null
+    - IaaAugment:
+        augmenter_args:
+        - type: Fliplr
+          args:
+            p: 0.5
+        - type: Affine
+          args:
+            rotate:
+            - -10
+            - 10
+        - type: Resize
+          args:
+            size:
+            - 0.5
+            - 3
+    - EastRandomCropData:
+        size:
+        - 640
+        - 640
+        max_tries: 50
+        keep_ratio: true
+    - MakeBorderMap:
+        shrink_ratio: 0.4
+        thresh_min: 0.3
+        thresh_max: 0.7
+        total_epoch: 500
+    - MakeShrinkMap:
+        shrink_ratio: 0.4
+        min_text_size: 8
+        total_epoch: 500
+    - NormalizeImage:
+        scale: 1./255.
+        mean:
+        - 0.485
+        - 0.456
+        - 0.406
+        std:
+        - 0.229
+        - 0.224
+        - 0.225
+        order: hwc
+    - ToCHWImage: null
+    - KeepKeys:
+        keep_keys:
+        - image
+        - threshold_map
+        - threshold_mask
+        - shrink_map
+        - shrink_mask
+  loader:
+    shuffle: true
+    drop_last: false
+    batch_size_per_card: 4
+    num_workers: 3
+Eval:
+  dataset:
+    name: TextDetDataset
+    data_dir: /data/paddlex_train/datasets/ocr_det_dataset_examples
+    label_file_list:
+    - /data/paddlex_train/datasets/ocr_det_dataset_examples/val.txt
+    transforms:
+    - DecodeImage:
+        img_mode: BGR
+        channel_first: false
+    - DetLabelEncode: null
+    - DetResizeForTest:
+        resize_long: 960
+    - NormalizeImage:
+        scale: 1./255.
+        mean:
+        - 0.485
+        - 0.456
+        - 0.406
+        std:
+        - 0.229
+        - 0.224
+        - 0.225
+        order: hwc
+    - ToCHWImage: null
+    - KeepKeys:
+        keep_keys:
+        - image
+        - shape
+        - polys
+        - ignore_tags
+  loader:
+    shuffle: false
+    drop_last: false
+    batch_size_per_card: 1
+    num_workers: 0
+profiler_options: null

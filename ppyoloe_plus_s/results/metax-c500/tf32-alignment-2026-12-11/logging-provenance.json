@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-12-11T12:58:18.478153+00:00",
+  "config_log_iter": 1,
+  "description": "TrainingStats uses cfg.log_iter as median window; these runs use 1, so logged loss is each update rounded to six decimals.",
+  "files": {
+    "ppdet/engine/trainer.py": {
+      "sha256": "d665245539c18043c5d209970230e61483f7c47ff1772c20d903a30c84006a38",
+      "lines": [
+        {
+          "line": 568,
+          "text": "self.status['training_staus'] = stats.TrainingStats(self.cfg.log_iter)"
+        }
+      ]
+    },
+    "ppdet/utils/stats.py": {
+      "sha256": "6ad6699f718a241c897c9f3d4ce261ed5147889d918c656a28f632cf8311ec6c",
+      "lines": [
+        {
+          "line": 85,
+          "text": "stats[k] = format(v.median, '.6f')"
+        }
+      ]
+    }
+  }
+}
