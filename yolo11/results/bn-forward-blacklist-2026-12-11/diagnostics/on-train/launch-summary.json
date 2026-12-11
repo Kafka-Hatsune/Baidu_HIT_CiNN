@@ -1,0 +1,2976 @@
+{
+  "task": "train",
+  "bn_forward_blacklist": [
+    "pd_op.batch_norm",
+    "pd_op.batch_norm_"
+  ],
+  "run_log": "cinn-train/run.log.xz",
+  "generated_source": "generated.cu.gz",
+  "jit_launches": 98,
+  "cooperative_launches": 7,
+  "bn_forward_stats_launches": 0,
+  "bn_forward_stats_cooperative_launches": 0,
+  "bn_forward_variances": 0,
+  "bn_backward_cooperative_launches": 7,
+  "prim_bn_forward_decomposition_lines": [],
+  "native_bn_forward_kernel_calls": 39,
+  "native_bn_forward_kernel_example": {
+    "Begin": {
+      "line": 15272434,
+      "text": "I1211 03:29:13.781193 157597 phi_kernel_instruction.cc:228] Begin run op pd_op.batch_norm_ kernel in Place(metax_gpu:0)"
+    },
+    "End": {
+      "line": 15272437,
+      "text": "I1211 03:29:13.783385 157597 phi_kernel_instruction.cc:236] End run op pd_op.batch_norm_ kernel."
+    }
+  },
+  "functions": {
+    "fn_add__6724462341654103439": {
+      "group_id": "group__39",
+      "line": 1639929,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_add__6724462341654103439_COND_true__kernel",
+        "definition_line": 246,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274765,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274764,
+          "end_line": 15274766
+        }
+      ]
+    },
+    "fn_add_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__11209700091281994553": {
+      "group_id": "group__67",
+      "line": 14055475,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 14055491,
+          "text": "(%17) = \"cinn_op.reduce_sum\" [id:9898] (%14) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 14055495,
+          "text": "(%21) = \"cinn_op.reduce_sum\" [id:9902] (%20) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 14055493,
+        "text": "(%19) = \"pd_op.subtract\" [id:9900] (%kwarg_middle_75 {}, %18) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x14x14xf32>, tensor<16x32x14x14xf32>) -> tensor<16x32x14x14xf32> {<shape[16, 32, 14, 14], data[NULL]>,<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[16, 32, 14, 14], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_add_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__11209700091281994553_COND_true__kernel",
+        "definition_line": 2170,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295957,
+          "device": "metax_gpu:0",
+          "grid": "32,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295956,
+          "end_line": 15295958
+        }
+      ]
+    },
+    "fn_add_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__12709358882658505455": {
+      "group_id": "group__58",
+      "line": 10068205,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 10068221,
+          "text": "(%17) = \"cinn_op.reduce_sum\" [id:9475] (%14) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 10068225,
+          "text": "(%21) = \"cinn_op.reduce_sum\" [id:9479] (%20) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 10068223,
+        "text": "(%19) = \"pd_op.subtract\" [id:9477] (%kwarg_middle_124 {}, %18) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x7x7xf32>, tensor<16x64x7x7xf32>) -> tensor<16x64x7x7xf32> {<shape[16, 64, 7, 7], data[NULL]>,<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[16, 64, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_add_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__12709358882658505455_COND_true__kernel",
+        "definition_line": 1607,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295337,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295336,
+          "end_line": 15295338
+        }
+      ]
+    },
+    "fn_add_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__14509249851612912146": {
+      "group_id": "group__60",
+      "line": 11647541,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 11647556,
+          "text": "(%16) = \"cinn_op.reduce_sum\" [id:9558] (%13) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 11647560,
+          "text": "(%20) = \"cinn_op.reduce_sum\" [id:9562] (%19) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 11647558,
+        "text": "(%18) = \"pd_op.subtract\" [id:9560] (%kwarg_middle_114 {}, %17) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x7x7xf32>, tensor<16x64x7x7xf32>) -> tensor<16x64x7x7xf32> {<shape[16, 64, 7, 7], data[NULL]>,<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[16, 64, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_add_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__14509249851612912146_COND_true__kernel",
+        "definition_line": 1837,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295464,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295463,
+          "end_line": 15295465
+        }
+      ]
+    },
+    "fn_add_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__8472050995869997159": {
+      "group_id": "group__69",
+      "line": 14876246,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 14876261,
+          "text": "(%16) = \"cinn_op.reduce_sum\" [id:9981] (%13) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 14876265,
+          "text": "(%20) = \"cinn_op.reduce_sum\" [id:9985] (%19) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 14876263,
+        "text": "(%18) = \"pd_op.subtract\" [id:9983] (%kwarg_middle_65 {}, %17) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x14x14xf32>, tensor<16x32x14x14xf32>) -> tensor<16x32x14x14xf32> {<shape[16, 32, 14, 14], data[NULL]>,<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[16, 32, 14, 14], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_add_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__8472050995869997159_COND_true__kernel",
+        "definition_line": 2305,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296084,
+          "device": "metax_gpu:0",
+          "grid": "32,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296083,
+          "end_line": 15296085
+        }
+      ]
+    },
+    "fn_add_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__4553964769096342185": {
+      "group_id": "group__49",
+      "line": 10457033,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 10457037,
+          "text": "(%5) = \"cinn_op.reduce_sum\" [id:9101] (%0) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x7x7xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 10457041,
+          "text": "(%9) = \"cinn_op.reduce_sum\" [id:9105] (%8) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x7x7xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 10457039,
+        "text": "(%7) = \"pd_op.subtract\" [id:9103] (%kwarg_middle_172 {}, %6) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x128x7x7xf32>, tensor<16x128x7x7xf32>) -> tensor<16x128x7x7xf32> {<shape[16, 128, 7, 7], data[NULL]>,<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[16, 128, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_add_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__4553964769096342185_COND_true__kernel",
+        "definition_line": 1650,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15294713,
+          "device": "metax_gpu:0",
+          "grid": "128,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294712,
+          "end_line": 15294714
+        }
+      ]
+    },
+    "fn_bc_add__17011244746569008600": {
+      "group_id": "group__44",
+      "line": 1890568,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_bc_add__17011244746569008600_COND_true__kernel",
+        "definition_line": 437,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15275092,
+          "device": "metax_gpu:0",
+          "grid": "32,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15275091,
+          "end_line": 15275093
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__10753436588159524738": {
+      "group_id": "group__82",
+      "line": 5312702,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 5312716,
+        "text": "(%14) = \"pd_op.subtract\" [id:10367] (%kwarg_middle_30 {}, %13) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x28x28xf32>, tensor<16x64x28x28xf32>) -> tensor<16x64x28x28xf32> {<shape[16, 64, 28, 28], data[NULL]>,<shape[16, 64, 28, 28], data[NULL]>} -> {<shape[16, 64, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__10753436588159524738_COND_true__kernel",
+        "definition_line": 739,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296709,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296708,
+          "end_line": 15296710
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__13237904088269320576": {
+      "group_id": "group__96",
+      "line": 4628806,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 4628820,
+        "text": "(%14) = \"pd_op.subtract\" [id:10717] (%kwarg_middle_0 {}, %13) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x16x112x112xf32>, tensor<16x16x112x112xf32>) -> tensor<16x16x112x112xf32> {<shape[16, 16, 112, 112], data[NULL]>,<shape[16, 16, 112, 112], data[NULL]>} -> {<shape[16, 16, 112, 112], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__13237904088269320576_COND_true__kernel",
+        "definition_line": 499,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15297305,
+          "device": "metax_gpu:0",
+          "grid": "98,16,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15297304,
+          "end_line": 15297306
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__16375793027758584657": {
+      "group_id": "group__78",
+      "line": 7513343,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 7513357,
+        "text": "(%14) = \"pd_op.subtract\" [id:10241] (%kwarg_middle_40 {}, %13) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x16x28x28xf32>, tensor<16x16x28x28xf32>) -> tensor<16x16x28x28xf32> {<shape[16, 16, 28, 28], data[NULL]>,<shape[16, 16, 28, 28], data[NULL]>} -> {<shape[16, 16, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__16375793027758584657_COND_true__kernel",
+        "definition_line": 1144,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296515,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296514,
+          "end_line": 15296516
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__16938756167003148475": {
+      "group_id": "group__93",
+      "line": 9157952,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 9157966,
+        "text": "(%14) = \"pd_op.subtract\" [id:10657] (%kwarg_middle_5 {}, %13) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x56x56xf32>, tensor<16x32x56x56xf32>) -> tensor<16x32x56x56xf32> {<shape[16, 32, 56, 56], data[NULL]>,<shape[16, 32, 56, 56], data[NULL]>} -> {<shape[16, 32, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__16938756167003148475_COND_true__kernel",
+        "definition_line": 1404,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15297209,
+          "device": "metax_gpu:0",
+          "grid": "25,32,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15297208,
+          "end_line": 15297210
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__5284498874699093209": {
+      "group_id": "group__73",
+      "line": 14809771,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 14809785,
+        "text": "(%14) = \"pd_op.subtract\" [id:10134] (%kwarg_middle_50 {}, %13) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x128x28x28xf32>, tensor<16x128x28x28xf32>) -> tensor<16x128x28x28xf32> {<shape[16, 128, 28, 28], data[NULL]>,<shape[16, 128, 28, 28], data[NULL]>} -> {<shape[16, 128, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__5284498874699093209_COND_true__kernel",
+        "definition_line": 2283,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296309,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296308,
+          "end_line": 15296310
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__9559026606023845190": {
+      "group_id": "group__89",
+      "line": 5053327,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 5053341,
+        "text": "(%14) = \"pd_op.subtract\" [id:10531] (%kwarg_middle_15 {}, %13) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x8x56x56xf32>, tensor<16x8x56x56xf32>) -> tensor<16x8x56x56xf32> {<shape[16, 8, 56, 56], data[NULL]>,<shape[16, 8, 56, 56], data[NULL]>} -> {<shape[16, 8, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__9559026606023845190_COND_true__kernel",
+        "definition_line": 651,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15297011,
+          "device": "metax_gpu:0",
+          "grid": "25,8,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15297010,
+          "end_line": 15297012
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__9711366283750608745": {
+      "group_id": "group__84",
+      "line": 7106129,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 7106143,
+        "text": "(%14) = \"pd_op.subtract\" [id:10424] (%kwarg_middle_25 {}, %13) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x56x56xf32>, tensor<16x64x56x56xf32>) -> tensor<16x64x56x56xf32> {<shape[16, 64, 56, 56], data[NULL]>,<shape[16, 64, 56, 56], data[NULL]>} -> {<shape[16, 64, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__9711366283750608745_COND_true__kernel",
+        "definition_line": 1079,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296805,
+          "device": "metax_gpu:0",
+          "grid": "25,64,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296804,
+          "end_line": 15296806
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__11257562222051038571": {
+      "group_id": "group__88",
+      "line": 13065873,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 13065887,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:10507] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x8x56x56xf32>) -> tensor<1x8x1x1xf32> {<shape[16, 8, 56, 56], data[NULL]>} -> {<shape[1, 8, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 13065891,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:10511] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x8x56x56xf32>) -> tensor<1x8x1x1xf32> {<shape[16, 8, 56, 56], data[NULL]>} -> {<shape[1, 8, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 13065889,
+        "text": "(%16) = \"pd_op.subtract\" [id:10509] (%kwarg_middle_15 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x8x56x56xf32>, tensor<16x8x56x56xf32>) -> tensor<16x8x56x56xf32> {<shape[16, 8, 56, 56], data[NULL]>,<shape[16, 8, 56, 56], data[NULL]>} -> {<shape[16, 8, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__11257562222051038571_COND_true__kernel",
+        "definition_line": 2023,
+        "grid_helpers": {
+          "cinn_grid_reduce_sum_fp32": {
+            "line": 2056,
+            "text": "var_22[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_22_rf_15, 8ll, (int)blockIdx.x);"
+          }
+        }
+      },
+      "launches": [
+        {
+          "line": 15296985,
+          "device": "metax_gpu:0",
+          "grid": "8,7,1",
+          "block": "256,1,1",
+          "cooperative": true,
+          "thread": "157629",
+          "start_line": 15296984,
+          "end_line": 15296986
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__12485133236404381925": {
+      "group_id": "group__92",
+      "line": 7691740,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 7691754,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:10633] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x56x56xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 56, 56], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 7691758,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:10637] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x56x56xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 56, 56], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 7691756,
+        "text": "(%16) = \"pd_op.subtract\" [id:10635] (%kwarg_middle_5 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x56x56xf32>, tensor<16x32x56x56xf32>) -> tensor<16x32x56x56xf32> {<shape[16, 32, 56, 56], data[NULL]>,<shape[16, 32, 56, 56], data[NULL]>} -> {<shape[16, 32, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__12485133236404381925_COND_true__kernel",
+        "definition_line": 1196,
+        "grid_helpers": {
+          "cinn_grid_reduce_sum_fp32": {
+            "line": 1233,
+            "text": "var_22[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_22_rf_8, 32ll, (int)blockIdx.x);"
+          }
+        }
+      },
+      "launches": [
+        {
+          "line": 15297183,
+          "device": "metax_gpu:0",
+          "grid": "32,3,1",
+          "block": "512,1,1",
+          "cooperative": true,
+          "thread": "157629",
+          "start_line": 15297182,
+          "end_line": 15297184
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__13133758983035284438": {
+      "group_id": "group__72",
+      "line": 11137549,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 11137563,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:10110] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x28x28xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 28, 28], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 11137567,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:10114] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x28x28xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 28, 28], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 11137565,
+        "text": "(%16) = \"pd_op.subtract\" [id:10112] (%kwarg_middle_50 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x128x28x28xf32>, tensor<16x128x28x28xf32>) -> tensor<16x128x28x28xf32> {<shape[16, 128, 28, 28], data[NULL]>,<shape[16, 128, 28, 28], data[NULL]>} -> {<shape[16, 128, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__13133758983035284438_COND_true__kernel",
+        "definition_line": 1733,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296282,
+          "device": "metax_gpu:0",
+          "grid": "128,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296281,
+          "end_line": 15296283
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__14772391765250337252": {
+      "group_id": "group__81",
+      "line": 7854845,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 7854859,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:10343] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x28x28xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 28, 28], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 7854863,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:10347] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x28x28xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 28, 28], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 7854861,
+        "text": "(%16) = \"pd_op.subtract\" [id:10345] (%kwarg_middle_30 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x28x28xf32>, tensor<16x64x28x28xf32>) -> tensor<16x64x28x28xf32> {<shape[16, 64, 28, 28], data[NULL]>,<shape[16, 64, 28, 28], data[NULL]>} -> {<shape[16, 64, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__14772391765250337252_COND_true__kernel",
+        "definition_line": 1250,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296683,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296682,
+          "end_line": 15296684
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__15120079120689826754": {
+      "group_id": "group__83",
+      "line": 5168354,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 5168368,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:10400] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x56x56xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 56, 56], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 5168372,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:10404] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x56x56xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 56, 56], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 5168370,
+        "text": "(%16) = \"pd_op.subtract\" [id:10402] (%kwarg_middle_25 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x56x56xf32>, tensor<16x64x56x56xf32>) -> tensor<16x64x56x56xf32> {<shape[16, 64, 56, 56], data[NULL]>,<shape[16, 64, 56, 56], data[NULL]>} -> {<shape[16, 64, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__15120079120689826754_COND_true__kernel",
+        "definition_line": 700,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296778,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296777,
+          "end_line": 15296779
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__16136614980747167833": {
+      "group_id": "group__77",
+      "line": 5542671,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 5542685,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:10217] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x16x28x28xf32>) -> tensor<1x16x1x1xf32> {<shape[16, 16, 28, 28], data[NULL]>} -> {<shape[1, 16, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 5542689,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:10221] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x16x28x28xf32>) -> tensor<1x16x1x1xf32> {<shape[16, 16, 28, 28], data[NULL]>} -> {<shape[1, 16, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 5542687,
+        "text": "(%16) = \"pd_op.subtract\" [id:10219] (%kwarg_middle_40 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x16x28x28xf32>, tensor<16x16x28x28xf32>) -> tensor<16x16x28x28xf32> {<shape[16, 16, 28, 28], data[NULL]>,<shape[16, 16, 28, 28], data[NULL]>} -> {<shape[16, 16, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__16136614980747167833_COND_true__kernel",
+        "definition_line": 801,
+        "grid_helpers": {
+          "cinn_grid_reduce_sum_fp32": {
+            "line": 836,
+            "text": "var_22[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_22_rf_3, 16ll, (int)blockIdx.x);"
+          }
+        }
+      },
+      "launches": [
+        {
+          "line": 15296489,
+          "device": "metax_gpu:0",
+          "grid": "16,2,1",
+          "block": "256,1,1",
+          "cooperative": true,
+          "thread": "157629",
+          "start_line": 15296488,
+          "end_line": 15296490
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__17486558716319355302": {
+      "group_id": "group__95",
+      "line": 4697309,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 4697323,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:10693] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x16x112x112xf32>) -> tensor<1x16x1x1xf32> {<shape[16, 16, 112, 112], data[NULL]>} -> {<shape[1, 16, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 4697327,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:10697] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x16x112x112xf32>) -> tensor<1x16x1x1xf32> {<shape[16, 16, 112, 112], data[NULL]>} -> {<shape[1, 16, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 4697325,
+        "text": "(%16) = \"pd_op.subtract\" [id:10695] (%kwarg_middle_0 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x16x112x112xf32>, tensor<16x16x112x112xf32>) -> tensor<16x16x112x112xf32> {<shape[16, 16, 112, 112], data[NULL]>,<shape[16, 16, 112, 112], data[NULL]>} -> {<shape[16, 16, 112, 112], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__17486558716319355302_COND_true__kernel",
+        "definition_line": 522,
+        "grid_helpers": {
+          "cinn_grid_reduce_sum_fp32": {
+            "line": 559,
+            "text": "var_22[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_22_rf_0, 16ll, (int)blockIdx.x);"
+          }
+        }
+      },
+      "launches": [
+        {
+          "line": 15297279,
+          "device": "metax_gpu:0",
+          "grid": "16,6,1",
+          "block": "1024,1,1",
+          "cooperative": true,
+          "thread": "157629",
+          "start_line": 15297278,
+          "end_line": 15297280
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__18206715484474339407": {
+      "group_id": "group__57",
+      "line": 5968756,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 5968770,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:9432] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 5968774,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:9436] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 5968772,
+        "text": "(%16) = \"pd_op.subtract\" [id:9434] (%kwarg_middle_129 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x7x7xf32>, tensor<16x64x7x7xf32>) -> tensor<16x64x7x7xf32> {<shape[16, 64, 7, 7], data[NULL]>,<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[16, 64, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__18206715484474339407_COND_true__kernel",
+        "definition_line": 937,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295271,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295270,
+          "end_line": 15295272
+        },
+        {
+          "line": 15295400,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295399,
+          "end_line": 15295401
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__2469792395501685319": {
+      "group_id": "group__63",
+      "line": 12362085,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 12362099,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:9687] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x14x14xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 14, 14], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 12362103,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:9691] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x14x14xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 14, 14], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 12362101,
+        "text": "(%16) = \"pd_op.subtract\" [id:9689] (%kwarg_middle_99 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x128x14x14xf32>, tensor<16x128x14x14xf32>) -> tensor<16x128x14x14xf32> {<shape[16, 128, 14, 14], data[NULL]>,<shape[16, 128, 14, 14], data[NULL]>} -> {<shape[16, 128, 14, 14], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__2469792395501685319_COND_true__kernel",
+        "definition_line": 1917,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295660,
+          "device": "metax_gpu:0",
+          "grid": "128,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295659,
+          "end_line": 15295661
+        },
+        {
+          "line": 15296217,
+          "device": "metax_gpu:0",
+          "grid": "128,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296216,
+          "end_line": 15296218
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__3739621050270818407": {
+      "group_id": "group__62",
+      "line": 6398439,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 6398453,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:9646] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x256x7x7xf32>) -> tensor<1x256x1x1xf32> {<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[1, 256, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 6398457,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:9650] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x256x7x7xf32>) -> tensor<1x256x1x1xf32> {<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[1, 256, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 6398455,
+        "text": "(%16) = \"pd_op.subtract\" [id:9648] (%kwarg_middle_104 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x256x7x7xf32>, tensor<16x256x7x7xf32>) -> tensor<16x256x7x7xf32> {<shape[16, 256, 7, 7], data[NULL]>,<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[16, 256, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__3739621050270818407_COND_true__kernel",
+        "definition_line": 999,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15294527,
+          "device": "metax_gpu:0",
+          "grid": "256,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294526,
+          "end_line": 15294528
+        },
+        {
+          "line": 15294648,
+          "device": "metax_gpu:0",
+          "grid": "256,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294647,
+          "end_line": 15294649
+        },
+        {
+          "line": 15295040,
+          "device": "metax_gpu:0",
+          "grid": "256,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295039,
+          "end_line": 15295041
+        },
+        {
+          "line": 15295597,
+          "device": "metax_gpu:0",
+          "grid": "256,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295596,
+          "end_line": 15295598
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__5391036875279436695": {
+      "group_id": "group__68",
+      "line": 9719932,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 9719946,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:9939] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 9719950,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:9943] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 9719948,
+        "text": "(%16) = \"pd_op.subtract\" [id:9941] (%kwarg_middle_70 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x14x14xf32>, tensor<16x32x14x14xf32>) -> tensor<16x32x14x14xf32> {<shape[16, 32, 14, 14], data[NULL]>,<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[16, 32, 14, 14], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__5391036875279436695_COND_true__kernel",
+        "definition_line": 1553,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295891,
+          "device": "metax_gpu:0",
+          "grid": "32,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295890,
+          "end_line": 15295892
+        },
+        {
+          "line": 15296020,
+          "device": "metax_gpu:0",
+          "grid": "32,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296019,
+          "end_line": 15296021
+        }
+      ]
+    },
+    "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6382608192225556568": {
+      "group_id": "group__45",
+      "line": 9363366,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 9363380,
+          "text": "(%14) = \"cinn_op.reduce_sum\" [id:8957] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x1280x7x7xf32>) -> tensor<1x1280x1x1xf32> {<shape[16, 1280, 7, 7], data[NULL]>} -> {<shape[1, 1280, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 9363384,
+          "text": "(%18) = \"cinn_op.reduce_sum\" [id:8961] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x1280x7x7xf32>) -> tensor<1x1280x1x1xf32> {<shape[16, 1280, 7, 7], data[NULL]>} -> {<shape[1, 1280, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 9363382,
+        "text": "(%16) = \"pd_op.subtract\" [id:8959] (%kwarg_middle_190 {}, %15) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x1280x7x7xf32>, tensor<16x1280x7x7xf32>) -> tensor<16x1280x7x7xf32> {<shape[16, 1280, 7, 7], data[NULL]>,<shape[16, 1280, 7, 7], data[NULL]>} -> {<shape[16, 1280, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6382608192225556568_COND_true__kernel",
+        "definition_line": 1481,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15294464,
+          "device": "metax_gpu:0",
+          "grid": "320,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294463,
+          "end_line": 15294465
+        }
+      ]
+    },
+    "fn_reshape_add__4349498963069363462": {
+      "group_id": "group__38",
+      "line": 1444917,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_add__4349498963069363462_COND_true__kernel",
+        "definition_line": 128,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274699,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274698,
+          "end_line": 15274700
+        }
+      ]
+    },
+    "fn_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__12892488838400238142": {
+      "group_id": "group__87",
+      "line": 5122041,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 5122044,
+        "text": "(%2) = \"pd_op.subtract\" [id:10474] (%kwarg_middle_20 {}, %1) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x16x56x56xf32>, tensor<16x16x56x56xf32>) -> tensor<16x16x56x56xf32> {<shape[16, 16, 56, 56], data[NULL]>,<shape[16, 16, 56, 56], data[NULL]>} -> {<shape[16, 16, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__12892488838400238142_COND_true__kernel",
+        "definition_line": 676,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296919,
+          "device": "metax_gpu:0",
+          "grid": "25,16,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296918,
+          "end_line": 15296920
+        }
+      ]
+    },
+    "fn_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__2584296107224217264": {
+      "group_id": "group__76",
+      "line": 5705744,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 5705747,
+        "text": "(%2) = \"pd_op.subtract\" [id:10184] (%kwarg_middle_45 {}, %1) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x28x28xf32>, tensor<16x32x28x28xf32>) -> tensor<16x32x28x28xf32> {<shape[16, 32, 28, 28], data[NULL]>,<shape[16, 32, 28, 28], data[NULL]>} -> {<shape[16, 32, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__2584296107224217264_COND_true__kernel",
+        "definition_line": 853,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296423,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296422,
+          "end_line": 15296424
+        }
+      ]
+    },
+    "fn_reshape_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6868177737817926018": {
+      "group_id": "group__50",
+      "line": 8829170,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 8829174,
+          "text": "(%4) = \"cinn_op.reduce_sum\" [id:9132] (%1) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x7x7xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 8829178,
+          "text": "(%8) = \"cinn_op.reduce_sum\" [id:9136] (%7) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x7x7xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 8829176,
+        "text": "(%6) = \"pd_op.subtract\" [id:9134] (%kwarg_middle_168 {}, %5) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x128x7x7xf32>, tensor<16x128x7x7xf32>) -> tensor<16x128x7x7xf32> {<shape[16, 128, 7, 7], data[NULL]>,<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[16, 128, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6868177737817926018_COND_true__kernel",
+        "definition_line": 1361,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15294775,
+          "device": "metax_gpu:0",
+          "grid": "128,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294774,
+          "end_line": 15294776
+        }
+      ]
+    },
+    "fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__10528954195443846098": {
+      "group_id": "group__75",
+      "line": 5832088,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 5832091,
+          "text": "(%2) = \"cinn_op.reduce_sum\" [id:10171] (%3) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x28x28xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 28, 28], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 5832095,
+          "text": "(%7) = \"cinn_op.reduce_sum\" [id:10175] (%6) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x28x28xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 28, 28], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 5832093,
+        "text": "(%5) = \"pd_op.subtract\" [id:10173] (%kwarg_middle_45 {}, %4) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x28x28xf32>, tensor<16x32x28x28xf32>) -> tensor<16x32x28x28xf32> {<shape[16, 32, 28, 28], data[NULL]>,<shape[16, 32, 28, 28], data[NULL]>} -> {<shape[16, 32, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__10528954195443846098_COND_true__kernel",
+        "definition_line": 887,
+        "grid_helpers": {
+          "cinn_grid_reduce_sum_fp32": {
+            "line": 920,
+            "text": "var_9[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_9_rf_0, 32ll, (int)blockIdx.x);"
+          }
+        }
+      },
+      "launches": [
+        {
+          "line": 15296399,
+          "device": "metax_gpu:0",
+          "grid": "32,2,1",
+          "block": "256,1,1",
+          "cooperative": true,
+          "thread": "157629",
+          "start_line": 15296398,
+          "end_line": 15296400
+        }
+      ]
+    },
+    "fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__11685663649978575911": {
+      "group_id": "group__86",
+      "line": 9226666,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 9226669,
+          "text": "(%2) = \"cinn_op.reduce_sum\" [id:10461] (%3) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x16x56x56xf32>) -> tensor<1x16x1x1xf32> {<shape[16, 16, 56, 56], data[NULL]>} -> {<shape[1, 16, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 9226673,
+          "text": "(%7) = \"cinn_op.reduce_sum\" [id:10465] (%6) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x16x56x56xf32>) -> tensor<1x16x1x1xf32> {<shape[16, 16, 56, 56], data[NULL]>} -> {<shape[1, 16, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 9226671,
+        "text": "(%5) = \"pd_op.subtract\" [id:10463] (%kwarg_middle_20 {}, %4) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x16x56x56xf32>, tensor<16x16x56x56xf32>) -> tensor<16x16x56x56xf32> {<shape[16, 16, 56, 56], data[NULL]>,<shape[16, 16, 56, 56], data[NULL]>} -> {<shape[16, 16, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__11685663649978575911_COND_true__kernel",
+        "definition_line": 1429,
+        "grid_helpers": {
+          "cinn_grid_reduce_sum_fp32": {
+            "line": 1464,
+            "text": "var_9[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_9_rf_2, 16ll, (int)blockIdx.x);"
+          }
+        }
+      },
+      "launches": [
+        {
+          "line": 15296895,
+          "device": "metax_gpu:0",
+          "grid": "16,6,1",
+          "block": "256,1,1",
+          "cooperative": true,
+          "thread": "157629",
+          "start_line": 15296894,
+          "end_line": 15296896
+        }
+      ]
+    },
+    "fn_reshape_slice__11030506454696216220": {
+      "group_id": "group__34",
+      "line": 1407081,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_slice__11030506454696216220_COND_true__kernel",
+        "definition_line": 92,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274540,
+          "device": "metax_gpu:0",
+          "grid": "98,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274539,
+          "end_line": 15274541
+        }
+      ]
+    },
+    "fn_reshape_slice_reshape__9150874224501062453": {
+      "group_id": "group__36",
+      "line": 1372521,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_slice_reshape__9150874224501062453_COND_true__kernel",
+        "definition_line": 67,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274578,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274577,
+          "end_line": 15274579
+        }
+      ]
+    },
+    "fn_reshape_slice_transpose__13102081798217019245": {
+      "group_id": "group__35",
+      "line": 1395094,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_slice_transpose__13102081798217019245_COND_true__kernel",
+        "definition_line": 80,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274558,
+          "device": "metax_gpu:0",
+          "grid": "98,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274557,
+          "end_line": 15274559
+        }
+      ]
+    },
+    "fn_reshape_transpose_add_concat_reshape_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__5874748109161578740": {
+      "group_id": "group__52",
+      "line": 7174842,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 7174850,
+          "text": "(%11) = \"cinn_op.reduce_sum\" [id:9178] (%8) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x256x7x7xf32>) -> tensor<1x256x1x1xf32> {<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[1, 256, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 7174854,
+          "text": "(%15) = \"cinn_op.reduce_sum\" [id:9182] (%14) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x256x7x7xf32>) -> tensor<1x256x1x1xf32> {<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[1, 256, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 7174852,
+        "text": "(%13) = \"pd_op.subtract\" [id:9180] (%kwarg_middle_158 {}, %12) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x256x7x7xf32>, tensor<16x256x7x7xf32>) -> tensor<16x256x7x7xf32> {<shape[16, 256, 7, 7], data[NULL]>,<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[16, 256, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_reshape_transpose_add_concat_reshape_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__5874748109161578740_COND_true__kernel",
+        "definition_line": 1104,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15294907,
+          "device": "metax_gpu:0",
+          "grid": "256,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294906,
+          "end_line": 15294908
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__11237123682406285478": {
+      "group_id": "group__32",
+      "line": 1425100,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__11237123682406285478_COND_true__kernel",
+        "definition_line": 116,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273890,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273889,
+          "end_line": 15273891
+        },
+        {
+          "line": 15274458,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274457,
+          "end_line": 15274459
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__13289246614804922145": {
+      "group_id": "group_",
+      "line": 1775750,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__13289246614804922145_COND_true__kernel",
+        "definition_line": 354,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272465,
+          "device": "metax_gpu:0",
+          "grid": "1568,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272464,
+          "end_line": 15272466
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__13515006625150760894": {
+      "group_id": "group__3",
+      "line": 1707714,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__13515006625150760894_COND_true__kernel",
+        "definition_line": 297,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272669,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272668,
+          "end_line": 15272670
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__14259840949125937471": {
+      "group_id": "group__6",
+      "line": 1755738,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__14259840949125937471_COND_true__kernel",
+        "definition_line": 339,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272860,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272859,
+          "end_line": 15272861
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__14861062034869307463": {
+      "group_id": "group__9",
+      "line": 1938821,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__14861062034869307463_COND_true__kernel",
+        "definition_line": 475,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273001,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273000,
+          "end_line": 15273002
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__15552234337140523637": {
+      "group_id": "group__42",
+      "line": 1211906,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__15552234337140523637_COND_true__kernel",
+        "definition_line": 5,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273827,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273826,
+          "end_line": 15273828
+        },
+        {
+          "line": 15274395,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274394,
+          "end_line": 15274396
+        },
+        {
+          "line": 15274830,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274829,
+          "end_line": 15274831
+        },
+        {
+          "line": 15274960,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274959,
+          "end_line": 15274961
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__15677475463851299328": {
+      "group_id": "group__43",
+      "line": 1820623,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__15677475463851299328_COND_true__kernel",
+        "definition_line": 383,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15275023,
+          "device": "metax_gpu:0",
+          "grid": "490,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15275022,
+          "end_line": 15275024
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__16880327424571804986": {
+      "group_id": "group__16",
+      "line": 1668094,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__16880327424571804986_COND_true__kernel",
+        "definition_line": 273,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273334,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273333,
+          "end_line": 15273335
+        },
+        {
+          "line": 15273397,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273396,
+          "end_line": 15273398
+        },
+        {
+          "line": 15273524,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273523,
+          "end_line": 15273525
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__1774347433876428862": {
+      "group_id": "group__7",
+      "line": 1525978,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__1774347433876428862_COND_true__kernel",
+        "definition_line": 176,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272923,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272922,
+          "end_line": 15272924
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__18038152130782144763": {
+      "group_id": "group__0",
+      "line": 1862566,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__18038152130782144763_COND_true__kernel",
+        "definition_line": 410,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272528,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272527,
+          "end_line": 15272529
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__2679715184648479583": {
+      "group_id": "group__28",
+      "line": 1687904,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__2679715184648479583_COND_true__kernel",
+        "definition_line": 285,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273968,
+          "device": "metax_gpu:0",
+          "grid": "98,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273967,
+          "end_line": 15273969
+        },
+        {
+          "line": 15274028,
+          "device": "metax_gpu:0",
+          "grid": "98,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274027,
+          "end_line": 15274029
+        },
+        {
+          "line": 15274155,
+          "device": "metax_gpu:0",
+          "grid": "98,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274154,
+          "end_line": 15274156
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__3952378497374657958": {
+      "group_id": "group__12",
+      "line": 1919011,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__3952378497374657958_COND_true__kernel",
+        "definition_line": 463,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273192,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273191,
+          "end_line": 15273193
+        },
+        {
+          "line": 15273764,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273763,
+          "end_line": 15273765
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__4310122499589458264": {
+      "group_id": "group__11",
+      "line": 1573053,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__4310122499589458264_COND_true__kernel",
+        "definition_line": 205,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273131,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273130,
+          "end_line": 15273132
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__5446937144219027099": {
+      "group_id": "group__13",
+      "line": 1620118,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__5446937144219027099_COND_true__kernel",
+        "definition_line": 234,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273255,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273254,
+          "end_line": 15273256
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__7783301737059580366": {
+      "group_id": "group__5",
+      "line": 1648082,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__7783301737059580366_COND_true__kernel",
+        "definition_line": 258,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272799,
+          "device": "metax_gpu:0",
+          "grid": "1568,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272798,
+          "end_line": 15272800
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul__810277851364609390": {
+      "group_id": "group__1",
+      "line": 1735719,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul__810277851364609390_COND_true__kernel",
+        "definition_line": 324,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272591,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272590,
+          "end_line": 15272592
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul_add__17377613257522296710": {
+      "group_id": "group__27",
+      "line": 1897080,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul_add__17377613257522296710_COND_true__kernel",
+        "definition_line": 451,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274092,
+          "device": "metax_gpu:0",
+          "grid": "98,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274091,
+          "end_line": 15274093
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul_add__8355112290689984483": {
+      "group_id": "group__17",
+      "line": 1840635,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul_add__8355112290689984483_COND_true__kernel",
+        "definition_line": 398,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273461,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273460,
+          "end_line": 15273462
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul_add_scale_exp_full_add_full_div_mul_concat__12812763658507826977": {
+      "group_id": "group__29",
+      "line": 1479737,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul_add_scale_exp_full_add_full_div_mul_concat__12812763658507826977_COND_true__kernel",
+        "definition_line": 152,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274266,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274265,
+          "end_line": 15274267
+        }
+      ]
+    },
+    "fn_scale_exp_full_add_full_div_mul_add_scale_exp_full_add_full_div_mul_concat__13170845597993787600": {
+      "group_id": "group__19",
+      "line": 1958631,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_exp_full_add_full_div_mul_add_scale_exp_full_add_full_div_mul_concat__13170845597993787600_COND_true__kernel",
+        "definition_line": 487,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273635,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273634,
+          "end_line": 15273636
+        }
+      ]
+    },
+    "fn_scale_r_max_bc_sub_exp_sum_bc_div_transpose__4016214997812468553": {
+      "group_id": "group__37",
+      "line": 1244202,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_scale_r_max_bc_sub_exp_sum_bc_div_transpose__4016214997812468553_COND_true__kernel",
+        "definition_line": 29,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274618,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "64,8,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274617,
+          "end_line": 15274619
+        }
+      ]
+    },
+    "fn_slice__18047198876250110408": {
+      "group_id": "group__33",
+      "line": 1417109,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice__18047198876250110408_COND_true__kernel",
+        "definition_line": 104,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273907,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273906,
+          "end_line": 15273908
+        },
+        {
+          "line": 15274475,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274474,
+          "end_line": 15274476
+        }
+      ]
+    },
+    "fn_slice__3029768136527033167": {
+      "group_id": "group__14",
+      "line": 1882578,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice__3029768136527033167_COND_true__kernel",
+        "definition_line": 425,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273272,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273271,
+          "end_line": 15273273
+        }
+      ]
+    },
+    "fn_slice__3521445258681984149": {
+      "group_id": "group__2",
+      "line": 1727524,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice__3521445258681984149_COND_true__kernel",
+        "definition_line": 309,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272607,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272606,
+          "end_line": 15272608
+        }
+      ]
+    },
+    "fn_slice__545323076934287276": {
+      "group_id": "group__8",
+      "line": 1517987,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice__545323076934287276_COND_true__kernel",
+        "definition_line": 164,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272940,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272939,
+          "end_line": 15272941
+        }
+      ]
+    },
+    "fn_slice_add_concat__6898643348053655690": {
+      "group_id": "group__41",
+      "line": 1231718,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_add_concat__6898643348053655690_COND_true__kernel",
+        "definition_line": 17,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274894,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274893,
+          "end_line": 15274895
+        }
+      ]
+    },
+    "fn_slice_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__10075277524133453435": {
+      "group_id": "group__53",
+      "line": 6746020,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 6746038,
+          "text": "(%20) = \"cinn_op.reduce_sum\" [id:9223] (%17) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x256x7x7xf32>) -> tensor<1x256x1x1xf32> {<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[1, 256, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 6746042,
+          "text": "(%24) = \"cinn_op.reduce_sum\" [id:9227] (%23) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x256x7x7xf32>) -> tensor<1x256x1x1xf32> {<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[1, 256, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 6746040,
+        "text": "(%22) = \"pd_op.subtract\" [id:9225] (%kwarg_middle_153 {}, %21) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x256x7x7xf32>, tensor<16x256x7x7xf32>) -> tensor<16x256x7x7xf32> {<shape[16, 256, 7, 7], data[NULL]>,<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[16, 256, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__10075277524133453435_COND_true__kernel",
+        "definition_line": 1039,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15294975,
+          "device": "metax_gpu:0",
+          "grid": "256,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294974,
+          "end_line": 15294976
+        }
+      ]
+    },
+    "fn_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul__12710685597243675464": {
+      "group_id": "group__85",
+      "line": 11283349,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul__12710685597243675464_COND_true__kernel",
+        "definition_line": 1774,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296868,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296867,
+          "end_line": 15296869
+        }
+      ]
+    },
+    "fn_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul__5403855988676592231": {
+      "group_id": "group__74",
+      "line": 7579459,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul__5403855988676592231_COND_true__kernel",
+        "definition_line": 1156,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296372,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296371,
+          "end_line": 15296373
+        }
+      ]
+    },
+    "fn_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__4303554441114264195": {
+      "group_id": "group__64",
+      "line": 12710359,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 12710375,
+          "text": "(%16) = \"cinn_op.reduce_sum\" [id:9730] (%13) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x14x14xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 14, 14], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 12710379,
+          "text": "(%20) = \"cinn_op.reduce_sum\" [id:9734] (%19) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x14x14xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 14, 14], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 12710377,
+        "text": "(%18) = \"pd_op.subtract\" [id:9732] (%kwarg_middle_94 {}, %17) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x14x14xf32>, tensor<16x64x14x14xf32>) -> tensor<16x64x14x14xf32> {<shape[16, 64, 14, 14], data[NULL]>,<shape[16, 64, 14, 14], data[NULL]>} -> {<shape[16, 64, 14, 14], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__4303554441114264195_COND_true__kernel",
+        "definition_line": 1971,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295724,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295723,
+          "end_line": 15295725
+        }
+      ]
+    },
+    "fn_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__881265798157258152": {
+      "group_id": "group__55",
+      "line": 10782435,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 10782451,
+          "text": "(%16) = \"cinn_op.reduce_sum\" [id:9307] (%13) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x7x7xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 10782455,
+          "text": "(%20) = \"cinn_op.reduce_sum\" [id:9311] (%19) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x7x7xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 10782453,
+        "text": "(%18) = \"pd_op.subtract\" [id:9309] (%kwarg_middle_143 {}, %17) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x128x7x7xf32>, tensor<16x128x7x7xf32>) -> tensor<16x128x7x7xf32> {<shape[16, 128, 7, 7], data[NULL]>,<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[16, 128, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__881265798157258152_COND_true__kernel",
+        "definition_line": 1693,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295104,
+          "device": "metax_gpu:0",
+          "grid": "128,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295103,
+          "end_line": 15295105
+        }
+      ]
+    },
+    "fn_slice_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__12014808250836030552": {
+      "group_id": "group__47",
+      "line": 11323786,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 11323790,
+          "text": "(%4) = \"cinn_op.reduce_sum\" [id:9029] (%0) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x7x7xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 11323794,
+          "text": "(%8) = \"cinn_op.reduce_sum\" [id:9033] (%7) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x7x7xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 11323792,
+        "text": "(%6) = \"pd_op.subtract\" [id:9031] (%kwarg_middle_181 {}, %5) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x128x7x7xf32>, tensor<16x128x7x7xf32>) -> tensor<16x128x7x7xf32> {<shape[16, 128, 7, 7], data[NULL]>,<shape[16, 128, 7, 7], data[NULL]>} -> {<shape[16, 128, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__12014808250836030552_COND_true__kernel",
+        "definition_line": 1794,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15294591,
+          "device": "metax_gpu:0",
+          "grid": "128,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294590,
+          "end_line": 15294592
+        }
+      ]
+    },
+    "fn_slice_scale_exp_full_add_full_div_mul_add_concat__13452211515405533967": {
+      "group_id": "group__10",
+      "line": 1593065,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_scale_exp_full_add_full_div_mul_add_concat__13452211515405533967_COND_true__kernel",
+        "definition_line": 220,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273066,
+          "device": "metax_gpu:0",
+          "grid": "588,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273065,
+          "end_line": 15273067
+        }
+      ]
+    },
+    "fn_slice_scale_exp_full_add_full_div_mul_add_concat__32554292983021559": {
+      "group_id": "group__4",
+      "line": 1545997,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_scale_exp_full_add_full_div_mul_add_concat__32554292983021559_COND_true__kernel",
+        "definition_line": 191,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15272734,
+          "device": "metax_gpu:0",
+          "grid": "1176,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15272733,
+          "end_line": 15272735
+        }
+      ]
+    },
+    "fn_slice_scale_exp_full_add_full_div_mul_concat__12195934086218437971": {
+      "group_id": "group__20",
+      "line": 1795762,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_scale_exp_full_add_full_div_mul_concat__12195934086218437971_COND_true__kernel",
+        "definition_line": 369,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15273700,
+          "device": "metax_gpu:0",
+          "grid": "588,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15273699,
+          "end_line": 15273701
+        }
+      ]
+    },
+    "fn_slice_scale_exp_full_add_full_div_mul_concat__14013788529645099191": {
+      "group_id": "group__30",
+      "line": 1455074,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_scale_exp_full_add_full_div_mul_concat__14013788529645099191_COND_true__kernel",
+        "definition_line": 140,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15274331,
+          "device": "metax_gpu:0",
+          "grid": "588,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157597",
+          "start_line": 15274330,
+          "end_line": 15274332
+        }
+      ]
+    },
+    "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__12195565821756290844": {
+      "group_id": "group__91",
+      "line": 6316337,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 6316357,
+        "text": "(%22) = \"pd_op.subtract\" [id:10600] (%kwarg_middle_10 {}, %21) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x56x56xf32>, tensor<16x32x56x56xf32>) -> tensor<16x32x56x56xf32> {<shape[16, 32, 56, 56], data[NULL]>,<shape[16, 32, 56, 56], data[NULL]>} -> {<shape[16, 32, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__12195565821756290844_COND_true__kernel",
+        "definition_line": 977,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15297111,
+          "device": "metax_gpu:0",
+          "grid": "784,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15297110,
+          "end_line": 15297112
+        }
+      ]
+    },
+    "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__7266360647451238952": {
+      "group_id": "group__80",
+      "line": 5749974,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [],
+      "first_bn_backward_op": {
+        "line": 5749994,
+        "text": "(%22) = \"pd_op.subtract\" [id:10310] (%kwarg_middle_35 {}, %21) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x28x28xf32>, tensor<16x64x28x28xf32>) -> tensor<16x64x28x28xf32> {<shape[16, 64, 28, 28], data[NULL]>,<shape[16, 64, 28, 28], data[NULL]>} -> {<shape[16, 64, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_bc_sub_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul__7266360647451238952_COND_true__kernel",
+        "definition_line": 865,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296613,
+          "device": "metax_gpu:0",
+          "grid": "392,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296612,
+          "end_line": 15296614
+        }
+      ]
+    },
+    "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__11483924100743042039": {
+      "group_id": "group__90",
+      "line": 4872096,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 4872116,
+          "text": "(%22) = \"cinn_op.reduce_sum\" [id:10570] (%19) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x56x56xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 56, 56], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 4872120,
+          "text": "(%26) = \"cinn_op.reduce_sum\" [id:10574] (%25) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x56x56xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 56, 56], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 4872118,
+        "text": "(%24) = \"pd_op.subtract\" [id:10572] (%kwarg_middle_10 {}, %23) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x56x56xf32>, tensor<16x32x56x56xf32>) -> tensor<16x32x56x56xf32> {<shape[16, 32, 56, 56], data[NULL]>,<shape[16, 32, 56, 56], data[NULL]>} -> {<shape[16, 32, 56, 56], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__11483924100743042039_COND_true__kernel",
+        "definition_line": 598,
+        "grid_helpers": {
+          "cinn_grid_reduce_sum_fp32": {
+            "line": 634,
+            "text": "var_29[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_29_rf_0, 32ll, (int)blockIdx.x);"
+          }
+        }
+      },
+      "launches": [
+        {
+          "line": 15297084,
+          "device": "metax_gpu:0",
+          "grid": "32,3,1",
+          "block": "512,1,1",
+          "cooperative": true,
+          "thread": "157629",
+          "start_line": 15297083,
+          "end_line": 15297085
+        }
+      ]
+    },
+    "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__15888137355150079816": {
+      "group_id": "group__79",
+      "line": 5379169,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 5379189,
+          "text": "(%22) = \"cinn_op.reduce_sum\" [id:10280] (%19) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x28x28xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 28, 28], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 5379193,
+          "text": "(%26) = \"cinn_op.reduce_sum\" [id:10284] (%25) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x28x28xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 28, 28], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 5379191,
+        "text": "(%24) = \"pd_op.subtract\" [id:10282] (%kwarg_middle_35 {}, %23) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x28x28xf32>, tensor<16x64x28x28xf32>) -> tensor<16x64x28x28xf32> {<shape[16, 64, 28, 28], data[NULL]>,<shape[16, 64, 28, 28], data[NULL]>} -> {<shape[16, 64, 28, 28], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__15888137355150079816_COND_true__kernel",
+        "definition_line": 761,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296586,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296585,
+          "end_line": 15296587
+        }
+      ]
+    },
+    "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__3616436679422067877": {
+      "group_id": "group__61",
+      "line": 11997577,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 11997597,
+          "text": "(%22) = \"cinn_op.reduce_sum\" [id:9605] (%19) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x256x7x7xf32>) -> tensor<1x256x1x1xf32> {<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[1, 256, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 11997601,
+          "text": "(%26) = \"cinn_op.reduce_sum\" [id:9609] (%25) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x256x7x7xf32>) -> tensor<1x256x1x1xf32> {<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[1, 256, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 11997599,
+        "text": "(%24) = \"pd_op.subtract\" [id:9607] (%kwarg_middle_109 {}, %23) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x256x7x7xf32>, tensor<16x256x7x7xf32>) -> tensor<16x256x7x7xf32> {<shape[16, 256, 7, 7], data[NULL]>,<shape[16, 256, 7, 7], data[NULL]>} -> {<shape[16, 256, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__3616436679422067877_COND_true__kernel",
+        "definition_line": 1877,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295532,
+          "device": "metax_gpu:0",
+          "grid": "256,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295531,
+          "end_line": 15295533
+        }
+      ]
+    },
+    "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__7166985595350647446": {
+      "group_id": "group__70",
+      "line": 14444973,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 14444993,
+          "text": "(%22) = \"cinn_op.reduce_sum\" [id:10028] (%19) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x14x14xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 14, 14], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 14444997,
+          "text": "(%26) = \"cinn_op.reduce_sum\" [id:10032] (%25) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x128x14x14xf32>) -> tensor<1x128x1x1xf32> {<shape[16, 128, 14, 14], data[NULL]>} -> {<shape[1, 128, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 14444995,
+        "text": "(%24) = \"pd_op.subtract\" [id:10030] (%kwarg_middle_60 {}, %23) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x128x14x14xf32>, tensor<16x128x14x14xf32>) -> tensor<16x128x14x14xf32> {<shape[16, 128, 14, 14], data[NULL]>,<shape[16, 128, 14, 14], data[NULL]>} -> {<shape[16, 128, 14, 14], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_slice_add_add_concat_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__7166985595350647446_COND_true__kernel",
+        "definition_line": 2231,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15296152,
+          "device": "metax_gpu:0",
+          "grid": "128,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15296151,
+          "end_line": 15296153
+        }
+      ]
+    },
+    "fn_slice_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__14319664501337256085": {
+      "group_id": "group__65",
+      "line": 13227033,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 13227062,
+          "text": "(%29) = \"cinn_op.reduce_sum\" [id:9786] (%14) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 13227066,
+          "text": "(%33) = \"cinn_op.reduce_sum\" [id:9790] (%32) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 13227090,
+          "text": "(%57) = \"cinn_op.reduce_sum\" [id:9814] (%26) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 13227094,
+          "text": "(%61) = \"cinn_op.reduce_sum\" [id:9818] (%60) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x14x14xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 13227064,
+        "text": "(%31) = \"pd_op.subtract\" [id:9788] (%kwarg_middle_89 {}, %30) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x32x14x14xf32>, tensor<16x32x14x14xf32>) -> tensor<16x32x14x14xf32> {<shape[16, 32, 14, 14], data[NULL]>,<shape[16, 32, 14, 14], data[NULL]>} -> {<shape[16, 32, 14, 14], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__14319664501337256085_COND_true__kernel",
+        "definition_line": 2073,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295793,
+          "device": "metax_gpu:0",
+          "grid": "32,1,1",
+          "block": "1024,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295792,
+          "end_line": 15295794
+        }
+      ]
+    },
+    "fn_slice_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__7523181432591903199": {
+      "group_id": "group__56",
+      "line": 8000645,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [
+        "pd_op.divide",
+        "pd_op.multiply",
+        "pd_op.subtract"
+      ],
+      "bn_variance": [],
+      "channel_sums": [
+        {
+          "line": 8000674,
+          "text": "(%29) = \"cinn_op.reduce_sum\" [id:9363] (%14) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 8000678,
+          "text": "(%33) = \"cinn_op.reduce_sum\" [id:9367] (%32) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 8000702,
+          "text": "(%57) = \"cinn_op.reduce_sum\" [id:9391] (%26) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        },
+        {
+          "line": 8000706,
+          "text": "(%61) = \"cinn_op.reduce_sum\" [id:9395] (%60) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x64x7x7xf32>) -> tensor<1x64x1x1xf32> {<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[1, 64, 1, 1], data[NULL]>}"
+        }
+      ],
+      "first_bn_backward_op": {
+        "line": 8000676,
+        "text": "(%31) = \"pd_op.subtract\" [id:9365] (%kwarg_middle_138 {}, %30) {comp_op_name:\"pd_op.batch_norm__grad\",stop_gradient:[false]} : (tensor<16x64x7x7xf32>, tensor<16x64x7x7xf32>) -> tensor<16x64x7x7xf32> {<shape[16, 64, 7, 7], data[NULL]>,<shape[16, 64, 7, 7], data[NULL]>} -> {<shape[16, 64, 7, 7], data[NULL]>}"
+      },
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_slice_slice_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_full_add_scale_exp_full_add_full_div_mul_sub_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__7523181432591903199_COND_true__kernel",
+        "definition_line": 1291,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15295173,
+          "device": "metax_gpu:0",
+          "grid": "64,1,1",
+          "block": "832,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15295172,
+          "end_line": 15295174
+        }
+      ]
+    },
+    "fn_sum__14103226213853454422": {
+      "group_id": "group__94",
+      "line": 4860414,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_sum__14103226213853454422_COND_true__kernel",
+        "definition_line": 576,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15297364,
+          "device": "metax_gpu:0",
+          "grid": "2,1,1",
+          "block": "512,1,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15297363,
+          "end_line": 15297365
+        }
+      ]
+    },
+    "fn_transpose_bc_div_mul_sum_bc_mul_sub_scale__7280036564396947815": {
+      "group_id": "group__51",
+      "line": 7619426,
+      "bn_forward_ops": [],
+      "bn_backward_ops": [],
+      "bn_variance": [],
+      "channel_sums": [],
+      "bn_forward_stats": false,
+      "device_kernel": {
+        "symbol": "fn_transpose_bc_div_mul_sum_bc_mul_sub_scale__7280036564396947815_COND_true__kernel",
+        "definition_line": 1169,
+        "grid_helpers": {}
+      },
+      "launches": [
+        {
+          "line": 15294850,
+          "device": "metax_gpu:0",
+          "grid": "196,1,1",
+          "block": "64,8,1",
+          "cooperative": false,
+          "thread": "157629",
+          "start_line": 15294849,
+          "end_line": 15294851
+        }
+      ]
+    }
+  }
+}

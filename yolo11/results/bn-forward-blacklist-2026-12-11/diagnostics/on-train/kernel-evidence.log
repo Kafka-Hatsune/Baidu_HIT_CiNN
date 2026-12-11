@@ -1,0 +1,24 @@
+JIT launch examples in cinn-train/run.log.xz
+BN backward provenance, cooperative=0: fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6382608192225556568_COND_true__kernel, launch at line 15294464
+BN backward provenance, cooperative=1: fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__10528954195443846098_COND_true__kernel, launch at line 15296399
+
+cinn-train/run.log.xz
+5832088: I1211 03:27:41.946111 153195 compilation_task.cc:200] Begin to lowering group: Group id: group__75, func_name: fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__10528954195443846098
+5832091: (%2) = "cinn_op.reduce_sum" [id:10171] (%3) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x32x28x28xf32>) -> tensor<1x32x1x1xf32> {<shape[16, 32, 28, 28], data[NULL]>} -> {<shape[1, 32, 1, 1], data[NULL]>}
+5832093: (%5) = "pd_op.subtract" [id:10173] (%kwarg_middle_45 {}, %4) {comp_op_name:"pd_op.batch_norm__grad",stop_gradient:[false]} : (tensor<16x32x28x28xf32>, tensor<16x32x28x28xf32>) -> tensor<16x32x28x28xf32> {<shape[16, 32, 28, 28], data[NULL]>,<shape[16, 32, 28, 28], data[NULL]>} -> {<shape[16, 32, 28, 28], data[NULL]>}
+9363366: I1211 03:28:21.170451 153195 compilation_task.cc:200] Begin to lowering group: Group id: group__45, func_name: fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6382608192225556568
+9363380: (%14) = "cinn_op.reduce_sum" [id:8957] (%11) {axis:[0,2,3],dtype:float32,keepdim:true,stop_gradient:[false]} : (tensor<16x1280x7x7xf32>) -> tensor<1x1280x1x1xf32> {<shape[16, 1280, 7, 7], data[NULL]>} -> {<shape[1, 1280, 1, 1], data[NULL]>}
+9363382: (%16) = "pd_op.subtract" [id:8959] (%kwarg_middle_190 {}, %15) {comp_op_name:"pd_op.batch_norm__grad",stop_gradient:[false]} : (tensor<16x1280x7x7xf32>, tensor<16x1280x7x7xf32>) -> tensor<16x1280x7x7xf32> {<shape[16, 1280, 7, 7], data[NULL]>,<shape[16, 1280, 7, 7], data[NULL]>} -> {<shape[16, 1280, 7, 7], data[NULL]>}
+15272434: I1211 03:29:13.781193 157597 phi_kernel_instruction.cc:228] Begin run op pd_op.batch_norm_ kernel in Place(metax_gpu:0)
+15272437: I1211 03:29:13.783385 157597 phi_kernel_instruction.cc:236] End run op pd_op.batch_norm_ kernel.
+15294463: I1211 03:29:14.678002 157629 cinn_jit_instruction.cc:106] Start Run: fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6382608192225556568
+15294464: I1211 03:29:14.678014 157629 custom_device_util.cc:50] Launching kernel on metax_gpu:0 Grid(320,1,1) cooperative=0 Block(832,1,1)
+15294465: I1211 03:29:14.678098 157629 cinn_jit_instruction.cc:172] End Run: fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6382608192225556568
+15296398: I1211 03:29:14.689060 157629 cinn_jit_instruction.cc:106] Start Run: fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__10528954195443846098
+15296399: I1211 03:29:14.689067 157629 custom_device_util.cc:50] Launching kernel on metax_gpu:0 Grid(32,2,1) cooperative=1 Block(256,1,1)
+15296400: I1211 03:29:14.689147 157629 cinn_jit_instruction.cc:172] End Run: fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__10528954195443846098
+
+generated.cu.gz
+887: void __launch_bounds__(256, 8) fn_reshape_reshape_sum_bc_sub_mul_sum_bc_mul_reshape_reshape__10528954195443846098_COND_true__kernel(const float* __restrict__ var, const float* __restrict__ var_1, const float* __restrict__ var_3, const float* __restrict__ var_6, float* __restrict__ var_12, float* __restrict__ var_13, float* __restrict__ var_9, float* __restrict__ var_2, float* __restrict__ var_4, float* __restrict__ var_4_rf_0, float* __restrict__ var_9_rf_0)
+920:   var_9[(int)blockIdx.x] = cinn_grid_reduce_sum_fp32(var_9_rf_0, 32ll, (int)blockIdx.x);
+1481: void __launch_bounds__(832) fn_full_add_sub_scale_exp_full_add_full_div_mul_mul_reshape_reshape_sum_bc_sub_mul_sum_reshape_mul_full_div_full_div_bc_mul_bc_mul_bc_mul_bc_sub_sub_bc_mul_bc_mul_reshape_reshape__6382608192225556568_COND_true__kernel(const float* __restrict__ var_0, const float* __restrict__ var_2, const float* __restrict__ var_10, const float* __restrict__ var_13, const float* __restrict__ var_15, const float* __restrict__ var_19, const float* __restrict__ var_23, float* __restrict__ var_40, float* __restrict__ var_43, float* __restrict__ var_44)

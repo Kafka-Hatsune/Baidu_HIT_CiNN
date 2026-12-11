@@ -1,0 +1,13 @@
+JIT launch examples in cinn-infer/run.log.xz
+Other BN forward operations, cooperative=0: fn_reshape_full_add_rsqrt_reshape_bc_sub_bc_mul_reshape_bc_mul_reshape_bc_add_scale_exp_full_add_full_div_mul__3373069740085337524_COND_true__kernel, launch at line 3070085
+
+cinn-infer/run.log.xz
+53169: I1211 03:24:05.988328 151223 decomp_trans.cc:511] [Prim] decomp op name pd_op.batch_norm_
+2799470: I1211 03:25:06.357928 151223 compilation_task.cc:200] Begin to lowering group: Group id: group_, func_name: fn_reshape_full_add_rsqrt_reshape_bc_sub_bc_mul_reshape_bc_mul_reshape_bc_add_scale_exp_full_add_full_div_mul__3373069740085337524
+2799473: (%3) = "pd_op.add" [id:4155] (%0, %2) {comp_op_name:"pd_op.batch_norm_",stop_gradient:[true]} : (tensor<16x1x1xf32>, tensor<16x1x1xf32>) -> tensor<16x1x1xf32> {<shape[16, 1, 1], data[NULL]>,<shape[16, 1, 1], data[NULL]>} -> {<shape[16, 1, 1], data[NULL]>}
+3070084: I1211 03:25:21.502930 153068 cinn_jit_instruction.cc:106] Start Run: fn_reshape_full_add_rsqrt_reshape_bc_sub_bc_mul_reshape_bc_mul_reshape_bc_add_scale_exp_full_add_full_div_mul__3373069740085337524
+3070085: I1211 03:25:21.502946 153068 custom_device_util.cc:50] Launching kernel on metax_gpu:0 Grid(98,16,1) cooperative=0 Block(512,1,1)
+3070086: I1211 03:25:21.503002 153068 cinn_jit_instruction.cc:172] End Run: fn_reshape_full_add_rsqrt_reshape_bc_sub_bc_mul_reshape_bc_mul_reshape_bc_add_scale_exp_full_add_full_div_mul__3373069740085337524
+
+generated.cu.gz
+415: void __launch_bounds__(512) fn_reshape_full_add_rsqrt_reshape_bc_sub_bc_mul_reshape_bc_mul_reshape_bc_add_scale_exp_full_add_full_div_mul__3373069740085337524_COND_true__kernel(const float* __restrict__ var, const float* __restrict__ var_4, const float* __restrict__ var_7, const float* __restrict__ var_11, const float* __restrict__ var_15, float* __restrict__ var_25)
