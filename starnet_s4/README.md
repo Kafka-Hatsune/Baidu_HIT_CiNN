@@ -5,7 +5,9 @@
 - **推理依赖**：`paddle.inference`（PIR 执行器 / `enable_cinn()`），官方权重 `inference.json`+`inference.pdiparams`。
 - **训练依赖**：PaddleClas（经 PaddleX `--install`）。
 
-单卡、FP32、关闭 TF32；设备 `metax_gpu:0`。`source /data/env.sh` 后运行。
+单卡、FP32；设备 `metax_gpu:0`。`source /data/env.sh` 后运行。原推理入口设置 `NVIDIA_TF32_OVERRIDE=0`，但未显式设置 MetaX 的 `MCDNN_TF32_OVERRIDE`，不能据此把 MetaX 的默认运行描述为已关闭 mcDNN TF32。
+
+补充四组完整训练对照后，512 批输入、初始优化器参数和学习率均一致，默认组与 `MCDNN_TF32_OVERRIDE=0` 组仍各有 481/512 个日志 Loss 点超限；四次全程有限。只增加该开关不能解决本轮未对齐。[开关对照、四条曲线及详细日志](results/metax-c500/tf32-alignment-2026-12-11/README.md)
 
 ## 环境依赖
 
