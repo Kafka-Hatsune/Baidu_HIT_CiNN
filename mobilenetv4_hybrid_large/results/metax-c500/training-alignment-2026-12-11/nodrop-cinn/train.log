@@ -1,0 +1,415 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1211 07:09:47.319971 3823827 custom_device_backend_api.cc:527] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1211 07:09:47.320029 3823827 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1211 07:09:47.320113 3823827 custom_device_intrinsics.cc:92] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1211 07:09:47.320426 3823827 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1211 07:09:47.320878 3823827 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1211 07:09:47.320940 3823827 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1211 07:09:47.638485 3823827 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1211 07:09:47.638513 3823827 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1211 07:09:47.792541 3823827 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1211 07:09:53.929072 3823827 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1211 07:09:53.929141 3823827 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1211 07:09:53.945611 3823827 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1211 07:09:53.946058 3823827 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1211 07:09:53.946098 3823827 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+[2026/12/11 07:09:58] ppcls INFO: 
+===========================================================
+==        PaddleClas is powered by PaddlePaddle !        ==
+===========================================================
+==                                                       ==
+==   For more info please go to the following website.   ==
+==                                                       ==
+==       https://github.com/PaddlePaddle/PaddleClas      ==
+===========================================================
+
+[2026/12/11 07:09:58] ppcls INFO: Arch : 
+[2026/12/11 07:09:58] ppcls INFO:     class_num : 102
+[2026/12/11 07:09:58] ppcls INFO:     drop_path_rate : 0.0
+[2026/12/11 07:09:58] ppcls INFO:     drop_rate : 0.2
+[2026/12/11 07:09:58] ppcls INFO:     name : MobileNetV4_hybrid_large
+[2026/12/11 07:09:58] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 07:09:58] ppcls INFO: DataLoader : 
+[2026/12/11 07:09:58] ppcls INFO:     Eval : 
+[2026/12/11 07:09:58] ppcls INFO:         dataset : 
+[2026/12/11 07:09:58] ppcls INFO:             cls_label_path : /data/paddlex_train/datasets/cls_flowers_examples/val.txt
+[2026/12/11 07:09:58] ppcls INFO:             image_root : /data/paddlex_train/datasets/cls_flowers_examples
+[2026/12/11 07:09:58] ppcls INFO:             name : ClsDataset
+[2026/12/11 07:09:58] ppcls INFO:             transform_ops : 
+[2026/12/11 07:09:58] ppcls INFO:                 DecodeImage : 
+[2026/12/11 07:09:58] ppcls INFO:                     channel_first : False
+[2026/12/11 07:09:58] ppcls INFO:                     to_rgb : True
+[2026/12/11 07:09:58] ppcls INFO:                 ResizeImage : 
+[2026/12/11 07:09:58] ppcls INFO:                     backend : pil
+[2026/12/11 07:09:58] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 07:09:58] ppcls INFO:                     resize_short : 256
+[2026/12/11 07:09:58] ppcls INFO:                 CropImage : 
+[2026/12/11 07:09:58] ppcls INFO:                     size : 224
+[2026/12/11 07:09:58] ppcls INFO:                 NormalizeImage : 
+[2026/12/11 07:09:58] ppcls INFO:                     mean : [0.485, 0.456, 0.406]
+[2026/12/11 07:09:58] ppcls INFO:                     order : 
+[2026/12/11 07:09:58] ppcls INFO:                     scale : 1.0/255.0
+[2026/12/11 07:09:58] ppcls INFO:                     std : [0.229, 0.224, 0.225]
+[2026/12/11 07:09:58] ppcls INFO:         loader : 
+[2026/12/11 07:09:58] ppcls INFO:             num_workers : 12
+[2026/12/11 07:09:58] ppcls INFO:             use_shared_memory : True
+[2026/12/11 07:09:58] ppcls INFO:         sampler : 
+[2026/12/11 07:09:58] ppcls INFO:             batch_size : 64
+[2026/12/11 07:09:58] ppcls INFO:             drop_last : False
+[2026/12/11 07:09:58] ppcls INFO:             name : DistributedBatchSampler
+[2026/12/11 07:09:58] ppcls INFO:             shuffle : False
+[2026/12/11 07:09:58] ppcls INFO:     Train : 
+[2026/12/11 07:09:58] ppcls INFO:         dataset : 
+[2026/12/11 07:09:58] ppcls INFO:             batch_transform_ops : 
+[2026/12/11 07:09:58] ppcls INFO:                 OpSampler : 
+[2026/12/11 07:09:58] ppcls INFO:                     CutmixOperator : 
+[2026/12/11 07:09:58] ppcls INFO:                         alpha : 1.0
+[2026/12/11 07:09:58] ppcls INFO:                         prob : 0.5
+[2026/12/11 07:09:58] ppcls INFO:                     MixupOperator : 
+[2026/12/11 07:09:58] ppcls INFO:                         alpha : 0.8
+[2026/12/11 07:09:58] ppcls INFO:                         prob : 0.5
+[2026/12/11 07:09:58] ppcls INFO:             cls_label_path : /data/paddlex_train/datasets/cls_flowers_examples/train.txt
+[2026/12/11 07:09:58] ppcls INFO:             image_root : /data/paddlex_train/datasets/cls_flowers_examples
+[2026/12/11 07:09:58] ppcls INFO:             name : ClsDataset
+[2026/12/11 07:09:58] ppcls INFO:             transform_ops : 
+[2026/12/11 07:09:58] ppcls INFO:                 DecodeImage : 
+[2026/12/11 07:09:58] ppcls INFO:                     channel_first : False
+[2026/12/11 07:09:58] ppcls INFO:                     to_rgb : True
+[2026/12/11 07:09:58] ppcls INFO:                 RandCropImage : 
+[2026/12/11 07:09:58] ppcls INFO:                     backend : pil
+[2026/12/11 07:09:58] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 07:09:58] ppcls INFO:                     size : 224
+[2026/12/11 07:09:58] ppcls INFO:                 RandFlipImage : 
+[2026/12/11 07:09:58] ppcls INFO:                     flip_code : 1
+[2026/12/11 07:09:58] ppcls INFO:                 TimmAutoAugment : 
+[2026/12/11 07:09:58] ppcls INFO:                     config_str : rand-m1-mstd0.5-inc1
+[2026/12/11 07:09:58] ppcls INFO:                     img_size : 224
+[2026/12/11 07:09:58] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 07:09:58] ppcls INFO:                 NormalizeImage : 
+[2026/12/11 07:09:58] ppcls INFO:                     mean : [0.485, 0.456, 0.406]
+[2026/12/11 07:09:58] ppcls INFO:                     order : 
+[2026/12/11 07:09:58] ppcls INFO:                     scale : 1.0/255.0
+[2026/12/11 07:09:58] ppcls INFO:                     std : [0.229, 0.224, 0.225]
+[2026/12/11 07:09:58] ppcls INFO:                 RandomErasing : 
+[2026/12/11 07:09:58] ppcls INFO:                     EPSILON : 0.25
+[2026/12/11 07:09:58] ppcls INFO:                     attempt : 10
+[2026/12/11 07:09:58] ppcls INFO:                     mode : pixel
+[2026/12/11 07:09:58] ppcls INFO:                     r1 : 0.3
+[2026/12/11 07:09:58] ppcls INFO:                     sh : 1.0/3.0
+[2026/12/11 07:09:58] ppcls INFO:                     sl : 0.02
+[2026/12/11 07:09:58] ppcls INFO:                     use_log_aspect : True
+[2026/12/11 07:09:58] ppcls INFO:         loader : 
+[2026/12/11 07:09:58] ppcls INFO:             num_workers : 12
+[2026/12/11 07:09:58] ppcls INFO:             use_shared_memory : True
+[2026/12/11 07:09:58] ppcls INFO:         sampler : 
+[2026/12/11 07:09:58] ppcls INFO:             batch_size : 64
+[2026/12/11 07:09:58] ppcls INFO:             drop_last : False
+[2026/12/11 07:09:58] ppcls INFO:             name : DistributedBatchSampler
+[2026/12/11 07:09:58] ppcls INFO:             shuffle : True
+[2026/12/11 07:09:58] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 07:09:58] ppcls INFO: EMA : 
+[2026/12/11 07:09:58] ppcls INFO:     decay : 0.9998
+[2026/12/11 07:09:58] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 07:09:58] ppcls INFO: Global : 
+[2026/12/11 07:09:58] ppcls INFO:     checkpoints : None
+[2026/12/11 07:09:58] ppcls INFO:     device : metax_gpu
+[2026/12/11 07:09:58] ppcls INFO:     epochs : 32
+[2026/12/11 07:09:58] ppcls INFO:     eval_during_train : False
+[2026/12/11 07:09:58] ppcls INFO:     eval_interval : 1
+[2026/12/11 07:09:58] ppcls INFO:     export_with_pir : True
+[2026/12/11 07:09:58] ppcls INFO:     image_shape : [3, 448, 448]
+[2026/12/11 07:09:58] ppcls INFO:     output_dir : /data/mobile-alignment-20261211.bakSJP/nodrop-cinn
+[2026/12/11 07:09:58] ppcls INFO:     pdx_model_name : MobileNetV4_hybrid_large
+[2026/12/11 07:09:58] ppcls INFO:     pretrained_model : https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 07:09:58] ppcls INFO:     print_batch_step : 1
+[2026/12/11 07:09:58] ppcls INFO:     save_inference_dir : ./inference
+[2026/12/11 07:09:58] ppcls INFO:     save_interval : 100000
+[2026/12/11 07:09:58] ppcls INFO:     to_static : False
+[2026/12/11 07:09:58] ppcls INFO:     uniform_output_enabled : False
+[2026/12/11 07:09:58] ppcls INFO:     use_visualdl : False
+[2026/12/11 07:09:58] ppcls INFO:     use_cinn : True
+[2026/12/11 07:09:58] ppcls INFO:     seed : 42
+[2026/12/11 07:09:58] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 07:09:58] ppcls INFO: Infer : 
+[2026/12/11 07:09:58] ppcls INFO:     PostProcess : 
+[2026/12/11 07:09:58] ppcls INFO:         class_id_map_file : /data/paddlex_train/datasets/cls_flowers_examples/label.txt
+[2026/12/11 07:09:58] ppcls INFO:         name : Topk
+[2026/12/11 07:09:58] ppcls INFO:         topk : 5
+[2026/12/11 07:09:58] ppcls INFO:     batch_size : 10
+[2026/12/11 07:09:58] ppcls INFO:     infer_imgs : docs/images/inference_deployment/whl_demo.jpg
+[2026/12/11 07:09:58] ppcls INFO:     transforms : 
+[2026/12/11 07:09:58] ppcls INFO:         DecodeImage : 
+[2026/12/11 07:09:58] ppcls INFO:             channel_first : False
+[2026/12/11 07:09:58] ppcls INFO:             to_rgb : True
+[2026/12/11 07:09:58] ppcls INFO:         ResizeImage : 
+[2026/12/11 07:09:58] ppcls INFO:             backend : pil
+[2026/12/11 07:09:58] ppcls INFO:             interpolation : bicubic
+[2026/12/11 07:09:58] ppcls INFO:             resize_short : 448
+[2026/12/11 07:09:58] ppcls INFO:         CropImage : 
+[2026/12/11 07:09:58] ppcls INFO:             size : 448
+[2026/12/11 07:09:58] ppcls INFO:         NormalizeImage : 
+[2026/12/11 07:09:58] ppcls INFO:             mean : [0.485, 0.456, 0.406]
+[2026/12/11 07:09:58] ppcls INFO:             order : 
+[2026/12/11 07:09:58] ppcls INFO:             scale : 1.0/255.0
+[2026/12/11 07:09:58] ppcls INFO:             std : [0.229, 0.224, 0.225]
+[2026/12/11 07:09:58] ppcls INFO:         ToCHWImage : None
+[2026/12/11 07:09:58] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 07:09:58] ppcls INFO: Loss : 
+[2026/12/11 07:09:58] ppcls INFO:     Eval : 
+[2026/12/11 07:09:58] ppcls INFO:         CELoss : 
+[2026/12/11 07:09:58] ppcls INFO:             weight : 1.0
+[2026/12/11 07:09:58] ppcls INFO:     Train : 
+[2026/12/11 07:09:58] ppcls INFO:         CELoss : 
+[2026/12/11 07:09:58] ppcls INFO:             epsilon : 0.1
+[2026/12/11 07:09:58] ppcls INFO:             weight : 1.0
+[2026/12/11 07:09:58] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 07:09:58] ppcls INFO: Metric : 
+[2026/12/11 07:09:58] ppcls INFO:     Eval : 
+[2026/12/11 07:09:58] ppcls INFO:         TopkAcc : 
+[2026/12/11 07:09:58] ppcls INFO:             topk : [1, 5]
+[2026/12/11 07:09:58] ppcls INFO:     Train : 
+[2026/12/11 07:09:58] ppcls INFO:         TopkAcc : 
+[2026/12/11 07:09:58] ppcls INFO:             topk : [1, 5]
+[2026/12/11 07:09:58] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 07:09:58] ppcls INFO: Optimizer : 
+[2026/12/11 07:09:58] ppcls INFO:     beta1 : 0.9
+[2026/12/11 07:09:58] ppcls INFO:     beta2 : 0.999
+[2026/12/11 07:09:58] ppcls INFO:     clip_grad : 5.0
+[2026/12/11 07:09:58] ppcls INFO:     epsilon : 1e-08
+[2026/12/11 07:09:58] ppcls INFO:     lr : 
+[2026/12/11 07:09:58] ppcls INFO:         eta_min : 0.0
+[2026/12/11 07:09:58] ppcls INFO:         learning_rate : 0.0
+[2026/12/11 07:09:58] ppcls INFO:         name : Cosine
+[2026/12/11 07:09:58] ppcls INFO:         warmup_epoch : 0
+[2026/12/11 07:09:58] ppcls INFO:         warmup_start_lr : 0
+[2026/12/11 07:09:58] ppcls INFO:     name : AdamW
+[2026/12/11 07:09:58] ppcls INFO:     no_weight_decay_name : None
+[2026/12/11 07:09:58] ppcls INFO:     one_dim_param_no_weight_decay : True
+[2026/12/11 07:09:58] ppcls INFO:     weight_decay : 0.1
+[2026/12/11 07:09:58] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 07:09:58] ppcls INFO: profiler_options : None
+[2026/12/11 07:09:58] ppcls INFO: train with paddle 3.5.0.dev20261207+68a13f1cb72 and device Place(metax_gpu:0)
+[2026/12/11 07:09:58] ppcls WARNING: Unable to calculate accuracy when using "batch_transform_ops". The metric "{'TopkAcc': {'topk': [1, 5]}}" has been removed.
+[2026/12/11 07:09:58] ppcls WARNING: "init_res" will be deprecated, please use "init_net" instead.
+[2026/12/11 07:09:58] ppcls INFO: Found /root/.paddleclas/weights/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 07:09:58] ppcls INFO: Finish load pretrained model from /root/.paddleclas/weights/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 07:09:59] ppcls INFO: Successfully to apply @to_static with specs: [InputSpec(shape=(-1, 3, 448, 448), dtype=paddle.float32, name=None, stop_gradient=True)], backend: CINN
+[2026/12/11 07:09:59] ppcls WARNING: The training strategy provided by PaddleClas is based on 8 gpus. But the number of gpu is 1 in current training. Please modify the stategy (learning rate, batch size and so on) if use this config to train.
+[2026/12/11 07:09:59] ppcls INFO: Found /root/.paddleclas/weights/MobileNetV4_hybrid_large_pretrained.pdparams
+W1211 07:10:01.358646 3823827 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+W1211 07:10:19.116822 3823827 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1211 07:10:19.441805 3823827 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_0.co /tmp/cinn_metax_3823827_0.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_1.co /tmp/cinn_metax_3823827_1.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_2.co /tmp/cinn_metax_3823827_2.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_3.co /tmp/cinn_metax_3823827_3.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_4.co /tmp/cinn_metax_3823827_4.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_5.co /tmp/cinn_metax_3823827_5.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_6.co /tmp/cinn_metax_3823827_6.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_7.co /tmp/cinn_metax_3823827_7.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_8.co /tmp/cinn_metax_3823827_8.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_9.co /tmp/cinn_metax_3823827_9.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_10.co /tmp/cinn_metax_3823827_10.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_11.co /tmp/cinn_metax_3823827_11.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_12.co /tmp/cinn_metax_3823827_12.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_13.co /tmp/cinn_metax_3823827_13.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_14.co /tmp/cinn_metax_3823827_14.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_15.co /tmp/cinn_metax_3823827_15.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_16.co /tmp/cinn_metax_3823827_16.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_17.co /tmp/cinn_metax_3823827_17.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_18.co /tmp/cinn_metax_3823827_18.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_19.co /tmp/cinn_metax_3823827_19.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_20.co /tmp/cinn_metax_3823827_20.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_21.co /tmp/cinn_metax_3823827_21.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_22.co /tmp/cinn_metax_3823827_22.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_23.co /tmp/cinn_metax_3823827_23.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_24.co /tmp/cinn_metax_3823827_24.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_25.co /tmp/cinn_metax_3823827_25.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_26.co /tmp/cinn_metax_3823827_26.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_27.co /tmp/cinn_metax_3823827_27.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_28.co /tmp/cinn_metax_3823827_28.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_29.co /tmp/cinn_metax_3823827_29.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_30.co /tmp/cinn_metax_3823827_30.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_31.co /tmp/cinn_metax_3823827_31.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_32.co /tmp/cinn_metax_3823827_32.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_33.co /tmp/cinn_metax_3823827_33.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_34.co /tmp/cinn_metax_3823827_34.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_35.co /tmp/cinn_metax_3823827_35.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_36.co /tmp/cinn_metax_3823827_36.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_37.co /tmp/cinn_metax_3823827_37.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_38.co /tmp/cinn_metax_3823827_38.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_39.co /tmp/cinn_metax_3823827_39.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_40.co /tmp/cinn_metax_3823827_40.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_41.co /tmp/cinn_metax_3823827_41.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_42.co /tmp/cinn_metax_3823827_42.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_43.co /tmp/cinn_metax_3823827_43.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_44.co /tmp/cinn_metax_3823827_44.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_45.co /tmp/cinn_metax_3823827_45.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_1.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_3.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_13.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_18.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_11.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_20.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_27.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_21.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_23.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_7.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_32.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_2.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_38.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_35.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_28.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_40.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_10.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_8.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_6.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_37.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_4.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_43.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_9.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_25.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_0.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_29.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_19.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_12.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_39.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_31.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_33.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_16.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_30.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_5.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_24.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_17.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_22.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_34.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_14.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_36.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_41.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_26.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_15.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_42.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_44.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_45.co
+W1211 07:10:32.993448 3823827 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_46.co /tmp/cinn_metax_3823827_46.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_47.co /tmp/cinn_metax_3823827_47.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_48.co /tmp/cinn_metax_3823827_48.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_49.co /tmp/cinn_metax_3823827_49.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_50.co /tmp/cinn_metax_3823827_50.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_51.co /tmp/cinn_metax_3823827_51.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_52.co /tmp/cinn_metax_3823827_52.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_53.co /tmp/cinn_metax_3823827_53.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_54.co /tmp/cinn_metax_3823827_54.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_55.co /tmp/cinn_metax_3823827_55.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_56.co /tmp/cinn_metax_3823827_56.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_57.co /tmp/cinn_metax_3823827_57.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_58.co /tmp/cinn_metax_3823827_58.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_59.co /tmp/cinn_metax_3823827_59.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_60.co /tmp/cinn_metax_3823827_60.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_61.co /tmp/cinn_metax_3823827_61.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_62.co /tmp/cinn_metax_3823827_62.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_63.co /tmp/cinn_metax_3823827_63.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_64.co /tmp/cinn_metax_3823827_64.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_65.co /tmp/cinn_metax_3823827_65.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_66.co /tmp/cinn_metax_3823827_66.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_67.co /tmp/cinn_metax_3823827_67.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_68.co /tmp/cinn_metax_3823827_68.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_69.co /tmp/cinn_metax_3823827_69.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_70.co /tmp/cinn_metax_3823827_70.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_71.co /tmp/cinn_metax_3823827_71.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_72.co /tmp/cinn_metax_3823827_72.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_73.co /tmp/cinn_metax_3823827_73.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_74.co /tmp/cinn_metax_3823827_74.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_75.co /tmp/cinn_metax_3823827_75.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_76.co /tmp/cinn_metax_3823827_76.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_77.co /tmp/cinn_metax_3823827_77.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_78.co /tmp/cinn_metax_3823827_78.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_79.co /tmp/cinn_metax_3823827_79.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_80.co /tmp/cinn_metax_3823827_80.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_81.co /tmp/cinn_metax_3823827_81.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_82.co /tmp/cinn_metax_3823827_82.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_84.co /tmp/cinn_metax_3823827_84.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_83.co /tmp/cinn_metax_3823827_83.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_85.co /tmp/cinn_metax_3823827_85.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_86.co /tmp/cinn_metax_3823827_86.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_87.co /tmp/cinn_metax_3823827_87.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_88.co /tmp/cinn_metax_3823827_88.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_89.co /tmp/cinn_metax_3823827_89.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_90.co /tmp/cinn_metax_3823827_90.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_91.co /tmp/cinn_metax_3823827_91.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_92.co /tmp/cinn_metax_3823827_92.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_93.co /tmp/cinn_metax_3823827_93.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_94.co /tmp/cinn_metax_3823827_94.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_95.co /tmp/cinn_metax_3823827_95.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_96.co /tmp/cinn_metax_3823827_96.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_97.co /tmp/cinn_metax_3823827_97.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_98.co /tmp/cinn_metax_3823827_98.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_99.co /tmp/cinn_metax_3823827_99.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_100.co /tmp/cinn_metax_3823827_100.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3823827_101.co /tmp/cinn_metax_3823827_101.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_52.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_56.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_84.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_55.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_47.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_59.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_63.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_61.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_94.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_48.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_57.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_93.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_86.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_49.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_76.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_83.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_65.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_82.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_69.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_60.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_66.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_50.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_72.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_79.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_54.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_67.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_75.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_46.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_73.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_96.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_53.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_58.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_51.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_97.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_92.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_71.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_77.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_87.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_91.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_68.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_62.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_90.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_89.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_74.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_95.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_70.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_80.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_64.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_98.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_99.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_100.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_78.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_81.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_88.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_101.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3823827_85.co
+I1211 07:10:50.467824 3823827 pir_interpreter.cc:1611] New Executor is Running ...
+I1211 07:10:50.558599 3823827 pir_interpreter.cc:1632] pir interpreter is running by trace mode ...
+[2026/12/11 07:10:56] ppcls INFO: [Train][Epoch 1/32][Iter: 0/16]lr(CosineAnnealingDecay): 0.00000000, CELoss: 4.88319, loss: 4.88319, batch_cost: 56.62474s, reader_cost: 1.23643, ips: 1.13025 samples/s, eta: 8:03:11
+[2026/12/11 07:10:56] ppcls INFO: [Train][Epoch 1/32][Iter: 1/16]lr(CosineAnnealingDecay): 0.00000000, CELoss: 4.88008, loss: 4.88008, batch_cost: 0.27737s, reader_cost: 0.00018, ips: 230.73835 samples/s, eta: 0:02:21
+[2026/12/11 07:10:56] ppcls INFO: [Train][Epoch 1/32][Iter: 2/16]lr(CosineAnnealingDecay): 0.00000000, CELoss: 4.90958, loss: 4.90958, batch_cost: 0.27310s, reader_cost: 0.00007, ips: 234.35057 samples/s, eta: 0:02:19
+[2026/12/11 07:10:56] ppcls INFO: [Train][Epoch 1/32][Iter: 3/16]lr(CosineAnnealingDecay): 0.00000000, CELoss: 4.91669, loss: 4.91669, batch_cost: 0.27161s, reader_cost: 0.00007, ips: 235.62906 samples/s, eta: 0:02:18
+[2026/12/11 07:10:57] ppcls INFO: [Train][Epoch 1/32][Iter: 4/16]lr(CosineAnnealingDecay): 0.00000000, CELoss: 4.90629, loss: 4.90629, batch_cost: 0.26956s, reader_cost: 0.00008, ips: 237.42470 samples/s, eta: 0:02:16
+[2026/12/11 07:10:57] ppcls INFO: [Train][Epoch 1/32][Iter: 5/16]lr(CosineAnnealingDecay): 0.00000000, CELoss: 4.90246, loss: 4.90246, batch_cost: 0.26916s, reader_cost: 0.00007, ips: 237.77255 samples/s, eta: 0:02:16

@@ -1,0 +1,741 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1211 06:44:50.778831 2509524 custom_device_backend_api.cc:527] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1211 06:44:50.778882 2509524 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1211 06:44:50.778970 2509524 custom_device_intrinsics.cc:92] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1211 06:44:50.779266 2509524 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1211 06:44:50.779719 2509524 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1211 06:44:50.779778 2509524 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1211 06:44:51.096652 2509524 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1211 06:44:51.096670 2509524 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1211 06:44:51.237622 2509524 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1211 06:44:57.373665 2509524 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1211 06:44:57.373723 2509524 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1211 06:44:57.387220 2509524 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1211 06:44:57.387662 2509524 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1211 06:44:57.387701 2509524 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+[2026/12/11 06:45:02] ppcls INFO: 
+===========================================================
+==        PaddleClas is powered by PaddlePaddle !        ==
+===========================================================
+==                                                       ==
+==   For more info please go to the following website.   ==
+==                                                       ==
+==       https://github.com/PaddlePaddle/PaddleClas      ==
+===========================================================
+
+[2026/12/11 06:45:02] ppcls INFO: Arch : 
+[2026/12/11 06:45:02] ppcls INFO:     class_num : 102
+[2026/12/11 06:45:02] ppcls INFO:     drop_path_rate : 0.1
+[2026/12/11 06:45:02] ppcls INFO:     drop_rate : 0.2
+[2026/12/11 06:45:02] ppcls INFO:     name : MobileNetV4_hybrid_large
+[2026/12/11 06:45:02] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 06:45:02] ppcls INFO: DataLoader : 
+[2026/12/11 06:45:02] ppcls INFO:     Eval : 
+[2026/12/11 06:45:02] ppcls INFO:         dataset : 
+[2026/12/11 06:45:02] ppcls INFO:             cls_label_path : /data/paddlex_train/datasets/cls_flowers_examples/val.txt
+[2026/12/11 06:45:02] ppcls INFO:             image_root : /data/paddlex_train/datasets/cls_flowers_examples
+[2026/12/11 06:45:02] ppcls INFO:             name : ClsDataset
+[2026/12/11 06:45:02] ppcls INFO:             transform_ops : 
+[2026/12/11 06:45:02] ppcls INFO:                 DecodeImage : 
+[2026/12/11 06:45:02] ppcls INFO:                     channel_first : False
+[2026/12/11 06:45:02] ppcls INFO:                     to_rgb : True
+[2026/12/11 06:45:02] ppcls INFO:                 ResizeImage : 
+[2026/12/11 06:45:02] ppcls INFO:                     backend : pil
+[2026/12/11 06:45:02] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 06:45:02] ppcls INFO:                     resize_short : 256
+[2026/12/11 06:45:02] ppcls INFO:                 CropImage : 
+[2026/12/11 06:45:02] ppcls INFO:                     size : 224
+[2026/12/11 06:45:02] ppcls INFO:                 NormalizeImage : 
+[2026/12/11 06:45:02] ppcls INFO:                     mean : [0.485, 0.456, 0.406]
+[2026/12/11 06:45:02] ppcls INFO:                     order : 
+[2026/12/11 06:45:02] ppcls INFO:                     scale : 1.0/255.0
+[2026/12/11 06:45:02] ppcls INFO:                     std : [0.229, 0.224, 0.225]
+[2026/12/11 06:45:02] ppcls INFO:         loader : 
+[2026/12/11 06:45:02] ppcls INFO:             num_workers : 12
+[2026/12/11 06:45:02] ppcls INFO:             use_shared_memory : True
+[2026/12/11 06:45:02] ppcls INFO:         sampler : 
+[2026/12/11 06:45:02] ppcls INFO:             batch_size : 64
+[2026/12/11 06:45:02] ppcls INFO:             drop_last : False
+[2026/12/11 06:45:02] ppcls INFO:             name : DistributedBatchSampler
+[2026/12/11 06:45:02] ppcls INFO:             shuffle : False
+[2026/12/11 06:45:02] ppcls INFO:     Train : 
+[2026/12/11 06:45:02] ppcls INFO:         dataset : 
+[2026/12/11 06:45:02] ppcls INFO:             batch_transform_ops : 
+[2026/12/11 06:45:02] ppcls INFO:                 OpSampler : 
+[2026/12/11 06:45:02] ppcls INFO:                     CutmixOperator : 
+[2026/12/11 06:45:02] ppcls INFO:                         alpha : 1.0
+[2026/12/11 06:45:02] ppcls INFO:                         prob : 0.5
+[2026/12/11 06:45:02] ppcls INFO:                     MixupOperator : 
+[2026/12/11 06:45:02] ppcls INFO:                         alpha : 0.8
+[2026/12/11 06:45:02] ppcls INFO:                         prob : 0.5
+[2026/12/11 06:45:02] ppcls INFO:             cls_label_path : /data/paddlex_train/datasets/cls_flowers_examples/train.txt
+[2026/12/11 06:45:02] ppcls INFO:             image_root : /data/paddlex_train/datasets/cls_flowers_examples
+[2026/12/11 06:45:02] ppcls INFO:             name : ClsDataset
+[2026/12/11 06:45:02] ppcls INFO:             transform_ops : 
+[2026/12/11 06:45:02] ppcls INFO:                 DecodeImage : 
+[2026/12/11 06:45:02] ppcls INFO:                     channel_first : False
+[2026/12/11 06:45:02] ppcls INFO:                     to_rgb : True
+[2026/12/11 06:45:02] ppcls INFO:                 RandCropImage : 
+[2026/12/11 06:45:02] ppcls INFO:                     backend : pil
+[2026/12/11 06:45:02] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 06:45:02] ppcls INFO:                     size : 224
+[2026/12/11 06:45:02] ppcls INFO:                 RandFlipImage : 
+[2026/12/11 06:45:02] ppcls INFO:                     flip_code : 1
+[2026/12/11 06:45:02] ppcls INFO:                 TimmAutoAugment : 
+[2026/12/11 06:45:02] ppcls INFO:                     config_str : rand-m1-mstd0.5-inc1
+[2026/12/11 06:45:02] ppcls INFO:                     img_size : 224
+[2026/12/11 06:45:02] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 06:45:02] ppcls INFO:                 NormalizeImage : 
+[2026/12/11 06:45:02] ppcls INFO:                     mean : [0.485, 0.456, 0.406]
+[2026/12/11 06:45:02] ppcls INFO:                     order : 
+[2026/12/11 06:45:02] ppcls INFO:                     scale : 1.0/255.0
+[2026/12/11 06:45:02] ppcls INFO:                     std : [0.229, 0.224, 0.225]
+[2026/12/11 06:45:02] ppcls INFO:                 RandomErasing : 
+[2026/12/11 06:45:02] ppcls INFO:                     EPSILON : 0.25
+[2026/12/11 06:45:02] ppcls INFO:                     attempt : 10
+[2026/12/11 06:45:02] ppcls INFO:                     mode : pixel
+[2026/12/11 06:45:02] ppcls INFO:                     r1 : 0.3
+[2026/12/11 06:45:02] ppcls INFO:                     sh : 1.0/3.0
+[2026/12/11 06:45:02] ppcls INFO:                     sl : 0.02
+[2026/12/11 06:45:02] ppcls INFO:                     use_log_aspect : True
+[2026/12/11 06:45:02] ppcls INFO:         loader : 
+[2026/12/11 06:45:02] ppcls INFO:             num_workers : 12
+[2026/12/11 06:45:02] ppcls INFO:             use_shared_memory : True
+[2026/12/11 06:45:02] ppcls INFO:         sampler : 
+[2026/12/11 06:45:02] ppcls INFO:             batch_size : 64
+[2026/12/11 06:45:02] ppcls INFO:             drop_last : False
+[2026/12/11 06:45:02] ppcls INFO:             name : DistributedBatchSampler
+[2026/12/11 06:45:02] ppcls INFO:             shuffle : True
+[2026/12/11 06:45:02] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 06:45:02] ppcls INFO: EMA : 
+[2026/12/11 06:45:02] ppcls INFO:     decay : 0.9998
+[2026/12/11 06:45:02] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 06:45:02] ppcls INFO: Global : 
+[2026/12/11 06:45:02] ppcls INFO:     checkpoints : None
+[2026/12/11 06:45:02] ppcls INFO:     device : metax_gpu
+[2026/12/11 06:45:02] ppcls INFO:     epochs : 32
+[2026/12/11 06:45:02] ppcls INFO:     eval_during_train : False
+[2026/12/11 06:45:02] ppcls INFO:     eval_interval : 1
+[2026/12/11 06:45:02] ppcls INFO:     export_with_pir : True
+[2026/12/11 06:45:02] ppcls INFO:     image_shape : [3, 448, 448]
+[2026/12/11 06:45:02] ppcls INFO:     output_dir : /data/mobile-alignment-20261211.bakSJP/low-dynamic
+[2026/12/11 06:45:02] ppcls INFO:     pdx_model_name : MobileNetV4_hybrid_large
+[2026/12/11 06:45:02] ppcls INFO:     pretrained_model : https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 06:45:02] ppcls INFO:     print_batch_step : 1
+[2026/12/11 06:45:02] ppcls INFO:     save_inference_dir : ./inference
+[2026/12/11 06:45:02] ppcls INFO:     save_interval : 100000
+[2026/12/11 06:45:02] ppcls INFO:     to_static : False
+[2026/12/11 06:45:02] ppcls INFO:     uniform_output_enabled : False
+[2026/12/11 06:45:02] ppcls INFO:     use_visualdl : False
+[2026/12/11 06:45:02] ppcls INFO:     use_cinn : False
+[2026/12/11 06:45:02] ppcls INFO:     seed : 42
+[2026/12/11 06:45:02] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 06:45:02] ppcls INFO: Infer : 
+[2026/12/11 06:45:02] ppcls INFO:     PostProcess : 
+[2026/12/11 06:45:02] ppcls INFO:         class_id_map_file : /data/paddlex_train/datasets/cls_flowers_examples/label.txt
+[2026/12/11 06:45:02] ppcls INFO:         name : Topk
+[2026/12/11 06:45:02] ppcls INFO:         topk : 5
+[2026/12/11 06:45:02] ppcls INFO:     batch_size : 10
+[2026/12/11 06:45:02] ppcls INFO:     infer_imgs : docs/images/inference_deployment/whl_demo.jpg
+[2026/12/11 06:45:02] ppcls INFO:     transforms : 
+[2026/12/11 06:45:02] ppcls INFO:         DecodeImage : 
+[2026/12/11 06:45:02] ppcls INFO:             channel_first : False
+[2026/12/11 06:45:02] ppcls INFO:             to_rgb : True
+[2026/12/11 06:45:02] ppcls INFO:         ResizeImage : 
+[2026/12/11 06:45:02] ppcls INFO:             backend : pil
+[2026/12/11 06:45:02] ppcls INFO:             interpolation : bicubic
+[2026/12/11 06:45:02] ppcls INFO:             resize_short : 448
+[2026/12/11 06:45:02] ppcls INFO:         CropImage : 
+[2026/12/11 06:45:02] ppcls INFO:             size : 448
+[2026/12/11 06:45:02] ppcls INFO:         NormalizeImage : 
+[2026/12/11 06:45:02] ppcls INFO:             mean : [0.485, 0.456, 0.406]
+[2026/12/11 06:45:02] ppcls INFO:             order : 
+[2026/12/11 06:45:02] ppcls INFO:             scale : 1.0/255.0
+[2026/12/11 06:45:02] ppcls INFO:             std : [0.229, 0.224, 0.225]
+[2026/12/11 06:45:02] ppcls INFO:         ToCHWImage : None
+[2026/12/11 06:45:02] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 06:45:02] ppcls INFO: Loss : 
+[2026/12/11 06:45:02] ppcls INFO:     Eval : 
+[2026/12/11 06:45:02] ppcls INFO:         CELoss : 
+[2026/12/11 06:45:02] ppcls INFO:             weight : 1.0
+[2026/12/11 06:45:02] ppcls INFO:     Train : 
+[2026/12/11 06:45:02] ppcls INFO:         CELoss : 
+[2026/12/11 06:45:02] ppcls INFO:             epsilon : 0.1
+[2026/12/11 06:45:02] ppcls INFO:             weight : 1.0
+[2026/12/11 06:45:02] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 06:45:02] ppcls INFO: Metric : 
+[2026/12/11 06:45:02] ppcls INFO:     Eval : 
+[2026/12/11 06:45:02] ppcls INFO:         TopkAcc : 
+[2026/12/11 06:45:02] ppcls INFO:             topk : [1, 5]
+[2026/12/11 06:45:02] ppcls INFO:     Train : 
+[2026/12/11 06:45:02] ppcls INFO:         TopkAcc : 
+[2026/12/11 06:45:02] ppcls INFO:             topk : [1, 5]
+[2026/12/11 06:45:02] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 06:45:02] ppcls INFO: Optimizer : 
+[2026/12/11 06:45:02] ppcls INFO:     beta1 : 0.9
+[2026/12/11 06:45:02] ppcls INFO:     beta2 : 0.999
+[2026/12/11 06:45:02] ppcls INFO:     clip_grad : 5.0
+[2026/12/11 06:45:02] ppcls INFO:     epsilon : 1e-08
+[2026/12/11 06:45:02] ppcls INFO:     lr : 
+[2026/12/11 06:45:02] ppcls INFO:         eta_min : 1e-06
+[2026/12/11 06:45:02] ppcls INFO:         learning_rate : 0.001
+[2026/12/11 06:45:02] ppcls INFO:         name : Cosine
+[2026/12/11 06:45:02] ppcls INFO:         warmup_epoch : 5
+[2026/12/11 06:45:02] ppcls INFO:         warmup_start_lr : 0
+[2026/12/11 06:45:02] ppcls INFO:     name : AdamW
+[2026/12/11 06:45:02] ppcls INFO:     no_weight_decay_name : None
+[2026/12/11 06:45:02] ppcls INFO:     one_dim_param_no_weight_decay : True
+[2026/12/11 06:45:02] ppcls INFO:     weight_decay : 0.1
+[2026/12/11 06:45:02] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 06:45:02] ppcls INFO: profiler_options : None
+[2026/12/11 06:45:02] ppcls INFO: train with paddle 3.5.0.dev20261207+68a13f1cb72 and device Place(metax_gpu:0)
+[2026/12/11 06:45:02] ppcls WARNING: Unable to calculate accuracy when using "batch_transform_ops". The metric "{'TopkAcc': {'topk': [1, 5]}}" has been removed.
+[2026/12/11 06:45:02] ppcls WARNING: "init_res" will be deprecated, please use "init_net" instead.
+[2026/12/11 06:45:02] ppcls INFO: Found /root/.paddleclas/weights/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 06:45:02] ppcls INFO: Finish load pretrained model from /root/.paddleclas/weights/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 06:45:02] ppcls WARNING: The training strategy provided by PaddleClas is based on 8 gpus. But the number of gpu is 1 in current training. Please modify the stategy (learning rate, batch size and so on) if use this config to train.
+[2026/12/11 06:45:02] ppcls INFO: Found /root/.paddleclas/weights/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 06:45:09] ppcls INFO: [Train][Epoch 1/32][Iter: 0/16]lr(LinearWarmup): 0.00001250, CELoss: 4.90373, loss: 4.90373, batch_cost: 6.74481s, reader_cost: 1.28983, ips: 9.48877 samples/s, eta: 0:57:33
+[2026/12/11 06:45:10] ppcls INFO: [Train][Epoch 1/32][Iter: 1/16]lr(LinearWarmup): 0.00002500, CELoss: 4.87631, loss: 4.87631, batch_cost: 0.30446s, reader_cost: 0.00015, ips: 210.20804 samples/s, eta: 0:02:35
+[2026/12/11 06:45:10] ppcls INFO: [Train][Epoch 1/32][Iter: 2/16]lr(LinearWarmup): 0.00003750, CELoss: 4.91248, loss: 4.91248, batch_cost: 0.30315s, reader_cost: 0.00008, ips: 211.11383 samples/s, eta: 0:02:34
+[2026/12/11 06:45:10] ppcls INFO: [Train][Epoch 1/32][Iter: 3/16]lr(LinearWarmup): 0.00005000, CELoss: 4.91058, loss: 4.91058, batch_cost: 0.30797s, reader_cost: 0.00007, ips: 207.81226 samples/s, eta: 0:02:36
+[2026/12/11 06:45:10] ppcls INFO: [Train][Epoch 1/32][Iter: 4/16]lr(LinearWarmup): 0.00006250, CELoss: 4.89141, loss: 4.89141, batch_cost: 0.30210s, reader_cost: 0.00007, ips: 211.84825 samples/s, eta: 0:02:33
+[2026/12/11 06:45:11] ppcls INFO: [Train][Epoch 1/32][Iter: 5/16]lr(LinearWarmup): 0.00007500, CELoss: 4.90002, loss: 4.90002, batch_cost: 0.30237s, reader_cost: 0.00007, ips: 211.66233 samples/s, eta: 0:02:33
+[2026/12/11 06:45:11] ppcls INFO: [Train][Epoch 1/32][Iter: 6/16]lr(LinearWarmup): 0.00008750, CELoss: 4.89724, loss: 4.89724, batch_cost: 0.26171s, reader_cost: 0.00007, ips: 244.54110 samples/s, eta: 0:02:12
+[2026/12/11 06:45:11] ppcls INFO: [Train][Epoch 1/32][Iter: 7/16]lr(LinearWarmup): 0.00010000, CELoss: 4.89523, loss: 4.89523, batch_cost: 0.26309s, reader_cost: 0.00007, ips: 243.26330 samples/s, eta: 0:02:12
+[2026/12/11 06:45:12] ppcls INFO: [Train][Epoch 1/32][Iter: 8/16]lr(LinearWarmup): 0.00011250, CELoss: 4.88188, loss: 4.88188, batch_cost: 0.26254s, reader_cost: 0.00006, ips: 243.77295 samples/s, eta: 0:02:12
+[2026/12/11 06:45:12] ppcls INFO: [Train][Epoch 1/32][Iter: 9/16]lr(LinearWarmup): 0.00012500, CELoss: 4.87141, loss: 4.87141, batch_cost: 0.26117s, reader_cost: 0.00007, ips: 245.04874 samples/s, eta: 0:02:11
+[2026/12/11 06:45:12] ppcls INFO: [Train][Epoch 1/32][Iter: 10/16]lr(LinearWarmup): 0.00013750, CELoss: 4.84578, loss: 4.84578, batch_cost: 0.26092s, reader_cost: 0.00006, ips: 245.28407 samples/s, eta: 0:02:10
+[2026/12/11 06:45:12] ppcls INFO: [Train][Epoch 1/32][Iter: 11/16]lr(LinearWarmup): 0.00015000, CELoss: 4.84260, loss: 4.84260, batch_cost: 0.26148s, reader_cost: 0.00007, ips: 244.76051 samples/s, eta: 0:02:11
+[2026/12/11 06:45:13] ppcls INFO: [Train][Epoch 1/32][Iter: 12/16]lr(LinearWarmup): 0.00016250, CELoss: 4.84162, loss: 4.84162, batch_cost: 0.26137s, reader_cost: 0.00006, ips: 244.86254 samples/s, eta: 0:02:10
+[2026/12/11 06:45:13] ppcls INFO: [Train][Epoch 1/32][Iter: 13/16]lr(LinearWarmup): 0.00017500, CELoss: 4.82939, loss: 4.82939, batch_cost: 0.26206s, reader_cost: 0.00006, ips: 244.21606 samples/s, eta: 0:02:10
+[2026/12/11 06:45:13] ppcls INFO: [Train][Epoch 1/32][Iter: 14/16]lr(LinearWarmup): 0.00018750, CELoss: 4.82622, loss: 4.82622, batch_cost: 0.26229s, reader_cost: 0.00006, ips: 244.00295 samples/s, eta: 0:02:10
+[2026/12/11 06:45:13] ppcls INFO: [Train][Epoch 1/32][Iter: 15/16]lr(LinearWarmup): 0.00020000, CELoss: 4.81927, loss: 4.81927, batch_cost: 0.26190s, reader_cost: 0.00006, ips: 229.09178 samples/s, eta: 0:02:10
+[2026/12/11 06:45:13] ppcls INFO: [Train][Epoch 1/32][Avg]CELoss: 4.81927, loss: 4.81927
+[2026/12/11 06:45:16] ppcls INFO: [Train][Epoch 2/32][Iter: 0/16]lr(LinearWarmup): 0.00021250, CELoss: 4.64842, loss: 4.64842, batch_cost: 2.77939s, reader_cost: 2.49233, ips: 23.02662 samples/s, eta: 0:22:58
+[2026/12/11 06:45:16] ppcls INFO: [Train][Epoch 2/32][Iter: 1/16]lr(LinearWarmup): 0.00022500, CELoss: 4.64825, loss: 4.64825, batch_cost: 0.27433s, reader_cost: 0.00010, ips: 233.29818 samples/s, eta: 0:02:15
+[2026/12/11 06:45:17] ppcls INFO: [Train][Epoch 2/32][Iter: 2/16]lr(LinearWarmup): 0.00023750, CELoss: 4.61323, loss: 4.61323, batch_cost: 0.26769s, reader_cost: 0.00010, ips: 239.08683 samples/s, eta: 0:02:12
+[2026/12/11 06:45:17] ppcls INFO: [Train][Epoch 2/32][Iter: 3/16]lr(LinearWarmup): 0.00025000, CELoss: 4.59954, loss: 4.59954, batch_cost: 0.26340s, reader_cost: 0.00008, ips: 242.97661 samples/s, eta: 0:02:09
+[2026/12/11 06:45:17] ppcls INFO: [Train][Epoch 2/32][Iter: 4/16]lr(LinearWarmup): 0.00026250, CELoss: 4.56725, loss: 4.56725, batch_cost: 0.26448s, reader_cost: 0.00007, ips: 241.98460 samples/s, eta: 0:02:10
+[2026/12/11 06:45:18] ppcls INFO: [Train][Epoch 2/32][Iter: 5/16]lr(LinearWarmup): 0.00027500, CELoss: 4.57911, loss: 4.57911, batch_cost: 0.26441s, reader_cost: 0.00007, ips: 242.04744 samples/s, eta: 0:02:09
+[2026/12/11 06:45:18] ppcls INFO: [Train][Epoch 2/32][Iter: 6/16]lr(LinearWarmup): 0.00028750, CELoss: 4.55019, loss: 4.55019, batch_cost: 0.26134s, reader_cost: 0.00007, ips: 244.89069 samples/s, eta: 0:02:08
+[2026/12/11 06:45:18] ppcls INFO: [Train][Epoch 2/32][Iter: 7/16]lr(LinearWarmup): 0.00030000, CELoss: 4.54787, loss: 4.54787, batch_cost: 0.26100s, reader_cost: 0.00007, ips: 245.20924 samples/s, eta: 0:02:07
+[2026/12/11 06:45:18] ppcls INFO: [Train][Epoch 2/32][Iter: 8/16]lr(LinearWarmup): 0.00031250, CELoss: 4.56077, loss: 4.56077, batch_cost: 0.26078s, reader_cost: 0.00007, ips: 245.41593 samples/s, eta: 0:02:07
+[2026/12/11 06:45:19] ppcls INFO: [Train][Epoch 2/32][Iter: 9/16]lr(LinearWarmup): 0.00032500, CELoss: 4.53243, loss: 4.53243, batch_cost: 0.26069s, reader_cost: 0.00008, ips: 245.49988 samples/s, eta: 0:02:06
+[2026/12/11 06:45:19] ppcls INFO: [Train][Epoch 2/32][Iter: 10/16]lr(LinearWarmup): 0.00033750, CELoss: 4.52608, loss: 4.52608, batch_cost: 0.26657s, reader_cost: 0.00008, ips: 240.08953 samples/s, eta: 0:02:09
+[2026/12/11 06:45:19] ppcls INFO: [Train][Epoch 2/32][Iter: 11/16]lr(LinearWarmup): 0.00035000, CELoss: 4.52808, loss: 4.52808, batch_cost: 0.26172s, reader_cost: 0.00007, ips: 244.53286 samples/s, eta: 0:02:06
+[2026/12/11 06:45:19] ppcls INFO: [Train][Epoch 2/32][Iter: 12/16]lr(LinearWarmup): 0.00036250, CELoss: 4.52023, loss: 4.52023, batch_cost: 0.26141s, reader_cost: 0.00006, ips: 244.82614 samples/s, eta: 0:02:06
+[2026/12/11 06:45:20] ppcls INFO: [Train][Epoch 2/32][Iter: 13/16]lr(LinearWarmup): 0.00037500, CELoss: 4.50864, loss: 4.50864, batch_cost: 0.26115s, reader_cost: 0.00006, ips: 245.06999 samples/s, eta: 0:02:06
+[2026/12/11 06:45:20] ppcls INFO: [Train][Epoch 2/32][Iter: 14/16]lr(LinearWarmup): 0.00038750, CELoss: 4.47377, loss: 4.47377, batch_cost: 0.25987s, reader_cost: 0.00006, ips: 246.28168 samples/s, eta: 0:02:05
+[2026/12/11 06:45:20] ppcls INFO: [Train][Epoch 2/32][Iter: 15/16]lr(LinearWarmup): 0.00040000, CELoss: 4.46580, loss: 4.46580, batch_cost: 0.25259s, reader_cost: 0.00006, ips: 237.54005 samples/s, eta: 0:02:01
+[2026/12/11 06:45:20] ppcls INFO: [Train][Epoch 2/32][Avg]CELoss: 4.46580, loss: 4.46580
+[2026/12/11 06:45:23] ppcls INFO: [Train][Epoch 3/32][Iter: 0/16]lr(LinearWarmup): 0.00041250, CELoss: 4.28144, loss: 4.28144, batch_cost: 2.68004s, reader_cost: 2.36794, ips: 23.88025 samples/s, eta: 0:21:26
+[2026/12/11 06:45:23] ppcls INFO: [Train][Epoch 3/32][Iter: 1/16]lr(LinearWarmup): 0.00042500, CELoss: 4.21402, loss: 4.21402, batch_cost: 0.27037s, reader_cost: 0.00010, ips: 236.71119 samples/s, eta: 0:02:09
+[2026/12/11 06:45:23] ppcls INFO: [Train][Epoch 3/32][Iter: 2/16]lr(LinearWarmup): 0.00043750, CELoss: 4.26956, loss: 4.26956, batch_cost: 0.27648s, reader_cost: 0.00010, ips: 231.48471 samples/s, eta: 0:02:12
+[2026/12/11 06:45:24] ppcls INFO: [Train][Epoch 3/32][Iter: 3/16]lr(LinearWarmup): 0.00045000, CELoss: 4.15714, loss: 4.15714, batch_cost: 0.26690s, reader_cost: 0.00008, ips: 239.78970 samples/s, eta: 0:02:07
+[2026/12/11 06:45:24] ppcls INFO: [Train][Epoch 3/32][Iter: 4/16]lr(LinearWarmup): 0.00046250, CELoss: 4.12410, loss: 4.12410, batch_cost: 0.26400s, reader_cost: 0.00007, ips: 242.42386 samples/s, eta: 0:02:05
+[2026/12/11 06:45:24] ppcls INFO: [Train][Epoch 3/32][Iter: 5/16]lr(LinearWarmup): 0.00047500, CELoss: 4.13501, loss: 4.13501, batch_cost: 0.27420s, reader_cost: 0.00007, ips: 233.40590 samples/s, eta: 0:02:10
+[2026/12/11 06:45:24] ppcls INFO: [Train][Epoch 3/32][Iter: 6/16]lr(LinearWarmup): 0.00048750, CELoss: 4.07276, loss: 4.07276, batch_cost: 0.26372s, reader_cost: 0.00013, ips: 242.67875 samples/s, eta: 0:02:05
+[2026/12/11 06:45:25] ppcls INFO: [Train][Epoch 3/32][Iter: 7/16]lr(LinearWarmup): 0.00050000, CELoss: 3.99823, loss: 3.99823, batch_cost: 0.26302s, reader_cost: 0.00007, ips: 243.32769 samples/s, eta: 0:02:04
+[2026/12/11 06:45:25] ppcls INFO: [Train][Epoch 3/32][Iter: 8/16]lr(LinearWarmup): 0.00051250, CELoss: 3.99394, loss: 3.99394, batch_cost: 0.26291s, reader_cost: 0.00008, ips: 243.42963 samples/s, eta: 0:02:04
+[2026/12/11 06:45:25] ppcls INFO: [Train][Epoch 3/32][Iter: 9/16]lr(LinearWarmup): 0.00052500, CELoss: 3.98325, loss: 3.98325, batch_cost: 0.26237s, reader_cost: 0.00009, ips: 243.93355 samples/s, eta: 0:02:03
+[2026/12/11 06:45:26] ppcls INFO: [Train][Epoch 3/32][Iter: 10/16]lr(LinearWarmup): 0.00053750, CELoss: 4.01474, loss: 4.01474, batch_cost: 0.26194s, reader_cost: 0.00007, ips: 244.33032 samples/s, eta: 0:02:03
+[2026/12/11 06:45:26] ppcls INFO: [Train][Epoch 3/32][Iter: 11/16]lr(LinearWarmup): 0.00055000, CELoss: 3.94894, loss: 3.94894, batch_cost: 0.26143s, reader_cost: 0.00008, ips: 244.81095 samples/s, eta: 0:02:02
+[2026/12/11 06:45:26] ppcls INFO: [Train][Epoch 3/32][Iter: 12/16]lr(LinearWarmup): 0.00056250, CELoss: 3.96669, loss: 3.96669, batch_cost: 0.26118s, reader_cost: 0.00006, ips: 245.04561 samples/s, eta: 0:02:02
+[2026/12/11 06:45:26] ppcls INFO: [Train][Epoch 3/32][Iter: 13/16]lr(LinearWarmup): 0.00057500, CELoss: 3.95114, loss: 3.95114, batch_cost: 0.26138s, reader_cost: 0.00007, ips: 244.85696 samples/s, eta: 0:02:02
+[2026/12/11 06:45:27] ppcls INFO: [Train][Epoch 3/32][Iter: 14/16]lr(LinearWarmup): 0.00058750, CELoss: 3.91307, loss: 3.91307, batch_cost: 0.26011s, reader_cost: 0.00006, ips: 246.04894 samples/s, eta: 0:02:01
+[2026/12/11 06:45:27] ppcls INFO: [Train][Epoch 3/32][Iter: 15/16]lr(LinearWarmup): 0.00060000, CELoss: 3.86229, loss: 3.86229, batch_cost: 0.25210s, reader_cost: 0.00006, ips: 237.99653 samples/s, eta: 0:01:57
+[2026/12/11 06:45:27] ppcls INFO: [Train][Epoch 3/32][Avg]CELoss: 3.86229, loss: 3.86229
+[2026/12/11 06:45:30] ppcls INFO: [Train][Epoch 4/32][Iter: 0/16]lr(LinearWarmup): 0.00061250, CELoss: 3.90788, loss: 3.90788, batch_cost: 2.90029s, reader_cost: 2.61426, ips: 22.06677 samples/s, eta: 0:22:25
+[2026/12/11 06:45:30] ppcls INFO: [Train][Epoch 4/32][Iter: 1/16]lr(LinearWarmup): 0.00062500, CELoss: 3.75175, loss: 3.75175, batch_cost: 0.28389s, reader_cost: 0.00009, ips: 225.43583 samples/s, eta: 0:02:11
+[2026/12/11 06:45:30] ppcls INFO: [Train][Epoch 4/32][Iter: 2/16]lr(LinearWarmup): 0.00063750, CELoss: 3.64860, loss: 3.64860, batch_cost: 0.26631s, reader_cost: 0.00009, ips: 240.31908 samples/s, eta: 0:02:03
+[2026/12/11 06:45:31] ppcls INFO: [Train][Epoch 4/32][Iter: 3/16]lr(LinearWarmup): 0.00065000, CELoss: 3.59045, loss: 3.59045, batch_cost: 0.26379s, reader_cost: 0.00008, ips: 242.61404 samples/s, eta: 0:02:01
+[2026/12/11 06:45:31] ppcls INFO: [Train][Epoch 4/32][Iter: 4/16]lr(LinearWarmup): 0.00066250, CELoss: 3.61557, loss: 3.61557, batch_cost: 0.26171s, reader_cost: 0.00007, ips: 244.54556 samples/s, eta: 0:02:00
+[2026/12/11 06:45:31] ppcls INFO: [Train][Epoch 4/32][Iter: 5/16]lr(LinearWarmup): 0.00067500, CELoss: 3.67095, loss: 3.67095, batch_cost: 0.26104s, reader_cost: 0.00007, ips: 245.17004 samples/s, eta: 0:01:59
+[2026/12/11 06:45:31] ppcls INFO: [Train][Epoch 4/32][Iter: 6/16]lr(LinearWarmup): 0.00068750, CELoss: 3.69883, loss: 3.69883, batch_cost: 0.26023s, reader_cost: 0.00007, ips: 245.93916 samples/s, eta: 0:01:59
+[2026/12/11 06:45:32] ppcls INFO: [Train][Epoch 4/32][Iter: 7/16]lr(LinearWarmup): 0.00070000, CELoss: 3.69105, loss: 3.69105, batch_cost: 0.26057s, reader_cost: 0.00006, ips: 245.61646 samples/s, eta: 0:01:59
+[2026/12/11 06:45:32] ppcls INFO: [Train][Epoch 4/32][Iter: 8/16]lr(LinearWarmup): 0.00071250, CELoss: 3.71321, loss: 3.71321, batch_cost: 0.26092s, reader_cost: 0.00008, ips: 245.28654 samples/s, eta: 0:01:58
+[2026/12/11 06:45:32] ppcls INFO: [Train][Epoch 4/32][Iter: 9/16]lr(LinearWarmup): 0.00072500, CELoss: 3.61893, loss: 3.61893, batch_cost: 0.25998s, reader_cost: 0.00008, ips: 246.17304 samples/s, eta: 0:01:58
+[2026/12/11 06:45:32] ppcls INFO: [Train][Epoch 4/32][Iter: 10/16]lr(LinearWarmup): 0.00073750, CELoss: 3.59716, loss: 3.59716, batch_cost: 0.26008s, reader_cost: 0.00007, ips: 246.07939 samples/s, eta: 0:01:58
+[2026/12/11 06:45:33] ppcls INFO: [Train][Epoch 4/32][Iter: 11/16]lr(LinearWarmup): 0.00075000, CELoss: 3.61219, loss: 3.61219, batch_cost: 0.26304s, reader_cost: 0.00006, ips: 243.31269 samples/s, eta: 0:01:59
+[2026/12/11 06:45:33] ppcls INFO: [Train][Epoch 4/32][Iter: 12/16]lr(LinearWarmup): 0.00076250, CELoss: 3.57552, loss: 3.57552, batch_cost: 0.25988s, reader_cost: 0.00006, ips: 246.27083 samples/s, eta: 0:01:57
+[2026/12/11 06:45:33] ppcls INFO: [Train][Epoch 4/32][Iter: 13/16]lr(LinearWarmup): 0.00077500, CELoss: 3.54925, loss: 3.54925, batch_cost: 0.28188s, reader_cost: 0.00006, ips: 227.05051 samples/s, eta: 0:02:07
+[2026/12/11 06:45:33] ppcls INFO: [Train][Epoch 4/32][Iter: 14/16]lr(LinearWarmup): 0.00078750, CELoss: 3.53610, loss: 3.53610, batch_cost: 0.25910s, reader_cost: 0.00006, ips: 247.00778 samples/s, eta: 0:01:56
+[2026/12/11 06:45:34] ppcls INFO: [Train][Epoch 4/32][Iter: 15/16]lr(LinearWarmup): 0.00080000, CELoss: 3.55604, loss: 3.55604, batch_cost: 0.26212s, reader_cost: 0.00006, ips: 228.90091 samples/s, eta: 0:01:57
+[2026/12/11 06:45:34] ppcls INFO: [Train][Epoch 4/32][Avg]CELoss: 3.55604, loss: 3.55604
+[2026/12/11 06:45:36] ppcls INFO: [Train][Epoch 5/32][Iter: 0/16]lr(LinearWarmup): 0.00081250, CELoss: 2.70734, loss: 2.70734, batch_cost: 2.80773s, reader_cost: 2.49982, ips: 22.79422 samples/s, eta: 0:20:57
+[2026/12/11 06:45:37] ppcls INFO: [Train][Epoch 5/32][Iter: 1/16]lr(LinearWarmup): 0.00082500, CELoss: 2.91065, loss: 2.91065, batch_cost: 0.27577s, reader_cost: 0.00012, ips: 232.07549 samples/s, eta: 0:02:03
+[2026/12/11 06:45:37] ppcls INFO: [Train][Epoch 5/32][Iter: 2/16]lr(LinearWarmup): 0.00083750, CELoss: 3.13701, loss: 3.13701, batch_cost: 0.26956s, reader_cost: 0.00010, ips: 237.42302 samples/s, eta: 0:02:00
+[2026/12/11 06:45:37] ppcls INFO: [Train][Epoch 5/32][Iter: 3/16]lr(LinearWarmup): 0.00085000, CELoss: 3.24956, loss: 3.24956, batch_cost: 0.27451s, reader_cost: 0.00015, ips: 233.14662 samples/s, eta: 0:02:02
+[2026/12/11 06:45:38] ppcls INFO: [Train][Epoch 5/32][Iter: 4/16]lr(LinearWarmup): 0.00086250, CELoss: 3.17470, loss: 3.17470, batch_cost: 0.28594s, reader_cost: 0.00008, ips: 223.82641 samples/s, eta: 0:02:06
+[2026/12/11 06:45:38] ppcls INFO: [Train][Epoch 5/32][Iter: 5/16]lr(LinearWarmup): 0.00087500, CELoss: 3.08803, loss: 3.08803, batch_cost: 0.26613s, reader_cost: 0.00008, ips: 240.48228 samples/s, eta: 0:01:57
+[2026/12/11 06:45:38] ppcls INFO: [Train][Epoch 5/32][Iter: 6/16]lr(LinearWarmup): 0.00088750, CELoss: 3.07693, loss: 3.07693, batch_cost: 0.26934s, reader_cost: 0.00011, ips: 237.61869 samples/s, eta: 0:01:59
+[2026/12/11 06:45:38] ppcls INFO: [Train][Epoch 5/32][Iter: 7/16]lr(LinearWarmup): 0.00090000, CELoss: 3.15271, loss: 3.15271, batch_cost: 0.26475s, reader_cost: 0.00009, ips: 241.73836 samples/s, eta: 0:01:56
+[2026/12/11 06:45:39] ppcls INFO: [Train][Epoch 5/32][Iter: 8/16]lr(LinearWarmup): 0.00091250, CELoss: 3.06573, loss: 3.06573, batch_cost: 0.26298s, reader_cost: 0.00008, ips: 243.36894 samples/s, eta: 0:01:55
+[2026/12/11 06:45:39] ppcls INFO: [Train][Epoch 5/32][Iter: 9/16]lr(LinearWarmup): 0.00092500, CELoss: 3.05452, loss: 3.05452, batch_cost: 0.26146s, reader_cost: 0.00007, ips: 244.78327 samples/s, eta: 0:01:54
+[2026/12/11 06:45:39] ppcls INFO: [Train][Epoch 5/32][Iter: 10/16]lr(LinearWarmup): 0.00093750, CELoss: 3.10758, loss: 3.10758, batch_cost: 0.26264s, reader_cost: 0.00008, ips: 243.67801 samples/s, eta: 0:01:55
+[2026/12/11 06:45:39] ppcls INFO: [Train][Epoch 5/32][Iter: 11/16]lr(LinearWarmup): 0.00095000, CELoss: 3.15029, loss: 3.15029, batch_cost: 0.26102s, reader_cost: 0.00006, ips: 245.19020 samples/s, eta: 0:01:54
+[2026/12/11 06:45:40] ppcls INFO: [Train][Epoch 5/32][Iter: 12/16]lr(LinearWarmup): 0.00096250, CELoss: 3.21122, loss: 3.21122, batch_cost: 0.26055s, reader_cost: 0.00007, ips: 245.63421 samples/s, eta: 0:01:53
+[2026/12/11 06:45:40] ppcls INFO: [Train][Epoch 5/32][Iter: 13/16]lr(LinearWarmup): 0.00097500, CELoss: 3.20447, loss: 3.20447, batch_cost: 0.26089s, reader_cost: 0.00006, ips: 245.30963 samples/s, eta: 0:01:53
+[2026/12/11 06:45:40] ppcls INFO: [Train][Epoch 5/32][Iter: 14/16]lr(LinearWarmup): 0.00098750, CELoss: 3.16482, loss: 3.16482, batch_cost: 0.25984s, reader_cost: 0.00008, ips: 246.30586 samples/s, eta: 0:01:52
+[2026/12/11 06:45:40] ppcls INFO: [Train][Epoch 5/32][Iter: 15/16]lr(LinearWarmup): 0.00100000, CELoss: 3.15612, loss: 3.15612, batch_cost: 0.25209s, reader_cost: 0.00006, ips: 238.01206 samples/s, eta: 0:01:49
+[2026/12/11 06:45:40] ppcls INFO: [Train][Epoch 5/32][Avg]CELoss: 3.15612, loss: 3.15612
+[2026/12/11 06:45:43] ppcls INFO: [Train][Epoch 6/32][Iter: 0/16]lr(LinearWarmup): 0.00099999, CELoss: 3.27520, loss: 3.27520, batch_cost: 2.95188s, reader_cost: 2.65921, ips: 21.68109 samples/s, eta: 0:21:15
+[2026/12/11 06:45:44] ppcls INFO: [Train][Epoch 6/32][Iter: 1/16]lr(LinearWarmup): 0.00099995, CELoss: 3.11028, loss: 3.11028, batch_cost: 0.27299s, reader_cost: 0.00010, ips: 234.44493 samples/s, eta: 0:01:57
+[2026/12/11 06:45:44] ppcls INFO: [Train][Epoch 6/32][Iter: 2/16]lr(LinearWarmup): 0.00099988, CELoss: 2.90206, loss: 2.90206, batch_cost: 0.26803s, reader_cost: 0.00010, ips: 238.78015 samples/s, eta: 0:01:55
+[2026/12/11 06:45:44] ppcls INFO: [Train][Epoch 6/32][Iter: 3/16]lr(LinearWarmup): 0.00099979, CELoss: 2.98050, loss: 2.98050, batch_cost: 0.26579s, reader_cost: 0.00009, ips: 240.79356 samples/s, eta: 0:01:54
+[2026/12/11 06:45:45] ppcls INFO: [Train][Epoch 6/32][Iter: 4/16]lr(LinearWarmup): 0.00099967, CELoss: 2.97987, loss: 2.97987, batch_cost: 0.26267s, reader_cost: 0.00008, ips: 243.65413 samples/s, eta: 0:01:52
+[2026/12/11 06:45:45] ppcls INFO: [Train][Epoch 6/32][Iter: 5/16]lr(LinearWarmup): 0.00099952, CELoss: 3.07024, loss: 3.07024, batch_cost: 0.26313s, reader_cost: 0.00007, ips: 243.22208 samples/s, eta: 0:01:52
+[2026/12/11 06:45:45] ppcls INFO: [Train][Epoch 6/32][Iter: 6/16]lr(LinearWarmup): 0.00099935, CELoss: 3.19914, loss: 3.19914, batch_cost: 0.26134s, reader_cost: 0.00011, ips: 244.88823 samples/s, eta: 0:01:51
+[2026/12/11 06:45:45] ppcls INFO: [Train][Epoch 6/32][Iter: 7/16]lr(LinearWarmup): 0.00099915, CELoss: 3.25584, loss: 3.25584, batch_cost: 0.26189s, reader_cost: 0.00007, ips: 244.38125 samples/s, eta: 0:01:51
+[2026/12/11 06:45:46] ppcls INFO: [Train][Epoch 6/32][Iter: 8/16]lr(LinearWarmup): 0.00099893, CELoss: 3.32138, loss: 3.32138, batch_cost: 0.26391s, reader_cost: 0.00009, ips: 242.51015 samples/s, eta: 0:01:51
+[2026/12/11 06:45:46] ppcls INFO: [Train][Epoch 6/32][Iter: 9/16]lr(LinearWarmup): 0.00099868, CELoss: 3.36161, loss: 3.36161, batch_cost: 0.26380s, reader_cost: 0.00007, ips: 242.60461 samples/s, eta: 0:01:51
+[2026/12/11 06:45:46] ppcls INFO: [Train][Epoch 6/32][Iter: 10/16]lr(LinearWarmup): 0.00099840, CELoss: 3.42619, loss: 3.42619, batch_cost: 0.26131s, reader_cost: 0.00007, ips: 244.91526 samples/s, eta: 0:01:50
+[2026/12/11 06:45:46] ppcls INFO: [Train][Epoch 6/32][Iter: 11/16]lr(LinearWarmup): 0.00099810, CELoss: 3.37538, loss: 3.37538, batch_cost: 0.26400s, reader_cost: 0.00009, ips: 242.42780 samples/s, eta: 0:01:51
+[2026/12/11 06:45:47] ppcls INFO: [Train][Epoch 6/32][Iter: 12/16]lr(LinearWarmup): 0.00099777, CELoss: 3.37026, loss: 3.37026, batch_cost: 0.26289s, reader_cost: 0.00008, ips: 243.44641 samples/s, eta: 0:01:50
+[2026/12/11 06:45:47] ppcls INFO: [Train][Epoch 6/32][Iter: 13/16]lr(LinearWarmup): 0.00099741, CELoss: 3.41920, loss: 3.41920, batch_cost: 0.26895s, reader_cost: 0.00007, ips: 237.96499 samples/s, eta: 0:01:52
+[2026/12/11 06:45:47] ppcls INFO: [Train][Epoch 6/32][Iter: 14/16]lr(LinearWarmup): 0.00099703, CELoss: 3.42589, loss: 3.42589, batch_cost: 0.26183s, reader_cost: 0.00007, ips: 244.42910 samples/s, eta: 0:01:49
+[2026/12/11 06:45:47] ppcls INFO: [Train][Epoch 6/32][Iter: 15/16]lr(LinearWarmup): 0.00099662, CELoss: 3.44053, loss: 3.44053, batch_cost: 0.25525s, reader_cost: 0.00006, ips: 235.06127 samples/s, eta: 0:01:46
+[2026/12/11 06:45:47] ppcls INFO: [Train][Epoch 6/32][Avg]CELoss: 3.44053, loss: 3.44053
+[2026/12/11 06:45:50] ppcls INFO: [Train][Epoch 7/32][Iter: 0/16]lr(LinearWarmup): 0.00099619, CELoss: 2.70418, loss: 2.70418, batch_cost: 2.93573s, reader_cost: 2.65232, ips: 21.80039 samples/s, eta: 0:20:21
+[2026/12/11 06:45:51] ppcls INFO: [Train][Epoch 7/32][Iter: 1/16]lr(LinearWarmup): 0.00099573, CELoss: 3.36237, loss: 3.36237, batch_cost: 0.27482s, reader_cost: 0.00010, ips: 232.88387 samples/s, eta: 0:01:54
+[2026/12/11 06:45:51] ppcls INFO: [Train][Epoch 7/32][Iter: 2/16]lr(LinearWarmup): 0.00099524, CELoss: 3.23295, loss: 3.23295, batch_cost: 0.26731s, reader_cost: 0.00009, ips: 239.42376 samples/s, eta: 0:01:50
+[2026/12/11 06:45:51] ppcls INFO: [Train][Epoch 7/32][Iter: 3/16]lr(LinearWarmup): 0.00099473, CELoss: 3.44085, loss: 3.44085, batch_cost: 0.26819s, reader_cost: 0.00008, ips: 238.63623 samples/s, eta: 0:01:50
+[2026/12/11 06:45:51] ppcls INFO: [Train][Epoch 7/32][Iter: 4/16]lr(LinearWarmup): 0.00099419, CELoss: 3.47016, loss: 3.47016, batch_cost: 0.26192s, reader_cost: 0.00007, ips: 244.34967 samples/s, eta: 0:01:47
+[2026/12/11 06:45:52] ppcls INFO: [Train][Epoch 7/32][Iter: 5/16]lr(LinearWarmup): 0.00099362, CELoss: 3.44524, loss: 3.44524, batch_cost: 0.26181s, reader_cost: 0.00007, ips: 244.44802 samples/s, eta: 0:01:47
+[2026/12/11 06:45:52] ppcls INFO: [Train][Epoch 7/32][Iter: 6/16]lr(LinearWarmup): 0.00099303, CELoss: 3.42169, loss: 3.42169, batch_cost: 0.26081s, reader_cost: 0.00007, ips: 245.38834 samples/s, eta: 0:01:46
+[2026/12/11 06:45:52] ppcls INFO: [Train][Epoch 7/32][Iter: 7/16]lr(LinearWarmup): 0.00099241, CELoss: 3.38781, loss: 3.38781, batch_cost: 0.26106s, reader_cost: 0.00006, ips: 245.15213 samples/s, eta: 0:01:46
+[2026/12/11 06:45:52] ppcls INFO: [Train][Epoch 7/32][Iter: 8/16]lr(LinearWarmup): 0.00099177, CELoss: 3.48511, loss: 3.48511, batch_cost: 0.26178s, reader_cost: 0.00007, ips: 244.47829 samples/s, eta: 0:01:46
+[2026/12/11 06:45:53] ppcls INFO: [Train][Epoch 7/32][Iter: 9/16]lr(LinearWarmup): 0.00099110, CELoss: 3.54355, loss: 3.54355, batch_cost: 0.26156s, reader_cost: 0.00007, ips: 244.68220 samples/s, eta: 0:01:46
+[2026/12/11 06:45:53] ppcls INFO: [Train][Epoch 7/32][Iter: 10/16]lr(LinearWarmup): 0.00099040, CELoss: 3.54281, loss: 3.54281, batch_cost: 0.26768s, reader_cost: 0.00008, ips: 239.08917 samples/s, eta: 0:01:48
+[2026/12/11 06:45:53] ppcls INFO: [Train][Epoch 7/32][Iter: 11/16]lr(LinearWarmup): 0.00098968, CELoss: 3.51711, loss: 3.51711, batch_cost: 0.26210s, reader_cost: 0.00009, ips: 244.18274 samples/s, eta: 0:01:46
+[2026/12/11 06:45:54] ppcls INFO: [Train][Epoch 7/32][Iter: 12/16]lr(LinearWarmup): 0.00098893, CELoss: 3.56168, loss: 3.56168, batch_cost: 0.26338s, reader_cost: 0.00006, ips: 242.99157 samples/s, eta: 0:01:46
+[2026/12/11 06:45:54] ppcls INFO: [Train][Epoch 7/32][Iter: 13/16]lr(LinearWarmup): 0.00098816, CELoss: 3.59202, loss: 3.59202, batch_cost: 0.26164s, reader_cost: 0.00007, ips: 244.61063 samples/s, eta: 0:01:45
+[2026/12/11 06:45:54] ppcls INFO: [Train][Epoch 7/32][Iter: 14/16]lr(LinearWarmup): 0.00098736, CELoss: 3.55200, loss: 3.55200, batch_cost: 0.26162s, reader_cost: 0.00006, ips: 244.63292 samples/s, eta: 0:01:45
+[2026/12/11 06:45:54] ppcls INFO: [Train][Epoch 7/32][Iter: 15/16]lr(LinearWarmup): 0.00098654, CELoss: 3.52186, loss: 3.52186, batch_cost: 0.25831s, reader_cost: 0.00007, ips: 232.28240 samples/s, eta: 0:01:43
+[2026/12/11 06:45:54] ppcls INFO: [Train][Epoch 7/32][Avg]CELoss: 3.52186, loss: 3.52186
+[2026/12/11 06:45:57] ppcls INFO: [Train][Epoch 8/32][Iter: 0/16]lr(LinearWarmup): 0.00098569, CELoss: 3.55562, loss: 3.55562, batch_cost: 2.84190s, reader_cost: 2.55804, ips: 22.52011 samples/s, eta: 0:18:56
+[2026/12/11 06:45:57] ppcls INFO: [Train][Epoch 8/32][Iter: 1/16]lr(LinearWarmup): 0.00098481, CELoss: 3.54812, loss: 3.54812, batch_cost: 0.27156s, reader_cost: 0.00010, ips: 235.67374 samples/s, eta: 0:01:48
+[2026/12/11 06:45:58] ppcls INFO: [Train][Epoch 8/32][Iter: 2/16]lr(LinearWarmup): 0.00098391, CELoss: 3.30176, loss: 3.30176, batch_cost: 0.26825s, reader_cost: 0.00010, ips: 238.58363 samples/s, eta: 0:01:46
+[2026/12/11 06:45:58] ppcls INFO: [Train][Epoch 8/32][Iter: 3/16]lr(LinearWarmup): 0.00098298, CELoss: 3.39808, loss: 3.39808, batch_cost: 0.26464s, reader_cost: 0.00009, ips: 241.84181 samples/s, eta: 0:01:45
+[2026/12/11 06:45:58] ppcls INFO: [Train][Epoch 8/32][Iter: 4/16]lr(LinearWarmup): 0.00098203, CELoss: 3.26994, loss: 3.26994, batch_cost: 0.26790s, reader_cost: 0.00007, ips: 238.89703 samples/s, eta: 0:01:46
+[2026/12/11 06:45:59] ppcls INFO: [Train][Epoch 8/32][Iter: 5/16]lr(LinearWarmup): 0.00098105, CELoss: 3.20612, loss: 3.20612, batch_cost: 0.27906s, reader_cost: 0.00007, ips: 229.34518 samples/s, eta: 0:01:50
+[2026/12/11 06:45:59] ppcls INFO: [Train][Epoch 8/32][Iter: 6/16]lr(LinearWarmup): 0.00098004, CELoss: 3.15984, loss: 3.15984, batch_cost: 0.28108s, reader_cost: 0.00007, ips: 227.68989 samples/s, eta: 0:01:50
+[2026/12/11 06:45:59] ppcls INFO: [Train][Epoch 8/32][Iter: 7/16]lr(LinearWarmup): 0.00097902, CELoss: 3.09662, loss: 3.09662, batch_cost: 0.26123s, reader_cost: 0.00007, ips: 244.99730 samples/s, eta: 0:01:42
+[2026/12/11 06:45:59] ppcls INFO: [Train][Epoch 8/32][Iter: 8/16]lr(LinearWarmup): 0.00097796, CELoss: 3.04038, loss: 3.04038, batch_cost: 0.26063s, reader_cost: 0.00007, ips: 245.56298 samples/s, eta: 0:01:42
+[2026/12/11 06:46:00] ppcls INFO: [Train][Epoch 8/32][Iter: 9/16]lr(LinearWarmup): 0.00097688, CELoss: 3.11876, loss: 3.11876, batch_cost: 0.26093s, reader_cost: 0.00007, ips: 245.27488 samples/s, eta: 0:01:42
+[2026/12/11 06:46:00] ppcls INFO: [Train][Epoch 8/32][Iter: 10/16]lr(LinearWarmup): 0.00097578, CELoss: 3.12974, loss: 3.12974, batch_cost: 0.26039s, reader_cost: 0.00007, ips: 245.78288 samples/s, eta: 0:01:41
+[2026/12/11 06:46:00] ppcls INFO: [Train][Epoch 8/32][Iter: 11/16]lr(LinearWarmup): 0.00097465, CELoss: 3.20325, loss: 3.20325, batch_cost: 0.26077s, reader_cost: 0.00007, ips: 245.42715 samples/s, eta: 0:01:41
+[2026/12/11 06:46:00] ppcls INFO: [Train][Epoch 8/32][Iter: 12/16]lr(LinearWarmup): 0.00097349, CELoss: 3.16603, loss: 3.16603, batch_cost: 0.26009s, reader_cost: 0.00006, ips: 246.07172 samples/s, eta: 0:01:40
+[2026/12/11 06:46:01] ppcls INFO: [Train][Epoch 8/32][Iter: 13/16]lr(LinearWarmup): 0.00097231, CELoss: 3.22273, loss: 3.22273, batch_cost: 0.26071s, reader_cost: 0.00006, ips: 245.48259 samples/s, eta: 0:01:40
+[2026/12/11 06:46:01] ppcls INFO: [Train][Epoch 8/32][Iter: 14/16]lr(LinearWarmup): 0.00097111, CELoss: 3.26162, loss: 3.26162, batch_cost: 0.26568s, reader_cost: 0.00006, ips: 240.89426 samples/s, eta: 0:01:42
+[2026/12/11 06:46:01] ppcls INFO: [Train][Epoch 8/32][Iter: 15/16]lr(LinearWarmup): 0.00096988, CELoss: 3.25242, loss: 3.25242, batch_cost: 0.25305s, reader_cost: 0.00006, ips: 237.10296 samples/s, eta: 0:01:37
+[2026/12/11 06:46:01] ppcls INFO: [Train][Epoch 8/32][Avg]CELoss: 3.25242, loss: 3.25242
+[2026/12/11 06:46:04] ppcls INFO: [Train][Epoch 9/32][Iter: 0/16]lr(LinearWarmup): 0.00096862, CELoss: 3.29481, loss: 3.29481, batch_cost: 2.78880s, reader_cost: 2.48042, ips: 22.94897 samples/s, eta: 0:17:50
+[2026/12/11 06:46:04] ppcls INFO: [Train][Epoch 9/32][Iter: 1/16]lr(LinearWarmup): 0.00096734, CELoss: 3.54031, loss: 3.54031, batch_cost: 0.26681s, reader_cost: 0.00010, ips: 239.87134 samples/s, eta: 0:01:42
+[2026/12/11 06:46:04] ppcls INFO: [Train][Epoch 9/32][Iter: 2/16]lr(LinearWarmup): 0.00096604, CELoss: 3.21476, loss: 3.21476, batch_cost: 0.26868s, reader_cost: 0.00009, ips: 238.20170 samples/s, eta: 0:01:42
+[2026/12/11 06:46:05] ppcls INFO: [Train][Epoch 9/32][Iter: 3/16]lr(LinearWarmup): 0.00096471, CELoss: 3.27363, loss: 3.27363, batch_cost: 0.26328s, reader_cost: 0.00010, ips: 243.08817 samples/s, eta: 0:01:40
+[2026/12/11 06:46:05] ppcls INFO: [Train][Epoch 9/32][Iter: 4/16]lr(LinearWarmup): 0.00096336, CELoss: 3.21469, loss: 3.21469, batch_cost: 0.26047s, reader_cost: 0.00007, ips: 245.71201 samples/s, eta: 0:01:38
+[2026/12/11 06:46:05] ppcls INFO: [Train][Epoch 9/32][Iter: 5/16]lr(LinearWarmup): 0.00096198, CELoss: 3.14933, loss: 3.14933, batch_cost: 0.26063s, reader_cost: 0.00007, ips: 245.55939 samples/s, eta: 0:01:38
+[2026/12/11 06:46:06] ppcls INFO: [Train][Epoch 9/32][Iter: 6/16]lr(LinearWarmup): 0.00096058, CELoss: 3.17819, loss: 3.17819, batch_cost: 0.26012s, reader_cost: 0.00007, ips: 246.04105 samples/s, eta: 0:01:38
+[2026/12/11 06:46:06] ppcls INFO: [Train][Epoch 9/32][Iter: 7/16]lr(LinearWarmup): 0.00095915, CELoss: 3.18549, loss: 3.18549, batch_cost: 0.26006s, reader_cost: 0.00007, ips: 246.09496 samples/s, eta: 0:01:38
+[2026/12/11 06:46:06] ppcls INFO: [Train][Epoch 9/32][Iter: 8/16]lr(LinearWarmup): 0.00095770, CELoss: 3.09344, loss: 3.09344, batch_cost: 0.26135s, reader_cost: 0.00007, ips: 244.88309 samples/s, eta: 0:01:38
+[2026/12/11 06:46:06] ppcls INFO: [Train][Epoch 9/32][Iter: 9/16]lr(LinearWarmup): 0.00095622, CELoss: 3.02090, loss: 3.02090, batch_cost: 0.26628s, reader_cost: 0.00008, ips: 240.34404 samples/s, eta: 0:01:39
+[2026/12/11 06:46:07] ppcls INFO: [Train][Epoch 9/32][Iter: 10/16]lr(LinearWarmup): 0.00095472, CELoss: 2.98386, loss: 2.98386, batch_cost: 0.25988s, reader_cost: 0.00006, ips: 246.26745 samples/s, eta: 0:01:37
+[2026/12/11 06:46:07] ppcls INFO: [Train][Epoch 9/32][Iter: 11/16]lr(LinearWarmup): 0.00095320, CELoss: 3.04168, loss: 3.04168, batch_cost: 0.25967s, reader_cost: 0.00006, ips: 246.46869 samples/s, eta: 0:01:36
+[2026/12/11 06:46:07] ppcls INFO: [Train][Epoch 9/32][Iter: 12/16]lr(LinearWarmup): 0.00095165, CELoss: 3.04329, loss: 3.04329, batch_cost: 0.25943s, reader_cost: 0.00008, ips: 246.69928 samples/s, eta: 0:01:36
+[2026/12/11 06:46:07] ppcls INFO: [Train][Epoch 9/32][Iter: 13/16]lr(LinearWarmup): 0.00095008, CELoss: 3.12786, loss: 3.12786, batch_cost: 0.27053s, reader_cost: 0.00006, ips: 236.57392 samples/s, eta: 0:01:40
+[2026/12/11 06:46:08] ppcls INFO: [Train][Epoch 9/32][Iter: 14/16]lr(LinearWarmup): 0.00094849, CELoss: 3.12865, loss: 3.12865, batch_cost: 0.25932s, reader_cost: 0.00006, ips: 246.80066 samples/s, eta: 0:01:35
+[2026/12/11 06:46:08] ppcls INFO: [Train][Epoch 9/32][Iter: 15/16]lr(LinearWarmup): 0.00094687, CELoss: 3.16772, loss: 3.16772, batch_cost: 0.25110s, reader_cost: 0.00007, ips: 238.94743 samples/s, eta: 0:01:32
+[2026/12/11 06:46:08] ppcls INFO: [Train][Epoch 9/32][Avg]CELoss: 3.16772, loss: 3.16772
+[2026/12/11 06:46:11] ppcls INFO: [Train][Epoch 10/32][Iter: 0/16]lr(LinearWarmup): 0.00094523, CELoss: 3.21133, loss: 3.21133, batch_cost: 2.62472s, reader_cost: 2.31103, ips: 24.38359 samples/s, eta: 0:16:05
+[2026/12/11 06:46:11] ppcls INFO: [Train][Epoch 10/32][Iter: 1/16]lr(LinearWarmup): 0.00094356, CELoss: 3.09446, loss: 3.09446, batch_cost: 0.26981s, reader_cost: 0.00009, ips: 237.20315 samples/s, eta: 0:01:39
+[2026/12/11 06:46:11] ppcls INFO: [Train][Epoch 10/32][Iter: 2/16]lr(LinearWarmup): 0.00094187, CELoss: 2.82452, loss: 2.82452, batch_cost: 0.27037s, reader_cost: 0.00011, ips: 236.70972 samples/s, eta: 0:01:38
+[2026/12/11 06:46:11] ppcls INFO: [Train][Epoch 10/32][Iter: 3/16]lr(LinearWarmup): 0.00094016, CELoss: 2.99250, loss: 2.99250, batch_cost: 0.26701s, reader_cost: 0.00008, ips: 239.69099 samples/s, eta: 0:01:37
+[2026/12/11 06:46:12] ppcls INFO: [Train][Epoch 10/32][Iter: 4/16]lr(LinearWarmup): 0.00093843, CELoss: 3.03670, loss: 3.03670, batch_cost: 0.26941s, reader_cost: 0.00008, ips: 237.55981 samples/s, eta: 0:01:38
+[2026/12/11 06:46:12] ppcls INFO: [Train][Epoch 10/32][Iter: 5/16]lr(LinearWarmup): 0.00093667, CELoss: 3.10950, loss: 3.10950, batch_cost: 0.27333s, reader_cost: 0.00009, ips: 234.15208 samples/s, eta: 0:01:39
+[2026/12/11 06:46:12] ppcls INFO: [Train][Epoch 10/32][Iter: 6/16]lr(LinearWarmup): 0.00093488, CELoss: 3.16402, loss: 3.16402, batch_cost: 0.26167s, reader_cost: 0.00009, ips: 244.58611 samples/s, eta: 0:01:34
+[2026/12/11 06:46:12] ppcls INFO: [Train][Epoch 10/32][Iter: 7/16]lr(LinearWarmup): 0.00093308, CELoss: 3.17153, loss: 3.17153, batch_cost: 0.26438s, reader_cost: 0.00007, ips: 242.07604 samples/s, eta: 0:01:35
+[2026/12/11 06:46:13] ppcls INFO: [Train][Epoch 10/32][Iter: 8/16]lr(LinearWarmup): 0.00093125, CELoss: 3.25774, loss: 3.25774, batch_cost: 0.26154s, reader_cost: 0.00008, ips: 244.70896 samples/s, eta: 0:01:34
+[2026/12/11 06:46:13] ppcls INFO: [Train][Epoch 10/32][Iter: 9/16]lr(LinearWarmup): 0.00092940, CELoss: 3.22097, loss: 3.22097, batch_cost: 0.26135s, reader_cost: 0.00007, ips: 244.88242 samples/s, eta: 0:01:33
+[2026/12/11 06:46:13] ppcls INFO: [Train][Epoch 10/32][Iter: 10/16]lr(LinearWarmup): 0.00092753, CELoss: 3.22366, loss: 3.22366, batch_cost: 0.26163s, reader_cost: 0.00006, ips: 244.62110 samples/s, eta: 0:01:33
+[2026/12/11 06:46:13] ppcls INFO: [Train][Epoch 10/32][Iter: 11/16]lr(LinearWarmup): 0.00092563, CELoss: 3.24497, loss: 3.24497, batch_cost: 0.26219s, reader_cost: 0.00009, ips: 244.10236 samples/s, eta: 0:01:33
+[2026/12/11 06:46:14] ppcls INFO: [Train][Epoch 10/32][Iter: 12/16]lr(LinearWarmup): 0.00092371, CELoss: 3.26309, loss: 3.26309, batch_cost: 0.26175s, reader_cost: 0.00008, ips: 244.51036 samples/s, eta: 0:01:33
+[2026/12/11 06:46:14] ppcls INFO: [Train][Epoch 10/32][Iter: 13/16]lr(LinearWarmup): 0.00092177, CELoss: 3.29359, loss: 3.29359, batch_cost: 0.26364s, reader_cost: 0.00007, ips: 242.75249 samples/s, eta: 0:01:33
+[2026/12/11 06:46:14] ppcls INFO: [Train][Epoch 10/32][Iter: 14/16]lr(LinearWarmup): 0.00091981, CELoss: 3.33870, loss: 3.33870, batch_cost: 0.26065s, reader_cost: 0.00006, ips: 245.53670 samples/s, eta: 0:01:32
+[2026/12/11 06:46:14] ppcls INFO: [Train][Epoch 10/32][Iter: 15/16]lr(LinearWarmup): 0.00091783, CELoss: 3.34791, loss: 3.34791, batch_cost: 0.26321s, reader_cost: 0.00007, ips: 227.95296 samples/s, eta: 0:01:32
+[2026/12/11 06:46:14] ppcls INFO: [Train][Epoch 10/32][Avg]CELoss: 3.34791, loss: 3.34791
+[2026/12/11 06:46:17] ppcls INFO: [Train][Epoch 11/32][Iter: 0/16]lr(LinearWarmup): 0.00091582, CELoss: 3.55570, loss: 3.55570, batch_cost: 2.65536s, reader_cost: 2.36743, ips: 24.10223 samples/s, eta: 0:15:34
+[2026/12/11 06:46:17] ppcls INFO: [Train][Epoch 11/32][Iter: 1/16]lr(LinearWarmup): 0.00091379, CELoss: 3.19134, loss: 3.19134, batch_cost: 0.27357s, reader_cost: 0.00010, ips: 233.94087 samples/s, eta: 0:01:36
+[2026/12/11 06:46:18] ppcls INFO: [Train][Epoch 11/32][Iter: 2/16]lr(LinearWarmup): 0.00091174, CELoss: 2.84601, loss: 2.84601, batch_cost: 0.26672s, reader_cost: 0.00010, ips: 239.95539 samples/s, eta: 0:01:33
+[2026/12/11 06:46:18] ppcls INFO: [Train][Epoch 11/32][Iter: 3/16]lr(LinearWarmup): 0.00090967, CELoss: 3.04187, loss: 3.04187, batch_cost: 0.26514s, reader_cost: 0.00008, ips: 241.38077 samples/s, eta: 0:01:32
+[2026/12/11 06:46:18] ppcls INFO: [Train][Epoch 11/32][Iter: 4/16]lr(LinearWarmup): 0.00090757, CELoss: 3.21555, loss: 3.21555, batch_cost: 0.26261s, reader_cost: 0.00007, ips: 243.70766 samples/s, eta: 0:01:31
+[2026/12/11 06:46:18] ppcls INFO: [Train][Epoch 11/32][Iter: 5/16]lr(LinearWarmup): 0.00090546, CELoss: 3.08942, loss: 3.08942, batch_cost: 0.26228s, reader_cost: 0.00007, ips: 244.01293 samples/s, eta: 0:01:31
+[2026/12/11 06:46:19] ppcls INFO: [Train][Epoch 11/32][Iter: 6/16]lr(LinearWarmup): 0.00090332, CELoss: 3.03720, loss: 3.03720, batch_cost: 0.26169s, reader_cost: 0.00007, ips: 244.56850 samples/s, eta: 0:01:30
+[2026/12/11 06:46:19] ppcls INFO: [Train][Epoch 11/32][Iter: 7/16]lr(LinearWarmup): 0.00090116, CELoss: 3.13557, loss: 3.13557, batch_cost: 0.26829s, reader_cost: 0.00008, ips: 238.54780 samples/s, eta: 0:01:32
+[2026/12/11 06:46:19] ppcls INFO: [Train][Epoch 11/32][Iter: 8/16]lr(LinearWarmup): 0.00089898, CELoss: 3.03051, loss: 3.03051, batch_cost: 0.26465s, reader_cost: 0.00007, ips: 241.83004 samples/s, eta: 0:01:31
+[2026/12/11 06:46:20] ppcls INFO: [Train][Epoch 11/32][Iter: 9/16]lr(LinearWarmup): 0.00089678, CELoss: 3.07831, loss: 3.07831, batch_cost: 0.26278s, reader_cost: 0.00007, ips: 243.54669 samples/s, eta: 0:01:30
+[2026/12/11 06:46:20] ppcls INFO: [Train][Epoch 11/32][Iter: 10/16]lr(LinearWarmup): 0.00089456, CELoss: 3.08932, loss: 3.08932, batch_cost: 0.26449s, reader_cost: 0.00008, ips: 241.97937 samples/s, eta: 0:01:30
+[2026/12/11 06:46:20] ppcls INFO: [Train][Epoch 11/32][Iter: 11/16]lr(LinearWarmup): 0.00089232, CELoss: 3.12709, loss: 3.12709, batch_cost: 0.26587s, reader_cost: 0.00007, ips: 240.72036 samples/s, eta: 0:01:30
+[2026/12/11 06:46:20] ppcls INFO: [Train][Epoch 11/32][Iter: 12/16]lr(LinearWarmup): 0.00089005, CELoss: 3.13224, loss: 3.13224, batch_cost: 0.26245s, reader_cost: 0.00014, ips: 243.85311 samples/s, eta: 0:01:29
+[2026/12/11 06:46:21] ppcls INFO: [Train][Epoch 11/32][Iter: 13/16]lr(LinearWarmup): 0.00088777, CELoss: 3.15427, loss: 3.15427, batch_cost: 0.26183s, reader_cost: 0.00007, ips: 244.43778 samples/s, eta: 0:01:28
+[2026/12/11 06:46:21] ppcls INFO: [Train][Epoch 11/32][Iter: 14/16]lr(LinearWarmup): 0.00088546, CELoss: 3.20035, loss: 3.20035, batch_cost: 0.25995s, reader_cost: 0.00007, ips: 246.19810 samples/s, eta: 0:01:27
+[2026/12/11 06:46:21] ppcls INFO: [Train][Epoch 11/32][Iter: 15/16]lr(LinearWarmup): 0.00088314, CELoss: 3.15213, loss: 3.15213, batch_cost: 0.25353s, reader_cost: 0.00006, ips: 236.65747 samples/s, eta: 0:01:25
+[2026/12/11 06:46:21] ppcls INFO: [Train][Epoch 11/32][Avg]CELoss: 3.15213, loss: 3.15213
+[2026/12/11 06:46:24] ppcls INFO: [Train][Epoch 12/32][Iter: 0/16]lr(LinearWarmup): 0.00088079, CELoss: 3.30003, loss: 3.30003, batch_cost: 2.76320s, reader_cost: 2.48044, ips: 23.16153 samples/s, eta: 0:15:28
+[2026/12/11 06:46:24] ppcls INFO: [Train][Epoch 12/32][Iter: 1/16]lr(LinearWarmup): 0.00087843, CELoss: 3.04582, loss: 3.04582, batch_cost: 0.27283s, reader_cost: 0.00010, ips: 234.57769 samples/s, eta: 0:01:31
+[2026/12/11 06:46:24] ppcls INFO: [Train][Epoch 12/32][Iter: 2/16]lr(LinearWarmup): 0.00087604, CELoss: 2.85396, loss: 2.85396, batch_cost: 0.26615s, reader_cost: 0.00009, ips: 240.46526 samples/s, eta: 0:01:28
+[2026/12/11 06:46:25] ppcls INFO: [Train][Epoch 12/32][Iter: 3/16]lr(LinearWarmup): 0.00087364, CELoss: 2.86637, loss: 2.86637, batch_cost: 0.26352s, reader_cost: 0.00008, ips: 242.86384 samples/s, eta: 0:01:27
+[2026/12/11 06:46:25] ppcls INFO: [Train][Epoch 12/32][Iter: 4/16]lr(LinearWarmup): 0.00087121, CELoss: 2.94931, loss: 2.94931, batch_cost: 0.26220s, reader_cost: 0.00007, ips: 244.08860 samples/s, eta: 0:01:27
+[2026/12/11 06:46:25] ppcls INFO: [Train][Epoch 12/32][Iter: 5/16]lr(LinearWarmup): 0.00086877, CELoss: 3.03338, loss: 3.03338, batch_cost: 0.26313s, reader_cost: 0.00007, ips: 243.22561 samples/s, eta: 0:01:27
+[2026/12/11 06:46:25] ppcls INFO: [Train][Epoch 12/32][Iter: 6/16]lr(LinearWarmup): 0.00086631, CELoss: 3.04547, loss: 3.04547, batch_cost: 0.26371s, reader_cost: 0.00007, ips: 242.69191 samples/s, eta: 0:01:27
+[2026/12/11 06:46:26] ppcls INFO: [Train][Epoch 12/32][Iter: 7/16]lr(LinearWarmup): 0.00086382, CELoss: 3.02568, loss: 3.02568, batch_cost: 0.26948s, reader_cost: 0.00008, ips: 237.49486 samples/s, eta: 0:01:28
+[2026/12/11 06:46:26] ppcls INFO: [Train][Epoch 12/32][Iter: 8/16]lr(LinearWarmup): 0.00086132, CELoss: 3.11631, loss: 3.11631, batch_cost: 0.26941s, reader_cost: 0.00008, ips: 237.55539 samples/s, eta: 0:01:28
+[2026/12/11 06:46:26] ppcls INFO: [Train][Epoch 12/32][Iter: 9/16]lr(LinearWarmup): 0.00085880, CELoss: 3.12111, loss: 3.12111, batch_cost: 0.26642s, reader_cost: 0.00008, ips: 240.21865 samples/s, eta: 0:01:27
+[2026/12/11 06:46:27] ppcls INFO: [Train][Epoch 12/32][Iter: 10/16]lr(LinearWarmup): 0.00085626, CELoss: 3.03749, loss: 3.03749, batch_cost: 0.27343s, reader_cost: 0.00008, ips: 234.06367 samples/s, eta: 0:01:29
+[2026/12/11 06:46:27] ppcls INFO: [Train][Epoch 12/32][Iter: 11/16]lr(LinearWarmup): 0.00085370, CELoss: 3.07372, loss: 3.07372, batch_cost: 0.26303s, reader_cost: 0.00008, ips: 243.31556 samples/s, eta: 0:01:25
+[2026/12/11 06:46:27] ppcls INFO: [Train][Epoch 12/32][Iter: 12/16]lr(LinearWarmup): 0.00085112, CELoss: 3.02897, loss: 3.02897, batch_cost: 0.26198s, reader_cost: 0.00008, ips: 244.29718 samples/s, eta: 0:01:24
+[2026/12/11 06:46:27] ppcls INFO: [Train][Epoch 12/32][Iter: 13/16]lr(LinearWarmup): 0.00084853, CELoss: 3.04466, loss: 3.04466, batch_cost: 0.27199s, reader_cost: 0.00008, ips: 235.30684 samples/s, eta: 0:01:27
+[2026/12/11 06:46:28] ppcls INFO: [Train][Epoch 12/32][Iter: 14/16]lr(LinearWarmup): 0.00084591, CELoss: 3.04735, loss: 3.04735, batch_cost: 0.26155s, reader_cost: 0.00012, ips: 244.69067 samples/s, eta: 0:01:24
+[2026/12/11 06:46:28] ppcls INFO: [Train][Epoch 12/32][Iter: 15/16]lr(LinearWarmup): 0.00084328, CELoss: 3.07697, loss: 3.07697, batch_cost: 0.25367s, reader_cost: 0.00007, ips: 236.52802 samples/s, eta: 0:01:21
+[2026/12/11 06:46:28] ppcls INFO: [Train][Epoch 12/32][Avg]CELoss: 3.07697, loss: 3.07697
+[2026/12/11 06:46:31] ppcls INFO: [Train][Epoch 13/32][Iter: 0/16]lr(LinearWarmup): 0.00084063, CELoss: 3.69955, loss: 3.69955, batch_cost: 2.92225s, reader_cost: 2.63390, ips: 21.90094 samples/s, eta: 0:15:35
+[2026/12/11 06:46:31] ppcls INFO: [Train][Epoch 13/32][Iter: 1/16]lr(LinearWarmup): 0.00083796, CELoss: 2.65421, loss: 2.65421, batch_cost: 0.27726s, reader_cost: 0.00009, ips: 230.83319 samples/s, eta: 0:01:28
+[2026/12/11 06:46:31] ppcls INFO: [Train][Epoch 13/32][Iter: 2/16]lr(LinearWarmup): 0.00083527, CELoss: 2.82772, loss: 2.82772, batch_cost: 0.27033s, reader_cost: 0.00009, ips: 236.74396 samples/s, eta: 0:01:25
+[2026/12/11 06:46:32] ppcls INFO: [Train][Epoch 13/32][Iter: 3/16]lr(LinearWarmup): 0.00083257, CELoss: 2.89321, loss: 2.89321, batch_cost: 0.26370s, reader_cost: 0.00008, ips: 242.70135 samples/s, eta: 0:01:23
+[2026/12/11 06:46:32] ppcls INFO: [Train][Epoch 13/32][Iter: 4/16]lr(LinearWarmup): 0.00082984, CELoss: 2.81228, loss: 2.81228, batch_cost: 0.26204s, reader_cost: 0.00007, ips: 244.23961 samples/s, eta: 0:01:22
+[2026/12/11 06:46:32] ppcls INFO: [Train][Epoch 13/32][Iter: 5/16]lr(LinearWarmup): 0.00082710, CELoss: 2.80124, loss: 2.80124, batch_cost: 0.26416s, reader_cost: 0.00008, ips: 242.27989 samples/s, eta: 0:01:23
+[2026/12/11 06:46:32] ppcls INFO: [Train][Epoch 13/32][Iter: 6/16]lr(LinearWarmup): 0.00082435, CELoss: 2.88068, loss: 2.88068, batch_cost: 0.26159s, reader_cost: 0.00008, ips: 244.65566 samples/s, eta: 0:01:22
+[2026/12/11 06:46:33] ppcls INFO: [Train][Epoch 13/32][Iter: 7/16]lr(LinearWarmup): 0.00082157, CELoss: 3.00918, loss: 3.00918, batch_cost: 0.28421s, reader_cost: 0.00007, ips: 225.18620 samples/s, eta: 0:01:28
+[2026/12/11 06:46:33] ppcls INFO: [Train][Epoch 13/32][Iter: 8/16]lr(LinearWarmup): 0.00081878, CELoss: 3.06044, loss: 3.06044, batch_cost: 0.26082s, reader_cost: 0.00008, ips: 245.37892 samples/s, eta: 0:01:21
+[2026/12/11 06:46:33] ppcls INFO: [Train][Epoch 13/32][Iter: 9/16]lr(LinearWarmup): 0.00081597, CELoss: 2.95511, loss: 2.95511, batch_cost: 0.27271s, reader_cost: 0.00007, ips: 234.68125 samples/s, eta: 0:01:24
+[2026/12/11 06:46:33] ppcls INFO: [Train][Epoch 13/32][Iter: 10/16]lr(LinearWarmup): 0.00081315, CELoss: 3.03706, loss: 3.03706, batch_cost: 0.26097s, reader_cost: 0.00010, ips: 245.23612 samples/s, eta: 0:01:20
+[2026/12/11 06:46:34] ppcls INFO: [Train][Epoch 13/32][Iter: 11/16]lr(LinearWarmup): 0.00081031, CELoss: 3.08798, loss: 3.08798, batch_cost: 0.26032s, reader_cost: 0.00006, ips: 245.85176 samples/s, eta: 0:01:20
+[2026/12/11 06:46:34] ppcls INFO: [Train][Epoch 13/32][Iter: 12/16]lr(LinearWarmup): 0.00080745, CELoss: 3.09709, loss: 3.09709, batch_cost: 0.26041s, reader_cost: 0.00007, ips: 245.76263 samples/s, eta: 0:01:20
+[2026/12/11 06:46:34] ppcls INFO: [Train][Epoch 13/32][Iter: 13/16]lr(LinearWarmup): 0.00080458, CELoss: 3.02151, loss: 3.02151, batch_cost: 0.26226s, reader_cost: 0.00006, ips: 244.03445 samples/s, eta: 0:01:20
+[2026/12/11 06:46:35] ppcls INFO: [Train][Epoch 13/32][Iter: 14/16]lr(LinearWarmup): 0.00080169, CELoss: 3.04176, loss: 3.04176, batch_cost: 0.26058s, reader_cost: 0.00006, ips: 245.60253 samples/s, eta: 0:01:19
+[2026/12/11 06:46:35] ppcls INFO: [Train][Epoch 13/32][Iter: 15/16]lr(LinearWarmup): 0.00079878, CELoss: 3.02992, loss: 3.02992, batch_cost: 0.25300s, reader_cost: 0.00007, ips: 237.15167 samples/s, eta: 0:01:17
+[2026/12/11 06:46:35] ppcls INFO: [Train][Epoch 13/32][Avg]CELoss: 3.02992, loss: 3.02992
+[2026/12/11 06:46:38] ppcls INFO: [Train][Epoch 14/32][Iter: 0/16]lr(LinearWarmup): 0.00079586, CELoss: 3.06968, loss: 3.06968, batch_cost: 2.85961s, reader_cost: 2.57449, ips: 22.38069 samples/s, eta: 0:14:29
+[2026/12/11 06:46:38] ppcls INFO: [Train][Epoch 14/32][Iter: 1/16]lr(LinearWarmup): 0.00079292, CELoss: 3.15446, loss: 3.15446, batch_cost: 0.27370s, reader_cost: 0.00010, ips: 233.83185 samples/s, eta: 0:01:22
+[2026/12/11 06:46:38] ppcls INFO: [Train][Epoch 14/32][Iter: 2/16]lr(LinearWarmup): 0.00078997, CELoss: 3.06951, loss: 3.06951, batch_cost: 0.26548s, reader_cost: 0.00009, ips: 241.07468 samples/s, eta: 0:01:20
+[2026/12/11 06:46:38] ppcls INFO: [Train][Epoch 14/32][Iter: 3/16]lr(LinearWarmup): 0.00078700, CELoss: 3.06265, loss: 3.06265, batch_cost: 0.26324s, reader_cost: 0.00007, ips: 243.12538 samples/s, eta: 0:01:19
+[2026/12/11 06:46:39] ppcls INFO: [Train][Epoch 14/32][Iter: 4/16]lr(LinearWarmup): 0.00078402, CELoss: 3.01246, loss: 3.01246, batch_cost: 0.26142s, reader_cost: 0.00007, ips: 244.81721 samples/s, eta: 0:01:18
+[2026/12/11 06:46:39] ppcls INFO: [Train][Epoch 14/32][Iter: 5/16]lr(LinearWarmup): 0.00078102, CELoss: 2.86340, loss: 2.86340, batch_cost: 0.26133s, reader_cost: 0.00007, ips: 244.90007 samples/s, eta: 0:01:18
+[2026/12/11 06:46:39] ppcls INFO: [Train][Epoch 14/32][Iter: 6/16]lr(LinearWarmup): 0.00077801, CELoss: 2.81508, loss: 2.81508, batch_cost: 0.26455s, reader_cost: 0.00010, ips: 241.92376 samples/s, eta: 0:01:18
+[2026/12/11 06:46:40] ppcls INFO: [Train][Epoch 14/32][Iter: 7/16]lr(LinearWarmup): 0.00077498, CELoss: 2.90541, loss: 2.90541, batch_cost: 0.27074s, reader_cost: 0.00006, ips: 236.38621 samples/s, eta: 0:01:20
+[2026/12/11 06:46:40] ppcls INFO: [Train][Epoch 14/32][Iter: 8/16]lr(LinearWarmup): 0.00077194, CELoss: 2.83223, loss: 2.83223, batch_cost: 0.26185s, reader_cost: 0.00007, ips: 244.41174 samples/s, eta: 0:01:17
+[2026/12/11 06:46:40] ppcls INFO: [Train][Epoch 14/32][Iter: 9/16]lr(LinearWarmup): 0.00076888, CELoss: 2.80326, loss: 2.80326, batch_cost: 0.26071s, reader_cost: 0.00007, ips: 245.47945 samples/s, eta: 0:01:16
+[2026/12/11 06:46:40] ppcls INFO: [Train][Epoch 14/32][Iter: 10/16]lr(LinearWarmup): 0.00076581, CELoss: 2.79946, loss: 2.79946, batch_cost: 0.26130s, reader_cost: 0.00007, ips: 244.92577 samples/s, eta: 0:01:16
+[2026/12/11 06:46:41] ppcls INFO: [Train][Epoch 14/32][Iter: 11/16]lr(LinearWarmup): 0.00076273, CELoss: 2.82997, loss: 2.82997, batch_cost: 0.26145s, reader_cost: 0.00006, ips: 244.78796 samples/s, eta: 0:01:16
+[2026/12/11 06:46:41] ppcls INFO: [Train][Epoch 14/32][Iter: 12/16]lr(LinearWarmup): 0.00075963, CELoss: 2.80215, loss: 2.80215, batch_cost: 0.26072s, reader_cost: 0.00006, ips: 245.47383 samples/s, eta: 0:01:16
+[2026/12/11 06:46:41] ppcls INFO: [Train][Epoch 14/32][Iter: 13/16]lr(LinearWarmup): 0.00075651, CELoss: 2.84629, loss: 2.84629, batch_cost: 0.26326s, reader_cost: 0.00006, ips: 243.10666 samples/s, eta: 0:01:16
+[2026/12/11 06:46:41] ppcls INFO: [Train][Epoch 14/32][Iter: 14/16]lr(LinearWarmup): 0.00075339, CELoss: 2.88626, loss: 2.88626, batch_cost: 0.27704s, reader_cost: 0.00006, ips: 231.01039 samples/s, eta: 0:01:20
+[2026/12/11 06:46:42] ppcls INFO: [Train][Epoch 14/32][Iter: 15/16]lr(LinearWarmup): 0.00075025, CELoss: 2.83511, loss: 2.83511, batch_cost: 0.25315s, reader_cost: 0.00008, ips: 237.00962 samples/s, eta: 0:01:13
+[2026/12/11 06:46:42] ppcls INFO: [Train][Epoch 14/32][Avg]CELoss: 2.83511, loss: 2.83511
+[2026/12/11 06:46:44] ppcls INFO: [Train][Epoch 15/32][Iter: 0/16]lr(LinearWarmup): 0.00074710, CELoss: 3.20186, loss: 3.20186, batch_cost: 2.77947s, reader_cost: 2.49509, ips: 23.02599 samples/s, eta: 0:13:20
+[2026/12/11 06:46:45] ppcls INFO: [Train][Epoch 15/32][Iter: 1/16]lr(LinearWarmup): 0.00074393, CELoss: 3.35595, loss: 3.35595, batch_cost: 0.27253s, reader_cost: 0.00009, ips: 234.84057 samples/s, eta: 0:01:18
+[2026/12/11 06:46:45] ppcls INFO: [Train][Epoch 15/32][Iter: 2/16]lr(LinearWarmup): 0.00074075, CELoss: 2.96750, loss: 2.96750, batch_cost: 0.26724s, reader_cost: 0.00009, ips: 239.48207 samples/s, eta: 0:01:16
+[2026/12/11 06:46:45] ppcls INFO: [Train][Epoch 15/32][Iter: 3/16]lr(LinearWarmup): 0.00073756, CELoss: 2.87857, loss: 2.87857, batch_cost: 0.26698s, reader_cost: 0.00008, ips: 239.72032 samples/s, eta: 0:01:16
+[2026/12/11 06:46:45] ppcls INFO: [Train][Epoch 15/32][Iter: 4/16]lr(LinearWarmup): 0.00073436, CELoss: 2.86764, loss: 2.86764, batch_cost: 0.26215s, reader_cost: 0.00008, ips: 244.13721 samples/s, eta: 0:01:14
+[2026/12/11 06:46:46] ppcls INFO: [Train][Epoch 15/32][Iter: 5/16]lr(LinearWarmup): 0.00073114, CELoss: 2.74331, loss: 2.74331, batch_cost: 0.26208s, reader_cost: 0.00007, ips: 244.20273 samples/s, eta: 0:01:14
+[2026/12/11 06:46:46] ppcls INFO: [Train][Epoch 15/32][Iter: 6/16]lr(LinearWarmup): 0.00072792, CELoss: 2.72070, loss: 2.72070, batch_cost: 0.26234s, reader_cost: 0.00007, ips: 243.96038 samples/s, eta: 0:01:13
+[2026/12/11 06:46:46] ppcls INFO: [Train][Epoch 15/32][Iter: 7/16]lr(LinearWarmup): 0.00072468, CELoss: 2.76157, loss: 2.76157, batch_cost: 0.26400s, reader_cost: 0.00011, ips: 242.42561 samples/s, eta: 0:01:14
+[2026/12/11 06:46:47] ppcls INFO: [Train][Epoch 15/32][Iter: 8/16]lr(LinearWarmup): 0.00072142, CELoss: 2.79002, loss: 2.79002, batch_cost: 0.26176s, reader_cost: 0.00007, ips: 244.49500 samples/s, eta: 0:01:13
+[2026/12/11 06:46:47] ppcls INFO: [Train][Epoch 15/32][Iter: 9/16]lr(LinearWarmup): 0.00071816, CELoss: 2.78396, loss: 2.78396, batch_cost: 0.26760s, reader_cost: 0.00007, ips: 239.16224 samples/s, eta: 0:01:14
+[2026/12/11 06:46:47] ppcls INFO: [Train][Epoch 15/32][Iter: 10/16]lr(LinearWarmup): 0.00071488, CELoss: 2.84504, loss: 2.84504, batch_cost: 0.26054s, reader_cost: 0.00007, ips: 245.64028 samples/s, eta: 0:01:12
+[2026/12/11 06:46:47] ppcls INFO: [Train][Epoch 15/32][Iter: 11/16]lr(LinearWarmup): 0.00071160, CELoss: 2.85579, loss: 2.85579, batch_cost: 0.26200s, reader_cost: 0.00007, ips: 244.27029 samples/s, eta: 0:01:12
+[2026/12/11 06:46:48] ppcls INFO: [Train][Epoch 15/32][Iter: 12/16]lr(LinearWarmup): 0.00070830, CELoss: 2.90028, loss: 2.90028, batch_cost: 0.26434s, reader_cost: 0.00015, ips: 242.10813 samples/s, eta: 0:01:12
+[2026/12/11 06:46:48] ppcls INFO: [Train][Epoch 15/32][Iter: 13/16]lr(LinearWarmup): 0.00070499, CELoss: 2.90688, loss: 2.90688, batch_cost: 0.26055s, reader_cost: 0.00013, ips: 245.63511 samples/s, eta: 0:01:11
+[2026/12/11 06:46:48] ppcls INFO: [Train][Epoch 15/32][Iter: 14/16]lr(LinearWarmup): 0.00070167, CELoss: 2.93843, loss: 2.93843, batch_cost: 0.25979s, reader_cost: 0.00006, ips: 246.35152 samples/s, eta: 0:01:11
+[2026/12/11 06:46:48] ppcls INFO: [Train][Epoch 15/32][Iter: 15/16]lr(LinearWarmup): 0.00069834, CELoss: 2.90270, loss: 2.90270, batch_cost: 0.25271s, reader_cost: 0.00006, ips: 237.42665 samples/s, eta: 0:01:08
+[2026/12/11 06:46:48] ppcls INFO: [Train][Epoch 15/32][Avg]CELoss: 2.90270, loss: 2.90270
+[2026/12/11 06:46:51] ppcls INFO: [Train][Epoch 16/32][Iter: 0/16]lr(LinearWarmup): 0.00069500, CELoss: 3.01932, loss: 3.01932, batch_cost: 2.90474s, reader_cost: 2.61212, ips: 22.03296 samples/s, eta: 0:13:10
+[2026/12/11 06:46:52] ppcls INFO: [Train][Epoch 16/32][Iter: 1/16]lr(LinearWarmup): 0.00069165, CELoss: 2.67648, loss: 2.67648, batch_cost: 0.27441s, reader_cost: 0.00009, ips: 233.22521 samples/s, eta: 0:01:14
+[2026/12/11 06:46:52] ppcls INFO: [Train][Epoch 16/32][Iter: 2/16]lr(LinearWarmup): 0.00068829, CELoss: 2.97849, loss: 2.97849, batch_cost: 0.26567s, reader_cost: 0.00013, ips: 240.89772 samples/s, eta: 0:01:11
+[2026/12/11 06:46:52] ppcls INFO: [Train][Epoch 16/32][Iter: 3/16]lr(LinearWarmup): 0.00068492, CELoss: 2.97432, loss: 2.97432, batch_cost: 0.26323s, reader_cost: 0.00007, ips: 243.13374 samples/s, eta: 0:01:10
+[2026/12/11 06:46:52] ppcls INFO: [Train][Epoch 16/32][Iter: 4/16]lr(LinearWarmup): 0.00068154, CELoss: 3.00668, loss: 3.00668, batch_cost: 0.26061s, reader_cost: 0.00008, ips: 245.58006 samples/s, eta: 0:01:09
+[2026/12/11 06:46:53] ppcls INFO: [Train][Epoch 16/32][Iter: 5/16]lr(LinearWarmup): 0.00067815, CELoss: 2.89741, loss: 2.89741, batch_cost: 0.26166s, reader_cost: 0.00007, ips: 244.58967 samples/s, eta: 0:01:09
+[2026/12/11 06:46:53] ppcls INFO: [Train][Epoch 16/32][Iter: 6/16]lr(LinearWarmup): 0.00067475, CELoss: 2.85230, loss: 2.85230, batch_cost: 0.26292s, reader_cost: 0.00009, ips: 243.41661 samples/s, eta: 0:01:09
+[2026/12/11 06:46:53] ppcls INFO: [Train][Epoch 16/32][Iter: 7/16]lr(LinearWarmup): 0.00067134, CELoss: 2.92917, loss: 2.92917, batch_cost: 0.26388s, reader_cost: 0.00007, ips: 242.53250 samples/s, eta: 0:01:09
+[2026/12/11 06:46:53] ppcls INFO: [Train][Epoch 16/32][Iter: 8/16]lr(LinearWarmup): 0.00066792, CELoss: 2.98025, loss: 2.98025, batch_cost: 0.26320s, reader_cost: 0.00008, ips: 243.16502 samples/s, eta: 0:01:09
+[2026/12/11 06:46:54] ppcls INFO: [Train][Epoch 16/32][Iter: 9/16]lr(LinearWarmup): 0.00066449, CELoss: 3.00256, loss: 3.00256, batch_cost: 0.26603s, reader_cost: 0.00007, ips: 240.57323 samples/s, eta: 0:01:09
+[2026/12/11 06:46:54] ppcls INFO: [Train][Epoch 16/32][Iter: 10/16]lr(LinearWarmup): 0.00066106, CELoss: 2.89631, loss: 2.89631, batch_cost: 0.26159s, reader_cost: 0.00007, ips: 244.65900 samples/s, eta: 0:01:08
+[2026/12/11 06:46:54] ppcls INFO: [Train][Epoch 16/32][Iter: 11/16]lr(LinearWarmup): 0.00065762, CELoss: 2.81991, loss: 2.81991, batch_cost: 0.26195s, reader_cost: 0.00007, ips: 244.32209 samples/s, eta: 0:01:08
+[2026/12/11 06:46:54] ppcls INFO: [Train][Epoch 16/32][Iter: 12/16]lr(LinearWarmup): 0.00065416, CELoss: 2.76407, loss: 2.76407, batch_cost: 0.26133s, reader_cost: 0.00010, ips: 244.90208 samples/s, eta: 0:01:07
+[2026/12/11 06:46:55] ppcls INFO: [Train][Epoch 16/32][Iter: 13/16]lr(LinearWarmup): 0.00065070, CELoss: 2.80937, loss: 2.80937, batch_cost: 0.26104s, reader_cost: 0.00010, ips: 245.17631 samples/s, eta: 0:01:07
+[2026/12/11 06:46:55] ppcls INFO: [Train][Epoch 16/32][Iter: 14/16]lr(LinearWarmup): 0.00064723, CELoss: 2.83619, loss: 2.83619, batch_cost: 0.26006s, reader_cost: 0.00010, ips: 246.09947 samples/s, eta: 0:01:07
+[2026/12/11 06:46:55] ppcls INFO: [Train][Epoch 16/32][Iter: 15/16]lr(LinearWarmup): 0.00064376, CELoss: 2.78674, loss: 2.78674, batch_cost: 0.25245s, reader_cost: 0.00007, ips: 237.67263 samples/s, eta: 0:01:04
+[2026/12/11 06:46:55] ppcls INFO: [Train][Epoch 16/32][Avg]CELoss: 2.78674, loss: 2.78674
+[2026/12/11 06:46:58] ppcls INFO: [Train][Epoch 17/32][Iter: 0/16]lr(LinearWarmup): 0.00064027, CELoss: 2.46426, loss: 2.46426, batch_cost: 2.55318s, reader_cost: 2.25913, ips: 25.06674 samples/s, eta: 0:10:53
+[2026/12/11 06:46:58] ppcls INFO: [Train][Epoch 17/32][Iter: 1/16]lr(LinearWarmup): 0.00063678, CELoss: 2.33141, loss: 2.33141, batch_cost: 0.27665s, reader_cost: 0.00009, ips: 231.34127 samples/s, eta: 0:01:10
+[2026/12/11 06:46:58] ppcls INFO: [Train][Epoch 17/32][Iter: 2/16]lr(LinearWarmup): 0.00063329, CELoss: 2.44823, loss: 2.44823, batch_cost: 0.27241s, reader_cost: 0.00009, ips: 234.93841 samples/s, eta: 0:01:09
+[2026/12/11 06:46:59] ppcls INFO: [Train][Epoch 17/32][Iter: 3/16]lr(LinearWarmup): 0.00062978, CELoss: 2.45692, loss: 2.45692, batch_cost: 0.26484s, reader_cost: 0.00008, ips: 241.65958 samples/s, eta: 0:01:07
+[2026/12/11 06:46:59] ppcls INFO: [Train][Epoch 17/32][Iter: 4/16]lr(LinearWarmup): 0.00062627, CELoss: 2.43821, loss: 2.43821, batch_cost: 0.26152s, reader_cost: 0.00007, ips: 244.72391 samples/s, eta: 0:01:05
+[2026/12/11 06:46:59] ppcls INFO: [Train][Epoch 17/32][Iter: 5/16]lr(LinearWarmup): 0.00062275, CELoss: 2.55967, loss: 2.55967, batch_cost: 0.26109s, reader_cost: 0.00007, ips: 245.12482 samples/s, eta: 0:01:05
+[2026/12/11 06:46:59] ppcls INFO: [Train][Epoch 17/32][Iter: 6/16]lr(LinearWarmup): 0.00061922, CELoss: 2.62838, loss: 2.62838, batch_cost: 0.26320s, reader_cost: 0.00008, ips: 243.15687 samples/s, eta: 0:01:05
+[2026/12/11 06:47:00] ppcls INFO: [Train][Epoch 17/32][Iter: 7/16]lr(LinearWarmup): 0.00061569, CELoss: 2.54649, loss: 2.54649, batch_cost: 0.26077s, reader_cost: 0.00007, ips: 245.43074 samples/s, eta: 0:01:04
+[2026/12/11 06:47:00] ppcls INFO: [Train][Epoch 17/32][Iter: 8/16]lr(LinearWarmup): 0.00061216, CELoss: 2.50768, loss: 2.50768, batch_cost: 0.26239s, reader_cost: 0.00006, ips: 243.90806 samples/s, eta: 0:01:05
+[2026/12/11 06:47:00] ppcls INFO: [Train][Epoch 17/32][Iter: 9/16]lr(LinearWarmup): 0.00060861, CELoss: 2.42795, loss: 2.42795, batch_cost: 0.26116s, reader_cost: 0.00007, ips: 245.06485 samples/s, eta: 0:01:04
+[2026/12/11 06:47:00] ppcls INFO: [Train][Epoch 17/32][Iter: 10/16]lr(LinearWarmup): 0.00060506, CELoss: 2.48362, loss: 2.48362, batch_cost: 0.26082s, reader_cost: 0.00006, ips: 245.37937 samples/s, eta: 0:01:04
+[2026/12/11 06:47:01] ppcls INFO: [Train][Epoch 17/32][Iter: 11/16]lr(LinearWarmup): 0.00060151, CELoss: 2.52077, loss: 2.52077, batch_cost: 0.26106s, reader_cost: 0.00006, ips: 245.15124 samples/s, eta: 0:01:03
+[2026/12/11 06:47:01] ppcls INFO: [Train][Epoch 17/32][Iter: 12/16]lr(LinearWarmup): 0.00059795, CELoss: 2.48883, loss: 2.48883, batch_cost: 0.26039s, reader_cost: 0.00006, ips: 245.78535 samples/s, eta: 0:01:03
+[2026/12/11 06:47:01] ppcls INFO: [Train][Epoch 17/32][Iter: 13/16]lr(LinearWarmup): 0.00059438, CELoss: 2.43859, loss: 2.43859, batch_cost: 0.26337s, reader_cost: 0.00006, ips: 243.00146 samples/s, eta: 0:01:03
+[2026/12/11 06:47:01] ppcls INFO: [Train][Epoch 17/32][Iter: 14/16]lr(LinearWarmup): 0.00059081, CELoss: 2.49405, loss: 2.49405, batch_cost: 0.26279s, reader_cost: 0.00006, ips: 243.53962 samples/s, eta: 0:01:03
+[2026/12/11 06:47:02] ppcls INFO: [Train][Epoch 17/32][Iter: 15/16]lr(LinearWarmup): 0.00058724, CELoss: 2.49109, loss: 2.49109, batch_cost: 0.25163s, reader_cost: 0.00007, ips: 238.44527 samples/s, eta: 0:01:00
+[2026/12/11 06:47:02] ppcls INFO: [Train][Epoch 17/32][Avg]CELoss: 2.49109, loss: 2.49109
+[2026/12/11 06:47:04] ppcls INFO: [Train][Epoch 18/32][Iter: 0/16]lr(LinearWarmup): 0.00058366, CELoss: 2.82218, loss: 2.82218, batch_cost: 2.77933s, reader_cost: 2.49758, ips: 23.02713 samples/s, eta: 0:11:07
+[2026/12/11 06:47:05] ppcls INFO: [Train][Epoch 18/32][Iter: 1/16]lr(LinearWarmup): 0.00058007, CELoss: 2.25974, loss: 2.25974, batch_cost: 0.27092s, reader_cost: 0.00010, ips: 236.22915 samples/s, eta: 0:01:04
+[2026/12/11 06:47:05] ppcls INFO: [Train][Epoch 18/32][Iter: 2/16]lr(LinearWarmup): 0.00057649, CELoss: 2.51965, loss: 2.51965, batch_cost: 0.26851s, reader_cost: 0.00011, ips: 238.35611 samples/s, eta: 0:01:03
+[2026/12/11 06:47:05] ppcls INFO: [Train][Epoch 18/32][Iter: 3/16]lr(LinearWarmup): 0.00057289, CELoss: 2.45068, loss: 2.45068, batch_cost: 0.26409s, reader_cost: 0.00013, ips: 242.34048 samples/s, eta: 0:01:02
+[2026/12/11 06:47:06] ppcls INFO: [Train][Epoch 18/32][Iter: 4/16]lr(LinearWarmup): 0.00056930, CELoss: 2.45661, loss: 2.45661, batch_cost: 0.26399s, reader_cost: 0.00007, ips: 242.43218 samples/s, eta: 0:01:02
+[2026/12/11 06:47:06] ppcls INFO: [Train][Epoch 18/32][Iter: 5/16]lr(LinearWarmup): 0.00056570, CELoss: 2.49324, loss: 2.49324, batch_cost: 0.26318s, reader_cost: 0.00007, ips: 243.17581 samples/s, eta: 0:01:01
+[2026/12/11 06:47:06] ppcls INFO: [Train][Epoch 18/32][Iter: 6/16]lr(LinearWarmup): 0.00056209, CELoss: 2.56271, loss: 2.56271, batch_cost: 0.26073s, reader_cost: 0.00007, ips: 245.46014 samples/s, eta: 0:01:01
+[2026/12/11 06:47:06] ppcls INFO: [Train][Epoch 18/32][Iter: 7/16]lr(LinearWarmup): 0.00055849, CELoss: 2.50995, loss: 2.50995, batch_cost: 0.26104s, reader_cost: 0.00007, ips: 245.17094 samples/s, eta: 0:01:00
+[2026/12/11 06:47:07] ppcls INFO: [Train][Epoch 18/32][Iter: 8/16]lr(LinearWarmup): 0.00055488, CELoss: 2.43947, loss: 2.43947, batch_cost: 0.26430s, reader_cost: 0.00008, ips: 242.14963 samples/s, eta: 0:01:01
+[2026/12/11 06:47:07] ppcls INFO: [Train][Epoch 18/32][Iter: 9/16]lr(LinearWarmup): 0.00055127, CELoss: 2.48391, loss: 2.48391, batch_cost: 0.26036s, reader_cost: 0.00007, ips: 245.81551 samples/s, eta: 0:01:00
+[2026/12/11 06:47:07] ppcls INFO: [Train][Epoch 18/32][Iter: 10/16]lr(LinearWarmup): 0.00054765, CELoss: 2.50879, loss: 2.50879, batch_cost: 0.27182s, reader_cost: 0.00006, ips: 235.45173 samples/s, eta: 0:01:02
+[2026/12/11 06:47:07] ppcls INFO: [Train][Epoch 18/32][Iter: 11/16]lr(LinearWarmup): 0.00054403, CELoss: 2.54450, loss: 2.54450, batch_cost: 0.26154s, reader_cost: 0.00010, ips: 244.70116 samples/s, eta: 0:00:59
+[2026/12/11 06:47:08] ppcls INFO: [Train][Epoch 18/32][Iter: 12/16]lr(LinearWarmup): 0.00054041, CELoss: 2.58290, loss: 2.58290, batch_cost: 0.26174s, reader_cost: 0.00006, ips: 244.52016 samples/s, eta: 0:00:59
+[2026/12/11 06:47:08] ppcls INFO: [Train][Epoch 18/32][Iter: 13/16]lr(LinearWarmup): 0.00053679, CELoss: 2.55829, loss: 2.55829, batch_cost: 0.26089s, reader_cost: 0.00007, ips: 245.31142 samples/s, eta: 0:00:59
+[2026/12/11 06:47:08] ppcls INFO: [Train][Epoch 18/32][Iter: 14/16]lr(LinearWarmup): 0.00053317, CELoss: 2.57286, loss: 2.57286, batch_cost: 0.25947s, reader_cost: 0.00006, ips: 246.65689 samples/s, eta: 0:00:58
+[2026/12/11 06:47:08] ppcls INFO: [Train][Epoch 18/32][Iter: 15/16]lr(LinearWarmup): 0.00052954, CELoss: 2.59911, loss: 2.59911, batch_cost: 0.25184s, reader_cost: 0.00007, ips: 238.24527 samples/s, eta: 0:00:56
+[2026/12/11 06:47:08] ppcls INFO: [Train][Epoch 18/32][Avg]CELoss: 2.59911, loss: 2.59911
+[2026/12/11 06:47:11] ppcls INFO: [Train][Epoch 19/32][Iter: 0/16]lr(LinearWarmup): 0.00052592, CELoss: 2.25951, loss: 2.25951, batch_cost: 2.79357s, reader_cost: 2.50437, ips: 22.90976 samples/s, eta: 0:10:25
+[2026/12/11 06:47:12] ppcls INFO: [Train][Epoch 19/32][Iter: 1/16]lr(LinearWarmup): 0.00052229, CELoss: 2.54691, loss: 2.54691, batch_cost: 0.27514s, reader_cost: 0.00009, ips: 232.60720 samples/s, eta: 0:01:01
+[2026/12/11 06:47:12] ppcls INFO: [Train][Epoch 19/32][Iter: 2/16]lr(LinearWarmup): 0.00051866, CELoss: 2.66578, loss: 2.66578, batch_cost: 0.26679s, reader_cost: 0.00009, ips: 239.88956 samples/s, eta: 0:00:59
+[2026/12/11 06:47:12] ppcls INFO: [Train][Epoch 19/32][Iter: 3/16]lr(LinearWarmup): 0.00051503, CELoss: 2.50146, loss: 2.50146, batch_cost: 0.26383s, reader_cost: 0.00008, ips: 242.58444 samples/s, eta: 0:00:58
+[2026/12/11 06:47:12] ppcls INFO: [Train][Epoch 19/32][Iter: 4/16]lr(LinearWarmup): 0.00051140, CELoss: 2.57163, loss: 2.57163, batch_cost: 0.26109s, reader_cost: 0.00007, ips: 245.12773 samples/s, eta: 0:00:57
+[2026/12/11 06:47:13] ppcls INFO: [Train][Epoch 19/32][Iter: 5/16]lr(LinearWarmup): 0.00050776, CELoss: 2.61726, loss: 2.61726, batch_cost: 0.26143s, reader_cost: 0.00007, ips: 244.81051 samples/s, eta: 0:00:57
+[2026/12/11 06:47:13] ppcls INFO: [Train][Epoch 19/32][Iter: 6/16]lr(LinearWarmup): 0.00050413, CELoss: 2.70167, loss: 2.70167, batch_cost: 0.26083s, reader_cost: 0.00007, ips: 245.36658 samples/s, eta: 0:00:56
+[2026/12/11 06:47:13] ppcls INFO: [Train][Epoch 19/32][Iter: 7/16]lr(LinearWarmup): 0.00050050, CELoss: 2.65111, loss: 2.65111, batch_cost: 0.26058s, reader_cost: 0.00006, ips: 245.60837 samples/s, eta: 0:00:56
+[2026/12/11 06:47:13] ppcls INFO: [Train][Epoch 19/32][Iter: 8/16]lr(LinearWarmup): 0.00049687, CELoss: 2.68736, loss: 2.68736, batch_cost: 0.26104s, reader_cost: 0.00009, ips: 245.17766 samples/s, eta: 0:00:56
+[2026/12/11 06:47:14] ppcls INFO: [Train][Epoch 19/32][Iter: 9/16]lr(LinearWarmup): 0.00049324, CELoss: 2.70681, loss: 2.70681, batch_cost: 0.26258s, reader_cost: 0.00007, ips: 243.73156 samples/s, eta: 0:00:56
+[2026/12/11 06:47:14] ppcls INFO: [Train][Epoch 19/32][Iter: 10/16]lr(LinearWarmup): 0.00048960, CELoss: 2.63245, loss: 2.63245, batch_cost: 0.26269s, reader_cost: 0.00006, ips: 243.63069 samples/s, eta: 0:00:56
+[2026/12/11 06:47:14] ppcls INFO: [Train][Epoch 19/32][Iter: 11/16]lr(LinearWarmup): 0.00048597, CELoss: 2.65585, loss: 2.65585, batch_cost: 0.26198s, reader_cost: 0.00007, ips: 244.28985 samples/s, eta: 0:00:55
+[2026/12/11 06:47:14] ppcls INFO: [Train][Epoch 19/32][Iter: 12/16]lr(LinearWarmup): 0.00048234, CELoss: 2.62512, loss: 2.62512, batch_cost: 0.26038s, reader_cost: 0.00006, ips: 245.79796 samples/s, eta: 0:00:55
+[2026/12/11 06:47:15] ppcls INFO: [Train][Epoch 19/32][Iter: 13/16]lr(LinearWarmup): 0.00047871, CELoss: 2.60934, loss: 2.60934, batch_cost: 0.26127s, reader_cost: 0.00007, ips: 244.95885 samples/s, eta: 0:00:55
+[2026/12/11 06:47:15] ppcls INFO: [Train][Epoch 19/32][Iter: 14/16]lr(LinearWarmup): 0.00047508, CELoss: 2.64955, loss: 2.64955, batch_cost: 0.26363s, reader_cost: 0.00006, ips: 242.76193 samples/s, eta: 0:00:55
+[2026/12/11 06:47:15] ppcls INFO: [Train][Epoch 19/32][Iter: 15/16]lr(LinearWarmup): 0.00047146, CELoss: 2.59424, loss: 2.59424, batch_cost: 0.25226s, reader_cost: 0.00006, ips: 237.85211 samples/s, eta: 0:00:52
+[2026/12/11 06:47:15] ppcls INFO: [Train][Epoch 19/32][Avg]CELoss: 2.59424, loss: 2.59424
+[2026/12/11 06:47:18] ppcls INFO: [Train][Epoch 20/32][Iter: 0/16]lr(LinearWarmup): 0.00046783, CELoss: 3.04736, loss: 3.04736, batch_cost: 2.85806s, reader_cost: 2.56961, ips: 22.39278 samples/s, eta: 0:09:54
+[2026/12/11 06:47:18] ppcls INFO: [Train][Epoch 20/32][Iter: 1/16]lr(LinearWarmup): 0.00046421, CELoss: 2.82733, loss: 2.82733, batch_cost: 0.27362s, reader_cost: 0.00010, ips: 233.89807 samples/s, eta: 0:00:56
+[2026/12/11 06:47:19] ppcls INFO: [Train][Epoch 20/32][Iter: 2/16]lr(LinearWarmup): 0.00046059, CELoss: 2.66408, loss: 2.66408, batch_cost: 0.26735s, reader_cost: 0.00009, ips: 239.38704 samples/s, eta: 0:00:55
+[2026/12/11 06:47:19] ppcls INFO: [Train][Epoch 20/32][Iter: 3/16]lr(LinearWarmup): 0.00045697, CELoss: 2.78693, loss: 2.78693, batch_cost: 0.26310s, reader_cost: 0.00008, ips: 243.24963 samples/s, eta: 0:00:53
+[2026/12/11 06:47:19] ppcls INFO: [Train][Epoch 20/32][Iter: 4/16]lr(LinearWarmup): 0.00045335, CELoss: 2.84090, loss: 2.84090, batch_cost: 0.26135s, reader_cost: 0.00008, ips: 244.88331 samples/s, eta: 0:00:53
+[2026/12/11 06:47:19] ppcls INFO: [Train][Epoch 20/32][Iter: 5/16]lr(LinearWarmup): 0.00044973, CELoss: 2.80405, loss: 2.80405, batch_cost: 0.26113s, reader_cost: 0.00010, ips: 245.08991 samples/s, eta: 0:00:53
+[2026/12/11 06:47:20] ppcls INFO: [Train][Epoch 20/32][Iter: 6/16]lr(LinearWarmup): 0.00044612, CELoss: 2.91562, loss: 2.91562, batch_cost: 0.26021s, reader_cost: 0.00007, ips: 245.95628 samples/s, eta: 0:00:52
+[2026/12/11 06:47:20] ppcls INFO: [Train][Epoch 20/32][Iter: 7/16]lr(LinearWarmup): 0.00044251, CELoss: 2.92433, loss: 2.92433, batch_cost: 0.26296s, reader_cost: 0.00007, ips: 243.38682 samples/s, eta: 0:00:52
+[2026/12/11 06:47:20] ppcls INFO: [Train][Epoch 20/32][Iter: 8/16]lr(LinearWarmup): 0.00043891, CELoss: 2.93453, loss: 2.93453, batch_cost: 0.26144s, reader_cost: 0.00006, ips: 244.79734 samples/s, eta: 0:00:52
+[2026/12/11 06:47:20] ppcls INFO: [Train][Epoch 20/32][Iter: 9/16]lr(LinearWarmup): 0.00043530, CELoss: 2.96964, loss: 2.96964, batch_cost: 0.25962s, reader_cost: 0.00007, ips: 246.51373 samples/s, eta: 0:00:51
+[2026/12/11 06:47:21] ppcls INFO: [Train][Epoch 20/32][Iter: 10/16]lr(LinearWarmup): 0.00043170, CELoss: 2.93475, loss: 2.93475, batch_cost: 0.25958s, reader_cost: 0.00007, ips: 246.54973 samples/s, eta: 0:00:51
+[2026/12/11 06:47:21] ppcls INFO: [Train][Epoch 20/32][Iter: 11/16]lr(LinearWarmup): 0.00042811, CELoss: 2.95145, loss: 2.95145, batch_cost: 0.25992s, reader_cost: 0.00007, ips: 246.22498 samples/s, eta: 0:00:51
+[2026/12/11 06:47:21] ppcls INFO: [Train][Epoch 20/32][Iter: 12/16]lr(LinearWarmup): 0.00042451, CELoss: 2.89991, loss: 2.89991, batch_cost: 0.26394s, reader_cost: 0.00007, ips: 242.48123 samples/s, eta: 0:00:51
+[2026/12/11 06:47:21] ppcls INFO: [Train][Epoch 20/32][Iter: 13/16]lr(LinearWarmup): 0.00042093, CELoss: 2.86897, loss: 2.86897, batch_cost: 0.26009s, reader_cost: 0.00006, ips: 246.07172 samples/s, eta: 0:00:50
+[2026/12/11 06:47:22] ppcls INFO: [Train][Epoch 20/32][Iter: 14/16]lr(LinearWarmup): 0.00041734, CELoss: 2.89462, loss: 2.89462, batch_cost: 0.27221s, reader_cost: 0.00007, ips: 235.11373 samples/s, eta: 0:00:52
+[2026/12/11 06:47:22] ppcls INFO: [Train][Epoch 20/32][Iter: 15/16]lr(LinearWarmup): 0.00041376, CELoss: 2.89327, loss: 2.89327, batch_cost: 0.25189s, reader_cost: 0.00013, ips: 238.20175 samples/s, eta: 0:00:48
+[2026/12/11 06:47:22] ppcls INFO: [Train][Epoch 20/32][Avg]CELoss: 2.89327, loss: 2.89327
+[2026/12/11 06:47:25] ppcls INFO: [Train][Epoch 21/32][Iter: 0/16]lr(LinearWarmup): 0.00041019, CELoss: 1.75000, loss: 1.75000, batch_cost: 2.65333s, reader_cost: 2.36412, ips: 24.12067 samples/s, eta: 0:08:29
+[2026/12/11 06:47:25] ppcls INFO: [Train][Epoch 21/32][Iter: 1/16]lr(LinearWarmup): 0.00040662, CELoss: 2.33441, loss: 2.33441, batch_cost: 0.27019s, reader_cost: 0.00010, ips: 236.86701 samples/s, eta: 0:00:51
+[2026/12/11 06:47:25] ppcls INFO: [Train][Epoch 21/32][Iter: 2/16]lr(LinearWarmup): 0.00040305, CELoss: 2.40592, loss: 2.40592, batch_cost: 0.26973s, reader_cost: 0.00009, ips: 237.27234 samples/s, eta: 0:00:51
+[2026/12/11 06:47:25] ppcls INFO: [Train][Epoch 21/32][Iter: 3/16]lr(LinearWarmup): 0.00039949, CELoss: 2.57120, loss: 2.57120, batch_cost: 0.26596s, reader_cost: 0.00008, ips: 240.63987 samples/s, eta: 0:00:50
+[2026/12/11 06:47:26] ppcls INFO: [Train][Epoch 21/32][Iter: 4/16]lr(LinearWarmup): 0.00039594, CELoss: 2.60399, loss: 2.60399, batch_cost: 0.26199s, reader_cost: 0.00008, ips: 244.28340 samples/s, eta: 0:00:49
+[2026/12/11 06:47:26] ppcls INFO: [Train][Epoch 21/32][Iter: 5/16]lr(LinearWarmup): 0.00039239, CELoss: 2.45042, loss: 2.45042, batch_cost: 0.26067s, reader_cost: 0.00008, ips: 245.52458 samples/s, eta: 0:00:48
+[2026/12/11 06:47:26] ppcls INFO: [Train][Epoch 21/32][Iter: 6/16]lr(LinearWarmup): 0.00038884, CELoss: 2.47704, loss: 2.47704, batch_cost: 0.26085s, reader_cost: 0.00007, ips: 245.35626 samples/s, eta: 0:00:48
+[2026/12/11 06:47:27] ppcls INFO: [Train][Epoch 21/32][Iter: 7/16]lr(LinearWarmup): 0.00038531, CELoss: 2.56262, loss: 2.56262, batch_cost: 0.26061s, reader_cost: 0.00007, ips: 245.57601 samples/s, eta: 0:00:48
+[2026/12/11 06:47:27] ppcls INFO: [Train][Epoch 21/32][Iter: 8/16]lr(LinearWarmup): 0.00038178, CELoss: 2.59705, loss: 2.59705, batch_cost: 0.26070s, reader_cost: 0.00007, ips: 245.49336 samples/s, eta: 0:00:47
+[2026/12/11 06:47:27] ppcls INFO: [Train][Epoch 21/32][Iter: 9/16]lr(LinearWarmup): 0.00037825, CELoss: 2.58051, loss: 2.58051, batch_cost: 0.26113s, reader_cost: 0.00006, ips: 245.09170 samples/s, eta: 0:00:47
+[2026/12/11 06:47:27] ppcls INFO: [Train][Epoch 21/32][Iter: 10/16]lr(LinearWarmup): 0.00037473, CELoss: 2.51788, loss: 2.51788, batch_cost: 0.26017s, reader_cost: 0.00006, ips: 245.99167 samples/s, eta: 0:00:47
+[2026/12/11 06:47:28] ppcls INFO: [Train][Epoch 21/32][Iter: 11/16]lr(LinearWarmup): 0.00037122, CELoss: 2.54403, loss: 2.54403, batch_cost: 0.26000s, reader_cost: 0.00010, ips: 246.15747 samples/s, eta: 0:00:47
+[2026/12/11 06:47:28] ppcls INFO: [Train][Epoch 21/32][Iter: 12/16]lr(LinearWarmup): 0.00036771, CELoss: 2.52271, loss: 2.52271, batch_cost: 0.26204s, reader_cost: 0.00007, ips: 244.23673 samples/s, eta: 0:00:47
+[2026/12/11 06:47:28] ppcls INFO: [Train][Epoch 21/32][Iter: 13/16]lr(LinearWarmup): 0.00036422, CELoss: 2.50023, loss: 2.50023, batch_cost: 0.26226s, reader_cost: 0.00008, ips: 244.03689 samples/s, eta: 0:00:46
+[2026/12/11 06:47:28] ppcls INFO: [Train][Epoch 21/32][Iter: 14/16]lr(LinearWarmup): 0.00036073, CELoss: 2.51591, loss: 2.51591, batch_cost: 0.26314s, reader_cost: 0.00006, ips: 243.21415 samples/s, eta: 0:00:46
+[2026/12/11 06:47:29] ppcls INFO: [Train][Epoch 21/32][Iter: 15/16]lr(LinearWarmup): 0.00035724, CELoss: 2.46068, loss: 2.46068, batch_cost: 0.25717s, reader_cost: 0.00007, ips: 233.30658 samples/s, eta: 0:00:45
+[2026/12/11 06:47:29] ppcls INFO: [Train][Epoch 21/32][Avg]CELoss: 2.46068, loss: 2.46068
+[2026/12/11 06:47:32] ppcls INFO: [Train][Epoch 22/32][Iter: 0/16]lr(LinearWarmup): 0.00035377, CELoss: 2.31581, loss: 2.31581, batch_cost: 2.91345s, reader_cost: 2.63009, ips: 21.96706 samples/s, eta: 0:08:32
+[2026/12/11 06:47:32] ppcls INFO: [Train][Epoch 22/32][Iter: 1/16]lr(LinearWarmup): 0.00035030, CELoss: 2.52230, loss: 2.52230, batch_cost: 0.26566s, reader_cost: 0.00010, ips: 240.91198 samples/s, eta: 0:00:46
+[2026/12/11 06:47:32] ppcls INFO: [Train][Epoch 22/32][Iter: 2/16]lr(LinearWarmup): 0.00034684, CELoss: 2.25606, loss: 2.25606, batch_cost: 0.26783s, reader_cost: 0.00008, ips: 238.95913 samples/s, eta: 0:00:46
+[2026/12/11 06:47:32] ppcls INFO: [Train][Epoch 22/32][Iter: 3/16]lr(LinearWarmup): 0.00034338, CELoss: 2.13169, loss: 2.13169, batch_cost: 0.26303s, reader_cost: 0.00008, ips: 243.31754 samples/s, eta: 0:00:45
+[2026/12/11 06:47:33] ppcls INFO: [Train][Epoch 22/32][Iter: 4/16]lr(LinearWarmup): 0.00033994, CELoss: 2.35968, loss: 2.35968, batch_cost: 0.26107s, reader_cost: 0.00007, ips: 245.14362 samples/s, eta: 0:00:44
+[2026/12/11 06:47:33] ppcls INFO: [Train][Epoch 22/32][Iter: 5/16]lr(LinearWarmup): 0.00033651, CELoss: 2.50802, loss: 2.50802, batch_cost: 0.26616s, reader_cost: 0.00007, ips: 240.45578 samples/s, eta: 0:00:45
+[2026/12/11 06:47:33] ppcls INFO: [Train][Epoch 22/32][Iter: 6/16]lr(LinearWarmup): 0.00033308, CELoss: 2.47006, loss: 2.47006, batch_cost: 0.26108s, reader_cost: 0.00007, ips: 245.13266 samples/s, eta: 0:00:44
+[2026/12/11 06:47:33] ppcls INFO: [Train][Epoch 22/32][Iter: 7/16]lr(LinearWarmup): 0.00032966, CELoss: 2.50443, loss: 2.50443, batch_cost: 0.26085s, reader_cost: 0.00007, ips: 245.35559 samples/s, eta: 0:00:44
+[2026/12/11 06:47:34] ppcls INFO: [Train][Epoch 22/32][Iter: 8/16]lr(LinearWarmup): 0.00032625, CELoss: 2.43877, loss: 2.43877, batch_cost: 0.26037s, reader_cost: 0.00007, ips: 245.80088 samples/s, eta: 0:00:43
+[2026/12/11 06:47:34] ppcls INFO: [Train][Epoch 22/32][Iter: 9/16]lr(LinearWarmup): 0.00032285, CELoss: 2.41911, loss: 2.41911, batch_cost: 0.26032s, reader_cost: 0.00006, ips: 245.84906 samples/s, eta: 0:00:43
+[2026/12/11 06:47:34] ppcls INFO: [Train][Epoch 22/32][Iter: 10/16]lr(LinearWarmup): 0.00031946, CELoss: 2.49566, loss: 2.49566, batch_cost: 0.26080s, reader_cost: 0.00007, ips: 245.39821 samples/s, eta: 0:00:43
+[2026/12/11 06:47:34] ppcls INFO: [Train][Epoch 22/32][Iter: 11/16]lr(LinearWarmup): 0.00031608, CELoss: 2.53264, loss: 2.53264, batch_cost: 0.26278s, reader_cost: 0.00006, ips: 243.55155 samples/s, eta: 0:00:43
+[2026/12/11 06:47:35] ppcls INFO: [Train][Epoch 22/32][Iter: 12/16]lr(LinearWarmup): 0.00031271, CELoss: 2.53820, loss: 2.53820, batch_cost: 0.26117s, reader_cost: 0.00009, ips: 245.05277 samples/s, eta: 0:00:42
+[2026/12/11 06:47:35] ppcls INFO: [Train][Epoch 22/32][Iter: 13/16]lr(LinearWarmup): 0.00030935, CELoss: 2.52738, loss: 2.52738, batch_cost: 0.26023s, reader_cost: 0.00007, ips: 245.94051 samples/s, eta: 0:00:42
+[2026/12/11 06:47:35] ppcls INFO: [Train][Epoch 22/32][Iter: 14/16]lr(LinearWarmup): 0.00030600, CELoss: 2.54676, loss: 2.54676, batch_cost: 0.25989s, reader_cost: 0.00007, ips: 246.25660 samples/s, eta: 0:00:42
+[2026/12/11 06:47:35] ppcls INFO: [Train][Epoch 22/32][Iter: 15/16]lr(LinearWarmup): 0.00030266, CELoss: 2.50387, loss: 2.50387, batch_cost: 0.25146s, reader_cost: 0.00008, ips: 238.60624 samples/s, eta: 0:00:40
+[2026/12/11 06:47:35] ppcls INFO: [Train][Epoch 22/32][Avg]CELoss: 2.50387, loss: 2.50387
+[2026/12/11 06:47:38] ppcls INFO: [Train][Epoch 23/32][Iter: 0/16]lr(LinearWarmup): 0.00029933, CELoss: 1.79863, loss: 1.79863, batch_cost: 2.83532s, reader_cost: 2.55260, ips: 22.57240 samples/s, eta: 0:07:33
+[2026/12/11 06:47:39] ppcls INFO: [Train][Epoch 23/32][Iter: 1/16]lr(LinearWarmup): 0.00029601, CELoss: 2.34164, loss: 2.34164, batch_cost: 0.27545s, reader_cost: 0.00010, ips: 232.35090 samples/s, eta: 0:00:43
+[2026/12/11 06:47:39] ppcls INFO: [Train][Epoch 23/32][Iter: 2/16]lr(LinearWarmup): 0.00029270, CELoss: 2.43330, loss: 2.43330, batch_cost: 0.27571s, reader_cost: 0.00011, ips: 232.12506 samples/s, eta: 0:00:43
+[2026/12/11 06:47:39] ppcls INFO: [Train][Epoch 23/32][Iter: 3/16]lr(LinearWarmup): 0.00028940, CELoss: 2.34777, loss: 2.34777, batch_cost: 0.26568s, reader_cost: 0.00010, ips: 240.89382 samples/s, eta: 0:00:41
+[2026/12/11 06:47:39] ppcls INFO: [Train][Epoch 23/32][Iter: 4/16]lr(LinearWarmup): 0.00028612, CELoss: 2.43729, loss: 2.43729, batch_cost: 0.26325s, reader_cost: 0.00007, ips: 243.11062 samples/s, eta: 0:00:41
+[2026/12/11 06:47:40] ppcls INFO: [Train][Epoch 23/32][Iter: 5/16]lr(LinearWarmup): 0.00028284, CELoss: 2.55269, loss: 2.55269, batch_cost: 0.26198s, reader_cost: 0.00012, ips: 244.29007 samples/s, eta: 0:00:40
+[2026/12/11 06:47:40] ppcls INFO: [Train][Epoch 23/32][Iter: 6/16]lr(LinearWarmup): 0.00027958, CELoss: 2.61281, loss: 2.61281, batch_cost: 0.26174s, reader_cost: 0.00007, ips: 244.51370 samples/s, eta: 0:00:40
+[2026/12/11 06:47:40] ppcls INFO: [Train][Epoch 23/32][Iter: 7/16]lr(LinearWarmup): 0.00027632, CELoss: 2.61717, loss: 2.61717, batch_cost: 0.26140s, reader_cost: 0.00008, ips: 244.83686 samples/s, eta: 0:00:39
+[2026/12/11 06:47:40] ppcls INFO: [Train][Epoch 23/32][Iter: 8/16]lr(LinearWarmup): 0.00027308, CELoss: 2.49167, loss: 2.49167, batch_cost: 0.26106s, reader_cost: 0.00006, ips: 245.15213 samples/s, eta: 0:00:39
+[2026/12/11 06:47:41] ppcls INFO: [Train][Epoch 23/32][Iter: 9/16]lr(LinearWarmup): 0.00026986, CELoss: 2.51546, loss: 2.51546, batch_cost: 0.26106s, reader_cost: 0.00008, ips: 245.15034 samples/s, eta: 0:00:39
+[2026/12/11 06:47:41] ppcls INFO: [Train][Epoch 23/32][Iter: 10/16]lr(LinearWarmup): 0.00026664, CELoss: 2.51870, loss: 2.51870, batch_cost: 0.26254s, reader_cost: 0.00006, ips: 243.77472 samples/s, eta: 0:00:39
+[2026/12/11 06:47:41] ppcls INFO: [Train][Epoch 23/32][Iter: 11/16]lr(LinearWarmup): 0.00026344, CELoss: 2.52841, loss: 2.52841, batch_cost: 0.26066s, reader_cost: 0.00006, ips: 245.53064 samples/s, eta: 0:00:38
+[2026/12/11 06:47:41] ppcls INFO: [Train][Epoch 23/32][Iter: 12/16]lr(LinearWarmup): 0.00026025, CELoss: 2.46178, loss: 2.46178, batch_cost: 0.26506s, reader_cost: 0.00006, ips: 241.45394 samples/s, eta: 0:00:39
+[2026/12/11 06:47:42] ppcls INFO: [Train][Epoch 23/32][Iter: 13/16]lr(LinearWarmup): 0.00025707, CELoss: 2.50010, loss: 2.50010, batch_cost: 0.26449s, reader_cost: 0.00008, ips: 241.97064 samples/s, eta: 0:00:38
+[2026/12/11 06:47:42] ppcls INFO: [Train][Epoch 23/32][Iter: 14/16]lr(LinearWarmup): 0.00025390, CELoss: 2.48628, loss: 2.48628, batch_cost: 0.26241s, reader_cost: 0.00007, ips: 243.89654 samples/s, eta: 0:00:38
+[2026/12/11 06:47:42] ppcls INFO: [Train][Epoch 23/32][Iter: 15/16]lr(LinearWarmup): 0.00025075, CELoss: 2.51275, loss: 2.51275, batch_cost: 0.25545s, reader_cost: 0.00007, ips: 234.87655 samples/s, eta: 0:00:37
+[2026/12/11 06:47:42] ppcls INFO: [Train][Epoch 23/32][Avg]CELoss: 2.51275, loss: 2.51275
+[2026/12/11 06:47:45] ppcls INFO: [Train][Epoch 24/32][Iter: 0/16]lr(LinearWarmup): 0.00024761, CELoss: 2.65540, loss: 2.65540, batch_cost: 3.03406s, reader_cost: 2.75018, ips: 21.09383 samples/s, eta: 0:07:16
+[2026/12/11 06:47:46] ppcls INFO: [Train][Epoch 24/32][Iter: 1/16]lr(LinearWarmup): 0.00024449, CELoss: 2.59663, loss: 2.59663, batch_cost: 0.28439s, reader_cost: 0.00010, ips: 225.03970 samples/s, eta: 0:00:40
+[2026/12/11 06:47:46] ppcls INFO: [Train][Epoch 24/32][Iter: 2/16]lr(LinearWarmup): 0.00024137, CELoss: 2.64034, loss: 2.64034, batch_cost: 0.28060s, reader_cost: 0.00011, ips: 228.07875 samples/s, eta: 0:00:39
+[2026/12/11 06:47:46] ppcls INFO: [Train][Epoch 24/32][Iter: 3/16]lr(LinearWarmup): 0.00023827, CELoss: 2.39682, loss: 2.39682, batch_cost: 0.27948s, reader_cost: 0.00008, ips: 228.99946 samples/s, eta: 0:00:39
+[2026/12/11 06:47:46] ppcls INFO: [Train][Epoch 24/32][Iter: 4/16]lr(LinearWarmup): 0.00023519, CELoss: 2.48398, loss: 2.48398, batch_cost: 0.27562s, reader_cost: 0.00007, ips: 232.20679 samples/s, eta: 0:00:38
+[2026/12/11 06:47:47] ppcls INFO: [Train][Epoch 24/32][Iter: 5/16]lr(LinearWarmup): 0.00023212, CELoss: 2.54765, loss: 2.54765, batch_cost: 0.27146s, reader_cost: 0.00007, ips: 235.76399 samples/s, eta: 0:00:37
+[2026/12/11 06:47:47] ppcls INFO: [Train][Epoch 24/32][Iter: 6/16]lr(LinearWarmup): 0.00022906, CELoss: 2.48605, loss: 2.48605, batch_cost: 0.26282s, reader_cost: 0.00011, ips: 243.51355 samples/s, eta: 0:00:36
+[2026/12/11 06:47:47] ppcls INFO: [Train][Epoch 24/32][Iter: 7/16]lr(LinearWarmup): 0.00022602, CELoss: 2.41357, loss: 2.41357, batch_cost: 0.26148s, reader_cost: 0.00009, ips: 244.76274 samples/s, eta: 0:00:35
+[2026/12/11 06:47:47] ppcls INFO: [Train][Epoch 24/32][Iter: 8/16]lr(LinearWarmup): 0.00022299, CELoss: 2.36969, loss: 2.36969, batch_cost: 0.26257s, reader_cost: 0.00007, ips: 243.74240 samples/s, eta: 0:00:35
+[2026/12/11 06:47:48] ppcls INFO: [Train][Epoch 24/32][Iter: 9/16]lr(LinearWarmup): 0.00021998, CELoss: 2.30356, loss: 2.30356, batch_cost: 0.26357s, reader_cost: 0.00009, ips: 242.81814 samples/s, eta: 0:00:35
+[2026/12/11 06:47:48] ppcls INFO: [Train][Epoch 24/32][Iter: 10/16]lr(LinearWarmup): 0.00021698, CELoss: 2.34147, loss: 2.34147, batch_cost: 0.26199s, reader_cost: 0.00007, ips: 244.28785 samples/s, eta: 0:00:35
+[2026/12/11 06:47:48] ppcls INFO: [Train][Epoch 24/32][Iter: 11/16]lr(LinearWarmup): 0.00021400, CELoss: 2.34602, loss: 2.34602, batch_cost: 0.26622s, reader_cost: 0.00007, ips: 240.40065 samples/s, eta: 0:00:35
+[2026/12/11 06:47:49] ppcls INFO: [Train][Epoch 24/32][Iter: 12/16]lr(LinearWarmup): 0.00021103, CELoss: 2.28845, loss: 2.28845, batch_cost: 0.26503s, reader_cost: 0.00007, ips: 241.48653 samples/s, eta: 0:00:34
+[2026/12/11 06:47:49] ppcls INFO: [Train][Epoch 24/32][Iter: 13/16]lr(LinearWarmup): 0.00020808, CELoss: 2.31390, loss: 2.31390, batch_cost: 0.26102s, reader_cost: 0.00011, ips: 245.18863 samples/s, eta: 0:00:34
+[2026/12/11 06:47:49] ppcls INFO: [Train][Epoch 24/32][Iter: 14/16]lr(LinearWarmup): 0.00020514, CELoss: 2.33054, loss: 2.33054, batch_cost: 0.26010s, reader_cost: 0.00007, ips: 246.06089 samples/s, eta: 0:00:33
+[2026/12/11 06:47:49] ppcls INFO: [Train][Epoch 24/32][Iter: 15/16]lr(LinearWarmup): 0.00020222, CELoss: 2.34579, loss: 2.34579, batch_cost: 0.25273s, reader_cost: 0.00008, ips: 237.40895 samples/s, eta: 0:00:32
+[2026/12/11 06:47:49] ppcls INFO: [Train][Epoch 24/32][Avg]CELoss: 2.34579, loss: 2.34579
+[2026/12/11 06:47:52] ppcls INFO: [Train][Epoch 25/32][Iter: 0/16]lr(LinearWarmup): 0.00019931, CELoss: 1.73334, loss: 1.73334, batch_cost: 2.84686s, reader_cost: 2.56271, ips: 22.48093 samples/s, eta: 0:06:04
+[2026/12/11 06:47:52] ppcls INFO: [Train][Epoch 25/32][Iter: 1/16]lr(LinearWarmup): 0.00019642, CELoss: 1.97976, loss: 1.97976, batch_cost: 0.27161s, reader_cost: 0.00010, ips: 235.63402 samples/s, eta: 0:00:34
+[2026/12/11 06:47:53] ppcls INFO: [Train][Epoch 25/32][Iter: 2/16]lr(LinearWarmup): 0.00019355, CELoss: 1.90579, loss: 1.90579, batch_cost: 0.26675s, reader_cost: 0.00010, ips: 239.92215 samples/s, eta: 0:00:33
+[2026/12/11 06:47:53] ppcls INFO: [Train][Epoch 25/32][Iter: 3/16]lr(LinearWarmup): 0.00019069, CELoss: 2.04874, loss: 2.04874, batch_cost: 0.26406s, reader_cost: 0.00008, ips: 242.36695 samples/s, eta: 0:00:33
+[2026/12/11 06:47:53] ppcls INFO: [Train][Epoch 25/32][Iter: 4/16]lr(LinearWarmup): 0.00018785, CELoss: 2.26746, loss: 2.26746, batch_cost: 0.26206s, reader_cost: 0.00007, ips: 244.21762 samples/s, eta: 0:00:32
+[2026/12/11 06:47:54] ppcls INFO: [Train][Epoch 25/32][Iter: 5/16]lr(LinearWarmup): 0.00018503, CELoss: 2.35411, loss: 2.35411, batch_cost: 0.26369s, reader_cost: 0.00007, ips: 242.70859 samples/s, eta: 0:00:32
+[2026/12/11 06:47:54] ppcls INFO: [Train][Epoch 25/32][Iter: 6/16]lr(LinearWarmup): 0.00018222, CELoss: 2.26772, loss: 2.26772, batch_cost: 0.26215s, reader_cost: 0.00012, ips: 244.13921 samples/s, eta: 0:00:31
+[2026/12/11 06:47:54] ppcls INFO: [Train][Epoch 25/32][Iter: 7/16]lr(LinearWarmup): 0.00017943, CELoss: 2.15564, loss: 2.15564, batch_cost: 0.26631s, reader_cost: 0.00007, ips: 240.32274 samples/s, eta: 0:00:32
+[2026/12/11 06:47:54] ppcls INFO: [Train][Epoch 25/32][Iter: 8/16]lr(LinearWarmup): 0.00017665, CELoss: 2.21319, loss: 2.21319, batch_cost: 0.26121s, reader_cost: 0.00008, ips: 245.01228 samples/s, eta: 0:00:31
+[2026/12/11 06:47:55] ppcls INFO: [Train][Epoch 25/32][Iter: 9/16]lr(LinearWarmup): 0.00017390, CELoss: 2.16547, loss: 2.16547, batch_cost: 0.26099s, reader_cost: 0.00007, ips: 245.21842 samples/s, eta: 0:00:31
+[2026/12/11 06:47:55] ppcls INFO: [Train][Epoch 25/32][Iter: 10/16]lr(LinearWarmup): 0.00017116, CELoss: 2.20477, loss: 2.20477, batch_cost: 0.26169s, reader_cost: 0.00007, ips: 244.56071 samples/s, eta: 0:00:30
+[2026/12/11 06:47:55] ppcls INFO: [Train][Epoch 25/32][Iter: 11/16]lr(LinearWarmup): 0.00016843, CELoss: 2.23540, loss: 2.23540, batch_cost: 0.26076s, reader_cost: 0.00009, ips: 245.43747 samples/s, eta: 0:00:30
+[2026/12/11 06:47:55] ppcls INFO: [Train][Epoch 25/32][Iter: 12/16]lr(LinearWarmup): 0.00016573, CELoss: 2.24014, loss: 2.24014, batch_cost: 0.26340s, reader_cost: 0.00007, ips: 242.97573 samples/s, eta: 0:00:30
+[2026/12/11 06:47:56] ppcls INFO: [Train][Epoch 25/32][Iter: 13/16]lr(LinearWarmup): 0.00016304, CELoss: 2.27671, loss: 2.27671, batch_cost: 0.26131s, reader_cost: 0.00007, ips: 244.92331 samples/s, eta: 0:00:30
+[2026/12/11 06:47:56] ppcls INFO: [Train][Epoch 25/32][Iter: 14/16]lr(LinearWarmup): 0.00016037, CELoss: 2.26566, loss: 2.26566, batch_cost: 0.26102s, reader_cost: 0.00006, ips: 245.18751 samples/s, eta: 0:00:29
+[2026/12/11 06:47:56] ppcls INFO: [Train][Epoch 25/32][Iter: 15/16]lr(LinearWarmup): 0.00015772, CELoss: 2.27990, loss: 2.27990, batch_cost: 0.26643s, reader_cost: 0.00007, ips: 225.19632 samples/s, eta: 0:00:30
+[2026/12/11 06:47:56] ppcls INFO: [Train][Epoch 25/32][Avg]CELoss: 2.27990, loss: 2.27990
+[2026/12/11 06:47:59] ppcls INFO: [Train][Epoch 26/32][Iter: 0/16]lr(LinearWarmup): 0.00015509, CELoss: 1.73533, loss: 1.73533, batch_cost: 2.56425s, reader_cost: 2.28006, ips: 24.95856 samples/s, eta: 0:04:47
+[2026/12/11 06:47:59] ppcls INFO: [Train][Epoch 26/32][Iter: 1/16]lr(LinearWarmup): 0.00015247, CELoss: 2.28997, loss: 2.28997, batch_cost: 0.27274s, reader_cost: 0.00010, ips: 234.65581 samples/s, eta: 0:00:30
+[2026/12/11 06:47:59] ppcls INFO: [Train][Epoch 26/32][Iter: 2/16]lr(LinearWarmup): 0.00014988, CELoss: 2.16349, loss: 2.16349, batch_cost: 0.26892s, reader_cost: 0.00010, ips: 237.99326 samples/s, eta: 0:00:29
+[2026/12/11 06:48:00] ppcls INFO: [Train][Epoch 26/32][Iter: 3/16]lr(LinearWarmup): 0.00014730, CELoss: 2.07629, loss: 2.07629, batch_cost: 0.26518s, reader_cost: 0.00009, ips: 241.34128 samples/s, eta: 0:00:28
+[2026/12/11 06:48:00] ppcls INFO: [Train][Epoch 26/32][Iter: 4/16]lr(LinearWarmup): 0.00014474, CELoss: 2.26252, loss: 2.26252, batch_cost: 0.26207s, reader_cost: 0.00007, ips: 244.21140 samples/s, eta: 0:00:28
+[2026/12/11 06:48:00] ppcls INFO: [Train][Epoch 26/32][Iter: 5/16]lr(LinearWarmup): 0.00014220, CELoss: 2.27607, loss: 2.27607, batch_cost: 0.26169s, reader_cost: 0.00008, ips: 244.56271 samples/s, eta: 0:00:28
+[2026/12/11 06:48:00] ppcls INFO: [Train][Epoch 26/32][Iter: 6/16]lr(LinearWarmup): 0.00013968, CELoss: 2.19708, loss: 2.19708, batch_cost: 0.26136s, reader_cost: 0.00007, ips: 244.87393 samples/s, eta: 0:00:27
+[2026/12/11 06:48:01] ppcls INFO: [Train][Epoch 26/32][Iter: 7/16]lr(LinearWarmup): 0.00013718, CELoss: 2.28633, loss: 2.28633, batch_cost: 0.26089s, reader_cost: 0.00007, ips: 245.30985 samples/s, eta: 0:00:27
+[2026/12/11 06:48:01] ppcls INFO: [Train][Epoch 26/32][Iter: 8/16]lr(LinearWarmup): 0.00013469, CELoss: 2.19469, loss: 2.19469, batch_cost: 0.26107s, reader_cost: 0.00007, ips: 245.14116 samples/s, eta: 0:00:27
+[2026/12/11 06:48:01] ppcls INFO: [Train][Epoch 26/32][Iter: 9/16]lr(LinearWarmup): 0.00013223, CELoss: 2.10318, loss: 2.10318, batch_cost: 0.26177s, reader_cost: 0.00012, ips: 244.48653 samples/s, eta: 0:00:26
+[2026/12/11 06:48:01] ppcls INFO: [Train][Epoch 26/32][Iter: 10/16]lr(LinearWarmup): 0.00012979, CELoss: 2.18871, loss: 2.18871, batch_cost: 0.26079s, reader_cost: 0.00009, ips: 245.40718 samples/s, eta: 0:00:26
+[2026/12/11 06:48:02] ppcls INFO: [Train][Epoch 26/32][Iter: 11/16]lr(LinearWarmup): 0.00012736, CELoss: 2.18994, loss: 2.18994, batch_cost: 0.26407s, reader_cost: 0.00007, ips: 242.36454 samples/s, eta: 0:00:26
+[2026/12/11 06:48:02] ppcls INFO: [Train][Epoch 26/32][Iter: 12/16]lr(LinearWarmup): 0.00012496, CELoss: 2.19253, loss: 2.19253, batch_cost: 0.26365s, reader_cost: 0.00008, ips: 242.74985 samples/s, eta: 0:00:26
+[2026/12/11 06:48:02] ppcls INFO: [Train][Epoch 26/32][Iter: 13/16]lr(LinearWarmup): 0.00012257, CELoss: 2.21740, loss: 2.21740, batch_cost: 0.26549s, reader_cost: 0.00008, ips: 241.06646 samples/s, eta: 0:00:26
+[2026/12/11 06:48:02] ppcls INFO: [Train][Epoch 26/32][Iter: 14/16]lr(LinearWarmup): 0.00012021, CELoss: 2.23434, loss: 2.23434, batch_cost: 0.26155s, reader_cost: 0.00007, ips: 244.69513 samples/s, eta: 0:00:25
+[2026/12/11 06:48:03] ppcls INFO: [Train][Epoch 26/32][Iter: 15/16]lr(LinearWarmup): 0.00011786, CELoss: 2.19845, loss: 2.19845, batch_cost: 0.25383s, reader_cost: 0.00006, ips: 236.37450 samples/s, eta: 0:00:24
+[2026/12/11 06:48:03] ppcls INFO: [Train][Epoch 26/32][Avg]CELoss: 2.19845, loss: 2.19845
+[2026/12/11 06:48:06] ppcls INFO: [Train][Epoch 27/32][Iter: 0/16]lr(LinearWarmup): 0.00011554, CELoss: 2.43791, loss: 2.43791, batch_cost: 2.93521s, reader_cost: 2.61773, ips: 21.80423 samples/s, eta: 0:04:41
+[2026/12/11 06:48:06] ppcls INFO: [Train][Epoch 27/32][Iter: 1/16]lr(LinearWarmup): 0.00011323, CELoss: 2.48004, loss: 2.48004, batch_cost: 0.27270s, reader_cost: 0.00009, ips: 234.68905 samples/s, eta: 0:00:25
+[2026/12/11 06:48:06] ppcls INFO: [Train][Epoch 27/32][Iter: 2/16]lr(LinearWarmup): 0.00011095, CELoss: 2.58581, loss: 2.58581, batch_cost: 0.26764s, reader_cost: 0.00009, ips: 239.12581 samples/s, eta: 0:00:25
+[2026/12/11 06:48:06] ppcls INFO: [Train][Epoch 27/32][Iter: 3/16]lr(LinearWarmup): 0.00010868, CELoss: 2.47211, loss: 2.47211, batch_cost: 0.26536s, reader_cost: 0.00009, ips: 241.17865 samples/s, eta: 0:00:24
+[2026/12/11 06:48:07] ppcls INFO: [Train][Epoch 27/32][Iter: 4/16]lr(LinearWarmup): 0.00010644, CELoss: 2.41043, loss: 2.41043, batch_cost: 0.26332s, reader_cost: 0.00007, ips: 243.05405 samples/s, eta: 0:00:24
+[2026/12/11 06:48:07] ppcls INFO: [Train][Epoch 27/32][Iter: 5/16]lr(LinearWarmup): 0.00010422, CELoss: 2.40714, loss: 2.40714, batch_cost: 0.26466s, reader_cost: 0.00007, ips: 241.81653 samples/s, eta: 0:00:24
+[2026/12/11 06:48:07] ppcls INFO: [Train][Epoch 27/32][Iter: 6/16]lr(LinearWarmup): 0.00010202, CELoss: 2.52874, loss: 2.52874, batch_cost: 0.26270s, reader_cost: 0.00012, ips: 243.62184 samples/s, eta: 0:00:23
+[2026/12/11 06:48:07] ppcls INFO: [Train][Epoch 27/32][Iter: 7/16]lr(LinearWarmup): 0.00009984, CELoss: 2.51691, loss: 2.51691, batch_cost: 0.26475s, reader_cost: 0.00007, ips: 241.74053 samples/s, eta: 0:00:23
+[2026/12/11 06:48:08] ppcls INFO: [Train][Epoch 27/32][Iter: 8/16]lr(LinearWarmup): 0.00009768, CELoss: 2.43515, loss: 2.43515, batch_cost: 0.26233s, reader_cost: 0.00010, ips: 243.96769 samples/s, eta: 0:00:23
+[2026/12/11 06:48:08] ppcls INFO: [Train][Epoch 27/32][Iter: 9/16]lr(LinearWarmup): 0.00009554, CELoss: 2.34933, loss: 2.34933, batch_cost: 0.26177s, reader_cost: 0.00007, ips: 244.48809 samples/s, eta: 0:00:22
+[2026/12/11 06:48:08] ppcls INFO: [Train][Epoch 27/32][Iter: 10/16]lr(LinearWarmup): 0.00009343, CELoss: 2.40937, loss: 2.40937, batch_cost: 0.26102s, reader_cost: 0.00007, ips: 245.19087 samples/s, eta: 0:00:22
+[2026/12/11 06:48:09] ppcls INFO: [Train][Epoch 27/32][Iter: 11/16]lr(LinearWarmup): 0.00009133, CELoss: 2.45020, loss: 2.45020, batch_cost: 0.26174s, reader_cost: 0.00007, ips: 244.52194 samples/s, eta: 0:00:22
+[2026/12/11 06:48:09] ppcls INFO: [Train][Epoch 27/32][Iter: 12/16]lr(LinearWarmup): 0.00008926, CELoss: 2.43246, loss: 2.43246, batch_cost: 0.26193s, reader_cost: 0.00006, ips: 244.34455 samples/s, eta: 0:00:22
+[2026/12/11 06:48:09] ppcls INFO: [Train][Epoch 27/32][Iter: 13/16]lr(LinearWarmup): 0.00008721, CELoss: 2.45074, loss: 2.45074, batch_cost: 0.26215s, reader_cost: 0.00007, ips: 244.13233 samples/s, eta: 0:00:21
+[2026/12/11 06:48:09] ppcls INFO: [Train][Epoch 27/32][Iter: 14/16]lr(LinearWarmup): 0.00008518, CELoss: 2.43244, loss: 2.43244, batch_cost: 0.26070s, reader_cost: 0.00010, ips: 245.49673 samples/s, eta: 0:00:21
+[2026/12/11 06:48:10] ppcls INFO: [Train][Epoch 27/32][Iter: 15/16]lr(LinearWarmup): 0.00008317, CELoss: 2.47387, loss: 2.47387, batch_cost: 0.25315s, reader_cost: 0.00007, ips: 237.00895 samples/s, eta: 0:00:20
+[2026/12/11 06:48:10] ppcls INFO: [Train][Epoch 27/32][Avg]CELoss: 2.47387, loss: 2.47387
+[2026/12/11 06:48:13] ppcls INFO: [Train][Epoch 28/32][Iter: 0/16]lr(LinearWarmup): 0.00008119, CELoss: 2.17095, loss: 2.17095, batch_cost: 2.95600s, reader_cost: 2.67422, ips: 21.65085 samples/s, eta: 0:03:56
+[2026/12/11 06:48:13] ppcls INFO: [Train][Epoch 28/32][Iter: 1/16]lr(LinearWarmup): 0.00007923, CELoss: 2.19931, loss: 2.19931, batch_cost: 0.27194s, reader_cost: 0.00009, ips: 235.34274 samples/s, eta: 0:00:21
+[2026/12/11 06:48:13] ppcls INFO: [Train][Epoch 28/32][Iter: 2/16]lr(LinearWarmup): 0.00007729, CELoss: 2.21710, loss: 2.21710, batch_cost: 0.26646s, reader_cost: 0.00010, ips: 240.18770 samples/s, eta: 0:00:20
+[2026/12/11 06:48:13] ppcls INFO: [Train][Epoch 28/32][Iter: 3/16]lr(LinearWarmup): 0.00007537, CELoss: 2.35419, loss: 2.35419, batch_cost: 0.26405s, reader_cost: 0.00008, ips: 242.37417 samples/s, eta: 0:00:20
+[2026/12/11 06:48:14] ppcls INFO: [Train][Epoch 28/32][Iter: 4/16]lr(LinearWarmup): 0.00007347, CELoss: 2.51783, loss: 2.51783, batch_cost: 0.26109s, reader_cost: 0.00008, ips: 245.12773 samples/s, eta: 0:00:19
+[2026/12/11 06:48:14] ppcls INFO: [Train][Epoch 28/32][Iter: 5/16]lr(LinearWarmup): 0.00007160, CELoss: 2.31145, loss: 2.31145, batch_cost: 0.26657s, reader_cost: 0.00007, ips: 240.08931 samples/s, eta: 0:00:19
+[2026/12/11 06:48:14] ppcls INFO: [Train][Epoch 28/32][Iter: 6/16]lr(LinearWarmup): 0.00006975, CELoss: 2.17185, loss: 2.17185, batch_cost: 0.26144s, reader_cost: 0.00008, ips: 244.79801 samples/s, eta: 0:00:19
+[2026/12/11 06:48:14] ppcls INFO: [Train][Epoch 28/32][Iter: 7/16]lr(LinearWarmup): 0.00006792, CELoss: 2.24153, loss: 2.24153, batch_cost: 0.27205s, reader_cost: 0.00007, ips: 235.25054 samples/s, eta: 0:00:19
+[2026/12/11 06:48:15] ppcls INFO: [Train][Epoch 28/32][Iter: 8/16]lr(LinearWarmup): 0.00006612, CELoss: 2.33168, loss: 2.33168, batch_cost: 0.26130s, reader_cost: 0.00010, ips: 244.93381 samples/s, eta: 0:00:18
+[2026/12/11 06:48:15] ppcls INFO: [Train][Epoch 28/32][Iter: 9/16]lr(LinearWarmup): 0.00006433, CELoss: 2.23980, loss: 2.23980, batch_cost: 0.26134s, reader_cost: 0.00007, ips: 244.89136 samples/s, eta: 0:00:18
+[2026/12/11 06:48:15] ppcls INFO: [Train][Epoch 28/32][Iter: 10/16]lr(LinearWarmup): 0.00006257, CELoss: 2.18812, loss: 2.18812, batch_cost: 0.26153s, reader_cost: 0.00007, ips: 244.71543 samples/s, eta: 0:00:18
+[2026/12/11 06:48:15] ppcls INFO: [Train][Epoch 28/32][Iter: 11/16]lr(LinearWarmup): 0.00006084, CELoss: 2.14886, loss: 2.14886, batch_cost: 0.26175s, reader_cost: 0.00008, ips: 244.50769 samples/s, eta: 0:00:18
+[2026/12/11 06:48:16] ppcls INFO: [Train][Epoch 28/32][Iter: 12/16]lr(LinearWarmup): 0.00005913, CELoss: 2.20549, loss: 2.20549, batch_cost: 0.26119s, reader_cost: 0.00007, ips: 245.02771 samples/s, eta: 0:00:17
+[2026/12/11 06:48:16] ppcls INFO: [Train][Epoch 28/32][Iter: 13/16]lr(LinearWarmup): 0.00005744, CELoss: 2.26128, loss: 2.26128, batch_cost: 0.26084s, reader_cost: 0.00007, ips: 245.36210 samples/s, eta: 0:00:17
+[2026/12/11 06:48:16] ppcls INFO: [Train][Epoch 28/32][Iter: 14/16]lr(LinearWarmup): 0.00005577, CELoss: 2.28141, loss: 2.28141, batch_cost: 0.26066s, reader_cost: 0.00006, ips: 245.52929 samples/s, eta: 0:00:17
+[2026/12/11 06:48:16] ppcls INFO: [Train][Epoch 28/32][Iter: 15/16]lr(LinearWarmup): 0.00005413, CELoss: 2.24437, loss: 2.24437, batch_cost: 0.25264s, reader_cost: 0.00006, ips: 237.48827 samples/s, eta: 0:00:16
+[2026/12/11 06:48:16] ppcls INFO: [Train][Epoch 28/32][Avg]CELoss: 2.24437, loss: 2.24437
+[2026/12/11 06:48:19] ppcls INFO: [Train][Epoch 29/32][Iter: 0/16]lr(LinearWarmup): 0.00005251, CELoss: 3.17741, loss: 3.17741, batch_cost: 2.80675s, reader_cost: 2.51650, ips: 22.80219 samples/s, eta: 0:02:59
+[2026/12/11 06:48:20] ppcls INFO: [Train][Epoch 29/32][Iter: 1/16]lr(LinearWarmup): 0.00005092, CELoss: 2.72568, loss: 2.72568, batch_cost: 0.26936s, reader_cost: 0.00014, ips: 237.59997 samples/s, eta: 0:00:16
+[2026/12/11 06:48:20] ppcls INFO: [Train][Epoch 29/32][Iter: 2/16]lr(LinearWarmup): 0.00004935, CELoss: 2.63047, loss: 2.63047, batch_cost: 0.26908s, reader_cost: 0.00009, ips: 237.84966 samples/s, eta: 0:00:16
+[2026/12/11 06:48:20] ppcls INFO: [Train][Epoch 29/32][Iter: 3/16]lr(LinearWarmup): 0.00004780, CELoss: 2.38273, loss: 2.38273, batch_cost: 0.26562s, reader_cost: 0.00010, ips: 240.94961 samples/s, eta: 0:00:16
+[2026/12/11 06:48:20] ppcls INFO: [Train][Epoch 29/32][Iter: 4/16]lr(LinearWarmup): 0.00004628, CELoss: 2.47344, loss: 2.47344, batch_cost: 0.26227s, reader_cost: 0.00007, ips: 244.02292 samples/s, eta: 0:00:15
+[2026/12/11 06:48:21] ppcls INFO: [Train][Epoch 29/32][Iter: 5/16]lr(LinearWarmup): 0.00004478, CELoss: 2.33540, loss: 2.33540, batch_cost: 0.26124s, reader_cost: 0.00007, ips: 244.98366 samples/s, eta: 0:00:15
+[2026/12/11 06:48:21] ppcls INFO: [Train][Epoch 29/32][Iter: 6/16]lr(LinearWarmup): 0.00004330, CELoss: 2.18814, loss: 2.18814, batch_cost: 0.26272s, reader_cost: 0.00007, ips: 243.60990 samples/s, eta: 0:00:15
+[2026/12/11 06:48:21] ppcls INFO: [Train][Epoch 29/32][Iter: 7/16]lr(LinearWarmup): 0.00004185, CELoss: 2.22267, loss: 2.22267, batch_cost: 0.26053s, reader_cost: 0.00008, ips: 245.65040 samples/s, eta: 0:00:14
+[2026/12/11 06:48:21] ppcls INFO: [Train][Epoch 29/32][Iter: 8/16]lr(LinearWarmup): 0.00004042, CELoss: 2.13310, loss: 2.13310, batch_cost: 0.26364s, reader_cost: 0.00006, ips: 242.75644 samples/s, eta: 0:00:14
+[2026/12/11 06:48:22] ppcls INFO: [Train][Epoch 29/32][Iter: 9/16]lr(LinearWarmup): 0.00003902, CELoss: 2.20411, loss: 2.20411, batch_cost: 0.26465s, reader_cost: 0.00008, ips: 241.83178 samples/s, eta: 0:00:14
+[2026/12/11 06:48:22] ppcls INFO: [Train][Epoch 29/32][Iter: 10/16]lr(LinearWarmup): 0.00003764, CELoss: 2.17275, loss: 2.17275, batch_cost: 0.26114s, reader_cost: 0.00007, ips: 245.07559 samples/s, eta: 0:00:14
+[2026/12/11 06:48:22] ppcls INFO: [Train][Epoch 29/32][Iter: 11/16]lr(LinearWarmup): 0.00003629, CELoss: 2.22202, loss: 2.22202, batch_cost: 0.26092s, reader_cost: 0.00007, ips: 245.28475 samples/s, eta: 0:00:13
+[2026/12/11 06:48:22] ppcls INFO: [Train][Epoch 29/32][Iter: 12/16]lr(LinearWarmup): 0.00003496, CELoss: 2.16638, loss: 2.16638, batch_cost: 0.26033s, reader_cost: 0.00007, ips: 245.84275 samples/s, eta: 0:00:13
+[2026/12/11 06:48:23] ppcls INFO: [Train][Epoch 29/32][Iter: 13/16]lr(LinearWarmup): 0.00003366, CELoss: 2.19746, loss: 2.19746, batch_cost: 0.26392s, reader_cost: 0.00006, ips: 242.50161 samples/s, eta: 0:00:13
+[2026/12/11 06:48:23] ppcls INFO: [Train][Epoch 29/32][Iter: 14/16]lr(LinearWarmup): 0.00003238, CELoss: 2.24796, loss: 2.24796, batch_cost: 0.25982s, reader_cost: 0.00006, ips: 246.32010 samples/s, eta: 0:00:12
+[2026/12/11 06:48:23] ppcls INFO: [Train][Epoch 29/32][Iter: 15/16]lr(LinearWarmup): 0.00003112, CELoss: 2.24623, loss: 2.24623, batch_cost: 0.26381s, reader_cost: 0.00007, ips: 227.43730 samples/s, eta: 0:00:12
+[2026/12/11 06:48:23] ppcls INFO: [Train][Epoch 29/32][Avg]CELoss: 2.24623, loss: 2.24623
+[2026/12/11 06:48:26] ppcls INFO: [Train][Epoch 30/32][Iter: 0/16]lr(LinearWarmup): 0.00002989, CELoss: 2.83545, loss: 2.83545, batch_cost: 2.86356s, reader_cost: 2.57641, ips: 22.34981 samples/s, eta: 0:02:17
+[2026/12/11 06:48:26] ppcls INFO: [Train][Epoch 30/32][Iter: 1/16]lr(LinearWarmup): 0.00002869, CELoss: 2.73001, loss: 2.73001, batch_cost: 0.27756s, reader_cost: 0.00011, ips: 230.57781 samples/s, eta: 0:00:13
+[2026/12/11 06:48:27] ppcls INFO: [Train][Epoch 30/32][Iter: 2/16]lr(LinearWarmup): 0.00002751, CELoss: 2.62198, loss: 2.62198, batch_cost: 0.26900s, reader_cost: 0.00009, ips: 237.92049 samples/s, eta: 0:00:12
+[2026/12/11 06:48:27] ppcls INFO: [Train][Epoch 30/32][Iter: 3/16]lr(LinearWarmup): 0.00002635, CELoss: 2.60414, loss: 2.60414, batch_cost: 0.27048s, reader_cost: 0.00009, ips: 236.61250 samples/s, eta: 0:00:12
+[2026/12/11 06:48:27] ppcls INFO: [Train][Epoch 30/32][Iter: 4/16]lr(LinearWarmup): 0.00002522, CELoss: 2.35133, loss: 2.35133, batch_cost: 0.26266s, reader_cost: 0.00007, ips: 243.66474 samples/s, eta: 0:00:11
+[2026/12/11 06:48:27] ppcls INFO: [Train][Epoch 30/32][Iter: 5/16]lr(LinearWarmup): 0.00002412, CELoss: 2.21126, loss: 2.21126, batch_cost: 0.26686s, reader_cost: 0.00007, ips: 239.82419 samples/s, eta: 0:00:11
+[2026/12/11 06:48:28] ppcls INFO: [Train][Epoch 30/32][Iter: 6/16]lr(LinearWarmup): 0.00002304, CELoss: 2.25225, loss: 2.25225, batch_cost: 0.26143s, reader_cost: 0.00008, ips: 244.81118 samples/s, eta: 0:00:10
+[2026/12/11 06:48:28] ppcls INFO: [Train][Epoch 30/32][Iter: 7/16]lr(LinearWarmup): 0.00002198, CELoss: 2.22974, loss: 2.22974, batch_cost: 0.26101s, reader_cost: 0.00007, ips: 245.20140 samples/s, eta: 0:00:10
+[2026/12/11 06:48:28] ppcls INFO: [Train][Epoch 30/32][Iter: 8/16]lr(LinearWarmup): 0.00002096, CELoss: 2.22365, loss: 2.22365, batch_cost: 0.27334s, reader_cost: 0.00006, ips: 234.14289 samples/s, eta: 0:00:10
+[2026/12/11 06:48:29] ppcls INFO: [Train][Epoch 30/32][Iter: 9/16]lr(LinearWarmup): 0.00001995, CELoss: 2.25028, loss: 2.25028, batch_cost: 0.26123s, reader_cost: 0.00014, ips: 244.99775 samples/s, eta: 0:00:10
+[2026/12/11 06:48:29] ppcls INFO: [Train][Epoch 30/32][Iter: 10/16]lr(LinearWarmup): 0.00001897, CELoss: 2.19150, loss: 2.19150, batch_cost: 0.26293s, reader_cost: 0.00007, ips: 243.41087 samples/s, eta: 0:00:09
+[2026/12/11 06:48:29] ppcls INFO: [Train][Epoch 30/32][Iter: 11/16]lr(LinearWarmup): 0.00001802, CELoss: 2.13596, loss: 2.13596, batch_cost: 0.26095s, reader_cost: 0.00006, ips: 245.25673 samples/s, eta: 0:00:09
+[2026/12/11 06:48:29] ppcls INFO: [Train][Epoch 30/32][Iter: 12/16]lr(LinearWarmup): 0.00001709, CELoss: 2.16079, loss: 2.16079, batch_cost: 0.26102s, reader_cost: 0.00006, ips: 245.18863 samples/s, eta: 0:00:09
+[2026/12/11 06:48:30] ppcls INFO: [Train][Epoch 30/32][Iter: 13/16]lr(LinearWarmup): 0.00001619, CELoss: 2.17792, loss: 2.17792, batch_cost: 0.26126s, reader_cost: 0.00006, ips: 244.97025 samples/s, eta: 0:00:09
+[2026/12/11 06:48:30] ppcls INFO: [Train][Epoch 30/32][Iter: 14/16]lr(LinearWarmup): 0.00001531, CELoss: 2.18081, loss: 2.18081, batch_cost: 0.26032s, reader_cost: 0.00007, ips: 245.84928 samples/s, eta: 0:00:08
+[2026/12/11 06:48:30] ppcls INFO: [Train][Epoch 30/32][Iter: 15/16]lr(LinearWarmup): 0.00001446, CELoss: 2.15462, loss: 2.15462, batch_cost: 0.25267s, reader_cost: 0.00007, ips: 237.46854 samples/s, eta: 0:00:08
+[2026/12/11 06:48:30] ppcls INFO: [Train][Epoch 30/32][Avg]CELoss: 2.15462, loss: 2.15462
+[2026/12/11 06:48:33] ppcls INFO: [Train][Epoch 31/32][Iter: 0/16]lr(LinearWarmup): 0.00001364, CELoss: 2.58141, loss: 2.58141, batch_cost: 2.73357s, reader_cost: 2.44269, ips: 23.41260 samples/s, eta: 0:01:27
+[2026/12/11 06:48:33] ppcls INFO: [Train][Epoch 31/32][Iter: 1/16]lr(LinearWarmup): 0.00001284, CELoss: 2.48568, loss: 2.48568, batch_cost: 0.27355s, reader_cost: 0.00009, ips: 233.96147 samples/s, eta: 0:00:08
+[2026/12/11 06:48:33] ppcls INFO: [Train][Epoch 31/32][Iter: 2/16]lr(LinearWarmup): 0.00001207, CELoss: 2.52320, loss: 2.52320, batch_cost: 0.26633s, reader_cost: 0.00011, ips: 240.30682 samples/s, eta: 0:00:07
+[2026/12/11 06:48:34] ppcls INFO: [Train][Epoch 31/32][Iter: 3/16]lr(LinearWarmup): 0.00001132, CELoss: 2.46826, loss: 2.46826, batch_cost: 0.26388s, reader_cost: 0.00007, ips: 242.53272 samples/s, eta: 0:00:07
+[2026/12/11 06:48:34] ppcls INFO: [Train][Epoch 31/32][Iter: 4/16]lr(LinearWarmup): 0.00001060, CELoss: 2.35833, loss: 2.35833, batch_cost: 0.26112s, reader_cost: 0.00008, ips: 245.09707 samples/s, eta: 0:00:07
+[2026/12/11 06:48:34] ppcls INFO: [Train][Epoch 31/32][Iter: 5/16]lr(LinearWarmup): 0.00000990, CELoss: 2.21404, loss: 2.21404, batch_cost: 0.26599s, reader_cost: 0.00007, ips: 240.60794 samples/s, eta: 0:00:07
+[2026/12/11 06:48:34] ppcls INFO: [Train][Epoch 31/32][Iter: 6/16]lr(LinearWarmup): 0.00000923, CELoss: 2.21820, loss: 2.21820, batch_cost: 0.26170s, reader_cost: 0.00006, ips: 244.55135 samples/s, eta: 0:00:06
+[2026/12/11 06:48:35] ppcls INFO: [Train][Epoch 31/32][Iter: 7/16]lr(LinearWarmup): 0.00000859, CELoss: 2.21425, loss: 2.21425, batch_cost: 0.26404s, reader_cost: 0.00007, ips: 242.38993 samples/s, eta: 0:00:06
+[2026/12/11 06:48:35] ppcls INFO: [Train][Epoch 31/32][Iter: 8/16]lr(LinearWarmup): 0.00000797, CELoss: 2.12201, loss: 2.12201, batch_cost: 0.26314s, reader_cost: 0.00011, ips: 243.21966 samples/s, eta: 0:00:06
+[2026/12/11 06:48:35] ppcls INFO: [Train][Epoch 31/32][Iter: 9/16]lr(LinearWarmup): 0.00000738, CELoss: 2.10499, loss: 2.10499, batch_cost: 0.26173s, reader_cost: 0.00007, ips: 244.52239 samples/s, eta: 0:00:06
+[2026/12/11 06:48:35] ppcls INFO: [Train][Epoch 31/32][Iter: 10/16]lr(LinearWarmup): 0.00000681, CELoss: 2.18989, loss: 2.18989, batch_cost: 0.26170s, reader_cost: 0.00010, ips: 244.55536 samples/s, eta: 0:00:05
+[2026/12/11 06:48:36] ppcls INFO: [Train][Epoch 31/32][Iter: 11/16]lr(LinearWarmup): 0.00000627, CELoss: 2.19756, loss: 2.19756, batch_cost: 0.26108s, reader_cost: 0.00007, ips: 245.13646 samples/s, eta: 0:00:05
+[2026/12/11 06:48:36] ppcls INFO: [Train][Epoch 31/32][Iter: 12/16]lr(LinearWarmup): 0.00000576, CELoss: 2.17436, loss: 2.17436, batch_cost: 0.26103s, reader_cost: 0.00008, ips: 245.17945 samples/s, eta: 0:00:05
+[2026/12/11 06:48:36] ppcls INFO: [Train][Epoch 31/32][Iter: 13/16]lr(LinearWarmup): 0.00000527, CELoss: 2.17306, loss: 2.17306, batch_cost: 0.26446s, reader_cost: 0.00008, ips: 242.00555 samples/s, eta: 0:00:05
+[2026/12/11 06:48:37] ppcls INFO: [Train][Epoch 31/32][Iter: 14/16]lr(LinearWarmup): 0.00000481, CELoss: 2.18206, loss: 2.18206, batch_cost: 0.26014s, reader_cost: 0.00007, ips: 246.02165 samples/s, eta: 0:00:04
+[2026/12/11 06:48:37] ppcls INFO: [Train][Epoch 31/32][Iter: 15/16]lr(LinearWarmup): 0.00000438, CELoss: 2.14046, loss: 2.14046, batch_cost: 0.25994s, reader_cost: 0.00006, ips: 230.82448 samples/s, eta: 0:00:04
+[2026/12/11 06:48:37] ppcls INFO: [Train][Epoch 31/32][Avg]CELoss: 2.14046, loss: 2.14046
+[2026/12/11 06:48:40] ppcls INFO: [Train][Epoch 32/32][Iter: 0/16]lr(LinearWarmup): 0.00000397, CELoss: 2.50666, loss: 2.50666, batch_cost: 2.88342s, reader_cost: 2.58540, ips: 22.19587 samples/s, eta: 0:00:46
+[2026/12/11 06:48:40] ppcls INFO: [Train][Epoch 32/32][Iter: 1/16]lr(LinearWarmup): 0.00000359, CELoss: 2.22859, loss: 2.22859, batch_cost: 0.27158s, reader_cost: 0.00010, ips: 235.66071 samples/s, eta: 0:00:04
+[2026/12/11 06:48:40] ppcls INFO: [Train][Epoch 32/32][Iter: 2/16]lr(LinearWarmup): 0.00000323, CELoss: 2.01458, loss: 2.01458, batch_cost: 0.26775s, reader_cost: 0.00010, ips: 239.03105 samples/s, eta: 0:00:03
+[2026/12/11 06:48:40] ppcls INFO: [Train][Epoch 32/32][Iter: 3/16]lr(LinearWarmup): 0.00000290, CELoss: 1.91488, loss: 1.91488, batch_cost: 0.26418s, reader_cost: 0.00010, ips: 242.25474 samples/s, eta: 0:00:03
+[2026/12/11 06:48:41] ppcls INFO: [Train][Epoch 32/32][Iter: 4/16]lr(LinearWarmup): 0.00000260, CELoss: 1.97094, loss: 1.97094, batch_cost: 0.26184s, reader_cost: 0.00007, ips: 244.42420 samples/s, eta: 0:00:03
+[2026/12/11 06:48:41] ppcls INFO: [Train][Epoch 32/32][Iter: 5/16]lr(LinearWarmup): 0.00000232, CELoss: 2.06078, loss: 2.06078, batch_cost: 0.26149s, reader_cost: 0.00007, ips: 244.75448 samples/s, eta: 0:00:02
+[2026/12/11 06:48:41] ppcls INFO: [Train][Epoch 32/32][Iter: 6/16]lr(LinearWarmup): 0.00000207, CELoss: 2.13760, loss: 2.13760, batch_cost: 0.26101s, reader_cost: 0.00007, ips: 245.20565 samples/s, eta: 0:00:02
+[2026/12/11 06:48:42] ppcls INFO: [Train][Epoch 32/32][Iter: 7/16]lr(LinearWarmup): 0.00000185, CELoss: 2.15026, loss: 2.15026, batch_cost: 0.26197s, reader_cost: 0.00008, ips: 244.29896 samples/s, eta: 0:00:02
+[2026/12/11 06:48:42] ppcls INFO: [Train][Epoch 32/32][Iter: 8/16]lr(LinearWarmup): 0.00000165, CELoss: 2.11517, loss: 2.11517, batch_cost: 0.26171s, reader_cost: 0.00009, ips: 244.54689 samples/s, eta: 0:00:02
+[2026/12/11 06:48:42] ppcls INFO: [Train][Epoch 32/32][Iter: 9/16]lr(LinearWarmup): 0.00000148, CELoss: 2.09188, loss: 2.09188, batch_cost: 0.26362s, reader_cost: 0.00006, ips: 242.77817 samples/s, eta: 0:00:01
+[2026/12/11 06:48:42] ppcls INFO: [Train][Epoch 32/32][Iter: 10/16]lr(LinearWarmup): 0.00000133, CELoss: 2.06373, loss: 2.06373, batch_cost: 0.26045s, reader_cost: 0.00007, ips: 245.72461 samples/s, eta: 0:00:01
+[2026/12/11 06:48:43] ppcls INFO: [Train][Epoch 32/32][Iter: 11/16]lr(LinearWarmup): 0.00000121, CELoss: 2.10121, loss: 2.10121, batch_cost: 0.26792s, reader_cost: 0.00007, ips: 238.87726 samples/s, eta: 0:00:01
+[2026/12/11 06:48:43] ppcls INFO: [Train][Epoch 32/32][Iter: 12/16]lr(LinearWarmup): 0.00000112, CELoss: 2.17066, loss: 2.17066, batch_cost: 0.26076s, reader_cost: 0.00008, ips: 245.44017 samples/s, eta: 0:00:01
+[2026/12/11 06:48:43] ppcls INFO: [Train][Epoch 32/32][Iter: 13/16]lr(LinearWarmup): 0.00000105, CELoss: 2.22348, loss: 2.22348, batch_cost: 0.26101s, reader_cost: 0.00007, ips: 245.19893 samples/s, eta: 0:00:00
+[2026/12/11 06:48:43] ppcls INFO: [Train][Epoch 32/32][Iter: 14/16]lr(LinearWarmup): 0.00000101, CELoss: 2.24072, loss: 2.24072, batch_cost: 0.26261s, reader_cost: 0.00006, ips: 243.70876 samples/s, eta: 0:00:00
+[2026/12/11 06:48:44] ppcls INFO: [Train][Epoch 32/32][Iter: 15/16]lr(LinearWarmup): 0.00000100, CELoss: 2.24851, loss: 2.24851, batch_cost: 0.25396s, reader_cost: 0.00012, ips: 236.25312 samples/s, eta: 0:00:00
