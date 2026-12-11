@@ -1,0 +1,939 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1211 10:48:26.936245 792559 custom_device_backend_api.cc:527] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1211 10:48:26.936272 792559 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1211 10:48:26.936371 792559 custom_device_intrinsics.cc:92] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1211 10:48:26.936673 792559 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1211 10:48:26.937080 792559 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1211 10:48:26.937139 792559 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1211 10:48:27.494549 792559 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device
+I1211 10:48:27.494565 792559 init.cc:162] Try loading custom device libs from: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1211 10:48:27.647632 792559 runtime.cc:1659] [MetaX] CINN Interface registered successfully.
+I1211 10:48:33.794752 792559 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1211 10:48:33.794799 792559 custom_device_load.cc:58] Skipped lib [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1211 10:48:33.811058 792559 custom_kernel.cc:68] Succeed in loading 973 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1211 10:48:33.811488 792559 init.cc:174] Finished in LoadCustomDevice with libs_path: [/opt/conda/envs/metax/lib/python3.12/site-packages/paddle/paddle_custom_device]
+I1211 10:48:33.811522 792559 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+A new field (use_cinn) detected!
+A new field (seed) detected!
+[2026/12/11 10:48:38] ppcls INFO: 
+===========================================================
+==        PaddleClas is powered by PaddlePaddle !        ==
+===========================================================
+==                                                       ==
+==   For more info please go to the following website.   ==
+==                                                       ==
+==       https://github.com/PaddlePaddle/PaddleClas      ==
+===========================================================
+
+[2026/12/11 10:48:38] ppcls INFO: Arch : 
+[2026/12/11 10:48:38] ppcls INFO:     class_num : 102
+[2026/12/11 10:48:38] ppcls INFO:     drop_path_rate : 0.1
+[2026/12/11 10:48:38] ppcls INFO:     drop_rate : 0.2
+[2026/12/11 10:48:38] ppcls INFO:     name : MobileNetV4_hybrid_large
+[2026/12/11 10:48:38] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 10:48:38] ppcls INFO: DataLoader : 
+[2026/12/11 10:48:38] ppcls INFO:     Eval : 
+[2026/12/11 10:48:38] ppcls INFO:         dataset : 
+[2026/12/11 10:48:38] ppcls INFO:             cls_label_path : /data/paddlex_train/datasets/cls_flowers_examples/val.txt
+[2026/12/11 10:48:38] ppcls INFO:             image_root : /data/paddlex_train/datasets/cls_flowers_examples
+[2026/12/11 10:48:38] ppcls INFO:             name : ClsDataset
+[2026/12/11 10:48:38] ppcls INFO:             transform_ops : 
+[2026/12/11 10:48:38] ppcls INFO:                 DecodeImage : 
+[2026/12/11 10:48:38] ppcls INFO:                     channel_first : False
+[2026/12/11 10:48:38] ppcls INFO:                     to_rgb : True
+[2026/12/11 10:48:38] ppcls INFO:                 ResizeImage : 
+[2026/12/11 10:48:38] ppcls INFO:                     backend : pil
+[2026/12/11 10:48:38] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 10:48:38] ppcls INFO:                     resize_short : 256
+[2026/12/11 10:48:38] ppcls INFO:                 CropImage : 
+[2026/12/11 10:48:38] ppcls INFO:                     size : 224
+[2026/12/11 10:48:38] ppcls INFO:                 NormalizeImage : 
+[2026/12/11 10:48:38] ppcls INFO:                     mean : [0.485, 0.456, 0.406]
+[2026/12/11 10:48:38] ppcls INFO:                     order : 
+[2026/12/11 10:48:38] ppcls INFO:                     scale : 1.0/255.0
+[2026/12/11 10:48:38] ppcls INFO:                     std : [0.229, 0.224, 0.225]
+[2026/12/11 10:48:38] ppcls INFO:         loader : 
+[2026/12/11 10:48:38] ppcls INFO:             num_workers : 12
+[2026/12/11 10:48:38] ppcls INFO:             use_shared_memory : True
+[2026/12/11 10:48:38] ppcls INFO:         sampler : 
+[2026/12/11 10:48:38] ppcls INFO:             batch_size : 64
+[2026/12/11 10:48:38] ppcls INFO:             drop_last : False
+[2026/12/11 10:48:38] ppcls INFO:             name : DistributedBatchSampler
+[2026/12/11 10:48:38] ppcls INFO:             shuffle : False
+[2026/12/11 10:48:38] ppcls INFO:     Train : 
+[2026/12/11 10:48:38] ppcls INFO:         dataset : 
+[2026/12/11 10:48:38] ppcls INFO:             batch_transform_ops : 
+[2026/12/11 10:48:38] ppcls INFO:                 OpSampler : 
+[2026/12/11 10:48:38] ppcls INFO:                     CutmixOperator : 
+[2026/12/11 10:48:38] ppcls INFO:                         alpha : 1.0
+[2026/12/11 10:48:38] ppcls INFO:                         prob : 0.5
+[2026/12/11 10:48:38] ppcls INFO:                     MixupOperator : 
+[2026/12/11 10:48:38] ppcls INFO:                         alpha : 0.8
+[2026/12/11 10:48:38] ppcls INFO:                         prob : 0.5
+[2026/12/11 10:48:38] ppcls INFO:             cls_label_path : /data/paddlex_train/datasets/cls_flowers_examples/train.txt
+[2026/12/11 10:48:38] ppcls INFO:             image_root : /data/paddlex_train/datasets/cls_flowers_examples
+[2026/12/11 10:48:38] ppcls INFO:             name : ClsDataset
+[2026/12/11 10:48:38] ppcls INFO:             transform_ops : 
+[2026/12/11 10:48:38] ppcls INFO:                 DecodeImage : 
+[2026/12/11 10:48:38] ppcls INFO:                     channel_first : False
+[2026/12/11 10:48:38] ppcls INFO:                     to_rgb : True
+[2026/12/11 10:48:38] ppcls INFO:                 RandCropImage : 
+[2026/12/11 10:48:38] ppcls INFO:                     backend : pil
+[2026/12/11 10:48:38] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 10:48:38] ppcls INFO:                     size : 224
+[2026/12/11 10:48:38] ppcls INFO:                 RandFlipImage : 
+[2026/12/11 10:48:38] ppcls INFO:                     flip_code : 1
+[2026/12/11 10:48:38] ppcls INFO:                 TimmAutoAugment : 
+[2026/12/11 10:48:38] ppcls INFO:                     config_str : rand-m1-mstd0.5-inc1
+[2026/12/11 10:48:38] ppcls INFO:                     img_size : 224
+[2026/12/11 10:48:38] ppcls INFO:                     interpolation : bicubic
+[2026/12/11 10:48:38] ppcls INFO:                 NormalizeImage : 
+[2026/12/11 10:48:38] ppcls INFO:                     mean : [0.485, 0.456, 0.406]
+[2026/12/11 10:48:38] ppcls INFO:                     order : 
+[2026/12/11 10:48:38] ppcls INFO:                     scale : 1.0/255.0
+[2026/12/11 10:48:38] ppcls INFO:                     std : [0.229, 0.224, 0.225]
+[2026/12/11 10:48:38] ppcls INFO:                 RandomErasing : 
+[2026/12/11 10:48:38] ppcls INFO:                     EPSILON : 0.25
+[2026/12/11 10:48:38] ppcls INFO:                     attempt : 10
+[2026/12/11 10:48:38] ppcls INFO:                     mode : pixel
+[2026/12/11 10:48:38] ppcls INFO:                     r1 : 0.3
+[2026/12/11 10:48:38] ppcls INFO:                     sh : 1.0/3.0
+[2026/12/11 10:48:38] ppcls INFO:                     sl : 0.02
+[2026/12/11 10:48:38] ppcls INFO:                     use_log_aspect : True
+[2026/12/11 10:48:38] ppcls INFO:         loader : 
+[2026/12/11 10:48:38] ppcls INFO:             num_workers : 12
+[2026/12/11 10:48:38] ppcls INFO:             use_shared_memory : True
+[2026/12/11 10:48:38] ppcls INFO:         sampler : 
+[2026/12/11 10:48:38] ppcls INFO:             batch_size : 64
+[2026/12/11 10:48:38] ppcls INFO:             drop_last : False
+[2026/12/11 10:48:38] ppcls INFO:             name : DistributedBatchSampler
+[2026/12/11 10:48:38] ppcls INFO:             shuffle : True
+[2026/12/11 10:48:38] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 10:48:38] ppcls INFO: EMA : 
+[2026/12/11 10:48:38] ppcls INFO:     decay : 0.9998
+[2026/12/11 10:48:38] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 10:48:38] ppcls INFO: Global : 
+[2026/12/11 10:48:38] ppcls INFO:     checkpoints : None
+[2026/12/11 10:48:38] ppcls INFO:     device : metax_gpu
+[2026/12/11 10:48:38] ppcls INFO:     epochs : 32
+[2026/12/11 10:48:38] ppcls INFO:     eval_during_train : False
+[2026/12/11 10:48:38] ppcls INFO:     eval_interval : 1
+[2026/12/11 10:48:38] ppcls INFO:     export_with_pir : True
+[2026/12/11 10:48:38] ppcls INFO:     image_shape : [3, 448, 448]
+[2026/12/11 10:48:38] ppcls INFO:     output_dir : /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train
+[2026/12/11 10:48:38] ppcls INFO:     pdx_model_name : MobileNetV4_hybrid_large
+[2026/12/11 10:48:38] ppcls INFO:     pretrained_model : https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 10:48:38] ppcls INFO:     print_batch_step : 1
+[2026/12/11 10:48:38] ppcls INFO:     save_inference_dir : ./inference
+[2026/12/11 10:48:38] ppcls INFO:     save_interval : 100000
+[2026/12/11 10:48:38] ppcls INFO:     to_static : False
+[2026/12/11 10:48:38] ppcls INFO:     uniform_output_enabled : True
+[2026/12/11 10:48:38] ppcls INFO:     use_visualdl : True
+[2026/12/11 10:48:38] ppcls INFO:     use_cinn : False
+[2026/12/11 10:48:38] ppcls INFO:     seed : 42
+[2026/12/11 10:48:38] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 10:48:38] ppcls INFO: Infer : 
+[2026/12/11 10:48:38] ppcls INFO:     PostProcess : 
+[2026/12/11 10:48:38] ppcls INFO:         class_id_map_file : /data/paddlex_train/datasets/cls_flowers_examples/label.txt
+[2026/12/11 10:48:38] ppcls INFO:         name : Topk
+[2026/12/11 10:48:38] ppcls INFO:         topk : 5
+[2026/12/11 10:48:38] ppcls INFO:     batch_size : 10
+[2026/12/11 10:48:38] ppcls INFO:     infer_imgs : docs/images/inference_deployment/whl_demo.jpg
+[2026/12/11 10:48:38] ppcls INFO:     transforms : 
+[2026/12/11 10:48:38] ppcls INFO:         DecodeImage : 
+[2026/12/11 10:48:38] ppcls INFO:             channel_first : False
+[2026/12/11 10:48:38] ppcls INFO:             to_rgb : True
+[2026/12/11 10:48:38] ppcls INFO:         ResizeImage : 
+[2026/12/11 10:48:38] ppcls INFO:             backend : pil
+[2026/12/11 10:48:38] ppcls INFO:             interpolation : bicubic
+[2026/12/11 10:48:38] ppcls INFO:             resize_short : 448
+[2026/12/11 10:48:38] ppcls INFO:         CropImage : 
+[2026/12/11 10:48:38] ppcls INFO:             size : 448
+[2026/12/11 10:48:38] ppcls INFO:         NormalizeImage : 
+[2026/12/11 10:48:38] ppcls INFO:             mean : [0.485, 0.456, 0.406]
+[2026/12/11 10:48:38] ppcls INFO:             order : 
+[2026/12/11 10:48:38] ppcls INFO:             scale : 1.0/255.0
+[2026/12/11 10:48:38] ppcls INFO:             std : [0.229, 0.224, 0.225]
+[2026/12/11 10:48:38] ppcls INFO:         ToCHWImage : None
+[2026/12/11 10:48:38] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 10:48:38] ppcls INFO: Loss : 
+[2026/12/11 10:48:38] ppcls INFO:     Eval : 
+[2026/12/11 10:48:38] ppcls INFO:         CELoss : 
+[2026/12/11 10:48:38] ppcls INFO:             weight : 1.0
+[2026/12/11 10:48:38] ppcls INFO:     Train : 
+[2026/12/11 10:48:38] ppcls INFO:         CELoss : 
+[2026/12/11 10:48:38] ppcls INFO:             epsilon : 0.1
+[2026/12/11 10:48:38] ppcls INFO:             weight : 1.0
+[2026/12/11 10:48:38] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 10:48:38] ppcls INFO: Metric : 
+[2026/12/11 10:48:38] ppcls INFO:     Eval : 
+[2026/12/11 10:48:38] ppcls INFO:         TopkAcc : 
+[2026/12/11 10:48:38] ppcls INFO:             topk : [1, 5]
+[2026/12/11 10:48:38] ppcls INFO:     Train : 
+[2026/12/11 10:48:38] ppcls INFO:         TopkAcc : 
+[2026/12/11 10:48:38] ppcls INFO:             topk : [1, 5]
+[2026/12/11 10:48:38] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 10:48:38] ppcls INFO: Optimizer : 
+[2026/12/11 10:48:38] ppcls INFO:     beta1 : 0.9
+[2026/12/11 10:48:38] ppcls INFO:     beta2 : 0.999
+[2026/12/11 10:48:38] ppcls INFO:     clip_grad : 5.0
+[2026/12/11 10:48:38] ppcls INFO:     epsilon : 1e-08
+[2026/12/11 10:48:38] ppcls INFO:     lr : 
+[2026/12/11 10:48:38] ppcls INFO:         eta_min : 1e-06
+[2026/12/11 10:48:38] ppcls INFO:         learning_rate : 0.13
+[2026/12/11 10:48:38] ppcls INFO:         name : Cosine
+[2026/12/11 10:48:38] ppcls INFO:         warmup_epoch : 5
+[2026/12/11 10:48:38] ppcls INFO:         warmup_start_lr : 0
+[2026/12/11 10:48:38] ppcls INFO:     name : AdamW
+[2026/12/11 10:48:38] ppcls INFO:     no_weight_decay_name : None
+[2026/12/11 10:48:38] ppcls INFO:     one_dim_param_no_weight_decay : True
+[2026/12/11 10:48:38] ppcls INFO:     weight_decay : 0.1
+[2026/12/11 10:48:38] ppcls INFO: ------------------------------------------------------------
+[2026/12/11 10:48:38] ppcls INFO: profiler_options : None
+[2026/12/11 10:48:38] ppcls INFO: train with paddle 3.5.0.dev20261207+68a13f1cb72 and device Place(metax_gpu:0)
+[2026/12/11 10:48:38] ppcls WARNING: Unable to calculate accuracy when using "batch_transform_ops". The metric "{'TopkAcc': {'topk': [1, 5]}}" has been removed.
+[2026/12/11 10:48:38] ppcls WARNING: "init_res" will be deprecated, please use "init_net" instead.
+[2026/12/11 10:48:38] ppcls INFO: Found /root/.paddleclas/weights/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 10:48:38] ppcls INFO: Finish load pretrained model from /root/.paddleclas/weights/MobileNetV4_hybrid_large_pretrained.pdparams
+[2026/12/11 10:48:38] ppcls WARNING: The training strategy provided by PaddleClas is based on 8 gpus. But the number of gpu is 1 in current training. Please modify the stategy (learning rate, batch size and so on) if use this config to train.
+[2026/12/11 10:48:45] ppcls INFO: [Train][Epoch 1/32][Iter: 0/16]lr(LinearWarmup): 0.00162500, CELoss: 4.90378, loss: 4.90378, batch_cost: 6.74619s, reader_cost: 1.24889, ips: 9.48683 samples/s, eta: 0:57:34
+[2026/12/11 10:48:45] ppcls INFO: [Train][Epoch 1/32][Iter: 1/16]lr(LinearWarmup): 0.00325000, CELoss: 4.87623, loss: 4.87623, batch_cost: 0.26261s, reader_cost: 0.00026, ips: 243.70323 samples/s, eta: 0:02:14
+[2026/12/11 10:48:46] ppcls INFO: [Train][Epoch 1/32][Iter: 2/16]lr(LinearWarmup): 0.00487500, CELoss: 4.88403, loss: 4.88403, batch_cost: 0.25412s, reader_cost: 0.00010, ips: 251.85106 samples/s, eta: 0:02:09
+[2026/12/11 10:48:46] ppcls INFO: [Train][Epoch 1/32][Iter: 3/16]lr(LinearWarmup): 0.00650000, CELoss: 4.93561, loss: 4.93561, batch_cost: 0.25853s, reader_cost: 0.00009, ips: 247.55083 samples/s, eta: 0:02:11
+[2026/12/11 10:48:46] ppcls INFO: [Train][Epoch 1/32][Iter: 4/16]lr(LinearWarmup): 0.00812500, CELoss: 5.09443, loss: 5.09443, batch_cost: 0.25299s, reader_cost: 0.00010, ips: 252.97156 samples/s, eta: 0:02:08
+[2026/12/11 10:48:46] ppcls INFO: [Train][Epoch 1/32][Iter: 5/16]lr(LinearWarmup): 0.00975000, CELoss: 5.20973, loss: 5.20973, batch_cost: 0.25146s, reader_cost: 0.00009, ips: 254.50898 samples/s, eta: 0:02:07
+[2026/12/11 10:48:47] ppcls INFO: [Train][Epoch 1/32][Iter: 6/16]lr(LinearWarmup): 0.01137500, CELoss: 5.28232, loss: 5.28232, batch_cost: 0.25372s, reader_cost: 0.00008, ips: 252.24676 samples/s, eta: 0:02:08
+[2026/12/11 10:48:47] ppcls INFO: [Train][Epoch 1/32][Iter: 7/16]lr(LinearWarmup): 0.01300000, CELoss: 5.29756, loss: 5.29756, batch_cost: 0.25217s, reader_cost: 0.00008, ips: 253.80151 samples/s, eta: 0:02:07
+[2026/12/11 10:48:47] ppcls INFO: [Train][Epoch 1/32][Iter: 8/16]lr(LinearWarmup): 0.01462500, CELoss: 5.33097, loss: 5.33097, batch_cost: 0.40778s, reader_cost: 0.00009, ips: 156.94758 samples/s, eta: 0:03:25
+[2026/12/11 10:48:48] ppcls INFO: [Train][Epoch 1/32][Iter: 9/16]lr(LinearWarmup): 0.01625000, CELoss: 5.32818, loss: 5.32818, batch_cost: 0.25396s, reader_cost: 0.00009, ips: 252.00404 samples/s, eta: 0:02:07
+[2026/12/11 10:48:48] ppcls INFO: [Train][Epoch 1/32][Iter: 10/16]lr(LinearWarmup): 0.01787500, CELoss: 5.34639, loss: 5.34639, batch_cost: 0.25396s, reader_cost: 0.00009, ips: 252.00806 samples/s, eta: 0:02:07
+[2026/12/11 10:48:48] ppcls INFO: [Train][Epoch 1/32][Iter: 11/16]lr(LinearWarmup): 0.01950000, CELoss: 5.38993, loss: 5.38993, batch_cost: 0.25431s, reader_cost: 0.00009, ips: 251.66241 samples/s, eta: 0:02:07
+[2026/12/11 10:48:48] ppcls INFO: [Train][Epoch 1/32][Iter: 12/16]lr(LinearWarmup): 0.02112500, CELoss: 5.43129, loss: 5.43129, batch_cost: 0.25550s, reader_cost: 0.00009, ips: 250.48519 samples/s, eta: 0:02:07
+[2026/12/11 10:48:49] ppcls INFO: [Train][Epoch 1/32][Iter: 13/16]lr(LinearWarmup): 0.02275000, CELoss: 5.54825, loss: 5.54825, batch_cost: 0.25489s, reader_cost: 0.00012, ips: 251.08569 samples/s, eta: 0:02:07
+[2026/12/11 10:48:49] ppcls INFO: [Train][Epoch 1/32][Iter: 14/16]lr(LinearWarmup): 0.02437500, CELoss: 5.62390, loss: 5.62390, batch_cost: 0.25065s, reader_cost: 0.00010, ips: 255.33280 samples/s, eta: 0:02:04
+[2026/12/11 10:48:49] ppcls INFO: [Train][Epoch 1/32][Iter: 15/16]lr(LinearWarmup): 0.02600000, CELoss: 5.64712, loss: 5.64712, batch_cost: 0.25474s, reader_cost: 0.00010, ips: 235.53647 samples/s, eta: 0:02:06
+[2026/12/11 10:48:49] ppcls INFO: [Train][Epoch 1/32][Avg]CELoss: 5.64712, loss: 5.64712
+[2026/12/11 10:48:50] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:48:50] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+W1211 10:48:51.596076 792559 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+[2026/12/11 10:48:55] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:48:55] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:49:00] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:49:00] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:49:02] ppcls INFO: [Train][Epoch 2/32][Iter: 0/16]lr(LinearWarmup): 0.02762500, CELoss: 6.36101, loss: 6.36101, batch_cost: 2.75576s, reader_cost: 2.47453, ips: 23.22405 samples/s, eta: 0:22:46
+[2026/12/11 10:49:03] ppcls INFO: [Train][Epoch 2/32][Iter: 1/16]lr(LinearWarmup): 0.02925000, CELoss: 6.18577, loss: 6.18577, batch_cost: 0.26155s, reader_cost: 0.00021, ips: 244.69402 samples/s, eta: 0:02:09
+[2026/12/11 10:49:03] ppcls INFO: [Train][Epoch 2/32][Iter: 2/16]lr(LinearWarmup): 0.03087500, CELoss: 6.18835, loss: 6.18835, batch_cost: 0.26237s, reader_cost: 0.00011, ips: 243.92823 samples/s, eta: 0:02:09
+[2026/12/11 10:49:03] ppcls INFO: [Train][Epoch 2/32][Iter: 3/16]lr(LinearWarmup): 0.03250000, CELoss: 6.32875, loss: 6.32875, batch_cost: 0.25789s, reader_cost: 0.00011, ips: 248.16830 samples/s, eta: 0:02:07
+[2026/12/11 10:49:03] ppcls INFO: [Train][Epoch 2/32][Iter: 4/16]lr(LinearWarmup): 0.03412500, CELoss: 6.20594, loss: 6.20594, batch_cost: 0.25165s, reader_cost: 0.00010, ips: 254.32186 samples/s, eta: 0:02:03
+[2026/12/11 10:49:04] ppcls INFO: [Train][Epoch 2/32][Iter: 5/16]lr(LinearWarmup): 0.03575000, CELoss: 6.15186, loss: 6.15186, batch_cost: 0.25282s, reader_cost: 0.00010, ips: 253.14213 samples/s, eta: 0:02:04
+[2026/12/11 10:49:04] ppcls INFO: [Train][Epoch 2/32][Iter: 6/16]lr(LinearWarmup): 0.03737500, CELoss: 6.31734, loss: 6.31734, batch_cost: 0.26010s, reader_cost: 0.00009, ips: 246.05706 samples/s, eta: 0:02:07
+[2026/12/11 10:49:04] ppcls INFO: [Train][Epoch 2/32][Iter: 7/16]lr(LinearWarmup): 0.03900000, CELoss: 6.27159, loss: 6.27159, batch_cost: 0.25275s, reader_cost: 0.00008, ips: 253.21376 samples/s, eta: 0:02:03
+[2026/12/11 10:49:04] ppcls INFO: [Train][Epoch 2/32][Iter: 8/16]lr(LinearWarmup): 0.04062500, CELoss: 6.29187, loss: 6.29187, batch_cost: 0.25413s, reader_cost: 0.00009, ips: 251.83618 samples/s, eta: 0:02:04
+[2026/12/11 10:49:05] ppcls INFO: [Train][Epoch 2/32][Iter: 9/16]lr(LinearWarmup): 0.04225000, CELoss: 6.15053, loss: 6.15053, batch_cost: 0.25271s, reader_cost: 0.00010, ips: 253.25724 samples/s, eta: 0:02:03
+[2026/12/11 10:49:05] ppcls INFO: [Train][Epoch 2/32][Iter: 10/16]lr(LinearWarmup): 0.04387500, CELoss: 6.31817, loss: 6.31817, batch_cost: 0.25367s, reader_cost: 0.00010, ips: 252.29987 samples/s, eta: 0:02:03
+[2026/12/11 10:49:05] ppcls INFO: [Train][Epoch 2/32][Iter: 11/16]lr(LinearWarmup): 0.04550000, CELoss: 6.33724, loss: 6.33724, batch_cost: 0.25410s, reader_cost: 0.00008, ips: 251.87280 samples/s, eta: 0:02:03
+[2026/12/11 10:49:06] ppcls INFO: [Train][Epoch 2/32][Iter: 12/16]lr(LinearWarmup): 0.04712500, CELoss: 6.28416, loss: 6.28416, batch_cost: 0.25796s, reader_cost: 0.00009, ips: 248.10407 samples/s, eta: 0:02:04
+[2026/12/11 10:49:06] ppcls INFO: [Train][Epoch 2/32][Iter: 13/16]lr(LinearWarmup): 0.04875000, CELoss: 6.28712, loss: 6.28712, batch_cost: 0.25477s, reader_cost: 0.00011, ips: 251.20740 samples/s, eta: 0:02:03
+[2026/12/11 10:49:06] ppcls INFO: [Train][Epoch 2/32][Iter: 14/16]lr(LinearWarmup): 0.05037500, CELoss: 6.23738, loss: 6.23738, batch_cost: 0.25177s, reader_cost: 0.00009, ips: 254.19952 samples/s, eta: 0:02:01
+[2026/12/11 10:49:06] ppcls INFO: [Train][Epoch 2/32][Iter: 15/16]lr(LinearWarmup): 0.05200000, CELoss: 6.22900, loss: 6.22900, batch_cost: 0.24263s, reader_cost: 0.00010, ips: 247.29205 samples/s, eta: 0:01:56
+[2026/12/11 10:49:06] ppcls INFO: [Train][Epoch 2/32][Avg]CELoss: 6.22900, loss: 6.22900
+[2026/12/11 10:49:07] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:49:07] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:49:12] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:49:12] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:49:17] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:49:17] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:49:20] ppcls INFO: [Train][Epoch 3/32][Iter: 0/16]lr(LinearWarmup): 0.05362500, CELoss: 5.81295, loss: 5.81295, batch_cost: 3.02540s, reader_cost: 2.73549, ips: 21.15424 samples/s, eta: 0:24:12
+[2026/12/11 10:49:20] ppcls INFO: [Train][Epoch 3/32][Iter: 1/16]lr(LinearWarmup): 0.05525000, CELoss: 5.82456, loss: 5.82456, batch_cost: 0.27827s, reader_cost: 0.00020, ips: 229.98949 samples/s, eta: 0:02:13
+[2026/12/11 10:49:21] ppcls INFO: [Train][Epoch 3/32][Iter: 2/16]lr(LinearWarmup): 0.05687500, CELoss: 5.75043, loss: 5.75043, batch_cost: 0.26103s, reader_cost: 0.00012, ips: 245.18617 samples/s, eta: 0:02:04
+[2026/12/11 10:49:21] ppcls INFO: [Train][Epoch 3/32][Iter: 3/16]lr(LinearWarmup): 0.05850000, CELoss: 5.79511, loss: 5.79511, batch_cost: 0.26054s, reader_cost: 0.00012, ips: 245.64141 samples/s, eta: 0:02:04
+[2026/12/11 10:49:21] ppcls INFO: [Train][Epoch 3/32][Iter: 4/16]lr(LinearWarmup): 0.06012500, CELoss: 5.64338, loss: 5.64338, batch_cost: 0.25374s, reader_cost: 0.00009, ips: 252.22425 samples/s, eta: 0:02:00
+[2026/12/11 10:49:21] ppcls INFO: [Train][Epoch 3/32][Iter: 5/16]lr(LinearWarmup): 0.06175000, CELoss: 5.52274, loss: 5.52274, batch_cost: 0.25469s, reader_cost: 0.00008, ips: 251.28195 samples/s, eta: 0:02:00
+[2026/12/11 10:49:22] ppcls INFO: [Train][Epoch 3/32][Iter: 6/16]lr(LinearWarmup): 0.06337500, CELoss: 5.43217, loss: 5.43217, batch_cost: 0.25355s, reader_cost: 0.00009, ips: 252.41090 samples/s, eta: 0:02:00
+[2026/12/11 10:49:22] ppcls INFO: [Train][Epoch 3/32][Iter: 7/16]lr(LinearWarmup): 0.06500000, CELoss: 5.38319, loss: 5.38319, batch_cost: 0.25560s, reader_cost: 0.00008, ips: 250.38776 samples/s, eta: 0:02:00
+[2026/12/11 10:49:22] ppcls INFO: [Train][Epoch 3/32][Iter: 8/16]lr(LinearWarmup): 0.06662500, CELoss: 5.32371, loss: 5.32371, batch_cost: 0.25799s, reader_cost: 0.00010, ips: 248.07197 samples/s, eta: 0:02:01
+[2026/12/11 10:49:22] ppcls INFO: [Train][Epoch 3/32][Iter: 9/16]lr(LinearWarmup): 0.06825000, CELoss: 5.27256, loss: 5.27256, batch_cost: 0.25475s, reader_cost: 0.00008, ips: 251.23115 samples/s, eta: 0:01:59
+[2026/12/11 10:49:23] ppcls INFO: [Train][Epoch 3/32][Iter: 10/16]lr(LinearWarmup): 0.06987500, CELoss: 5.22916, loss: 5.22916, batch_cost: 0.25552s, reader_cost: 0.00008, ips: 250.47350 samples/s, eta: 0:02:00
+[2026/12/11 10:49:23] ppcls INFO: [Train][Epoch 3/32][Iter: 11/16]lr(LinearWarmup): 0.07150000, CELoss: 5.20543, loss: 5.20543, batch_cost: 0.25390s, reader_cost: 0.00009, ips: 252.06367 samples/s, eta: 0:01:59
+[2026/12/11 10:49:23] ppcls INFO: [Train][Epoch 3/32][Iter: 12/16]lr(LinearWarmup): 0.07312500, CELoss: 5.17111, loss: 5.17111, batch_cost: 0.25818s, reader_cost: 0.00009, ips: 247.88779 samples/s, eta: 0:02:00
+[2026/12/11 10:49:24] ppcls INFO: [Train][Epoch 3/32][Iter: 13/16]lr(LinearWarmup): 0.07475000, CELoss: 5.14519, loss: 5.14519, batch_cost: 0.25526s, reader_cost: 0.00009, ips: 250.72898 samples/s, eta: 0:01:59
+[2026/12/11 10:49:24] ppcls INFO: [Train][Epoch 3/32][Iter: 14/16]lr(LinearWarmup): 0.07637500, CELoss: 5.54908, loss: 5.54908, batch_cost: 0.24699s, reader_cost: 0.00009, ips: 259.12084 samples/s, eta: 0:01:55
+[2026/12/11 10:49:24] ppcls INFO: [Train][Epoch 3/32][Iter: 15/16]lr(LinearWarmup): 0.07800000, CELoss: 5.51697, loss: 5.51697, batch_cost: 0.24208s, reader_cost: 0.00011, ips: 247.85222 samples/s, eta: 0:01:52
+[2026/12/11 10:49:24] ppcls INFO: [Train][Epoch 3/32][Avg]CELoss: 5.51697, loss: 5.51697
+[2026/12/11 10:49:25] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:49:25] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:49:30] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:49:30] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:49:35] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:49:35] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:49:38] ppcls INFO: [Train][Epoch 4/32][Iter: 0/16]lr(LinearWarmup): 0.07962500, CELoss: 5.34017, loss: 5.34017, batch_cost: 2.89448s, reader_cost: 2.61360, ips: 22.11108 samples/s, eta: 0:22:23
+[2026/12/11 10:49:38] ppcls INFO: [Train][Epoch 4/32][Iter: 1/16]lr(LinearWarmup): 0.08125000, CELoss: 5.19829, loss: 5.19829, batch_cost: 0.27611s, reader_cost: 0.00025, ips: 231.78993 samples/s, eta: 0:02:07
+[2026/12/11 10:49:38] ppcls INFO: [Train][Epoch 4/32][Iter: 2/16]lr(LinearWarmup): 0.08287500, CELoss: 5.17077, loss: 5.17077, batch_cost: 0.26822s, reader_cost: 0.00014, ips: 238.61354 samples/s, eta: 0:02:03
+[2026/12/11 10:49:38] ppcls INFO: [Train][Epoch 4/32][Iter: 3/16]lr(LinearWarmup): 0.08450000, CELoss: 5.22932, loss: 5.22932, batch_cost: 0.26316s, reader_cost: 0.00023, ips: 243.20225 samples/s, eta: 0:02:01
+[2026/12/11 10:49:39] ppcls INFO: [Train][Epoch 4/32][Iter: 4/16]lr(LinearWarmup): 0.08612500, CELoss: 5.29807, loss: 5.29807, batch_cost: 0.25916s, reader_cost: 0.00011, ips: 246.94892 samples/s, eta: 0:01:59
+[2026/12/11 10:49:39] ppcls INFO: [Train][Epoch 4/32][Iter: 5/16]lr(LinearWarmup): 0.08775000, CELoss: 5.30613, loss: 5.30613, batch_cost: 0.25795s, reader_cost: 0.00010, ips: 248.11210 samples/s, eta: 0:01:58
+[2026/12/11 10:49:39] ppcls INFO: [Train][Epoch 4/32][Iter: 6/16]lr(LinearWarmup): 0.08937500, CELoss: 5.36253, loss: 5.36253, batch_cost: 0.25713s, reader_cost: 0.00010, ips: 248.90489 samples/s, eta: 0:01:57
+[2026/12/11 10:49:40] ppcls INFO: [Train][Epoch 4/32][Iter: 7/16]lr(LinearWarmup): 0.09100000, CELoss: 5.45024, loss: 5.45024, batch_cost: 0.25638s, reader_cost: 0.00010, ips: 249.63123 samples/s, eta: 0:01:57
+[2026/12/11 10:49:40] ppcls INFO: [Train][Epoch 4/32][Iter: 8/16]lr(LinearWarmup): 0.09262500, CELoss: 5.53668, loss: 5.53668, batch_cost: 0.25612s, reader_cost: 0.00009, ips: 249.88150 samples/s, eta: 0:01:56
+[2026/12/11 10:49:40] ppcls INFO: [Train][Epoch 4/32][Iter: 9/16]lr(LinearWarmup): 0.09425000, CELoss: 5.59665, loss: 5.59665, batch_cost: 0.25459s, reader_cost: 0.00009, ips: 251.38925 samples/s, eta: 0:01:55
+[2026/12/11 10:49:40] ppcls INFO: [Train][Epoch 4/32][Iter: 10/16]lr(LinearWarmup): 0.09587500, CELoss: 5.60479, loss: 5.60479, batch_cost: 0.25663s, reader_cost: 0.00009, ips: 249.38355 samples/s, eta: 0:01:56
+[2026/12/11 10:49:41] ppcls INFO: [Train][Epoch 4/32][Iter: 11/16]lr(LinearWarmup): 0.09750000, CELoss: 5.64293, loss: 5.64293, batch_cost: 0.25674s, reader_cost: 0.00010, ips: 249.27725 samples/s, eta: 0:01:56
+[2026/12/11 10:49:41] ppcls INFO: [Train][Epoch 4/32][Iter: 12/16]lr(LinearWarmup): 0.09912500, CELoss: 5.67804, loss: 5.67804, batch_cost: 0.25441s, reader_cost: 0.00010, ips: 251.55817 samples/s, eta: 0:01:54
+[2026/12/11 10:49:41] ppcls INFO: [Train][Epoch 4/32][Iter: 13/16]lr(LinearWarmup): 0.10075000, CELoss: 5.68280, loss: 5.68280, batch_cost: 0.26050s, reader_cost: 0.00009, ips: 245.67783 samples/s, eta: 0:01:57
+[2026/12/11 10:49:41] ppcls INFO: [Train][Epoch 4/32][Iter: 14/16]lr(LinearWarmup): 0.10237500, CELoss: 5.69659, loss: 5.69659, batch_cost: 0.24843s, reader_cost: 0.00010, ips: 257.61338 samples/s, eta: 0:01:51
+[2026/12/11 10:49:42] ppcls INFO: [Train][Epoch 4/32][Iter: 15/16]lr(LinearWarmup): 0.10400000, CELoss: 5.71988, loss: 5.71988, batch_cost: 0.24834s, reader_cost: 0.00010, ips: 241.60111 samples/s, eta: 0:01:51
+[2026/12/11 10:49:42] ppcls INFO: [Train][Epoch 4/32][Avg]CELoss: 5.71988, loss: 5.71988
+[2026/12/11 10:49:43] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:49:43] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:49:47] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:49:48] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:49:52] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:49:52] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:49:56] ppcls INFO: [Train][Epoch 5/32][Iter: 0/16]lr(LinearWarmup): 0.10562500, CELoss: 5.96069, loss: 5.96069, batch_cost: 3.07462s, reader_cost: 2.77938, ips: 20.81561 samples/s, eta: 0:22:57
+[2026/12/11 10:49:56] ppcls INFO: [Train][Epoch 5/32][Iter: 1/16]lr(LinearWarmup): 0.10725000, CELoss: 6.21479, loss: 6.21479, batch_cost: 0.26294s, reader_cost: 0.00022, ips: 243.39917 samples/s, eta: 0:01:57
+[2026/12/11 10:49:56] ppcls INFO: [Train][Epoch 5/32][Iter: 2/16]lr(LinearWarmup): 0.10887500, CELoss: 6.12075, loss: 6.12075, batch_cost: 0.26653s, reader_cost: 0.00012, ips: 240.11938 samples/s, eta: 0:01:58
+[2026/12/11 10:49:56] ppcls INFO: [Train][Epoch 5/32][Iter: 3/16]lr(LinearWarmup): 0.11050000, CELoss: 5.91527, loss: 5.91527, batch_cost: 0.25868s, reader_cost: 0.00011, ips: 247.41416 samples/s, eta: 0:01:55
+[2026/12/11 10:49:57] ppcls INFO: [Train][Epoch 5/32][Iter: 4/16]lr(LinearWarmup): 0.11212500, CELoss: 5.82977, loss: 5.82977, batch_cost: 0.26060s, reader_cost: 0.00009, ips: 245.58500 samples/s, eta: 0:01:55
+[2026/12/11 10:49:57] ppcls INFO: [Train][Epoch 5/32][Iter: 5/16]lr(LinearWarmup): 0.11375000, CELoss: 5.82434, loss: 5.82434, batch_cost: 0.25903s, reader_cost: 0.00010, ips: 247.07644 samples/s, eta: 0:01:54
+[2026/12/11 10:49:57] ppcls INFO: [Train][Epoch 5/32][Iter: 6/16]lr(LinearWarmup): 0.11537500, CELoss: 5.79979, loss: 5.79979, batch_cost: 0.25678s, reader_cost: 0.00009, ips: 249.23605 samples/s, eta: 0:01:53
+[2026/12/11 10:49:57] ppcls INFO: [Train][Epoch 5/32][Iter: 7/16]lr(LinearWarmup): 0.11700000, CELoss: 5.84317, loss: 5.84317, batch_cost: 0.25477s, reader_cost: 0.00009, ips: 251.21022 samples/s, eta: 0:01:52
+[2026/12/11 10:49:58] ppcls INFO: [Train][Epoch 5/32][Iter: 8/16]lr(LinearWarmup): 0.11862500, CELoss: 5.82894, loss: 5.82894, batch_cost: 0.25802s, reader_cost: 0.00009, ips: 248.04080 samples/s, eta: 0:01:53
+[2026/12/11 10:49:58] ppcls INFO: [Train][Epoch 5/32][Iter: 9/16]lr(LinearWarmup): 0.12025000, CELoss: 5.80633, loss: 5.80633, batch_cost: 0.25533s, reader_cost: 0.00009, ips: 250.66038 samples/s, eta: 0:01:52
+[2026/12/11 10:49:58] ppcls INFO: [Train][Epoch 5/32][Iter: 10/16]lr(LinearWarmup): 0.12187500, CELoss: 5.77449, loss: 5.77449, batch_cost: 0.25722s, reader_cost: 0.00008, ips: 248.81191 samples/s, eta: 0:01:52
+[2026/12/11 10:49:58] ppcls INFO: [Train][Epoch 5/32][Iter: 11/16]lr(LinearWarmup): 0.12350000, CELoss: 5.77668, loss: 5.77668, batch_cost: 0.25556s, reader_cost: 0.00009, ips: 250.42607 samples/s, eta: 0:01:51
+[2026/12/11 10:49:59] ppcls INFO: [Train][Epoch 5/32][Iter: 12/16]lr(LinearWarmup): 0.12512500, CELoss: 5.75345, loss: 5.75345, batch_cost: 0.25593s, reader_cost: 0.00010, ips: 250.06354 samples/s, eta: 0:01:51
+[2026/12/11 10:49:59] ppcls INFO: [Train][Epoch 5/32][Iter: 13/16]lr(LinearWarmup): 0.12675000, CELoss: 5.77202, loss: 5.77202, batch_cost: 0.25477s, reader_cost: 0.00010, ips: 251.21187 samples/s, eta: 0:01:50
+[2026/12/11 10:49:59] ppcls INFO: [Train][Epoch 5/32][Iter: 14/16]lr(LinearWarmup): 0.12837500, CELoss: 5.74197, loss: 5.74197, batch_cost: 0.24921s, reader_cost: 0.00009, ips: 256.80870 samples/s, eta: 0:01:48
+[2026/12/11 10:49:59] ppcls INFO: [Train][Epoch 5/32][Iter: 15/16]lr(LinearWarmup): 0.13000000, CELoss: 5.71226, loss: 5.71226, batch_cost: 0.24441s, reader_cost: 0.00010, ips: 245.48814 samples/s, eta: 0:01:45
+[2026/12/11 10:49:59] ppcls INFO: [Train][Epoch 5/32][Avg]CELoss: 5.71226, loss: 5.71226
+[2026/12/11 10:50:00] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:50:01] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:50:05] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:50:06] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:50:10] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:50:10] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:50:13] ppcls INFO: [Train][Epoch 6/32][Iter: 0/16]lr(LinearWarmup): 0.12999828, CELoss: 5.59381, loss: 5.59381, batch_cost: 3.06895s, reader_cost: 2.78724, ips: 20.85404 samples/s, eta: 0:22:05
+[2026/12/11 10:50:14] ppcls INFO: [Train][Epoch 6/32][Iter: 1/16]lr(LinearWarmup): 0.12999313, CELoss: 5.85017, loss: 5.85017, batch_cost: 0.27137s, reader_cost: 0.00021, ips: 235.84249 samples/s, eta: 0:01:56
+[2026/12/11 10:50:14] ppcls INFO: [Train][Epoch 6/32][Iter: 2/16]lr(LinearWarmup): 0.12998453, CELoss: 5.84900, loss: 5.84900, batch_cost: 0.26448s, reader_cost: 0.00013, ips: 241.98831 samples/s, eta: 0:01:53
+[2026/12/11 10:50:14] ppcls INFO: [Train][Epoch 6/32][Iter: 3/16]lr(LinearWarmup): 0.12997250, CELoss: 5.79686, loss: 5.79686, batch_cost: 0.25913s, reader_cost: 0.00011, ips: 246.97710 samples/s, eta: 0:01:51
+[2026/12/11 10:50:14] ppcls INFO: [Train][Epoch 6/32][Iter: 4/16]lr(LinearWarmup): 0.12995704, CELoss: 5.74965, loss: 5.74965, batch_cost: 0.25399s, reader_cost: 0.00009, ips: 251.97754 samples/s, eta: 0:01:48
+[2026/12/11 10:50:15] ppcls INFO: [Train][Epoch 6/32][Iter: 5/16]lr(LinearWarmup): 0.12993813, CELoss: 5.68022, loss: 5.68022, batch_cost: 0.25357s, reader_cost: 0.00011, ips: 252.39120 samples/s, eta: 0:01:48
+[2026/12/11 10:50:15] ppcls INFO: [Train][Epoch 6/32][Iter: 6/16]lr(LinearWarmup): 0.12991580, CELoss: 5.62123, loss: 5.62123, batch_cost: 0.25410s, reader_cost: 0.00009, ips: 251.87091 samples/s, eta: 0:01:48
+[2026/12/11 10:50:15] ppcls INFO: [Train][Epoch 6/32][Iter: 7/16]lr(LinearWarmup): 0.12989003, CELoss: 6.41456, loss: 6.41456, batch_cost: 0.25530s, reader_cost: 0.00009, ips: 250.68355 samples/s, eta: 0:01:48
+[2026/12/11 10:50:15] ppcls INFO: [Train][Epoch 6/32][Iter: 8/16]lr(LinearWarmup): 0.12986083, CELoss: 6.48495, loss: 6.48495, batch_cost: 0.25729s, reader_cost: 0.00012, ips: 248.74712 samples/s, eta: 0:01:49
+[2026/12/11 10:50:16] ppcls INFO: [Train][Epoch 6/32][Iter: 9/16]lr(LinearWarmup): 0.12982820, CELoss: 6.44973, loss: 6.44973, batch_cost: 0.25758s, reader_cost: 0.00011, ips: 248.46577 samples/s, eta: 0:01:48
+[2026/12/11 10:50:16] ppcls INFO: [Train][Epoch 6/32][Iter: 10/16]lr(LinearWarmup): 0.12979214, CELoss: 6.47256, loss: 6.47256, batch_cost: 0.25445s, reader_cost: 0.00010, ips: 251.52658 samples/s, eta: 0:01:47
+[2026/12/11 10:50:16] ppcls INFO: [Train][Epoch 6/32][Iter: 11/16]lr(LinearWarmup): 0.12975266, CELoss: 6.72472, loss: 6.72472, batch_cost: 0.25695s, reader_cost: 0.00010, ips: 249.07279 samples/s, eta: 0:01:48
+[2026/12/11 10:50:16] ppcls INFO: [Train][Epoch 6/32][Iter: 12/16]lr(LinearWarmup): 0.12970975, CELoss: 6.69138, loss: 6.69138, batch_cost: 0.25526s, reader_cost: 0.00010, ips: 250.72570 samples/s, eta: 0:01:47
+[2026/12/11 10:50:17] ppcls INFO: [Train][Epoch 6/32][Iter: 13/16]lr(LinearWarmup): 0.12966342, CELoss: 6.70154, loss: 6.70154, batch_cost: 0.25359s, reader_cost: 0.00011, ips: 252.37625 samples/s, eta: 0:01:46
+[2026/12/11 10:50:17] ppcls INFO: [Train][Epoch 6/32][Iter: 14/16]lr(LinearWarmup): 0.12961366, CELoss: 6.73061, loss: 6.73061, batch_cost: 0.24972s, reader_cost: 0.00009, ips: 256.28914 samples/s, eta: 0:01:44
+[2026/12/11 10:50:17] ppcls INFO: [Train][Epoch 6/32][Iter: 15/16]lr(LinearWarmup): 0.12956050, CELoss: 6.75272, loss: 6.75272, batch_cost: 0.24374s, reader_cost: 0.00009, ips: 246.16362 samples/s, eta: 0:01:41
+[2026/12/11 10:50:17] ppcls INFO: [Train][Epoch 6/32][Avg]CELoss: 6.75272, loss: 6.75272
+[2026/12/11 10:50:18] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:50:18] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:50:23] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:50:23] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:50:28] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:50:28] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:50:32] ppcls INFO: [Train][Epoch 7/32][Iter: 0/16]lr(LinearWarmup): 0.12950391, CELoss: 8.83138, loss: 8.83138, batch_cost: 3.35455s, reader_cost: 3.06016, ips: 19.07856 samples/s, eta: 0:23:15
+[2026/12/11 10:50:32] ppcls INFO: [Train][Epoch 7/32][Iter: 1/16]lr(LinearWarmup): 0.12944392, CELoss: 15.15879, loss: 15.15879, batch_cost: 0.26480s, reader_cost: 0.00023, ips: 241.69569 samples/s, eta: 0:01:49
+[2026/12/11 10:50:32] ppcls INFO: [Train][Epoch 7/32][Iter: 2/16]lr(LinearWarmup): 0.12938052, CELoss: 13.08565, loss: 13.08565, batch_cost: 0.26463s, reader_cost: 0.00013, ips: 241.84311 samples/s, eta: 0:01:49
+[2026/12/11 10:50:32] ppcls INFO: [Train][Epoch 7/32][Iter: 3/16]lr(LinearWarmup): 0.12931371, CELoss: 11.93138, loss: 11.93138, batch_cost: 0.25957s, reader_cost: 0.00012, ips: 246.56603 samples/s, eta: 0:01:47
+[2026/12/11 10:50:33] ppcls INFO: [Train][Epoch 7/32][Iter: 4/16]lr(LinearWarmup): 0.12924350, CELoss: 11.16197, loss: 11.16197, batch_cost: 0.25913s, reader_cost: 0.00012, ips: 246.98051 samples/s, eta: 0:01:46
+[2026/12/11 10:50:33] ppcls INFO: [Train][Epoch 7/32][Iter: 5/16]lr(LinearWarmup): 0.12916990, CELoss: 11.53204, loss: 11.53204, batch_cost: 0.25485s, reader_cost: 0.00011, ips: 251.12538 samples/s, eta: 0:01:44
+[2026/12/11 10:50:33] ppcls INFO: [Train][Epoch 7/32][Iter: 6/16]lr(LinearWarmup): 0.12909290, CELoss: 11.58617, loss: 11.58617, batch_cost: 0.27684s, reader_cost: 0.00010, ips: 231.17671 samples/s, eta: 0:01:53
+[2026/12/11 10:50:33] ppcls INFO: [Train][Epoch 7/32][Iter: 7/16]lr(LinearWarmup): 0.12901251, CELoss: 11.60641, loss: 11.60641, batch_cost: 0.25577s, reader_cost: 0.00010, ips: 250.22438 samples/s, eta: 0:01:44
+[2026/12/11 10:50:34] ppcls INFO: [Train][Epoch 7/32][Iter: 8/16]lr(LinearWarmup): 0.12892874, CELoss: 11.68644, loss: 11.68644, batch_cost: 0.25441s, reader_cost: 0.00009, ips: 251.56595 samples/s, eta: 0:01:43
+[2026/12/11 10:50:34] ppcls INFO: [Train][Epoch 7/32][Iter: 9/16]lr(LinearWarmup): 0.12884158, CELoss: 12.08819, loss: 12.08819, batch_cost: 0.25538s, reader_cost: 0.00009, ips: 250.61147 samples/s, eta: 0:01:43
+[2026/12/11 10:50:34] ppcls INFO: [Train][Epoch 7/32][Iter: 10/16]lr(LinearWarmup): 0.12875105, CELoss: 12.10309, loss: 12.10309, batch_cost: 0.25479s, reader_cost: 0.00011, ips: 251.19024 samples/s, eta: 0:01:43
+[2026/12/11 10:50:34] ppcls INFO: [Train][Epoch 7/32][Iter: 11/16]lr(LinearWarmup): 0.12865715, CELoss: 12.13648, loss: 12.13648, batch_cost: 0.25615s, reader_cost: 0.00010, ips: 249.85545 samples/s, eta: 0:01:43
+[2026/12/11 10:50:35] ppcls INFO: [Train][Epoch 7/32][Iter: 12/16]lr(LinearWarmup): 0.12855988, CELoss: 12.27587, loss: 12.27587, batch_cost: 0.25537s, reader_cost: 0.00010, ips: 250.61217 samples/s, eta: 0:01:43
+[2026/12/11 10:50:35] ppcls INFO: [Train][Epoch 7/32][Iter: 13/16]lr(LinearWarmup): 0.12845925, CELoss: 12.40768, loss: 12.40768, batch_cost: 0.25757s, reader_cost: 0.00009, ips: 248.47405 samples/s, eta: 0:01:43
+[2026/12/11 10:50:35] ppcls INFO: [Train][Epoch 7/32][Iter: 14/16]lr(LinearWarmup): 0.12835527, CELoss: 12.39044, loss: 12.39044, batch_cost: 0.24839s, reader_cost: 0.00010, ips: 257.65591 samples/s, eta: 0:01:39
+[2026/12/11 10:50:35] ppcls INFO: [Train][Epoch 7/32][Iter: 15/16]lr(LinearWarmup): 0.12824793, CELoss: 12.55671, loss: 12.55671, batch_cost: 0.24379s, reader_cost: 0.00009, ips: 246.11066 samples/s, eta: 0:01:37
+[2026/12/11 10:50:35] ppcls INFO: [Train][Epoch 7/32][Avg]CELoss: 12.55671, loss: 12.55671
+[2026/12/11 10:50:37] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:50:37] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:50:41] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:50:42] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:50:46] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:50:46] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:50:50] ppcls INFO: [Train][Epoch 8/32][Iter: 0/16]lr(LinearWarmup): 0.12813725, CELoss: 18.28427, loss: 18.28427, batch_cost: 3.14867s, reader_cost: 2.86469, ips: 20.32604 samples/s, eta: 0:20:59
+[2026/12/11 10:50:50] ppcls INFO: [Train][Epoch 8/32][Iter: 1/16]lr(LinearWarmup): 0.12802323, CELoss: 18.26674, loss: 18.26674, batch_cost: 0.26641s, reader_cost: 0.00019, ips: 240.22919 samples/s, eta: 0:01:46
+[2026/12/11 10:50:50] ppcls INFO: [Train][Epoch 8/32][Iter: 2/16]lr(LinearWarmup): 0.12790588, CELoss: 18.66912, loss: 18.66912, batch_cost: 0.26456s, reader_cost: 0.00012, ips: 241.90762 samples/s, eta: 0:01:45
+[2026/12/11 10:50:50] ppcls INFO: [Train][Epoch 8/32][Iter: 3/16]lr(LinearWarmup): 0.12778520, CELoss: 18.55141, loss: 18.55141, batch_cost: 0.26057s, reader_cost: 0.00012, ips: 245.61286 samples/s, eta: 0:01:43
+[2026/12/11 10:50:51] ppcls INFO: [Train][Epoch 8/32][Iter: 4/16]lr(LinearWarmup): 0.12766120, CELoss: 19.16263, loss: 19.16263, batch_cost: 0.25512s, reader_cost: 0.00010, ips: 250.86722 samples/s, eta: 0:01:41
+[2026/12/11 10:50:51] ppcls INFO: [Train][Epoch 8/32][Iter: 5/16]lr(LinearWarmup): 0.12753388, CELoss: 19.02643, loss: 19.02643, batch_cost: 0.25596s, reader_cost: 0.00009, ips: 250.04351 samples/s, eta: 0:01:41
+[2026/12/11 10:50:51] ppcls INFO: [Train][Epoch 8/32][Iter: 6/16]lr(LinearWarmup): 0.12740326, CELoss: 18.93784, loss: 18.93784, batch_cost: 0.25624s, reader_cost: 0.00009, ips: 249.76154 samples/s, eta: 0:01:40
+[2026/12/11 10:50:51] ppcls INFO: [Train][Epoch 8/32][Iter: 7/16]lr(LinearWarmup): 0.12726934, CELoss: 18.80601, loss: 18.80601, batch_cost: 0.25924s, reader_cost: 0.00009, ips: 246.87307 samples/s, eta: 0:01:41
+[2026/12/11 10:50:52] ppcls INFO: [Train][Epoch 8/32][Iter: 8/16]lr(LinearWarmup): 0.12713213, CELoss: 18.83296, loss: 18.83296, batch_cost: 0.25653s, reader_cost: 0.00010, ips: 249.48066 samples/s, eta: 0:01:40
+[2026/12/11 10:50:52] ppcls INFO: [Train][Epoch 8/32][Iter: 9/16]lr(LinearWarmup): 0.12699162, CELoss: 18.81970, loss: 18.81970, batch_cost: 0.25541s, reader_cost: 0.00010, ips: 250.57591 samples/s, eta: 0:01:39
+[2026/12/11 10:50:52] ppcls INFO: [Train][Epoch 8/32][Iter: 10/16]lr(LinearWarmup): 0.12684785, CELoss: 18.52914, loss: 18.52914, batch_cost: 0.25752s, reader_cost: 0.00009, ips: 248.52097 samples/s, eta: 0:01:40
+[2026/12/11 10:50:52] ppcls INFO: [Train][Epoch 8/32][Iter: 11/16]lr(LinearWarmup): 0.12670080, CELoss: 18.48635, loss: 18.48635, batch_cost: 0.25745s, reader_cost: 0.00009, ips: 248.59278 samples/s, eta: 0:01:40
+[2026/12/11 10:50:53] ppcls INFO: [Train][Epoch 8/32][Iter: 12/16]lr(LinearWarmup): 0.12655048, CELoss: 18.37965, loss: 18.37965, batch_cost: 0.25852s, reader_cost: 0.00009, ips: 247.56179 samples/s, eta: 0:01:40
+[2026/12/11 10:50:53] ppcls INFO: [Train][Epoch 8/32][Iter: 13/16]lr(LinearWarmup): 0.12639692, CELoss: 18.30367, loss: 18.30367, batch_cost: 0.25447s, reader_cost: 0.00009, ips: 251.49972 samples/s, eta: 0:01:38
+[2026/12/11 10:50:53] ppcls INFO: [Train][Epoch 8/32][Iter: 14/16]lr(LinearWarmup): 0.12624010, CELoss: 18.20429, loss: 18.20429, batch_cost: 0.24884s, reader_cost: 0.00009, ips: 257.18909 samples/s, eta: 0:01:36
+[2026/12/11 10:50:53] ppcls INFO: [Train][Epoch 8/32][Iter: 15/16]lr(LinearWarmup): 0.12608005, CELoss: 18.42057, loss: 18.42057, batch_cost: 0.24438s, reader_cost: 0.00008, ips: 245.52071 samples/s, eta: 0:01:34
+[2026/12/11 10:50:53] ppcls INFO: [Train][Epoch 8/32][Avg]CELoss: 18.42057, loss: 18.42057
+[2026/12/11 10:50:55] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:50:55] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:50:59] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:51:00] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:51:04] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:51:05] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:51:08] ppcls INFO: [Train][Epoch 9/32][Iter: 0/16]lr(LinearWarmup): 0.12591677, CELoss: 29.70518, loss: 29.70518, batch_cost: 3.36979s, reader_cost: 3.07298, ips: 18.99229 samples/s, eta: 0:21:33
+[2026/12/11 10:51:08] ppcls INFO: [Train][Epoch 9/32][Iter: 1/16]lr(LinearWarmup): 0.12575026, CELoss: 29.04382, loss: 29.04382, batch_cost: 0.26636s, reader_cost: 0.00024, ips: 240.27843 samples/s, eta: 0:01:42
+[2026/12/11 10:51:08] ppcls INFO: [Train][Epoch 9/32][Iter: 2/16]lr(LinearWarmup): 0.12558055, CELoss: 28.02313, loss: 28.02313, batch_cost: 0.26916s, reader_cost: 0.00016, ips: 237.77929 samples/s, eta: 0:01:42
+[2026/12/11 10:51:09] ppcls INFO: [Train][Epoch 9/32][Iter: 3/16]lr(LinearWarmup): 0.12540762, CELoss: 28.46276, loss: 28.46276, batch_cost: 0.26199s, reader_cost: 0.00011, ips: 244.28807 samples/s, eta: 0:01:39
+[2026/12/11 10:51:09] ppcls INFO: [Train][Epoch 9/32][Iter: 4/16]lr(LinearWarmup): 0.12523151, CELoss: 29.41389, loss: 29.41389, batch_cost: 0.25768s, reader_cost: 0.00009, ips: 248.36645 samples/s, eta: 0:01:37
+[2026/12/11 10:51:09] ppcls INFO: [Train][Epoch 9/32][Iter: 5/16]lr(LinearWarmup): 0.12505221, CELoss: 28.72569, loss: 28.72569, batch_cost: 0.25992s, reader_cost: 0.00009, ips: 246.22724 samples/s, eta: 0:01:38
+[2026/12/11 10:51:10] ppcls INFO: [Train][Epoch 9/32][Iter: 6/16]lr(LinearWarmup): 0.12486973, CELoss: 28.66499, loss: 28.66499, batch_cost: 0.26177s, reader_cost: 0.00011, ips: 244.48854 samples/s, eta: 0:01:38
+[2026/12/11 10:51:10] ppcls INFO: [Train][Epoch 9/32][Iter: 7/16]lr(LinearWarmup): 0.12468409, CELoss: 28.38560, loss: 28.38560, batch_cost: 0.25801s, reader_cost: 0.00010, ips: 248.05134 samples/s, eta: 0:01:37
+[2026/12/11 10:51:10] ppcls INFO: [Train][Epoch 9/32][Iter: 8/16]lr(LinearWarmup): 0.12449529, CELoss: 28.45847, loss: 28.45847, batch_cost: 0.25689s, reader_cost: 0.00009, ips: 249.13705 samples/s, eta: 0:01:36
+[2026/12/11 10:51:10] ppcls INFO: [Train][Epoch 9/32][Iter: 9/16]lr(LinearWarmup): 0.12430334, CELoss: 28.01697, loss: 28.01697, batch_cost: 0.25596s, reader_cost: 0.00008, ips: 250.03419 samples/s, eta: 0:01:35
+[2026/12/11 10:51:11] ppcls INFO: [Train][Epoch 9/32][Iter: 10/16]lr(LinearWarmup): 0.12410826, CELoss: 28.78447, loss: 28.78447, batch_cost: 0.25622s, reader_cost: 0.00009, ips: 249.78222 samples/s, eta: 0:01:35
+[2026/12/11 10:51:11] ppcls INFO: [Train][Epoch 9/32][Iter: 11/16]lr(LinearWarmup): 0.12391005, CELoss: 28.64926, loss: 28.64926, batch_cost: 0.25638s, reader_cost: 0.00010, ips: 249.63077 samples/s, eta: 0:01:35
+[2026/12/11 10:51:11] ppcls INFO: [Train][Epoch 9/32][Iter: 12/16]lr(LinearWarmup): 0.12370873, CELoss: 29.05911, loss: 29.05911, batch_cost: 0.25935s, reader_cost: 0.00009, ips: 246.76731 samples/s, eta: 0:01:36
+[2026/12/11 10:51:11] ppcls INFO: [Train][Epoch 9/32][Iter: 13/16]lr(LinearWarmup): 0.12350430, CELoss: 29.08739, loss: 29.08739, batch_cost: 0.25517s, reader_cost: 0.00011, ips: 250.81683 samples/s, eta: 0:01:34
+[2026/12/11 10:51:12] ppcls INFO: [Train][Epoch 9/32][Iter: 14/16]lr(LinearWarmup): 0.12329678, CELoss: 28.84746, loss: 28.84746, batch_cost: 0.25573s, reader_cost: 0.00008, ips: 250.26660 samples/s, eta: 0:01:34
+[2026/12/11 10:51:12] ppcls INFO: [Train][Epoch 9/32][Iter: 15/16]lr(LinearWarmup): 0.12308617, CELoss: 28.83400, loss: 28.83400, batch_cost: 0.24317s, reader_cost: 0.00009, ips: 246.74167 samples/s, eta: 0:01:29
+[2026/12/11 10:51:12] ppcls INFO: [Train][Epoch 9/32][Avg]CELoss: 28.83400, loss: 28.83400
+[2026/12/11 10:51:13] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:51:13] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:51:18] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:51:18] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:51:23] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:51:23] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:51:26] ppcls INFO: [Train][Epoch 10/32][Iter: 0/16]lr(LinearWarmup): 0.12287250, CELoss: 30.23015, loss: 30.23015, batch_cost: 3.32797s, reader_cost: 3.04318, ips: 19.23095 samples/s, eta: 0:20:24
+[2026/12/11 10:51:27] ppcls INFO: [Train][Epoch 10/32][Iter: 1/16]lr(LinearWarmup): 0.12265576, CELoss: 29.98254, loss: 29.98254, batch_cost: 0.27459s, reader_cost: 0.00021, ips: 233.07313 samples/s, eta: 0:01:40
+[2026/12/11 10:51:27] ppcls INFO: [Train][Epoch 10/32][Iter: 2/16]lr(LinearWarmup): 0.12243597, CELoss: 31.53807, loss: 31.53807, batch_cost: 0.26380s, reader_cost: 0.00015, ips: 242.60966 samples/s, eta: 0:01:36
+[2026/12/11 10:51:27] ppcls INFO: [Train][Epoch 10/32][Iter: 3/16]lr(LinearWarmup): 0.12221315, CELoss: 32.59057, loss: 32.59057, batch_cost: 0.26093s, reader_cost: 0.00011, ips: 245.27668 samples/s, eta: 0:01:35
+[2026/12/11 10:51:27] ppcls INFO: [Train][Epoch 10/32][Iter: 4/16]lr(LinearWarmup): 0.12198730, CELoss: 31.23456, loss: 31.23456, batch_cost: 0.26022s, reader_cost: 0.00010, ips: 245.95020 samples/s, eta: 0:01:34
+[2026/12/11 10:51:28] ppcls INFO: [Train][Epoch 10/32][Iter: 5/16]lr(LinearWarmup): 0.12175844, CELoss: 31.80461, loss: 31.80461, batch_cost: 0.25903s, reader_cost: 0.00011, ips: 247.07940 samples/s, eta: 0:01:34
+[2026/12/11 10:51:28] ppcls INFO: [Train][Epoch 10/32][Iter: 6/16]lr(LinearWarmup): 0.12152657, CELoss: 32.51546, loss: 32.51546, batch_cost: 0.25689s, reader_cost: 0.00009, ips: 249.13289 samples/s, eta: 0:01:32
+[2026/12/11 10:51:28] ppcls INFO: [Train][Epoch 10/32][Iter: 7/16]lr(LinearWarmup): 0.12129172, CELoss: 31.84365, loss: 31.84365, batch_cost: 0.25755s, reader_cost: 0.00010, ips: 248.49153 samples/s, eta: 0:01:32
+[2026/12/11 10:51:28] ppcls INFO: [Train][Epoch 10/32][Iter: 8/16]lr(LinearWarmup): 0.12105389, CELoss: 31.81974, loss: 31.81974, batch_cost: 0.26322s, reader_cost: 0.00009, ips: 243.14365 samples/s, eta: 0:01:34
+[2026/12/11 10:51:29] ppcls INFO: [Train][Epoch 10/32][Iter: 9/16]lr(LinearWarmup): 0.12081309, CELoss: 31.88633, loss: 31.88633, batch_cost: 0.25673s, reader_cost: 0.00009, ips: 249.29207 samples/s, eta: 0:01:32
+[2026/12/11 10:51:29] ppcls INFO: [Train][Epoch 10/32][Iter: 10/16]lr(LinearWarmup): 0.12056934, CELoss: 31.28991, loss: 31.28991, batch_cost: 0.25561s, reader_cost: 0.00011, ips: 250.38449 samples/s, eta: 0:01:31
+[2026/12/11 10:51:29] ppcls INFO: [Train][Epoch 10/32][Iter: 11/16]lr(LinearWarmup): 0.12032266, CELoss: 30.91718, loss: 30.91718, batch_cost: 0.25655s, reader_cost: 0.00010, ips: 249.46072 samples/s, eta: 0:01:31
+[2026/12/11 10:51:30] ppcls INFO: [Train][Epoch 10/32][Iter: 12/16]lr(LinearWarmup): 0.12007305, CELoss: 30.37701, loss: 30.37701, batch_cost: 0.25761s, reader_cost: 0.00009, ips: 248.43426 samples/s, eta: 0:01:31
+[2026/12/11 10:51:30] ppcls INFO: [Train][Epoch 10/32][Iter: 13/16]lr(LinearWarmup): 0.11982052, CELoss: 30.49724, loss: 30.49724, batch_cost: 0.25657s, reader_cost: 0.00009, ips: 249.44658 samples/s, eta: 0:01:31
+[2026/12/11 10:51:30] ppcls INFO: [Train][Epoch 10/32][Iter: 14/16]lr(LinearWarmup): 0.11956510, CELoss: 30.11726, loss: 30.11726, batch_cost: 0.24904s, reader_cost: 0.00009, ips: 256.98694 samples/s, eta: 0:01:28
+[2026/12/11 10:51:30] ppcls INFO: [Train][Epoch 10/32][Iter: 15/16]lr(LinearWarmup): 0.11930679, CELoss: 30.08118, loss: 30.08118, batch_cost: 0.24516s, reader_cost: 0.00009, ips: 244.73374 samples/s, eta: 0:01:26
+[2026/12/11 10:51:30] ppcls INFO: [Train][Epoch 10/32][Avg]CELoss: 30.08118, loss: 30.08118
+[2026/12/11 10:51:31] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:51:32] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:51:36] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:51:37] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:51:41] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:51:42] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:51:45] ppcls INFO: [Train][Epoch 11/32][Iter: 0/16]lr(LinearWarmup): 0.11904561, CELoss: 24.28032, loss: 24.28032, batch_cost: 3.27944s, reader_cost: 2.98245, ips: 19.51551 samples/s, eta: 0:19:14
+[2026/12/11 10:51:45] ppcls INFO: [Train][Epoch 11/32][Iter: 1/16]lr(LinearWarmup): 0.11878157, CELoss: 26.48491, loss: 26.48491, batch_cost: 0.27823s, reader_cost: 0.00021, ips: 230.02181 samples/s, eta: 0:01:37
+[2026/12/11 10:51:46] ppcls INFO: [Train][Epoch 11/32][Iter: 2/16]lr(LinearWarmup): 0.11851469, CELoss: 26.32933, loss: 26.32933, batch_cost: 0.26748s, reader_cost: 0.00018, ips: 239.26989 samples/s, eta: 0:01:33
+[2026/12/11 10:51:46] ppcls INFO: [Train][Epoch 11/32][Iter: 3/16]lr(LinearWarmup): 0.11824497, CELoss: 26.82214, loss: 26.82214, batch_cost: 0.25983s, reader_cost: 0.00010, ips: 246.31671 samples/s, eta: 0:01:30
+[2026/12/11 10:51:46] ppcls INFO: [Train][Epoch 11/32][Iter: 4/16]lr(LinearWarmup): 0.11797244, CELoss: 25.73531, loss: 25.73531, batch_cost: 0.25766s, reader_cost: 0.00010, ips: 248.38783 samples/s, eta: 0:01:29
+[2026/12/11 10:51:46] ppcls INFO: [Train][Epoch 11/32][Iter: 5/16]lr(LinearWarmup): 0.11769711, CELoss: 24.91514, loss: 24.91514, batch_cost: 0.25984s, reader_cost: 0.00009, ips: 246.30134 samples/s, eta: 0:01:30
+[2026/12/11 10:51:47] ppcls INFO: [Train][Epoch 11/32][Iter: 6/16]lr(LinearWarmup): 0.11741900, CELoss: 23.97661, loss: 23.97661, batch_cost: 0.25642s, reader_cost: 0.00009, ips: 249.58597 samples/s, eta: 0:01:28
+[2026/12/11 10:51:47] ppcls INFO: [Train][Epoch 11/32][Iter: 7/16]lr(LinearWarmup): 0.11713811, CELoss: 24.01377, loss: 24.01377, batch_cost: 0.26275s, reader_cost: 0.00009, ips: 243.58139 samples/s, eta: 0:01:30
+[2026/12/11 10:51:47] ppcls INFO: [Train][Epoch 11/32][Iter: 8/16]lr(LinearWarmup): 0.11685446, CELoss: 23.65556, loss: 23.65556, batch_cost: 0.25907s, reader_cost: 0.00011, ips: 247.03733 samples/s, eta: 0:01:29
+[2026/12/11 10:51:47] ppcls INFO: [Train][Epoch 11/32][Iter: 9/16]lr(LinearWarmup): 0.11656807, CELoss: 23.13702, loss: 23.13702, batch_cost: 0.25627s, reader_cost: 0.00010, ips: 249.73830 samples/s, eta: 0:01:27
+[2026/12/11 10:51:48] ppcls INFO: [Train][Epoch 11/32][Iter: 10/16]lr(LinearWarmup): 0.11627895, CELoss: 23.27311, loss: 23.27311, batch_cost: 0.25710s, reader_cost: 0.00010, ips: 248.92958 samples/s, eta: 0:01:27
+[2026/12/11 10:51:48] ppcls INFO: [Train][Epoch 11/32][Iter: 11/16]lr(LinearWarmup): 0.11598713, CELoss: 23.46735, loss: 23.46735, batch_cost: 0.25885s, reader_cost: 0.00009, ips: 247.25190 samples/s, eta: 0:01:28
+[2026/12/11 10:51:48] ppcls INFO: [Train][Epoch 11/32][Iter: 12/16]lr(LinearWarmup): 0.11569260, CELoss: 23.68932, loss: 23.68932, batch_cost: 0.25627s, reader_cost: 0.00010, ips: 249.73179 samples/s, eta: 0:01:27
+[2026/12/11 10:51:48] ppcls INFO: [Train][Epoch 11/32][Iter: 13/16]lr(LinearWarmup): 0.11539540, CELoss: 23.81844, loss: 23.81844, batch_cost: 0.25722s, reader_cost: 0.00010, ips: 248.81191 samples/s, eta: 0:01:27
+[2026/12/11 10:51:49] ppcls INFO: [Train][Epoch 11/32][Iter: 14/16]lr(LinearWarmup): 0.11509553, CELoss: 23.99106, loss: 23.99106, batch_cost: 0.25252s, reader_cost: 0.00009, ips: 253.44064 samples/s, eta: 0:01:25
+[2026/12/11 10:51:49] ppcls INFO: [Train][Epoch 11/32][Iter: 15/16]lr(LinearWarmup): 0.11479301, CELoss: 24.21668, loss: 24.21668, batch_cost: 0.25033s, reader_cost: 0.00010, ips: 239.68387 samples/s, eta: 0:01:24
+[2026/12/11 10:51:49] ppcls INFO: [Train][Epoch 11/32][Avg]CELoss: 24.21668, loss: 24.21668
+[2026/12/11 10:51:50] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:51:50] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:51:55] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:51:55] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:52:00] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:52:00] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:52:03] ppcls INFO: [Train][Epoch 12/32][Iter: 0/16]lr(LinearWarmup): 0.11448785, CELoss: 23.36198, loss: 23.36198, batch_cost: 3.00906s, reader_cost: 2.70932, ips: 21.26910 samples/s, eta: 0:16:51
+[2026/12/11 10:52:04] ppcls INFO: [Train][Epoch 12/32][Iter: 1/16]lr(LinearWarmup): 0.11418008, CELoss: 22.46721, loss: 22.46721, batch_cost: 0.27491s, reader_cost: 0.00025, ips: 232.80187 samples/s, eta: 0:01:32
+[2026/12/11 10:52:04] ppcls INFO: [Train][Epoch 12/32][Iter: 2/16]lr(LinearWarmup): 0.11386971, CELoss: 21.73827, loss: 21.73827, batch_cost: 0.26458s, reader_cost: 0.00014, ips: 241.88975 samples/s, eta: 0:01:28
+[2026/12/11 10:52:04] ppcls INFO: [Train][Epoch 12/32][Iter: 3/16]lr(LinearWarmup): 0.11355676, CELoss: 20.39735, loss: 20.39735, batch_cost: 0.25864s, reader_cost: 0.00013, ips: 247.44655 samples/s, eta: 0:01:26
+[2026/12/11 10:52:04] ppcls INFO: [Train][Epoch 12/32][Iter: 4/16]lr(LinearWarmup): 0.11324123, CELoss: 19.72121, loss: 19.72121, batch_cost: 0.25643s, reader_cost: 0.00011, ips: 249.58412 samples/s, eta: 0:01:25
+[2026/12/11 10:52:05] ppcls INFO: [Train][Epoch 12/32][Iter: 5/16]lr(LinearWarmup): 0.11292316, CELoss: 19.38863, loss: 19.38863, batch_cost: 0.25522s, reader_cost: 0.00010, ips: 250.76434 samples/s, eta: 0:01:24
+[2026/12/11 10:52:05] ppcls INFO: [Train][Epoch 12/32][Iter: 6/16]lr(LinearWarmup): 0.11260255, CELoss: 19.61864, loss: 19.61864, batch_cost: 0.25610s, reader_cost: 0.00009, ips: 249.90430 samples/s, eta: 0:01:24
+[2026/12/11 10:52:05] ppcls INFO: [Train][Epoch 12/32][Iter: 7/16]lr(LinearWarmup): 0.11227942, CELoss: 19.43184, loss: 19.43184, batch_cost: 0.25581s, reader_cost: 0.00012, ips: 250.18310 samples/s, eta: 0:01:24
+[2026/12/11 10:52:05] ppcls INFO: [Train][Epoch 12/32][Iter: 8/16]lr(LinearWarmup): 0.11195380, CELoss: 19.06700, loss: 19.06700, batch_cost: 0.25515s, reader_cost: 0.00009, ips: 250.82948 samples/s, eta: 0:01:23
+[2026/12/11 10:52:06] ppcls INFO: [Train][Epoch 12/32][Iter: 9/16]lr(LinearWarmup): 0.11162569, CELoss: 18.89116, loss: 18.89116, batch_cost: 0.25778s, reader_cost: 0.00009, ips: 248.27709 samples/s, eta: 0:01:24
+[2026/12/11 10:52:06] ppcls INFO: [Train][Epoch 12/32][Iter: 10/16]lr(LinearWarmup): 0.11129511, CELoss: 18.45864, loss: 18.45864, batch_cost: 0.25837s, reader_cost: 0.00010, ips: 247.71074 samples/s, eta: 0:01:24
+[2026/12/11 10:52:06] ppcls INFO: [Train][Epoch 12/32][Iter: 11/16]lr(LinearWarmup): 0.11096209, CELoss: 18.13634, loss: 18.13634, batch_cost: 0.25921s, reader_cost: 0.00010, ips: 246.90736 samples/s, eta: 0:01:24
+[2026/12/11 10:52:06] ppcls INFO: [Train][Epoch 12/32][Iter: 12/16]lr(LinearWarmup): 0.11062663, CELoss: 17.89235, loss: 17.89235, batch_cost: 0.25683s, reader_cost: 0.00011, ips: 249.18978 samples/s, eta: 0:01:23
+[2026/12/11 10:52:07] ppcls INFO: [Train][Epoch 12/32][Iter: 13/16]lr(LinearWarmup): 0.11028877, CELoss: 17.60457, loss: 17.60457, batch_cost: 0.25616s, reader_cost: 0.00010, ips: 249.84220 samples/s, eta: 0:01:22
+[2026/12/11 10:52:07] ppcls INFO: [Train][Epoch 12/32][Iter: 14/16]lr(LinearWarmup): 0.10994850, CELoss: 17.38931, loss: 17.38931, batch_cost: 0.24976s, reader_cost: 0.00008, ips: 256.24780 samples/s, eta: 0:01:20
+[2026/12/11 10:52:07] ppcls INFO: [Train][Epoch 12/32][Iter: 15/16]lr(LinearWarmup): 0.10960586, CELoss: 17.16112, loss: 17.16112, batch_cost: 0.24751s, reader_cost: 0.00008, ips: 242.41659 samples/s, eta: 0:01:19
+[2026/12/11 10:52:07] ppcls INFO: [Train][Epoch 12/32][Avg]CELoss: 17.16112, loss: 17.16112
+[2026/12/11 10:52:08] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:52:08] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:52:13] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:52:14] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:52:18] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:52:19] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:52:22] ppcls INFO: [Train][Epoch 13/32][Iter: 0/16]lr(LinearWarmup): 0.10926086, CELoss: 13.29057, loss: 13.29057, batch_cost: 3.16291s, reader_cost: 2.86803, ips: 20.23454 samples/s, eta: 0:16:52
+[2026/12/11 10:52:22] ppcls INFO: [Train][Epoch 13/32][Iter: 1/16]lr(LinearWarmup): 0.10891353, CELoss: 11.41633, loss: 11.41633, batch_cost: 0.27054s, reader_cost: 0.00025, ips: 236.55995 samples/s, eta: 0:01:26
+[2026/12/11 10:52:22] ppcls INFO: [Train][Epoch 13/32][Iter: 2/16]lr(LinearWarmup): 0.10856386, CELoss: 11.49099, loss: 11.49099, batch_cost: 0.26444s, reader_cost: 0.00014, ips: 242.02278 samples/s, eta: 0:01:24
+[2026/12/11 10:52:23] ppcls INFO: [Train][Epoch 13/32][Iter: 3/16]lr(LinearWarmup): 0.10821190, CELoss: 11.31481, loss: 11.31481, batch_cost: 0.25940s, reader_cost: 0.00013, ips: 246.72218 samples/s, eta: 0:01:22
+[2026/12/11 10:52:23] ppcls INFO: [Train][Epoch 13/32][Iter: 4/16]lr(LinearWarmup): 0.10785765, CELoss: 10.97322, loss: 10.97322, batch_cost: 0.25520s, reader_cost: 0.00011, ips: 250.78238 samples/s, eta: 0:01:20
+[2026/12/11 10:52:23] ppcls INFO: [Train][Epoch 13/32][Iter: 5/16]lr(LinearWarmup): 0.10750113, CELoss: 10.55795, loss: 10.55795, batch_cost: 0.25484s, reader_cost: 0.00011, ips: 251.13901 samples/s, eta: 0:01:20
+[2026/12/11 10:52:23] ppcls INFO: [Train][Epoch 13/32][Iter: 6/16]lr(LinearWarmup): 0.10714237, CELoss: 10.52472, loss: 10.52472, batch_cost: 0.25805s, reader_cost: 0.00011, ips: 248.01811 samples/s, eta: 0:01:21
+[2026/12/11 10:52:24] ppcls INFO: [Train][Epoch 13/32][Iter: 7/16]lr(LinearWarmup): 0.10678137, CELoss: 10.66021, loss: 10.66021, batch_cost: 0.25789s, reader_cost: 0.00011, ips: 248.16462 samples/s, eta: 0:01:20
+[2026/12/11 10:52:24] ppcls INFO: [Train][Epoch 13/32][Iter: 8/16]lr(LinearWarmup): 0.10641817, CELoss: 10.46490, loss: 10.46490, batch_cost: 0.25874s, reader_cost: 0.00011, ips: 247.35032 samples/s, eta: 0:01:20
+[2026/12/11 10:52:24] ppcls INFO: [Train][Epoch 13/32][Iter: 9/16]lr(LinearWarmup): 0.10605278, CELoss: 10.36690, loss: 10.36690, batch_cost: 0.25882s, reader_cost: 0.00009, ips: 247.27194 samples/s, eta: 0:01:20
+[2026/12/11 10:52:25] ppcls INFO: [Train][Epoch 13/32][Iter: 10/16]lr(LinearWarmup): 0.10568521, CELoss: 10.24661, loss: 10.24661, batch_cost: 0.25348s, reader_cost: 0.00009, ips: 252.48877 samples/s, eta: 0:01:18
+[2026/12/11 10:52:25] ppcls INFO: [Train][Epoch 13/32][Iter: 11/16]lr(LinearWarmup): 0.10531550, CELoss: 10.20481, loss: 10.20481, batch_cost: 0.25506s, reader_cost: 0.00010, ips: 250.91928 samples/s, eta: 0:01:18
+[2026/12/11 10:52:25] ppcls INFO: [Train][Epoch 13/32][Iter: 12/16]lr(LinearWarmup): 0.10494365, CELoss: 10.09598, loss: 10.09598, batch_cost: 0.25914s, reader_cost: 0.00010, ips: 246.97346 samples/s, eta: 0:01:19
+[2026/12/11 10:52:25] ppcls INFO: [Train][Epoch 13/32][Iter: 13/16]lr(LinearWarmup): 0.10456969, CELoss: 9.95676, loss: 9.95676, batch_cost: 0.25426s, reader_cost: 0.00009, ips: 251.70819 samples/s, eta: 0:01:18
+[2026/12/11 10:52:26] ppcls INFO: [Train][Epoch 13/32][Iter: 14/16]lr(LinearWarmup): 0.10419364, CELoss: 9.78748, loss: 9.78748, batch_cost: 0.25265s, reader_cost: 0.00010, ips: 253.31484 samples/s, eta: 0:01:17
+[2026/12/11 10:52:26] ppcls INFO: [Train][Epoch 13/32][Iter: 15/16]lr(LinearWarmup): 0.10381551, CELoss: 9.60072, loss: 9.60072, batch_cost: 0.24906s, reader_cost: 0.00015, ips: 240.90450 samples/s, eta: 0:01:15
+[2026/12/11 10:52:26] ppcls INFO: [Train][Epoch 13/32][Avg]CELoss: 9.60072, loss: 9.60072
+[2026/12/11 10:52:27] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:52:27] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:52:32] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:52:32] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:52:37] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:52:37] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:52:40] ppcls INFO: [Train][Epoch 14/32][Iter: 0/16]lr(LinearWarmup): 0.10343533, CELoss: 7.54359, loss: 7.54359, batch_cost: 2.99507s, reader_cost: 2.70061, ips: 21.36846 samples/s, eta: 0:15:10
+[2026/12/11 10:52:41] ppcls INFO: [Train][Epoch 14/32][Iter: 1/16]lr(LinearWarmup): 0.10305312, CELoss: 7.18900, loss: 7.18900, batch_cost: 0.27356s, reader_cost: 0.00023, ips: 233.95148 samples/s, eta: 0:01:22
+[2026/12/11 10:52:41] ppcls INFO: [Train][Epoch 14/32][Iter: 2/16]lr(LinearWarmup): 0.10266890, CELoss: 7.59613, loss: 7.59613, batch_cost: 0.26215s, reader_cost: 0.00013, ips: 244.13810 samples/s, eta: 0:01:19
+[2026/12/11 10:52:41] ppcls INFO: [Train][Epoch 14/32][Iter: 3/16]lr(LinearWarmup): 0.10228268, CELoss: 7.57695, loss: 7.57695, batch_cost: 0.25853s, reader_cost: 0.00010, ips: 247.55197 samples/s, eta: 0:01:17
+[2026/12/11 10:52:41] ppcls INFO: [Train][Epoch 14/32][Iter: 4/16]lr(LinearWarmup): 0.10189449, CELoss: 7.40089, loss: 7.40089, batch_cost: 0.25829s, reader_cost: 0.00010, ips: 247.77933 samples/s, eta: 0:01:17
+[2026/12/11 10:52:42] ppcls INFO: [Train][Epoch 14/32][Iter: 5/16]lr(LinearWarmup): 0.10150436, CELoss: 7.40280, loss: 7.40280, batch_cost: 0.25671s, reader_cost: 0.00009, ips: 249.30712 samples/s, eta: 0:01:16
+[2026/12/11 10:52:42] ppcls INFO: [Train][Epoch 14/32][Iter: 6/16]lr(LinearWarmup): 0.10111229, CELoss: 7.19799, loss: 7.19799, batch_cost: 0.25939s, reader_cost: 0.00009, ips: 246.73578 samples/s, eta: 0:01:17
+[2026/12/11 10:52:42] ppcls INFO: [Train][Epoch 14/32][Iter: 7/16]lr(LinearWarmup): 0.10071831, CELoss: 7.28745, loss: 7.28745, batch_cost: 0.25687s, reader_cost: 0.00010, ips: 249.15763 samples/s, eta: 0:01:16
+[2026/12/11 10:52:43] ppcls INFO: [Train][Epoch 14/32][Iter: 8/16]lr(LinearWarmup): 0.10032244, CELoss: 7.28569, loss: 7.28569, batch_cost: 0.25759s, reader_cost: 0.00013, ips: 248.45818 samples/s, eta: 0:01:16
+[2026/12/11 10:52:43] ppcls INFO: [Train][Epoch 14/32][Iter: 9/16]lr(LinearWarmup): 0.09992471, CELoss: 7.22040, loss: 7.22040, batch_cost: 0.25629s, reader_cost: 0.00010, ips: 249.71832 samples/s, eta: 0:01:15
+[2026/12/11 10:52:43] ppcls INFO: [Train][Epoch 14/32][Iter: 10/16]lr(LinearWarmup): 0.09952512, CELoss: 7.19080, loss: 7.19080, batch_cost: 0.25640s, reader_cost: 0.00009, ips: 249.61174 samples/s, eta: 0:01:15
+[2026/12/11 10:52:43] ppcls INFO: [Train][Epoch 14/32][Iter: 11/16]lr(LinearWarmup): 0.09912372, CELoss: 7.10789, loss: 7.10789, batch_cost: 0.26192s, reader_cost: 0.00009, ips: 244.34967 samples/s, eta: 0:01:16
+[2026/12/11 10:52:44] ppcls INFO: [Train][Epoch 14/32][Iter: 12/16]lr(LinearWarmup): 0.09872050, CELoss: 7.07753, loss: 7.07753, batch_cost: 0.25529s, reader_cost: 0.00009, ips: 250.69853 samples/s, eta: 0:01:14
+[2026/12/11 10:52:44] ppcls INFO: [Train][Epoch 14/32][Iter: 13/16]lr(LinearWarmup): 0.09831551, CELoss: 7.03325, loss: 7.03325, batch_cost: 0.25516s, reader_cost: 0.00009, ips: 250.81941 samples/s, eta: 0:01:14
+[2026/12/11 10:52:44] ppcls INFO: [Train][Epoch 14/32][Iter: 14/16]lr(LinearWarmup): 0.09790875, CELoss: 6.96747, loss: 6.96747, batch_cost: 0.25182s, reader_cost: 0.00009, ips: 254.15211 samples/s, eta: 0:01:13
+[2026/12/11 10:52:44] ppcls INFO: [Train][Epoch 14/32][Iter: 15/16]lr(LinearWarmup): 0.09750025, CELoss: 6.92034, loss: 6.92034, batch_cost: 0.24403s, reader_cost: 0.00011, ips: 245.87021 samples/s, eta: 0:01:10
+[2026/12/11 10:52:44] ppcls INFO: [Train][Epoch 14/32][Avg]CELoss: 6.92034, loss: 6.92034
+[2026/12/11 10:52:45] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:52:46] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:52:50] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:52:51] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:52:55] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:52:56] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:52:59] ppcls INFO: [Train][Epoch 15/32][Iter: 0/16]lr(LinearWarmup): 0.09709003, CELoss: 5.54125, loss: 5.54125, batch_cost: 3.16160s, reader_cost: 2.85917, ips: 20.24289 samples/s, eta: 0:15:10
+[2026/12/11 10:52:59] ppcls INFO: [Train][Epoch 15/32][Iter: 1/16]lr(LinearWarmup): 0.09667812, CELoss: 5.56764, loss: 5.56764, batch_cost: 0.27414s, reader_cost: 0.00019, ips: 233.45929 samples/s, eta: 0:01:18
+[2026/12/11 10:53:00] ppcls INFO: [Train][Epoch 15/32][Iter: 2/16]lr(LinearWarmup): 0.09626453, CELoss: 5.61819, loss: 5.61819, batch_cost: 0.26463s, reader_cost: 0.00015, ips: 241.85074 samples/s, eta: 0:01:15
+[2026/12/11 10:53:00] ppcls INFO: [Train][Epoch 15/32][Iter: 3/16]lr(LinearWarmup): 0.09584929, CELoss: 5.64548, loss: 5.64548, batch_cost: 0.25996s, reader_cost: 0.00011, ips: 246.19607 samples/s, eta: 0:01:14
+[2026/12/11 10:53:00] ppcls INFO: [Train][Epoch 15/32][Iter: 4/16]lr(LinearWarmup): 0.09543241, CELoss: 5.66839, loss: 5.66839, batch_cost: 0.25672s, reader_cost: 0.00009, ips: 249.30133 samples/s, eta: 0:01:12
+[2026/12/11 10:53:00] ppcls INFO: [Train][Epoch 15/32][Iter: 5/16]lr(LinearWarmup): 0.09501393, CELoss: 5.61797, loss: 5.61797, batch_cost: 0.25545s, reader_cost: 0.00010, ips: 250.53826 samples/s, eta: 0:01:12
+[2026/12/11 10:53:01] ppcls INFO: [Train][Epoch 15/32][Iter: 6/16]lr(LinearWarmup): 0.09459386, CELoss: 5.62659, loss: 5.62659, batch_cost: 0.25668s, reader_cost: 0.00009, ips: 249.33769 samples/s, eta: 0:01:12
+[2026/12/11 10:53:01] ppcls INFO: [Train][Epoch 15/32][Iter: 7/16]lr(LinearWarmup): 0.09417222, CELoss: 5.65383, loss: 5.65383, batch_cost: 0.25713s, reader_cost: 0.00008, ips: 248.89888 samples/s, eta: 0:01:12
+[2026/12/11 10:53:01] ppcls INFO: [Train][Epoch 15/32][Iter: 8/16]lr(LinearWarmup): 0.09374904, CELoss: 5.60998, loss: 5.60998, batch_cost: 0.25766s, reader_cost: 0.00008, ips: 248.39012 samples/s, eta: 0:01:12
+[2026/12/11 10:53:01] ppcls INFO: [Train][Epoch 15/32][Iter: 9/16]lr(LinearWarmup): 0.09332434, CELoss: 5.59414, loss: 5.59414, batch_cost: 0.25673s, reader_cost: 0.00009, ips: 249.28883 samples/s, eta: 0:01:11
+[2026/12/11 10:53:02] ppcls INFO: [Train][Epoch 15/32][Iter: 10/16]lr(LinearWarmup): 0.09289815, CELoss: 5.55771, loss: 5.55771, batch_cost: 0.25496s, reader_cost: 0.00010, ips: 251.01619 samples/s, eta: 0:01:10
+[2026/12/11 10:53:02] ppcls INFO: [Train][Epoch 15/32][Iter: 11/16]lr(LinearWarmup): 0.09247048, CELoss: 5.53182, loss: 5.53182, batch_cost: 0.25772s, reader_cost: 0.00008, ips: 248.33383 samples/s, eta: 0:01:11
+[2026/12/11 10:53:02] ppcls INFO: [Train][Epoch 15/32][Iter: 12/16]lr(LinearWarmup): 0.09204135, CELoss: 5.52224, loss: 5.52224, batch_cost: 0.25631s, reader_cost: 0.00009, ips: 249.69532 samples/s, eta: 0:01:10
+[2026/12/11 10:53:02] ppcls INFO: [Train][Epoch 15/32][Iter: 13/16]lr(LinearWarmup): 0.09161080, CELoss: 5.48812, loss: 5.48812, batch_cost: 0.25601s, reader_cost: 0.00009, ips: 249.98599 samples/s, eta: 0:01:10
+[2026/12/11 10:53:03] ppcls INFO: [Train][Epoch 15/32][Iter: 14/16]lr(LinearWarmup): 0.09117883, CELoss: 5.47969, loss: 5.47969, batch_cost: 0.25574s, reader_cost: 0.00009, ips: 250.25704 samples/s, eta: 0:01:10
+[2026/12/11 10:53:03] ppcls INFO: [Train][Epoch 15/32][Iter: 15/16]lr(LinearWarmup): 0.09074549, CELoss: 5.45105, loss: 5.45105, batch_cost: 0.24546s, reader_cost: 0.00010, ips: 244.43993 samples/s, eta: 0:01:07
+[2026/12/11 10:53:03] ppcls INFO: [Train][Epoch 15/32][Avg]CELoss: 5.45105, loss: 5.45105
+[2026/12/11 10:53:04] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:53:04] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:53:09] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:53:10] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:53:14] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:53:15] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:53:18] ppcls INFO: [Train][Epoch 16/32][Iter: 0/16]lr(LinearWarmup): 0.09031078, CELoss: 4.93563, loss: 4.93563, batch_cost: 3.40099s, reader_cost: 3.10304, ips: 18.81806 samples/s, eta: 0:15:25
+[2026/12/11 10:53:18] ppcls INFO: [Train][Epoch 16/32][Iter: 1/16]lr(LinearWarmup): 0.08987473, CELoss: 5.06558, loss: 5.06558, batch_cost: 0.27560s, reader_cost: 0.00022, ips: 232.22145 samples/s, eta: 0:01:14
+[2026/12/11 10:53:19] ppcls INFO: [Train][Epoch 16/32][Iter: 2/16]lr(LinearWarmup): 0.08943737, CELoss: 5.13717, loss: 5.13717, batch_cost: 0.26673s, reader_cost: 0.00014, ips: 239.94745 samples/s, eta: 0:01:12
+[2026/12/11 10:53:19] ppcls INFO: [Train][Epoch 16/32][Iter: 3/16]lr(LinearWarmup): 0.08899871, CELoss: 5.12178, loss: 5.12178, batch_cost: 0.25993s, reader_cost: 0.00014, ips: 246.22114 samples/s, eta: 0:01:09
+[2026/12/11 10:53:19] ppcls INFO: [Train][Epoch 16/32][Iter: 4/16]lr(LinearWarmup): 0.08855879, CELoss: 5.09378, loss: 5.09378, batch_cost: 0.25977s, reader_cost: 0.00012, ips: 246.37504 samples/s, eta: 0:01:09
+[2026/12/11 10:53:19] ppcls INFO: [Train][Epoch 16/32][Iter: 5/16]lr(LinearWarmup): 0.08811762, CELoss: 5.11016, loss: 5.11016, batch_cost: 0.26122s, reader_cost: 0.00011, ips: 245.00736 samples/s, eta: 0:01:09
+[2026/12/11 10:53:20] ppcls INFO: [Train][Epoch 16/32][Iter: 6/16]lr(LinearWarmup): 0.08767523, CELoss: 5.10158, loss: 5.10158, batch_cost: 0.25826s, reader_cost: 0.00011, ips: 247.81525 samples/s, eta: 0:01:08
+[2026/12/11 10:53:20] ppcls INFO: [Train][Epoch 16/32][Iter: 7/16]lr(LinearWarmup): 0.08723164, CELoss: 5.11701, loss: 5.11701, batch_cost: 0.25557s, reader_cost: 0.00011, ips: 250.42490 samples/s, eta: 0:01:07
+[2026/12/11 10:53:20] ppcls INFO: [Train][Epoch 16/32][Iter: 8/16]lr(LinearWarmup): 0.08678687, CELoss: 5.11468, loss: 5.11468, batch_cost: 0.25823s, reader_cost: 0.00011, ips: 247.83950 samples/s, eta: 0:01:08
+[2026/12/11 10:53:20] ppcls INFO: [Train][Epoch 16/32][Iter: 9/16]lr(LinearWarmup): 0.08634095, CELoss: 5.11716, loss: 5.11716, batch_cost: 0.25890s, reader_cost: 0.00010, ips: 247.19635 samples/s, eta: 0:01:08
+[2026/12/11 10:53:21] ppcls INFO: [Train][Epoch 16/32][Iter: 10/16]lr(LinearWarmup): 0.08589390, CELoss: 5.11071, loss: 5.11071, batch_cost: 0.25483s, reader_cost: 0.00010, ips: 251.14559 samples/s, eta: 0:01:06
+[2026/12/11 10:53:21] ppcls INFO: [Train][Epoch 16/32][Iter: 11/16]lr(LinearWarmup): 0.08544575, CELoss: 5.11053, loss: 5.11053, batch_cost: 0.25970s, reader_cost: 0.00011, ips: 246.43497 samples/s, eta: 0:01:07
+[2026/12/11 10:53:21] ppcls INFO: [Train][Epoch 16/32][Iter: 12/16]lr(LinearWarmup): 0.08499652, CELoss: 5.10627, loss: 5.10627, batch_cost: 0.26018s, reader_cost: 0.00010, ips: 245.98536 samples/s, eta: 0:01:07
+[2026/12/11 10:53:21] ppcls INFO: [Train][Epoch 16/32][Iter: 13/16]lr(LinearWarmup): 0.08454623, CELoss: 5.09341, loss: 5.09341, batch_cost: 0.25522s, reader_cost: 0.00012, ips: 250.76224 samples/s, eta: 0:01:06
+[2026/12/11 10:53:22] ppcls INFO: [Train][Epoch 16/32][Iter: 14/16]lr(LinearWarmup): 0.08409490, CELoss: 5.09035, loss: 5.09035, batch_cost: 0.24996s, reader_cost: 0.00009, ips: 256.03834 samples/s, eta: 0:01:04
+[2026/12/11 10:53:22] ppcls INFO: [Train][Epoch 16/32][Iter: 15/16]lr(LinearWarmup): 0.08364257, CELoss: 5.08214, loss: 5.08214, batch_cost: 0.24465s, reader_cost: 0.00008, ips: 245.24699 samples/s, eta: 0:01:02
+[2026/12/11 10:53:22] ppcls INFO: [Train][Epoch 16/32][Avg]CELoss: 5.08214, loss: 5.08214
+[2026/12/11 10:53:23] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:53:23] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:53:28] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:53:29] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:53:33] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:53:34] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:53:37] ppcls INFO: [Train][Epoch 17/32][Iter: 0/16]lr(LinearWarmup): 0.08318925, CELoss: 4.96633, loss: 4.96633, batch_cost: 3.34094s, reader_cost: 3.02499, ips: 19.15630 samples/s, eta: 0:14:15
+[2026/12/11 10:53:37] ppcls INFO: [Train][Epoch 17/32][Iter: 1/16]lr(LinearWarmup): 0.08273496, CELoss: 4.98734, loss: 4.98734, batch_cost: 0.26493s, reader_cost: 0.00024, ips: 241.57672 samples/s, eta: 0:01:07
+[2026/12/11 10:53:38] ppcls INFO: [Train][Epoch 17/32][Iter: 2/16]lr(LinearWarmup): 0.08227974, CELoss: 5.01134, loss: 5.01134, batch_cost: 0.27484s, reader_cost: 0.00013, ips: 232.86448 samples/s, eta: 0:01:09
+[2026/12/11 10:53:38] ppcls INFO: [Train][Epoch 17/32][Iter: 3/16]lr(LinearWarmup): 0.08182361, CELoss: 5.01893, loss: 5.01893, batch_cost: 0.26177s, reader_cost: 0.00013, ips: 244.49344 samples/s, eta: 0:01:06
+[2026/12/11 10:53:38] ppcls INFO: [Train][Epoch 17/32][Iter: 4/16]lr(LinearWarmup): 0.08136658, CELoss: 4.97447, loss: 4.97447, batch_cost: 0.25916s, reader_cost: 0.00010, ips: 246.95619 samples/s, eta: 0:01:05
+[2026/12/11 10:53:38] ppcls INFO: [Train][Epoch 17/32][Iter: 5/16]lr(LinearWarmup): 0.08090869, CELoss: 4.98070, loss: 4.98070, batch_cost: 0.26189s, reader_cost: 0.00010, ips: 244.37947 samples/s, eta: 0:01:05
+[2026/12/11 10:53:39] ppcls INFO: [Train][Epoch 17/32][Iter: 6/16]lr(LinearWarmup): 0.08044996, CELoss: 4.98285, loss: 4.98285, batch_cost: 0.26164s, reader_cost: 0.00011, ips: 244.61285 samples/s, eta: 0:01:05
+[2026/12/11 10:53:39] ppcls INFO: [Train][Epoch 17/32][Iter: 7/16]lr(LinearWarmup): 0.07999042, CELoss: 4.98701, loss: 4.98701, batch_cost: 0.26369s, reader_cost: 0.00011, ips: 242.70881 samples/s, eta: 0:01:05
+[2026/12/11 10:53:39] ppcls INFO: [Train][Epoch 17/32][Iter: 8/16]lr(LinearWarmup): 0.07953008, CELoss: 4.98656, loss: 4.98656, batch_cost: 0.25685s, reader_cost: 0.00010, ips: 249.17428 samples/s, eta: 0:01:03
+[2026/12/11 10:53:39] ppcls INFO: [Train][Epoch 17/32][Iter: 9/16]lr(LinearWarmup): 0.07906897, CELoss: 4.97594, loss: 4.97594, batch_cost: 0.26109s, reader_cost: 0.00010, ips: 245.12997 samples/s, eta: 0:01:04
+[2026/12/11 10:53:40] ppcls INFO: [Train][Epoch 17/32][Iter: 10/16]lr(LinearWarmup): 0.07860711, CELoss: 4.97426, loss: 4.97426, batch_cost: 0.26271s, reader_cost: 0.00010, ips: 243.61056 samples/s, eta: 0:01:04
+[2026/12/11 10:53:40] ppcls INFO: [Train][Epoch 17/32][Iter: 11/16]lr(LinearWarmup): 0.07814454, CELoss: 4.98347, loss: 4.98347, batch_cost: 0.25699s, reader_cost: 0.00011, ips: 249.04136 samples/s, eta: 0:01:02
+[2026/12/11 10:53:40] ppcls INFO: [Train][Epoch 17/32][Iter: 12/16]lr(LinearWarmup): 0.07768127, CELoss: 4.99363, loss: 4.99363, batch_cost: 0.25539s, reader_cost: 0.00011, ips: 250.59532 samples/s, eta: 0:01:02
+[2026/12/11 10:53:40] ppcls INFO: [Train][Epoch 17/32][Iter: 13/16]lr(LinearWarmup): 0.07721734, CELoss: 4.98909, loss: 4.98909, batch_cost: 0.25757s, reader_cost: 0.00011, ips: 248.47520 samples/s, eta: 0:01:02
+[2026/12/11 10:53:41] ppcls INFO: [Train][Epoch 17/32][Iter: 14/16]lr(LinearWarmup): 0.07675275, CELoss: 4.98730, loss: 4.98730, batch_cost: 0.25096s, reader_cost: 0.00010, ips: 255.02303 samples/s, eta: 0:01:00
+[2026/12/11 10:53:41] ppcls INFO: [Train][Epoch 17/32][Iter: 15/16]lr(LinearWarmup): 0.07628754, CELoss: 4.97771, loss: 4.97771, batch_cost: 0.24571s, reader_cost: 0.00009, ips: 244.18970 samples/s, eta: 0:00:59
+[2026/12/11 10:53:41] ppcls INFO: [Train][Epoch 17/32][Avg]CELoss: 4.97771, loss: 4.97771
+[2026/12/11 10:53:42] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:53:42] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:53:47] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:53:48] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:53:52] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:53:53] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:53:56] ppcls INFO: [Train][Epoch 18/32][Iter: 0/16]lr(LinearWarmup): 0.07582174, CELoss: 4.96595, loss: 4.96595, batch_cost: 3.41550s, reader_cost: 3.11723, ips: 18.73813 samples/s, eta: 0:13:39
+[2026/12/11 10:53:56] ppcls INFO: [Train][Epoch 18/32][Iter: 1/16]lr(LinearWarmup): 0.07535537, CELoss: 4.90350, loss: 4.90350, batch_cost: 0.26877s, reader_cost: 0.00022, ips: 238.11888 samples/s, eta: 0:01:04
+[2026/12/11 10:53:57] ppcls INFO: [Train][Epoch 18/32][Iter: 2/16]lr(LinearWarmup): 0.07488844, CELoss: 4.85854, loss: 4.85854, batch_cost: 0.26538s, reader_cost: 0.00016, ips: 241.16738 samples/s, eta: 0:01:03
+[2026/12/11 10:53:57] ppcls INFO: [Train][Epoch 18/32][Iter: 3/16]lr(LinearWarmup): 0.07442100, CELoss: 4.87808, loss: 4.87808, batch_cost: 0.26129s, reader_cost: 0.00011, ips: 244.94230 samples/s, eta: 0:01:01
+[2026/12/11 10:53:57] ppcls INFO: [Train][Epoch 18/32][Iter: 4/16]lr(LinearWarmup): 0.07395305, CELoss: 4.89049, loss: 4.89049, batch_cost: 0.25832s, reader_cost: 0.00014, ips: 247.75646 samples/s, eta: 0:01:00
+[2026/12/11 10:53:58] ppcls INFO: [Train][Epoch 18/32][Iter: 5/16]lr(LinearWarmup): 0.07348464, CELoss: 4.89003, loss: 4.89003, batch_cost: 0.26169s, reader_cost: 0.00010, ips: 244.56605 samples/s, eta: 0:01:01
+[2026/12/11 10:53:58] ppcls INFO: [Train][Epoch 18/32][Iter: 6/16]lr(LinearWarmup): 0.07301577, CELoss: 4.88705, loss: 4.88705, batch_cost: 0.27943s, reader_cost: 0.00010, ips: 229.03932 samples/s, eta: 0:01:05
+[2026/12/11 10:53:58] ppcls INFO: [Train][Epoch 18/32][Iter: 7/16]lr(LinearWarmup): 0.07254648, CELoss: 4.87863, loss: 4.87863, batch_cost: 0.25818s, reader_cost: 0.00011, ips: 247.89283 samples/s, eta: 0:01:00
+[2026/12/11 10:53:58] ppcls INFO: [Train][Epoch 18/32][Iter: 8/16]lr(LinearWarmup): 0.07207679, CELoss: 4.86677, loss: 4.86677, batch_cost: 0.25707s, reader_cost: 0.00011, ips: 248.95729 samples/s, eta: 0:00:59
+[2026/12/11 10:53:59] ppcls INFO: [Train][Epoch 18/32][Iter: 9/16]lr(LinearWarmup): 0.07160673, CELoss: 4.86830, loss: 4.86830, batch_cost: 0.25583s, reader_cost: 0.00009, ips: 250.16491 samples/s, eta: 0:00:59
+[2026/12/11 10:53:59] ppcls INFO: [Train][Epoch 18/32][Iter: 10/16]lr(LinearWarmup): 0.07113632, CELoss: 4.86169, loss: 4.86169, batch_cost: 0.25721s, reader_cost: 0.00008, ips: 248.81929 samples/s, eta: 0:00:59
+[2026/12/11 10:53:59] ppcls INFO: [Train][Epoch 18/32][Iter: 11/16]lr(LinearWarmup): 0.07066558, CELoss: 4.86145, loss: 4.86145, batch_cost: 0.26187s, reader_cost: 0.00012, ips: 244.39416 samples/s, eta: 0:00:59
+[2026/12/11 10:53:59] ppcls INFO: [Train][Epoch 18/32][Iter: 12/16]lr(LinearWarmup): 0.07019454, CELoss: 4.86192, loss: 4.86192, batch_cost: 0.25941s, reader_cost: 0.00010, ips: 246.71515 samples/s, eta: 0:00:59
+[2026/12/11 10:54:00] ppcls INFO: [Train][Epoch 18/32][Iter: 13/16]lr(LinearWarmup): 0.06972323, CELoss: 4.96777, loss: 4.96777, batch_cost: 0.25922s, reader_cost: 0.00011, ips: 246.89827 samples/s, eta: 0:00:58
+[2026/12/11 10:54:00] ppcls INFO: [Train][Epoch 18/32][Iter: 14/16]lr(LinearWarmup): 0.06925167, CELoss: 4.97060, loss: 4.97060, batch_cost: 0.25016s, reader_cost: 0.00009, ips: 255.84092 samples/s, eta: 0:00:56
+[2026/12/11 10:54:00] ppcls INFO: [Train][Epoch 18/32][Iter: 15/16]lr(LinearWarmup): 0.06877988, CELoss: 4.97101, loss: 4.97101, batch_cost: 0.24571s, reader_cost: 0.00009, ips: 244.19491 samples/s, eta: 0:00:55
+[2026/12/11 10:54:00] ppcls INFO: [Train][Epoch 18/32][Avg]CELoss: 4.97101, loss: 4.97101
+[2026/12/11 10:54:01] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:54:01] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:54:06] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:54:07] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:54:11] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:54:12] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:54:15] ppcls INFO: [Train][Epoch 19/32][Iter: 0/16]lr(LinearWarmup): 0.06830790, CELoss: 4.73643, loss: 4.73643, batch_cost: 3.41482s, reader_cost: 3.10499, ips: 18.74183 samples/s, eta: 0:12:44
+[2026/12/11 10:54:16] ppcls INFO: [Train][Epoch 19/32][Iter: 1/16]lr(LinearWarmup): 0.06783574, CELoss: 4.76785, loss: 4.76785, batch_cost: 0.28267s, reader_cost: 0.00023, ips: 226.40916 samples/s, eta: 0:01:03
+[2026/12/11 10:54:16] ppcls INFO: [Train][Epoch 19/32][Iter: 2/16]lr(LinearWarmup): 0.06736343, CELoss: 4.74442, loss: 4.74442, batch_cost: 0.27117s, reader_cost: 0.00013, ips: 236.01066 samples/s, eta: 0:01:00
+[2026/12/11 10:54:16] ppcls INFO: [Train][Epoch 19/32][Iter: 3/16]lr(LinearWarmup): 0.06689099, CELoss: 4.79292, loss: 4.79292, batch_cost: 0.26647s, reader_cost: 0.00012, ips: 240.17953 samples/s, eta: 0:00:58
+[2026/12/11 10:54:16] ppcls INFO: [Train][Epoch 19/32][Iter: 4/16]lr(LinearWarmup): 0.06641846, CELoss: 4.81104, loss: 4.81104, batch_cost: 0.26386s, reader_cost: 0.00010, ips: 242.54915 samples/s, eta: 0:00:58
+[2026/12/11 10:54:17] ppcls INFO: [Train][Epoch 19/32][Iter: 5/16]lr(LinearWarmup): 0.06594585, CELoss: 4.82640, loss: 4.82640, batch_cost: 0.26353s, reader_cost: 0.00011, ips: 242.86120 samples/s, eta: 0:00:57
+[2026/12/11 10:54:17] ppcls INFO: [Train][Epoch 19/32][Iter: 6/16]lr(LinearWarmup): 0.06547319, CELoss: 4.84670, loss: 4.84670, batch_cost: 0.26967s, reader_cost: 0.00011, ips: 237.32605 samples/s, eta: 0:00:58
+[2026/12/11 10:54:17] ppcls INFO: [Train][Epoch 19/32][Iter: 7/16]lr(LinearWarmup): 0.06500050, CELoss: 4.85856, loss: 4.85856, batch_cost: 0.26531s, reader_cost: 0.00011, ips: 241.22915 samples/s, eta: 0:00:57
+[2026/12/11 10:54:18] ppcls INFO: [Train][Epoch 19/32][Iter: 8/16]lr(LinearWarmup): 0.06452781, CELoss: 4.86762, loss: 4.86762, batch_cost: 0.26080s, reader_cost: 0.00010, ips: 245.40314 samples/s, eta: 0:00:56
+[2026/12/11 10:54:18] ppcls INFO: [Train][Epoch 19/32][Iter: 9/16]lr(LinearWarmup): 0.06405515, CELoss: 4.87290, loss: 4.87290, batch_cost: 0.25877s, reader_cost: 0.00012, ips: 247.31910 samples/s, eta: 0:00:55
+[2026/12/11 10:54:18] ppcls INFO: [Train][Epoch 19/32][Iter: 10/16]lr(LinearWarmup): 0.06358254, CELoss: 4.88239, loss: 4.88239, batch_cost: 0.26198s, reader_cost: 0.00013, ips: 244.29385 samples/s, eta: 0:00:56
+[2026/12/11 10:54:18] ppcls INFO: [Train][Epoch 19/32][Iter: 11/16]lr(LinearWarmup): 0.06311001, CELoss: 4.88170, loss: 4.88170, batch_cost: 0.26106s, reader_cost: 0.00011, ips: 245.15146 samples/s, eta: 0:00:55
+[2026/12/11 10:54:19] ppcls INFO: [Train][Epoch 19/32][Iter: 12/16]lr(LinearWarmup): 0.06263757, CELoss: 4.89194, loss: 4.89194, batch_cost: 0.26090s, reader_cost: 0.00011, ips: 245.30470 samples/s, eta: 0:00:55
+[2026/12/11 10:54:19] ppcls INFO: [Train][Epoch 19/32][Iter: 13/16]lr(LinearWarmup): 0.06216526, CELoss: 4.89176, loss: 4.89176, batch_cost: 0.26255s, reader_cost: 0.00009, ips: 243.76321 samples/s, eta: 0:00:55
+[2026/12/11 10:54:19] ppcls INFO: [Train][Epoch 19/32][Iter: 14/16]lr(LinearWarmup): 0.06169310, CELoss: 4.90086, loss: 4.90086, batch_cost: 0.25549s, reader_cost: 0.00012, ips: 250.49500 samples/s, eta: 0:00:53
+[2026/12/11 10:54:19] ppcls INFO: [Train][Epoch 19/32][Iter: 15/16]lr(LinearWarmup): 0.06122112, CELoss: 4.89768, loss: 4.89768, batch_cost: 0.25143s, reader_cost: 0.00011, ips: 238.63135 samples/s, eta: 0:00:52
+[2026/12/11 10:54:19] ppcls INFO: [Train][Epoch 19/32][Avg]CELoss: 4.89768, loss: 4.89768
+[2026/12/11 10:54:20] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:54:21] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:54:25] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:54:26] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:54:31] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:54:31] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:54:35] ppcls INFO: [Train][Epoch 20/32][Iter: 0/16]lr(LinearWarmup): 0.06074933, CELoss: 4.72071, loss: 4.72071, batch_cost: 3.51101s, reader_cost: 3.21168, ips: 18.22835 samples/s, eta: 0:12:10
+[2026/12/11 10:54:35] ppcls INFO: [Train][Epoch 20/32][Iter: 1/16]lr(LinearWarmup): 0.06027777, CELoss: 4.72807, loss: 4.72807, batch_cost: 0.27284s, reader_cost: 0.00021, ips: 234.57010 samples/s, eta: 0:00:56
+[2026/12/11 10:54:35] ppcls INFO: [Train][Epoch 20/32][Iter: 2/16]lr(LinearWarmup): 0.05980646, CELoss: 4.73640, loss: 4.73640, batch_cost: 0.26204s, reader_cost: 0.00012, ips: 244.23650 samples/s, eta: 0:00:53
+[2026/12/11 10:54:36] ppcls INFO: [Train][Epoch 20/32][Iter: 3/16]lr(LinearWarmup): 0.05933542, CELoss: 4.76451, loss: 4.76451, batch_cost: 0.25740s, reader_cost: 0.00011, ips: 248.63607 samples/s, eta: 0:00:52
+[2026/12/11 10:54:36] ppcls INFO: [Train][Epoch 20/32][Iter: 4/16]lr(LinearWarmup): 0.05886468, CELoss: 4.78607, loss: 4.78607, batch_cost: 0.25652s, reader_cost: 0.00010, ips: 249.49249 samples/s, eta: 0:00:52
+[2026/12/11 10:54:36] ppcls INFO: [Train][Epoch 20/32][Iter: 5/16]lr(LinearWarmup): 0.05839427, CELoss: 4.80112, loss: 4.80112, batch_cost: 0.25668s, reader_cost: 0.00010, ips: 249.33699 samples/s, eta: 0:00:52
+[2026/12/11 10:54:36] ppcls INFO: [Train][Epoch 20/32][Iter: 6/16]lr(LinearWarmup): 0.05792421, CELoss: 4.83836, loss: 4.83836, batch_cost: 0.25722s, reader_cost: 0.00010, ips: 248.81260 samples/s, eta: 0:00:51
+[2026/12/11 10:54:37] ppcls INFO: [Train][Epoch 20/32][Iter: 7/16]lr(LinearWarmup): 0.05745452, CELoss: 4.86051, loss: 4.86051, batch_cost: 0.25978s, reader_cost: 0.00010, ips: 246.36328 samples/s, eta: 0:00:52
+[2026/12/11 10:54:37] ppcls INFO: [Train][Epoch 20/32][Iter: 8/16]lr(LinearWarmup): 0.05698523, CELoss: 4.86940, loss: 4.86940, batch_cost: 0.25611s, reader_cost: 0.00011, ips: 249.89662 samples/s, eta: 0:00:51
+[2026/12/11 10:54:37] ppcls INFO: [Train][Epoch 20/32][Iter: 9/16]lr(LinearWarmup): 0.05651636, CELoss: 4.86496, loss: 4.86496, batch_cost: 0.25784s, reader_cost: 0.00010, ips: 248.21511 samples/s, eta: 0:00:51
+[2026/12/11 10:54:37] ppcls INFO: [Train][Epoch 20/32][Iter: 10/16]lr(LinearWarmup): 0.05604795, CELoss: 4.87670, loss: 4.87670, batch_cost: 0.25661s, reader_cost: 0.00011, ips: 249.40440 samples/s, eta: 0:00:50
+[2026/12/11 10:54:38] ppcls INFO: [Train][Epoch 20/32][Iter: 11/16]lr(LinearWarmup): 0.05558000, CELoss: 4.88389, loss: 4.88389, batch_cost: 0.25577s, reader_cost: 0.00009, ips: 250.22041 samples/s, eta: 0:00:50
+[2026/12/11 10:54:38] ppcls INFO: [Train][Epoch 20/32][Iter: 12/16]lr(LinearWarmup): 0.05511256, CELoss: 4.87975, loss: 4.87975, batch_cost: 0.25590s, reader_cost: 0.00009, ips: 250.09452 samples/s, eta: 0:00:50
+[2026/12/11 10:54:38] ppcls INFO: [Train][Epoch 20/32][Iter: 13/16]lr(LinearWarmup): 0.05464563, CELoss: 4.88213, loss: 4.88213, batch_cost: 0.25624s, reader_cost: 0.00009, ips: 249.76479 samples/s, eta: 0:00:49
+[2026/12/11 10:54:38] ppcls INFO: [Train][Epoch 20/32][Iter: 14/16]lr(LinearWarmup): 0.05417926, CELoss: 4.87659, loss: 4.87659, batch_cost: 0.24889s, reader_cost: 0.00008, ips: 257.13933 samples/s, eta: 0:00:48
+[2026/12/11 10:54:39] ppcls INFO: [Train][Epoch 20/32][Iter: 15/16]lr(LinearWarmup): 0.05371346, CELoss: 4.87207, loss: 4.87207, batch_cost: 0.24437s, reader_cost: 0.00008, ips: 245.53077 samples/s, eta: 0:00:47
+[2026/12/11 10:54:39] ppcls INFO: [Train][Epoch 20/32][Avg]CELoss: 4.87207, loss: 4.87207
+[2026/12/11 10:54:40] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:54:40] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:54:45] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:54:45] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:54:50] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:54:51] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:54:54] ppcls INFO: [Train][Epoch 21/32][Iter: 0/16]lr(LinearWarmup): 0.05324825, CELoss: 4.73405, loss: 4.73405, batch_cost: 3.49157s, reader_cost: 3.18669, ips: 18.32986 samples/s, eta: 0:11:10
+[2026/12/11 10:54:54] ppcls INFO: [Train][Epoch 21/32][Iter: 1/16]lr(LinearWarmup): 0.05278366, CELoss: 4.72245, loss: 4.72245, batch_cost: 0.26587s, reader_cost: 0.00024, ips: 240.71561 samples/s, eta: 0:00:50
+[2026/12/11 10:54:55] ppcls INFO: [Train][Epoch 21/32][Iter: 2/16]lr(LinearWarmup): 0.05231973, CELoss: 4.76446, loss: 4.76446, batch_cost: 0.26397s, reader_cost: 0.00014, ips: 242.45473 samples/s, eta: 0:00:50
+[2026/12/11 10:54:55] ppcls INFO: [Train][Epoch 21/32][Iter: 3/16]lr(LinearWarmup): 0.05185646, CELoss: 4.77018, loss: 4.77018, batch_cost: 0.25830s, reader_cost: 0.00011, ips: 247.77682 samples/s, eta: 0:00:48
+[2026/12/11 10:54:55] ppcls INFO: [Train][Epoch 21/32][Iter: 4/16]lr(LinearWarmup): 0.05139389, CELoss: 4.78145, loss: 4.78145, batch_cost: 0.25539s, reader_cost: 0.00009, ips: 250.59228 samples/s, eta: 0:00:48
+[2026/12/11 10:54:55] ppcls INFO: [Train][Epoch 21/32][Iter: 5/16]lr(LinearWarmup): 0.05093203, CELoss: 4.81111, loss: 4.81111, batch_cost: 0.25826s, reader_cost: 0.00011, ips: 247.81593 samples/s, eta: 0:00:48
+[2026/12/11 10:54:56] ppcls INFO: [Train][Epoch 21/32][Iter: 6/16]lr(LinearWarmup): 0.05047092, CELoss: 4.82103, loss: 4.82103, batch_cost: 0.25856s, reader_cost: 0.00012, ips: 247.52321 samples/s, eta: 0:00:48
+[2026/12/11 10:54:56] ppcls INFO: [Train][Epoch 21/32][Iter: 7/16]lr(LinearWarmup): 0.05001058, CELoss: 4.82297, loss: 4.82297, batch_cost: 0.25766s, reader_cost: 0.00011, ips: 248.38599 samples/s, eta: 0:00:47
+[2026/12/11 10:54:56] ppcls INFO: [Train][Epoch 21/32][Iter: 8/16]lr(LinearWarmup): 0.04955104, CELoss: 4.82288, loss: 4.82288, batch_cost: 0.25500s, reader_cost: 0.00009, ips: 250.97793 samples/s, eta: 0:00:46
+[2026/12/11 10:54:56] ppcls INFO: [Train][Epoch 21/32][Iter: 9/16]lr(LinearWarmup): 0.04909231, CELoss: 4.82013, loss: 4.82013, batch_cost: 0.25681s, reader_cost: 0.00009, ips: 249.21569 samples/s, eta: 0:00:46
+[2026/12/11 10:54:57] ppcls INFO: [Train][Epoch 21/32][Iter: 10/16]lr(LinearWarmup): 0.04863442, CELoss: 4.82360, loss: 4.82360, batch_cost: 0.25847s, reader_cost: 0.00010, ips: 247.60723 samples/s, eta: 0:00:47
+[2026/12/11 10:54:57] ppcls INFO: [Train][Epoch 21/32][Iter: 11/16]lr(LinearWarmup): 0.04817739, CELoss: 4.82153, loss: 4.82153, batch_cost: 0.26059s, reader_cost: 0.00011, ips: 245.59960 samples/s, eta: 0:00:47
+[2026/12/11 10:54:57] ppcls INFO: [Train][Epoch 21/32][Iter: 12/16]lr(LinearWarmup): 0.04772126, CELoss: 4.82236, loss: 4.82236, batch_cost: 0.25958s, reader_cost: 0.00009, ips: 246.55675 samples/s, eta: 0:00:46
+[2026/12/11 10:54:57] ppcls INFO: [Train][Epoch 21/32][Iter: 13/16]lr(LinearWarmup): 0.04726604, CELoss: 4.82219, loss: 4.82219, batch_cost: 0.25552s, reader_cost: 0.00010, ips: 250.46766 samples/s, eta: 0:00:45
+[2026/12/11 10:54:58] ppcls INFO: [Train][Epoch 21/32][Iter: 14/16]lr(LinearWarmup): 0.04681175, CELoss: 4.82022, loss: 4.82022, batch_cost: 0.24983s, reader_cost: 0.00010, ips: 256.17566 samples/s, eta: 0:00:44
+[2026/12/11 10:54:58] ppcls INFO: [Train][Epoch 21/32][Iter: 15/16]lr(LinearWarmup): 0.04635843, CELoss: 4.82435, loss: 4.82435, batch_cost: 0.24527s, reader_cost: 0.00008, ips: 244.62907 samples/s, eta: 0:00:43
+[2026/12/11 10:54:58] ppcls INFO: [Train][Epoch 21/32][Avg]CELoss: 4.82435, loss: 4.82435
+[2026/12/11 10:54:59] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:54:59] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:55:04] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:55:05] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:55:10] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:55:10] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:55:14] ppcls INFO: [Train][Epoch 22/32][Iter: 0/16]lr(LinearWarmup): 0.04590610, CELoss: 4.70300, loss: 4.70300, batch_cost: 3.40959s, reader_cost: 3.10722, ips: 18.77057 samples/s, eta: 0:10:00
+[2026/12/11 10:55:14] ppcls INFO: [Train][Epoch 22/32][Iter: 1/16]lr(LinearWarmup): 0.04545477, CELoss: 4.71316, loss: 4.71316, batch_cost: 0.27072s, reader_cost: 0.00029, ips: 236.40641 samples/s, eta: 0:00:47
+[2026/12/11 10:55:14] ppcls INFO: [Train][Epoch 22/32][Iter: 2/16]lr(LinearWarmup): 0.04500448, CELoss: 4.73082, loss: 4.73082, batch_cost: 0.26684s, reader_cost: 0.00014, ips: 239.84712 samples/s, eta: 0:00:46
+[2026/12/11 10:55:14] ppcls INFO: [Train][Epoch 22/32][Iter: 3/16]lr(LinearWarmup): 0.04455525, CELoss: 4.73201, loss: 4.73201, batch_cost: 0.25999s, reader_cost: 0.00010, ips: 246.15860 samples/s, eta: 0:00:44
+[2026/12/11 10:55:15] ppcls INFO: [Train][Epoch 22/32][Iter: 4/16]lr(LinearWarmup): 0.04410710, CELoss: 4.76462, loss: 4.76462, batch_cost: 0.25847s, reader_cost: 0.00010, ips: 247.61454 samples/s, eta: 0:00:44
+[2026/12/11 10:55:15] ppcls INFO: [Train][Epoch 22/32][Iter: 5/16]lr(LinearWarmup): 0.04366005, CELoss: 4.76748, loss: 4.76748, batch_cost: 0.25907s, reader_cost: 0.00009, ips: 247.03324 samples/s, eta: 0:00:44
+[2026/12/11 10:55:15] ppcls INFO: [Train][Epoch 22/32][Iter: 6/16]lr(LinearWarmup): 0.04321413, CELoss: 4.77225, loss: 4.77225, batch_cost: 0.25781s, reader_cost: 0.00011, ips: 248.24059 samples/s, eta: 0:00:43
+[2026/12/11 10:55:15] ppcls INFO: [Train][Epoch 22/32][Iter: 7/16]lr(LinearWarmup): 0.04276936, CELoss: 4.78320, loss: 4.78320, batch_cost: 0.25789s, reader_cost: 0.00009, ips: 248.16669 samples/s, eta: 0:00:43
+[2026/12/11 10:55:16] ppcls INFO: [Train][Epoch 22/32][Iter: 8/16]lr(LinearWarmup): 0.04232577, CELoss: 4.78924, loss: 4.78924, batch_cost: 0.25766s, reader_cost: 0.00009, ips: 248.38691 samples/s, eta: 0:00:43
+[2026/12/11 10:55:16] ppcls INFO: [Train][Epoch 22/32][Iter: 9/16]lr(LinearWarmup): 0.04188338, CELoss: 4.78462, loss: 4.78462, batch_cost: 0.25763s, reader_cost: 0.00010, ips: 248.42139 samples/s, eta: 0:00:43
+[2026/12/11 10:55:16] ppcls INFO: [Train][Epoch 22/32][Iter: 10/16]lr(LinearWarmup): 0.04144221, CELoss: 4.78914, loss: 4.78914, batch_cost: 0.25736s, reader_cost: 0.00009, ips: 248.67868 samples/s, eta: 0:00:42
+[2026/12/11 10:55:16] ppcls INFO: [Train][Epoch 22/32][Iter: 11/16]lr(LinearWarmup): 0.04100229, CELoss: 4.78266, loss: 4.78266, batch_cost: 0.25796s, reader_cost: 0.00009, ips: 248.09857 samples/s, eta: 0:00:42
+[2026/12/11 10:55:17] ppcls INFO: [Train][Epoch 22/32][Iter: 12/16]lr(LinearWarmup): 0.04056363, CELoss: 4.78476, loss: 4.78476, batch_cost: 0.25658s, reader_cost: 0.00009, ips: 249.43198 samples/s, eta: 0:00:42
+[2026/12/11 10:55:17] ppcls INFO: [Train][Epoch 22/32][Iter: 13/16]lr(LinearWarmup): 0.04012627, CELoss: 4.78671, loss: 4.78671, batch_cost: 0.25811s, reader_cost: 0.00011, ips: 247.95648 samples/s, eta: 0:00:42
+[2026/12/11 10:55:17] ppcls INFO: [Train][Epoch 22/32][Iter: 14/16]lr(LinearWarmup): 0.03969022, CELoss: 4.78976, loss: 4.78976, batch_cost: 0.25082s, reader_cost: 0.00009, ips: 255.16363 samples/s, eta: 0:00:40
+[2026/12/11 10:55:17] ppcls INFO: [Train][Epoch 22/32][Iter: 15/16]lr(LinearWarmup): 0.03925551, CELoss: 4.78788, loss: 4.78788, batch_cost: 0.24624s, reader_cost: 0.00012, ips: 243.66340 samples/s, eta: 0:00:39
+[2026/12/11 10:55:17] ppcls INFO: [Train][Epoch 22/32][Avg]CELoss: 4.78788, loss: 4.78788
+[2026/12/11 10:55:19] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:55:19] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:55:23] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:55:24] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:55:29] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:55:30] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:55:33] ppcls INFO: [Train][Epoch 23/32][Iter: 0/16]lr(LinearWarmup): 0.03882217, CELoss: 4.70588, loss: 4.70588, batch_cost: 3.38440s, reader_cost: 3.08110, ips: 18.91028 samples/s, eta: 0:09:01
+[2026/12/11 10:55:33] ppcls INFO: [Train][Epoch 23/32][Iter: 1/16]lr(LinearWarmup): 0.03839020, CELoss: 4.68154, loss: 4.68154, batch_cost: 0.27459s, reader_cost: 0.00024, ips: 233.07718 samples/s, eta: 0:00:43
+[2026/12/11 10:55:33] ppcls INFO: [Train][Epoch 23/32][Iter: 2/16]lr(LinearWarmup): 0.03795965, CELoss: 4.71186, loss: 4.71186, batch_cost: 0.26573s, reader_cost: 0.00255, ips: 240.84217 samples/s, eta: 0:00:41
+[2026/12/11 10:55:34] ppcls INFO: [Train][Epoch 23/32][Iter: 3/16]lr(LinearWarmup): 0.03753052, CELoss: 4.71016, loss: 4.71016, batch_cost: 0.25952s, reader_cost: 0.00010, ips: 246.60862 samples/s, eta: 0:00:40
+[2026/12/11 10:55:34] ppcls INFO: [Train][Epoch 23/32][Iter: 4/16]lr(LinearWarmup): 0.03710285, CELoss: 4.70481, loss: 4.70481, batch_cost: 0.25885s, reader_cost: 0.00010, ips: 247.25054 samples/s, eta: 0:00:40
+[2026/12/11 10:55:34] ppcls INFO: [Train][Epoch 23/32][Iter: 5/16]lr(LinearWarmup): 0.03667666, CELoss: 4.71156, loss: 4.71156, batch_cost: 0.25677s, reader_cost: 0.00010, ips: 249.25110 samples/s, eta: 0:00:39
+[2026/12/11 10:55:35] ppcls INFO: [Train][Epoch 23/32][Iter: 6/16]lr(LinearWarmup): 0.03625196, CELoss: 4.70605, loss: 4.70605, batch_cost: 0.26167s, reader_cost: 0.00009, ips: 244.58187 samples/s, eta: 0:00:40
+[2026/12/11 10:55:35] ppcls INFO: [Train][Epoch 23/32][Iter: 7/16]lr(LinearWarmup): 0.03582878, CELoss: 4.70889, loss: 4.70889, batch_cost: 0.26183s, reader_cost: 0.00011, ips: 244.43377 samples/s, eta: 0:00:40
+[2026/12/11 10:55:35] ppcls INFO: [Train][Epoch 23/32][Iter: 8/16]lr(LinearWarmup): 0.03540714, CELoss: 4.71236, loss: 4.71236, batch_cost: 0.26092s, reader_cost: 0.00010, ips: 245.28475 samples/s, eta: 0:00:39
+[2026/12/11 10:55:35] ppcls INFO: [Train][Epoch 23/32][Iter: 9/16]lr(LinearWarmup): 0.03498707, CELoss: 4.72222, loss: 4.72222, batch_cost: 0.26127s, reader_cost: 0.00010, ips: 244.96063 samples/s, eta: 0:00:39
+[2026/12/11 10:55:36] ppcls INFO: [Train][Epoch 23/32][Iter: 10/16]lr(LinearWarmup): 0.03456859, CELoss: 4.72281, loss: 4.72281, batch_cost: 0.25618s, reader_cost: 0.00010, ips: 249.82058 samples/s, eta: 0:00:38
+[2026/12/11 10:55:36] ppcls INFO: [Train][Epoch 23/32][Iter: 11/16]lr(LinearWarmup): 0.03415171, CELoss: 4.72529, loss: 4.72529, batch_cost: 0.25544s, reader_cost: 0.00009, ips: 250.54738 samples/s, eta: 0:00:38
+[2026/12/11 10:55:36] ppcls INFO: [Train][Epoch 23/32][Iter: 12/16]lr(LinearWarmup): 0.03373647, CELoss: 4.72957, loss: 4.72957, batch_cost: 0.25875s, reader_cost: 0.00010, ips: 247.34189 samples/s, eta: 0:00:38
+[2026/12/11 10:55:36] ppcls INFO: [Train][Epoch 23/32][Iter: 13/16]lr(LinearWarmup): 0.03332288, CELoss: 4.73335, loss: 4.73335, batch_cost: 0.25797s, reader_cost: 0.00011, ips: 248.09352 samples/s, eta: 0:00:37
+[2026/12/11 10:55:37] ppcls INFO: [Train][Epoch 23/32][Iter: 14/16]lr(LinearWarmup): 0.03291097, CELoss: 4.73567, loss: 4.73567, batch_cost: 0.24946s, reader_cost: 0.00010, ips: 256.55834 samples/s, eta: 0:00:36
+[2026/12/11 10:55:37] ppcls INFO: [Train][Epoch 23/32][Iter: 15/16]lr(LinearWarmup): 0.03250075, CELoss: 4.73813, loss: 4.73813, batch_cost: 0.24585s, reader_cost: 0.00009, ips: 244.05306 samples/s, eta: 0:00:35
+[2026/12/11 10:55:37] ppcls INFO: [Train][Epoch 23/32][Avg]CELoss: 4.73813, loss: 4.73813
+[2026/12/11 10:55:38] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:55:38] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:55:43] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:55:44] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:55:48] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:55:49] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:55:52] ppcls INFO: [Train][Epoch 24/32][Iter: 0/16]lr(LinearWarmup): 0.03209225, CELoss: 4.65279, loss: 4.65279, batch_cost: 3.42253s, reader_cost: 3.12128, ips: 18.69961 samples/s, eta: 0:08:12
+[2026/12/11 10:55:53] ppcls INFO: [Train][Epoch 24/32][Iter: 1/16]lr(LinearWarmup): 0.03168549, CELoss: 4.69349, loss: 4.69349, batch_cost: 0.27097s, reader_cost: 0.00021, ips: 236.19153 samples/s, eta: 0:00:38
+[2026/12/11 10:55:53] ppcls INFO: [Train][Epoch 24/32][Iter: 2/16]lr(LinearWarmup): 0.03128050, CELoss: 4.69274, loss: 4.69274, batch_cost: 0.26416s, reader_cost: 0.00013, ips: 242.27989 samples/s, eta: 0:00:37
+[2026/12/11 10:55:53] ppcls INFO: [Train][Epoch 24/32][Iter: 3/16]lr(LinearWarmup): 0.03087728, CELoss: 4.69749, loss: 4.69749, batch_cost: 0.26101s, reader_cost: 0.00013, ips: 245.20341 samples/s, eta: 0:00:36
+[2026/12/11 10:55:54] ppcls INFO: [Train][Epoch 24/32][Iter: 4/16]lr(LinearWarmup): 0.03047588, CELoss: 4.69361, loss: 4.69361, batch_cost: 0.25708s, reader_cost: 0.00010, ips: 248.95175 samples/s, eta: 0:00:35
+[2026/12/11 10:55:54] ppcls INFO: [Train][Epoch 24/32][Iter: 5/16]lr(LinearWarmup): 0.03007629, CELoss: 4.69774, loss: 4.69774, batch_cost: 0.25921s, reader_cost: 0.00009, ips: 246.90077 samples/s, eta: 0:00:36
+[2026/12/11 10:55:54] ppcls INFO: [Train][Epoch 24/32][Iter: 6/16]lr(LinearWarmup): 0.02967856, CELoss: 4.71064, loss: 4.71064, batch_cost: 0.25772s, reader_cost: 0.00009, ips: 248.32900 samples/s, eta: 0:00:35
+[2026/12/11 10:55:54] ppcls INFO: [Train][Epoch 24/32][Iter: 7/16]lr(LinearWarmup): 0.02928269, CELoss: 4.71630, loss: 4.71630, batch_cost: 0.25712s, reader_cost: 0.00009, ips: 248.90742 samples/s, eta: 0:00:35
+[2026/12/11 10:55:55] ppcls INFO: [Train][Epoch 24/32][Iter: 8/16]lr(LinearWarmup): 0.02888871, CELoss: 4.71992, loss: 4.71992, batch_cost: 0.26453s, reader_cost: 0.00010, ips: 241.93488 samples/s, eta: 0:00:35
+[2026/12/11 10:55:55] ppcls INFO: [Train][Epoch 24/32][Iter: 9/16]lr(LinearWarmup): 0.02849664, CELoss: 4.71808, loss: 4.71808, batch_cost: 0.25826s, reader_cost: 0.00010, ips: 247.80953 samples/s, eta: 0:00:34
+[2026/12/11 10:55:55] ppcls INFO: [Train][Epoch 24/32][Iter: 10/16]lr(LinearWarmup): 0.02810651, CELoss: 4.72408, loss: 4.72408, batch_cost: 0.25571s, reader_cost: 0.00011, ips: 250.28644 samples/s, eta: 0:00:34
+[2026/12/11 10:55:55] ppcls INFO: [Train][Epoch 24/32][Iter: 11/16]lr(LinearWarmup): 0.02771832, CELoss: 4.72230, loss: 4.72230, batch_cost: 0.25762s, reader_cost: 0.00011, ips: 248.42323 samples/s, eta: 0:00:34
+[2026/12/11 10:55:56] ppcls INFO: [Train][Epoch 24/32][Iter: 12/16]lr(LinearWarmup): 0.02733210, CELoss: 4.72290, loss: 4.72290, batch_cost: 0.25732s, reader_cost: 0.00010, ips: 248.72085 samples/s, eta: 0:00:33
+[2026/12/11 10:55:56] ppcls INFO: [Train][Epoch 24/32][Iter: 13/16]lr(LinearWarmup): 0.02694788, CELoss: 4.72392, loss: 4.72392, batch_cost: 0.25634s, reader_cost: 0.00010, ips: 249.66862 samples/s, eta: 0:00:33
+[2026/12/11 10:55:56] ppcls INFO: [Train][Epoch 24/32][Iter: 14/16]lr(LinearWarmup): 0.02656567, CELoss: 4.72931, loss: 4.72931, batch_cost: 0.25116s, reader_cost: 0.00009, ips: 254.81943 samples/s, eta: 0:00:32
+[2026/12/11 10:55:56] ppcls INFO: [Train][Epoch 24/32][Iter: 15/16]lr(LinearWarmup): 0.02618549, CELoss: 4.73251, loss: 4.73251, batch_cost: 0.24642s, reader_cost: 0.00011, ips: 243.48352 samples/s, eta: 0:00:31
+[2026/12/11 10:55:56] ppcls INFO: [Train][Epoch 24/32][Avg]CELoss: 4.73251, loss: 4.73251
+[2026/12/11 10:55:58] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:55:58] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:56:02] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:56:03] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:56:08] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:56:09] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:56:12] ppcls INFO: [Train][Epoch 25/32][Iter: 0/16]lr(LinearWarmup): 0.02580736, CELoss: 4.60602, loss: 4.60602, batch_cost: 3.38534s, reader_cost: 3.08293, ips: 18.90503 samples/s, eta: 0:07:13
+[2026/12/11 10:56:12] ppcls INFO: [Train][Epoch 25/32][Iter: 1/16]lr(LinearWarmup): 0.02543131, CELoss: 4.61960, loss: 4.61960, batch_cost: 0.27024s, reader_cost: 0.00021, ips: 236.82835 samples/s, eta: 0:00:34
+[2026/12/11 10:56:12] ppcls INFO: [Train][Epoch 25/32][Iter: 2/16]lr(LinearWarmup): 0.02505735, CELoss: 4.64521, loss: 4.64521, batch_cost: 0.26190s, reader_cost: 0.00015, ips: 244.37146 samples/s, eta: 0:00:32
+[2026/12/11 10:56:13] ppcls INFO: [Train][Epoch 25/32][Iter: 3/16]lr(LinearWarmup): 0.02468550, CELoss: 4.65610, loss: 4.65610, batch_cost: 0.25918s, reader_cost: 0.00011, ips: 246.93325 samples/s, eta: 0:00:32
+[2026/12/11 10:56:13] ppcls INFO: [Train][Epoch 25/32][Iter: 4/16]lr(LinearWarmup): 0.02431579, CELoss: 4.65390, loss: 4.65390, batch_cost: 0.25937s, reader_cost: 0.00010, ips: 246.75620 samples/s, eta: 0:00:32
+[2026/12/11 10:56:13] ppcls INFO: [Train][Epoch 25/32][Iter: 5/16]lr(LinearWarmup): 0.02394822, CELoss: 4.66124, loss: 4.66124, batch_cost: 0.25763s, reader_cost: 0.00010, ips: 248.41794 samples/s, eta: 0:00:31
+[2026/12/11 10:56:13] ppcls INFO: [Train][Epoch 25/32][Iter: 6/16]lr(LinearWarmup): 0.02358283, CELoss: 4.66414, loss: 4.66414, batch_cost: 0.25658s, reader_cost: 0.00009, ips: 249.43963 samples/s, eta: 0:00:31
+[2026/12/11 10:56:14] ppcls INFO: [Train][Epoch 25/32][Iter: 7/16]lr(LinearWarmup): 0.02321963, CELoss: 4.65579, loss: 4.65579, batch_cost: 0.26193s, reader_cost: 0.00010, ips: 244.33765 samples/s, eta: 0:00:31
+[2026/12/11 10:56:14] ppcls INFO: [Train][Epoch 25/32][Iter: 8/16]lr(LinearWarmup): 0.02285863, CELoss: 4.66113, loss: 4.66113, batch_cost: 0.25619s, reader_cost: 0.00010, ips: 249.81755 samples/s, eta: 0:00:30
+[2026/12/11 10:56:14] ppcls INFO: [Train][Epoch 25/32][Iter: 9/16]lr(LinearWarmup): 0.02249987, CELoss: 4.66898, loss: 4.66898, batch_cost: 0.25686s, reader_cost: 0.00010, ips: 249.16758 samples/s, eta: 0:00:30
+[2026/12/11 10:56:15] ppcls INFO: [Train][Epoch 25/32][Iter: 10/16]lr(LinearWarmup): 0.02214335, CELoss: 4.67780, loss: 4.67780, batch_cost: 0.25638s, reader_cost: 0.00009, ips: 249.62659 samples/s, eta: 0:00:30
+[2026/12/11 10:56:15] ppcls INFO: [Train][Epoch 25/32][Iter: 11/16]lr(LinearWarmup): 0.02178910, CELoss: 4.68050, loss: 4.68050, batch_cost: 0.25697s, reader_cost: 0.00009, ips: 249.06031 samples/s, eta: 0:00:30
+[2026/12/11 10:56:15] ppcls INFO: [Train][Epoch 25/32][Iter: 12/16]lr(LinearWarmup): 0.02143714, CELoss: 4.68639, loss: 4.68639, batch_cost: 0.25644s, reader_cost: 0.00008, ips: 249.57576 samples/s, eta: 0:00:29
+[2026/12/11 10:56:15] ppcls INFO: [Train][Epoch 25/32][Iter: 13/16]lr(LinearWarmup): 0.02108747, CELoss: 4.68901, loss: 4.68901, batch_cost: 0.25651s, reader_cost: 0.00012, ips: 249.50385 samples/s, eta: 0:00:29
+[2026/12/11 10:56:16] ppcls INFO: [Train][Epoch 25/32][Iter: 14/16]lr(LinearWarmup): 0.02074014, CELoss: 4.69097, loss: 4.69097, batch_cost: 0.24883s, reader_cost: 0.00010, ips: 257.20363 samples/s, eta: 0:00:28
+[2026/12/11 10:56:16] ppcls INFO: [Train][Epoch 25/32][Iter: 15/16]lr(LinearWarmup): 0.02039514, CELoss: 4.69410, loss: 4.69410, batch_cost: 0.24430s, reader_cost: 0.00009, ips: 245.59859 samples/s, eta: 0:00:27
+[2026/12/11 10:56:16] ppcls INFO: [Train][Epoch 25/32][Avg]CELoss: 4.69410, loss: 4.69410
+[2026/12/11 10:56:17] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:56:17] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:56:22] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:56:23] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:56:28] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:56:28] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:56:32] ppcls INFO: [Train][Epoch 26/32][Iter: 0/16]lr(LinearWarmup): 0.02005250, CELoss: 4.63033, loss: 4.63033, batch_cost: 3.54073s, reader_cost: 3.21878, ips: 18.07537 samples/s, eta: 0:06:36
+[2026/12/11 10:56:32] ppcls INFO: [Train][Epoch 26/32][Iter: 1/16]lr(LinearWarmup): 0.01971223, CELoss: 4.63362, loss: 4.63362, batch_cost: 0.27205s, reader_cost: 0.00023, ips: 235.24786 samples/s, eta: 0:00:30
+[2026/12/11 10:56:32] ppcls INFO: [Train][Epoch 26/32][Iter: 2/16]lr(LinearWarmup): 0.01937437, CELoss: 4.64233, loss: 4.64233, batch_cost: 0.26300s, reader_cost: 0.00012, ips: 243.34445 samples/s, eta: 0:00:28
+[2026/12/11 10:56:33] ppcls INFO: [Train][Epoch 26/32][Iter: 3/16]lr(LinearWarmup): 0.01903891, CELoss: 4.64651, loss: 4.64651, batch_cost: 0.25886s, reader_cost: 0.00011, ips: 247.24029 samples/s, eta: 0:00:28
+[2026/12/11 10:56:33] ppcls INFO: [Train][Epoch 26/32][Iter: 4/16]lr(LinearWarmup): 0.01870589, CELoss: 4.65067, loss: 4.65067, batch_cost: 0.25917s, reader_cost: 0.00009, ips: 246.93870 samples/s, eta: 0:00:27
+[2026/12/11 10:56:33] ppcls INFO: [Train][Epoch 26/32][Iter: 5/16]lr(LinearWarmup): 0.01837531, CELoss: 4.64687, loss: 4.64687, batch_cost: 0.25898s, reader_cost: 0.00011, ips: 247.12807 samples/s, eta: 0:00:27
+[2026/12/11 10:56:33] ppcls INFO: [Train][Epoch 26/32][Iter: 6/16]lr(LinearWarmup): 0.01804720, CELoss: 4.65487, loss: 4.65487, batch_cost: 0.25642s, reader_cost: 0.00009, ips: 249.58899 samples/s, eta: 0:00:27
+[2026/12/11 10:56:34] ppcls INFO: [Train][Epoch 26/32][Iter: 7/16]lr(LinearWarmup): 0.01772158, CELoss: 4.66151, loss: 4.66151, batch_cost: 0.25620s, reader_cost: 0.00009, ips: 249.80802 samples/s, eta: 0:00:26
+[2026/12/11 10:56:34] ppcls INFO: [Train][Epoch 26/32][Iter: 8/16]lr(LinearWarmup): 0.01739845, CELoss: 4.66285, loss: 4.66285, batch_cost: 0.26276s, reader_cost: 0.00009, ips: 243.56989 samples/s, eta: 0:00:27
+[2026/12/11 10:56:34] ppcls INFO: [Train][Epoch 26/32][Iter: 9/16]lr(LinearWarmup): 0.01707784, CELoss: 4.66949, loss: 4.66949, batch_cost: 0.25844s, reader_cost: 0.00010, ips: 247.64058 samples/s, eta: 0:00:26
+[2026/12/11 10:56:34] ppcls INFO: [Train][Epoch 26/32][Iter: 10/16]lr(LinearWarmup): 0.01675977, CELoss: 4.67781, loss: 4.67781, batch_cost: 0.25738s, reader_cost: 0.00010, ips: 248.65703 samples/s, eta: 0:00:26
+[2026/12/11 10:56:35] ppcls INFO: [Train][Epoch 26/32][Iter: 11/16]lr(LinearWarmup): 0.01644424, CELoss: 4.68025, loss: 4.68025, batch_cost: 0.25677s, reader_cost: 0.00010, ips: 249.25364 samples/s, eta: 0:00:25
+[2026/12/11 10:56:35] ppcls INFO: [Train][Epoch 26/32][Iter: 12/16]lr(LinearWarmup): 0.01613129, CELoss: 4.68319, loss: 4.68319, batch_cost: 0.25947s, reader_cost: 0.00014, ips: 246.65281 samples/s, eta: 0:00:25
+[2026/12/11 10:56:35] ppcls INFO: [Train][Epoch 26/32][Iter: 13/16]lr(LinearWarmup): 0.01582092, CELoss: 4.68383, loss: 4.68383, batch_cost: 0.25877s, reader_cost: 0.00013, ips: 247.32776 samples/s, eta: 0:00:25
+[2026/12/11 10:56:35] ppcls INFO: [Train][Epoch 26/32][Iter: 14/16]lr(LinearWarmup): 0.01551315, CELoss: 4.68586, loss: 4.68586, batch_cost: 0.25079s, reader_cost: 0.00009, ips: 255.19395 samples/s, eta: 0:00:24
+[2026/12/11 10:56:36] ppcls INFO: [Train][Epoch 26/32][Iter: 15/16]lr(LinearWarmup): 0.01520799, CELoss: 4.68745, loss: 4.68745, batch_cost: 0.24628s, reader_cost: 0.00010, ips: 243.62188 samples/s, eta: 0:00:23
+[2026/12/11 10:56:36] ppcls INFO: [Train][Epoch 26/32][Avg]CELoss: 4.68745, loss: 4.68745
+[2026/12/11 10:56:37] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:56:37] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:56:42] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:56:43] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:56:47] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:56:48] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:56:52] ppcls INFO: [Train][Epoch 27/32][Iter: 0/16]lr(LinearWarmup): 0.01490547, CELoss: 4.63388, loss: 4.63388, batch_cost: 3.61661s, reader_cost: 3.31002, ips: 17.69615 samples/s, eta: 0:05:47
+[2026/12/11 10:56:52] ppcls INFO: [Train][Epoch 27/32][Iter: 1/16]lr(LinearWarmup): 0.01460560, CELoss: 4.63348, loss: 4.63348, batch_cost: 0.28362s, reader_cost: 0.00021, ips: 225.65319 samples/s, eta: 0:00:26
+[2026/12/11 10:56:52] ppcls INFO: [Train][Epoch 27/32][Iter: 2/16]lr(LinearWarmup): 0.01430840, CELoss: 4.63886, loss: 4.63886, batch_cost: 0.26418s, reader_cost: 0.00013, ips: 242.25693 samples/s, eta: 0:00:24
+[2026/12/11 10:56:52] ppcls INFO: [Train][Epoch 27/32][Iter: 3/16]lr(LinearWarmup): 0.01401387, CELoss: 4.64331, loss: 4.64331, batch_cost: 0.26015s, reader_cost: 0.00012, ips: 246.01624 samples/s, eta: 0:00:24
+[2026/12/11 10:56:53] ppcls INFO: [Train][Epoch 27/32][Iter: 4/16]lr(LinearWarmup): 0.01372205, CELoss: 4.64080, loss: 4.64080, batch_cost: 0.25849s, reader_cost: 0.00010, ips: 247.59467 samples/s, eta: 0:00:23
+[2026/12/11 10:56:53] ppcls INFO: [Train][Epoch 27/32][Iter: 5/16]lr(LinearWarmup): 0.01343293, CELoss: 4.63788, loss: 4.63788, batch_cost: 0.25796s, reader_cost: 0.00011, ips: 248.10224 samples/s, eta: 0:00:23
+[2026/12/11 10:56:53] ppcls INFO: [Train][Epoch 27/32][Iter: 6/16]lr(LinearWarmup): 0.01314654, CELoss: 4.64325, loss: 4.64325, batch_cost: 0.25831s, reader_cost: 0.00010, ips: 247.76355 samples/s, eta: 0:00:23
+[2026/12/11 10:56:54] ppcls INFO: [Train][Epoch 27/32][Iter: 7/16]lr(LinearWarmup): 0.01286289, CELoss: 4.64639, loss: 4.64639, batch_cost: 0.25933s, reader_cost: 0.00011, ips: 246.79159 samples/s, eta: 0:00:23
+[2026/12/11 10:56:54] ppcls INFO: [Train][Epoch 27/32][Iter: 8/16]lr(LinearWarmup): 0.01258200, CELoss: 4.64786, loss: 4.64786, batch_cost: 0.25949s, reader_cost: 0.00009, ips: 246.63332 samples/s, eta: 0:00:22
+[2026/12/11 10:56:54] ppcls INFO: [Train][Epoch 27/32][Iter: 9/16]lr(LinearWarmup): 0.01230389, CELoss: 4.65193, loss: 4.65193, batch_cost: 0.25711s, reader_cost: 0.00010, ips: 248.92081 samples/s, eta: 0:00:22
+[2026/12/11 10:56:54] ppcls INFO: [Train][Epoch 27/32][Iter: 10/16]lr(LinearWarmup): 0.01202856, CELoss: 4.65334, loss: 4.65334, batch_cost: 0.25652s, reader_cost: 0.00009, ips: 249.49087 samples/s, eta: 0:00:22
+[2026/12/11 10:56:55] ppcls INFO: [Train][Epoch 27/32][Iter: 11/16]lr(LinearWarmup): 0.01175603, CELoss: 4.65525, loss: 4.65525, batch_cost: 0.25779s, reader_cost: 0.00009, ips: 248.26768 samples/s, eta: 0:00:21
+[2026/12/11 10:56:55] ppcls INFO: [Train][Epoch 27/32][Iter: 12/16]lr(LinearWarmup): 0.01148631, CELoss: 4.65967, loss: 4.65967, batch_cost: 0.26114s, reader_cost: 0.00011, ips: 245.07984 samples/s, eta: 0:00:21
+[2026/12/11 10:56:55] ppcls INFO: [Train][Epoch 27/32][Iter: 13/16]lr(LinearWarmup): 0.01121943, CELoss: 4.66081, loss: 4.66081, batch_cost: 0.26035s, reader_cost: 0.00010, ips: 245.82452 samples/s, eta: 0:00:21
+[2026/12/11 10:56:55] ppcls INFO: [Train][Epoch 27/32][Iter: 14/16]lr(LinearWarmup): 0.01095539, CELoss: 4.66358, loss: 4.66358, batch_cost: 0.25024s, reader_cost: 0.00010, ips: 255.75707 samples/s, eta: 0:00:20
+[2026/12/11 10:56:56] ppcls INFO: [Train][Epoch 27/32][Iter: 15/16]lr(LinearWarmup): 0.01069421, CELoss: 4.66407, loss: 4.66407, batch_cost: 0.24589s, reader_cost: 0.00010, ips: 244.01425 samples/s, eta: 0:00:19
+[2026/12/11 10:56:56] ppcls INFO: [Train][Epoch 27/32][Avg]CELoss: 4.66407, loss: 4.66407
+[2026/12/11 10:56:57] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:56:57] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:57:02] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:57:03] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:57:07] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:57:08] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:57:11] ppcls INFO: [Train][Epoch 28/32][Iter: 0/16]lr(LinearWarmup): 0.01043590, CELoss: 4.62627, loss: 4.62627, batch_cost: 3.33373s, reader_cost: 3.03073, ips: 19.19773 samples/s, eta: 0:04:26
+[2026/12/11 10:57:12] ppcls INFO: [Train][Epoch 28/32][Iter: 1/16]lr(LinearWarmup): 0.01018048, CELoss: 4.62543, loss: 4.62543, batch_cost: 0.27050s, reader_cost: 0.00020, ips: 236.59915 samples/s, eta: 0:00:21
+[2026/12/11 10:57:12] ppcls INFO: [Train][Epoch 28/32][Iter: 2/16]lr(LinearWarmup): 0.00992795, CELoss: 4.62621, loss: 4.62621, batch_cost: 0.26171s, reader_cost: 0.00012, ips: 244.54868 samples/s, eta: 0:00:20
+[2026/12/11 10:57:12] ppcls INFO: [Train][Epoch 28/32][Iter: 3/16]lr(LinearWarmup): 0.00967834, CELoss: 4.63131, loss: 4.63131, batch_cost: 0.25870s, reader_cost: 0.00010, ips: 247.39090 samples/s, eta: 0:00:19
+[2026/12/11 10:57:12] ppcls INFO: [Train][Epoch 28/32][Iter: 4/16]lr(LinearWarmup): 0.00943166, CELoss: 4.62818, loss: 4.62818, batch_cost: 0.25705s, reader_cost: 0.00012, ips: 248.97645 samples/s, eta: 0:00:19
+[2026/12/11 10:57:13] ppcls INFO: [Train][Epoch 28/32][Iter: 5/16]lr(LinearWarmup): 0.00918791, CELoss: 4.63178, loss: 4.63178, batch_cost: 0.25696s, reader_cost: 0.00010, ips: 249.06308 samples/s, eta: 0:00:19
+[2026/12/11 10:57:13] ppcls INFO: [Train][Epoch 28/32][Iter: 6/16]lr(LinearWarmup): 0.00894711, CELoss: 4.63608, loss: 4.63608, batch_cost: 0.25701s, reader_cost: 0.00009, ips: 249.02034 samples/s, eta: 0:00:19
+[2026/12/11 10:57:13] ppcls INFO: [Train][Epoch 28/32][Iter: 7/16]lr(LinearWarmup): 0.00870928, CELoss: 4.64099, loss: 4.64099, batch_cost: 0.25688s, reader_cost: 0.00009, ips: 249.14168 samples/s, eta: 0:00:18
+[2026/12/11 10:57:13] ppcls INFO: [Train][Epoch 28/32][Iter: 8/16]lr(LinearWarmup): 0.00847443, CELoss: 4.64264, loss: 4.64264, batch_cost: 0.25712s, reader_cost: 0.00013, ips: 248.91296 samples/s, eta: 0:00:18
+[2026/12/11 10:57:14] ppcls INFO: [Train][Epoch 28/32][Iter: 9/16]lr(LinearWarmup): 0.00824256, CELoss: 4.64641, loss: 4.64641, batch_cost: 0.25715s, reader_cost: 0.00011, ips: 248.88250 samples/s, eta: 0:00:18
+[2026/12/11 10:57:14] ppcls INFO: [Train][Epoch 28/32][Iter: 10/16]lr(LinearWarmup): 0.00801370, CELoss: 4.65045, loss: 4.65045, batch_cost: 0.25879s, reader_cost: 0.00009, ips: 247.30042 samples/s, eta: 0:00:18
+[2026/12/11 10:57:14] ppcls INFO: [Train][Epoch 28/32][Iter: 11/16]lr(LinearWarmup): 0.00778785, CELoss: 4.65381, loss: 4.65381, batch_cost: 0.25784s, reader_cost: 0.00009, ips: 248.21534 samples/s, eta: 0:00:17
+[2026/12/11 10:57:14] ppcls INFO: [Train][Epoch 28/32][Iter: 12/16]lr(LinearWarmup): 0.00756503, CELoss: 4.65483, loss: 4.65483, batch_cost: 0.25652s, reader_cost: 0.00011, ips: 249.49643 samples/s, eta: 0:00:17
+[2026/12/11 10:57:15] ppcls INFO: [Train][Epoch 28/32][Iter: 13/16]lr(LinearWarmup): 0.00734524, CELoss: 4.65584, loss: 4.65584, batch_cost: 0.25760s, reader_cost: 0.00010, ips: 248.44990 samples/s, eta: 0:00:17
+[2026/12/11 10:57:15] ppcls INFO: [Train][Epoch 28/32][Iter: 14/16]lr(LinearWarmup): 0.00712850, CELoss: 4.65646, loss: 4.65646, batch_cost: 0.25018s, reader_cost: 0.00010, ips: 255.81824 samples/s, eta: 0:00:16
+[2026/12/11 10:57:15] ppcls INFO: [Train][Epoch 28/32][Iter: 15/16]lr(LinearWarmup): 0.00691483, CELoss: 4.65817, loss: 4.65817, batch_cost: 0.24511s, reader_cost: 0.00010, ips: 244.78921 samples/s, eta: 0:00:15
+[2026/12/11 10:57:15] ppcls INFO: [Train][Epoch 28/32][Avg]CELoss: 4.65817, loss: 4.65817
+[2026/12/11 10:57:16] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:57:16] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:57:21] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:57:22] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:57:27] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:57:28] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:57:31] ppcls INFO: [Train][Epoch 29/32][Iter: 0/16]lr(LinearWarmup): 0.00670422, CELoss: 4.63339, loss: 4.63339, batch_cost: 3.41178s, reader_cost: 3.10867, ips: 18.75854 samples/s, eta: 0:03:38
+[2026/12/11 10:57:31] ppcls INFO: [Train][Epoch 29/32][Iter: 1/16]lr(LinearWarmup): 0.00649670, CELoss: 4.63072, loss: 4.63072, batch_cost: 0.27011s, reader_cost: 0.00021, ips: 236.93705 samples/s, eta: 0:00:17
+[2026/12/11 10:57:32] ppcls INFO: [Train][Epoch 29/32][Iter: 2/16]lr(LinearWarmup): 0.00629227, CELoss: 4.63466, loss: 4.63466, batch_cost: 0.26479s, reader_cost: 0.00014, ips: 241.70396 samples/s, eta: 0:00:16
+[2026/12/11 10:57:32] ppcls INFO: [Train][Epoch 29/32][Iter: 3/16]lr(LinearWarmup): 0.00609095, CELoss: 4.63124, loss: 4.63124, batch_cost: 0.26382s, reader_cost: 0.00011, ips: 242.59036 samples/s, eta: 0:00:16
+[2026/12/11 10:57:32] ppcls INFO: [Train][Epoch 29/32][Iter: 4/16]lr(LinearWarmup): 0.00589274, CELoss: 4.62850, loss: 4.62850, batch_cost: 0.26235s, reader_cost: 0.00011, ips: 243.94729 samples/s, eta: 0:00:15
+[2026/12/11 10:57:33] ppcls INFO: [Train][Epoch 29/32][Iter: 5/16]lr(LinearWarmup): 0.00569766, CELoss: 4.62921, loss: 4.62921, batch_cost: 0.25861s, reader_cost: 0.00013, ips: 247.47255 samples/s, eta: 0:00:15
+[2026/12/11 10:57:33] ppcls INFO: [Train][Epoch 29/32][Iter: 6/16]lr(LinearWarmup): 0.00550571, CELoss: 4.62933, loss: 4.62933, batch_cost: 0.25925s, reader_cost: 0.00011, ips: 246.86921 samples/s, eta: 0:00:15
+[2026/12/11 10:57:33] ppcls INFO: [Train][Epoch 29/32][Iter: 7/16]lr(LinearWarmup): 0.00531691, CELoss: 4.63147, loss: 4.63147, batch_cost: 0.25664s, reader_cost: 0.00010, ips: 249.37590 samples/s, eta: 0:00:14
+[2026/12/11 10:57:33] ppcls INFO: [Train][Epoch 29/32][Iter: 8/16]lr(LinearWarmup): 0.00513127, CELoss: 4.63251, loss: 4.63251, batch_cost: 0.25651s, reader_cost: 0.00011, ips: 249.50478 samples/s, eta: 0:00:14
+[2026/12/11 10:57:34] ppcls INFO: [Train][Epoch 29/32][Iter: 9/16]lr(LinearWarmup): 0.00494879, CELoss: 4.63490, loss: 4.63490, batch_cost: 0.25965s, reader_cost: 0.00012, ips: 246.48249 samples/s, eta: 0:00:14
+[2026/12/11 10:57:34] ppcls INFO: [Train][Epoch 29/32][Iter: 10/16]lr(LinearWarmup): 0.00476949, CELoss: 4.63622, loss: 4.63622, batch_cost: 0.25704s, reader_cost: 0.00010, ips: 248.98500 samples/s, eta: 0:00:13
+[2026/12/11 10:57:34] ppcls INFO: [Train][Epoch 29/32][Iter: 11/16]lr(LinearWarmup): 0.00459338, CELoss: 4.63825, loss: 4.63825, batch_cost: 0.25756s, reader_cost: 0.00011, ips: 248.48509 samples/s, eta: 0:00:13
+[2026/12/11 10:57:34] ppcls INFO: [Train][Epoch 29/32][Iter: 12/16]lr(LinearWarmup): 0.00442045, CELoss: 4.63777, loss: 4.63777, batch_cost: 0.25654s, reader_cost: 0.00010, ips: 249.47046 samples/s, eta: 0:00:13
+[2026/12/11 10:57:35] ppcls INFO: [Train][Epoch 29/32][Iter: 13/16]lr(LinearWarmup): 0.00425074, CELoss: 4.63946, loss: 4.63946, batch_cost: 0.25633s, reader_cost: 0.00011, ips: 249.68046 samples/s, eta: 0:00:13
+[2026/12/11 10:57:35] ppcls INFO: [Train][Epoch 29/32][Iter: 14/16]lr(LinearWarmup): 0.00408423, CELoss: 4.64058, loss: 4.64058, batch_cost: 0.25035s, reader_cost: 0.00010, ips: 255.64113 samples/s, eta: 0:00:12
+[2026/12/11 10:57:35] ppcls INFO: [Train][Epoch 29/32][Iter: 15/16]lr(LinearWarmup): 0.00392095, CELoss: 4.64261, loss: 4.64261, batch_cost: 0.24461s, reader_cost: 0.00010, ips: 245.28572 samples/s, eta: 0:00:11
+[2026/12/11 10:57:35] ppcls INFO: [Train][Epoch 29/32][Avg]CELoss: 4.64261, loss: 4.64261
+[2026/12/11 10:57:36] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:57:36] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:57:41] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:57:42] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:57:47] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:57:48] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:57:51] ppcls INFO: [Train][Epoch 30/32][Iter: 0/16]lr(LinearWarmup): 0.00376090, CELoss: 4.64402, loss: 4.64402, batch_cost: 3.23892s, reader_cost: 2.91456, ips: 19.75965 samples/s, eta: 0:02:35
+[2026/12/11 10:57:51] ppcls INFO: [Train][Epoch 30/32][Iter: 1/16]lr(LinearWarmup): 0.00360408, CELoss: 4.63574, loss: 4.63574, batch_cost: 0.27084s, reader_cost: 0.00021, ips: 236.30048 samples/s, eta: 0:00:12
+[2026/12/11 10:57:51] ppcls INFO: [Train][Epoch 30/32][Iter: 2/16]lr(LinearWarmup): 0.00345052, CELoss: 4.63703, loss: 4.63703, batch_cost: 0.26591s, reader_cost: 0.00014, ips: 240.68302 samples/s, eta: 0:00:12
+[2026/12/11 10:57:52] ppcls INFO: [Train][Epoch 30/32][Iter: 3/16]lr(LinearWarmup): 0.00330020, CELoss: 4.63488, loss: 4.63488, batch_cost: 0.26079s, reader_cost: 0.00013, ips: 245.40741 samples/s, eta: 0:00:11
+[2026/12/11 10:57:52] ppcls INFO: [Train][Epoch 30/32][Iter: 4/16]lr(LinearWarmup): 0.00315315, CELoss: 4.63605, loss: 4.63605, batch_cost: 0.25586s, reader_cost: 0.00011, ips: 250.13787 samples/s, eta: 0:00:11
+[2026/12/11 10:57:52] ppcls INFO: [Train][Epoch 30/32][Iter: 5/16]lr(LinearWarmup): 0.00300938, CELoss: 4.63604, loss: 4.63604, batch_cost: 0.25685s, reader_cost: 0.00010, ips: 249.17498 samples/s, eta: 0:00:11
+[2026/12/11 10:57:52] ppcls INFO: [Train][Epoch 30/32][Iter: 6/16]lr(LinearWarmup): 0.00286887, CELoss: 4.63524, loss: 4.63524, batch_cost: 0.25886s, reader_cost: 0.00010, ips: 247.23482 samples/s, eta: 0:00:10
+[2026/12/11 10:57:53] ppcls INFO: [Train][Epoch 30/32][Iter: 7/16]lr(LinearWarmup): 0.00273166, CELoss: 4.63492, loss: 4.63492, batch_cost: 0.25974s, reader_cost: 0.00011, ips: 246.39833 samples/s, eta: 0:00:10
+[2026/12/11 10:57:53] ppcls INFO: [Train][Epoch 30/32][Iter: 8/16]lr(LinearWarmup): 0.00259774, CELoss: 4.63167, loss: 4.63167, batch_cost: 0.25717s, reader_cost: 0.00009, ips: 248.86635 samples/s, eta: 0:00:10
+[2026/12/11 10:57:53] ppcls INFO: [Train][Epoch 30/32][Iter: 9/16]lr(LinearWarmup): 0.00246712, CELoss: 4.63321, loss: 4.63321, batch_cost: 0.25856s, reader_cost: 0.00010, ips: 247.52047 samples/s, eta: 0:00:10
+[2026/12/11 10:57:53] ppcls INFO: [Train][Epoch 30/32][Iter: 10/16]lr(LinearWarmup): 0.00233980, CELoss: 4.63246, loss: 4.63246, batch_cost: 0.25764s, reader_cost: 0.00010, ips: 248.40484 samples/s, eta: 0:00:09
+[2026/12/11 10:57:54] ppcls INFO: [Train][Epoch 30/32][Iter: 11/16]lr(LinearWarmup): 0.00221580, CELoss: 4.63166, loss: 4.63166, batch_cost: 0.25734s, reader_cost: 0.00010, ips: 248.69573 samples/s, eta: 0:00:09
+[2026/12/11 10:57:54] ppcls INFO: [Train][Epoch 30/32][Iter: 12/16]lr(LinearWarmup): 0.00209512, CELoss: 4.63182, loss: 4.63182, batch_cost: 0.26062s, reader_cost: 0.00009, ips: 245.57197 samples/s, eta: 0:00:09
+[2026/12/11 10:57:54] ppcls INFO: [Train][Epoch 30/32][Iter: 13/16]lr(LinearWarmup): 0.00197777, CELoss: 4.63501, loss: 4.63501, batch_cost: 0.25683s, reader_cost: 0.00010, ips: 249.19395 samples/s, eta: 0:00:08
+[2026/12/11 10:57:54] ppcls INFO: [Train][Epoch 30/32][Iter: 14/16]lr(LinearWarmup): 0.00186375, CELoss: 4.63469, loss: 4.63469, batch_cost: 0.24896s, reader_cost: 0.00010, ips: 257.06496 samples/s, eta: 0:00:08
+[2026/12/11 10:57:55] ppcls INFO: [Train][Epoch 30/32][Iter: 15/16]lr(LinearWarmup): 0.00175307, CELoss: 4.63808, loss: 4.63808, batch_cost: 0.24398s, reader_cost: 0.00011, ips: 245.92523 samples/s, eta: 0:00:08
+[2026/12/11 10:57:55] ppcls INFO: [Train][Epoch 30/32][Avg]CELoss: 4.63808, loss: 4.63808
+[2026/12/11 10:57:56] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:57:56] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:58:01] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:58:02] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:58:07] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:58:07] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:58:11] ppcls INFO: [Train][Epoch 31/32][Iter: 0/16]lr(LinearWarmup): 0.00164573, CELoss: 4.63145, loss: 4.63145, batch_cost: 3.28656s, reader_cost: 2.96979, ips: 19.47322 samples/s, eta: 0:01:45
+[2026/12/11 10:58:11] ppcls INFO: [Train][Epoch 31/32][Iter: 1/16]lr(LinearWarmup): 0.00154175, CELoss: 4.63102, loss: 4.63102, batch_cost: 0.27343s, reader_cost: 0.00020, ips: 234.06612 samples/s, eta: 0:00:08
+[2026/12/11 10:58:11] ppcls INFO: [Train][Epoch 31/32][Iter: 2/16]lr(LinearWarmup): 0.00144112, CELoss: 4.62734, loss: 4.62734, batch_cost: 0.27086s, reader_cost: 0.00014, ips: 236.28010 samples/s, eta: 0:00:08
+[2026/12/11 10:58:12] ppcls INFO: [Train][Epoch 31/32][Iter: 3/16]lr(LinearWarmup): 0.00134385, CELoss: 4.62128, loss: 4.62128, batch_cost: 0.26343s, reader_cost: 0.00012, ips: 242.95176 samples/s, eta: 0:00:07
+[2026/12/11 10:58:12] ppcls INFO: [Train][Epoch 31/32][Iter: 4/16]lr(LinearWarmup): 0.00124995, CELoss: 4.62569, loss: 4.62569, batch_cost: 0.25966s, reader_cost: 0.00011, ips: 246.47932 samples/s, eta: 0:00:07
+[2026/12/11 10:58:12] ppcls INFO: [Train][Epoch 31/32][Iter: 5/16]lr(LinearWarmup): 0.00115942, CELoss: 4.62815, loss: 4.62815, batch_cost: 0.25847s, reader_cost: 0.00011, ips: 247.61294 samples/s, eta: 0:00:06
+[2026/12/11 10:58:12] ppcls INFO: [Train][Epoch 31/32][Iter: 6/16]lr(LinearWarmup): 0.00107226, CELoss: 4.62797, loss: 4.62797, batch_cost: 0.25895s, reader_cost: 0.00010, ips: 247.15174 samples/s, eta: 0:00:06
+[2026/12/11 10:58:13] ppcls INFO: [Train][Epoch 31/32][Iter: 7/16]lr(LinearWarmup): 0.00098849, CELoss: 4.63119, loss: 4.63119, batch_cost: 0.26150s, reader_cost: 0.00009, ips: 244.74377 samples/s, eta: 0:00:06
+[2026/12/11 10:58:13] ppcls INFO: [Train][Epoch 31/32][Iter: 8/16]lr(LinearWarmup): 0.00090810, CELoss: 4.63164, loss: 4.63164, batch_cost: 0.25856s, reader_cost: 0.00010, ips: 247.52253 samples/s, eta: 0:00:06
+[2026/12/11 10:58:13] ppcls INFO: [Train][Epoch 31/32][Iter: 9/16]lr(LinearWarmup): 0.00083110, CELoss: 4.63168, loss: 4.63168, batch_cost: 0.25855s, reader_cost: 0.00010, ips: 247.53051 samples/s, eta: 0:00:05
+[2026/12/11 10:58:13] ppcls INFO: [Train][Epoch 31/32][Iter: 10/16]lr(LinearWarmup): 0.00075750, CELoss: 4.63175, loss: 4.63175, batch_cost: 0.25905s, reader_cost: 0.00009, ips: 247.06098 samples/s, eta: 0:00:05
+[2026/12/11 10:58:14] ppcls INFO: [Train][Epoch 31/32][Iter: 11/16]lr(LinearWarmup): 0.00068729, CELoss: 4.63167, loss: 4.63167, batch_cost: 0.26163s, reader_cost: 0.00011, ips: 244.61954 samples/s, eta: 0:00:05
+[2026/12/11 10:58:14] ppcls INFO: [Train][Epoch 31/32][Iter: 12/16]lr(LinearWarmup): 0.00062048, CELoss: 4.63139, loss: 4.63139, batch_cost: 0.25936s, reader_cost: 0.00009, ips: 246.76028 samples/s, eta: 0:00:05
+[2026/12/11 10:58:14] ppcls INFO: [Train][Epoch 31/32][Iter: 13/16]lr(LinearWarmup): 0.00055708, CELoss: 4.63082, loss: 4.63082, batch_cost: 0.25996s, reader_cost: 0.00011, ips: 246.18727 samples/s, eta: 0:00:04
+[2026/12/11 10:58:14] ppcls INFO: [Train][Epoch 31/32][Iter: 14/16]lr(LinearWarmup): 0.00049709, CELoss: 4.63204, loss: 4.63204, batch_cost: 0.25343s, reader_cost: 0.00009, ips: 252.53746 samples/s, eta: 0:00:04
+[2026/12/11 10:58:15] ppcls INFO: [Train][Epoch 31/32][Iter: 15/16]lr(LinearWarmup): 0.00044050, CELoss: 4.63100, loss: 4.63100, batch_cost: 0.24791s, reader_cost: 0.00009, ips: 242.01980 samples/s, eta: 0:00:04
+[2026/12/11 10:58:15] ppcls INFO: [Train][Epoch 31/32][Avg]CELoss: 4.63100, loss: 4.63100
+[2026/12/11 10:58:16] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:58:16] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:58:21] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:58:22] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:58:27] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:58:27] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+[2026/12/11 10:58:31] ppcls INFO: [Train][Epoch 32/32][Iter: 0/16]lr(LinearWarmup): 0.00038734, CELoss: 4.62469, loss: 4.62469, batch_cost: 3.37504s, reader_cost: 3.05235, ips: 18.96275 samples/s, eta: 0:00:54
+[2026/12/11 10:58:31] ppcls INFO: [Train][Epoch 32/32][Iter: 1/16]lr(LinearWarmup): 0.00033758, CELoss: 4.63228, loss: 4.63228, batch_cost: 0.27470s, reader_cost: 0.00022, ips: 232.98514 samples/s, eta: 0:00:04
+[2026/12/11 10:58:31] ppcls INFO: [Train][Epoch 32/32][Iter: 2/16]lr(LinearWarmup): 0.00029125, CELoss: 4.62606, loss: 4.62606, batch_cost: 0.26351s, reader_cost: 0.00013, ips: 242.87922 samples/s, eta: 0:00:03
+[2026/12/11 10:58:32] ppcls INFO: [Train][Epoch 32/32][Iter: 3/16]lr(LinearWarmup): 0.00024834, CELoss: 4.62320, loss: 4.62320, batch_cost: 0.25990s, reader_cost: 0.00010, ips: 246.25073 samples/s, eta: 0:00:03
+[2026/12/11 10:58:32] ppcls INFO: [Train][Epoch 32/32][Iter: 4/16]lr(LinearWarmup): 0.00020886, CELoss: 4.62675, loss: 4.62675, batch_cost: 0.25680s, reader_cost: 0.00009, ips: 249.22564 samples/s, eta: 0:00:03
+[2026/12/11 10:58:32] ppcls INFO: [Train][Epoch 32/32][Iter: 5/16]lr(LinearWarmup): 0.00017280, CELoss: 4.63136, loss: 4.63136, batch_cost: 0.25750s, reader_cost: 0.00009, ips: 248.54352 samples/s, eta: 0:00:02
+[2026/12/11 10:58:32] ppcls INFO: [Train][Epoch 32/32][Iter: 6/16]lr(LinearWarmup): 0.00014017, CELoss: 4.62939, loss: 4.62939, batch_cost: 0.25804s, reader_cost: 0.00009, ips: 248.02155 samples/s, eta: 0:00:02
+[2026/12/11 10:58:33] ppcls INFO: [Train][Epoch 32/32][Iter: 7/16]lr(LinearWarmup): 0.00011097, CELoss: 4.62890, loss: 4.62890, batch_cost: 0.25985s, reader_cost: 0.00010, ips: 246.29207 samples/s, eta: 0:00:02
+[2026/12/11 10:58:33] ppcls INFO: [Train][Epoch 32/32][Iter: 8/16]lr(LinearWarmup): 0.00008520, CELoss: 4.62738, loss: 4.62738, batch_cost: 0.25693s, reader_cost: 0.00011, ips: 249.09174 samples/s, eta: 0:00:02
+[2026/12/11 10:58:33] ppcls INFO: [Train][Epoch 32/32][Iter: 9/16]lr(LinearWarmup): 0.00006287, CELoss: 4.62729, loss: 4.62729, batch_cost: 0.25796s, reader_cost: 0.00009, ips: 248.09605 samples/s, eta: 0:00:01
+[2026/12/11 10:58:33] ppcls INFO: [Train][Epoch 32/32][Iter: 10/16]lr(LinearWarmup): 0.00004396, CELoss: 4.62644, loss: 4.62644, batch_cost: 0.26018s, reader_cost: 0.00010, ips: 245.98175 samples/s, eta: 0:00:01
+[2026/12/11 10:58:34] ppcls INFO: [Train][Epoch 32/32][Iter: 11/16]lr(LinearWarmup): 0.00002850, CELoss: 4.62973, loss: 4.62973, batch_cost: 0.25914s, reader_cost: 0.00009, ips: 246.97437 samples/s, eta: 0:00:01
+[2026/12/11 10:58:34] ppcls INFO: [Train][Epoch 32/32][Iter: 12/16]lr(LinearWarmup): 0.00001647, CELoss: 4.62920, loss: 4.62920, batch_cost: 0.25831s, reader_cost: 0.00012, ips: 247.76721 samples/s, eta: 0:00:01
+[2026/12/11 10:58:34] ppcls INFO: [Train][Epoch 32/32][Iter: 13/16]lr(LinearWarmup): 0.00000787, CELoss: 4.63034, loss: 4.63034, batch_cost: 0.25649s, reader_cost: 0.00009, ips: 249.51754 samples/s, eta: 0:00:00
+[2026/12/11 10:58:34] ppcls INFO: [Train][Epoch 32/32][Iter: 14/16]lr(LinearWarmup): 0.00000272, CELoss: 4.63069, loss: 4.63069, batch_cost: 0.25473s, reader_cost: 0.00009, ips: 251.24384 samples/s, eta: 0:00:00
+[2026/12/11 10:58:35] ppcls INFO: [Train][Epoch 32/32][Iter: 15/16]lr(LinearWarmup): 0.00000100, CELoss: 4.63160, loss: 4.63160, batch_cost: 0.24670s, reader_cost: 0.00011, ips: 243.21080 samples/s, eta: 0:00:00
+[2026/12/11 10:58:35] ppcls INFO: [Train][Epoch 32/32][Avg]CELoss: 4.63160, loss: 4.63160
+[2026/12/11 10:58:36] ppcls INFO: Already save model in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/latest
+[2026/12/11 10:58:36] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference.yml
+[2026/12/11 10:58:41] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference/inference".
+[2026/12/11 10:58:42] ppcls INFO: Export inference config file to /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:58:47] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:58:47] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest
+ic-train/latest/inference_ema/inference.yml
+[2026/12/11 10:58:47] ppcls INFO: Export succeeded! The inference model exported has been saved in "/tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest/inference_ema/inference".
+[2026/12/11 10:58:47] ppcls INFO: Already save model info in /tmp/vision-followup-20261211.zdMwc2/mobile-rerun/dynamic/work/dynamic-train/latest

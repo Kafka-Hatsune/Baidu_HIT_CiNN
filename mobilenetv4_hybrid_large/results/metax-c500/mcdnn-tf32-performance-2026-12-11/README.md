@@ -1,5 +1,7 @@
 # MobileNetV4_hybrid_large 在 MetaX C500 上的 mcDNN TF32 性能对照
 
+补充连续时钟复测后，旧的 CINN 247.58 图像/秒低速未复现。新测 Dyn 为 247.64，两次 CINN 为 261.40、262.49，提升分别为 5.56%、6.00%；训练秒采样的核心 / MC 时钟均为 1125 / 1800 MHz。按本次约定将旧低速暂归为偶发降频，旧记录没有训练期间的连续时钟，尚不能直接证实原因。下文保留原始结果。[复测结论、硬件监控和原始日志](../mcdnn-clocks-2026-12-11/README.md)
+
 ## 学习率
 
 MetaX C500 与 NVIDIA A100 的基准训练共用 AdamW 峰值学习率 **0.13**。对照两端 Dyn、CINN 的 `lr_used`，四条 512 步序列完全一致。按从 0 开始的步号，实际更新学习率依次为步 0 的 0、步 1 的 0.001625、步 79 的 0.128375 和步 80 的 0.13，随后余弦衰减。PaddleClas 在更新调度器后打印 `lr`，因此第一行日志显示 0.001625。0.001 是先前精度实验单独设置的低学习率对照。[训练配置](../../../train_config.yaml) · [MetaX 实际学习率](../training-alignment-2026-12-11/original-dynamic/steps.jsonl) · [A100 实际学习率](../../a100/training-alignment-2026-12-11/original-dynamic/steps.jsonl) · [PaddleClas 训练循环](https://github.com/PaddlePaddle/PaddleClas/blob/0d029b6b57b169a7c5c4896ed94be057c5be6f67/ppcls/engine/train/train.py)

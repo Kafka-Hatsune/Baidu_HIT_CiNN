@@ -1,0 +1,426 @@
+{
+  "method": "Drop first 5 log points, median of remaining 507 IPS values. Hardware samples match UTC seconds with those training log lines; active subset requires GPU utilization >= 50%. Sampling is about 1 Hz and cannot exclude briefer frequency changes.",
+  "config": {
+    "script_sha256": "61c3152902ba3fb09097e5e306d819f108e250da82f26fd6a7ac2f5139a6a7e7",
+    "config_sha256": "f384c87b905a82ec4c9e25d20132869edfc22572819beca9978b07d3a8efb392",
+    "governor": "performance",
+    "environment": {
+      "MCDNN_TF32_OVERRIDE": "0",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "EPOCHS": "32",
+      "SEED": "42",
+      "DETERMINISTIC": "1",
+      "FLAGS_cudnn_deterministic": "true"
+    }
+  },
+  "cases": {
+    "dynamic": {
+      "training": {
+        "logged_steps": 512,
+        "measured_steps": 507,
+        "median_fps": 247.64058,
+        "p25_fps": 244.360565,
+        "p75_fps": 249.631,
+        "median_fps_by_epoch": [
+          252.00404,
+          251.52179,
+          250.43063,
+          248.50849499999998,
+          248.426355,
+          249.87817,
+          249.16475,
+          248.556875,
+          247.40932500000002,
+          247.75682999999998,
+          247.144615,
+          248.733435,
+          247.684215,
+          248.118755,
+          249.093855,
+          246.40500500000002,
+          244.553145,
+          245.828725,
+          242.705175,
+          249.074795,
+          247.692025,
+          248.027525,
+          245.946685,
+          248.069265,
+          248.739125,
+          247.18418,
+          246.712455,
+          248.6662,
+          247.17088,
+          247.377645,
+          246.33329500000002,
+          247.37079
+        ],
+        "logged_losses_finite": true,
+        "last_50_logged_loss_mean": 4.631541799999999,
+        "max_logged_loss": 32.59057,
+        "entry_wall_s": 635.108579,
+        "reader_cost_s": {
+          "n": 507,
+          "min": 8e-05,
+          "median": 0.0001,
+          "max": 3.31002
+        }
+      },
+      "hardware": {
+        "all_samples": 617,
+        "training_timestamp_seconds": 155,
+        "training_second_samples": 147,
+        "active_training_samples": 111,
+        "max_sampling_gap_s": 1.068609,
+        "active_throttle_reasons_all_samples": [
+          "Idle",
+          "Low Usage"
+        ],
+        "max_gpu_processes": 1,
+        "training_seconds": {
+          "clock_mhz": {
+            "n": 147,
+            "min": 1125.0,
+            "median": 1125.0,
+            "max": 1125.0
+          },
+          "memory_clock_mhz": {
+            "n": 147,
+            "min": 1800.0,
+            "median": 1800.0,
+            "max": 1800.0
+          },
+          "gpu_utilization_pct": {
+            "n": 147,
+            "min": 0.0,
+            "median": 72.0,
+            "max": 76.0
+          },
+          "board_power_w": {
+            "n": 147,
+            "min": 58.982,
+            "median": 146.927,
+            "max": 160.45
+          },
+          "hotspot_c": {
+            "n": 147,
+            "min": 42.5,
+            "median": 48.75,
+            "max": 51.25
+          },
+          "samples_below_1000_mhz": 0,
+          "max_gpu_processes": 1,
+          "active_throttle_reasons": []
+        },
+        "active_training_seconds": {
+          "clock_mhz": {
+            "n": 111,
+            "min": 1125.0,
+            "median": 1125.0,
+            "max": 1125.0
+          },
+          "memory_clock_mhz": {
+            "n": 111,
+            "min": 1800.0,
+            "median": 1800.0,
+            "max": 1800.0
+          },
+          "gpu_utilization_pct": {
+            "n": 111,
+            "min": 51.0,
+            "median": 73.0,
+            "max": 76.0
+          },
+          "board_power_w": {
+            "n": 111,
+            "min": 89.034,
+            "median": 148.43,
+            "max": 160.45
+          },
+          "hotspot_c": {
+            "n": 111,
+            "min": 42.5,
+            "median": 49.0,
+            "max": 51.25
+          },
+          "samples_below_1000_mhz": 0,
+          "max_gpu_processes": 1,
+          "active_throttle_reasons": []
+        }
+      }
+    },
+    "cinn-1": {
+      "training": {
+        "logged_steps": 512,
+        "measured_steps": 507,
+        "median_fps": 261.39784,
+        "p25_fps": 254.078985,
+        "p75_fps": 266.05849,
+        "median_fps_by_epoch": [
+          265.89193,
+          267.294715,
+          259.577555,
+          259.991415,
+          260.86529,
+          261.47127,
+          257.065405,
+          264.21209,
+          261.81114,
+          259.660445,
+          260.505455,
+          265.095015,
+          259.79614000000004,
+          268.34839,
+          261.17728,
+          263.92787,
+          261.64626499999997,
+          263.66003,
+          252.24257,
+          268.153125,
+          259.706725,
+          258.898315,
+          260.528225,
+          266.44588,
+          264.35526500000003,
+          261.255755,
+          267.808095,
+          259.67776,
+          267.50156000000004,
+          264.70799,
+          266.38403500000004,
+          250.16483499999998
+        ],
+        "logged_losses_finite": true,
+        "last_50_logged_loss_mean": 4.631504,
+        "max_logged_loss": 31.18448,
+        "entry_wall_s": 805.805027,
+        "reader_cost_s": {
+          "n": 507,
+          "min": 8e-05,
+          "median": 0.00012,
+          "max": 4.11495
+        },
+        "speedup_vs_dynamic_pct": 5.555333459483891,
+        "logged_loss_steps_above_tolerance_vs_dynamic": 312
+      },
+      "hardware": {
+        "all_samples": 775,
+        "training_timestamp_seconds": 152,
+        "training_second_samples": 146,
+        "active_training_samples": 107,
+        "max_sampling_gap_s": 1.289852,
+        "active_throttle_reasons_all_samples": [
+          "Idle",
+          "Low Usage"
+        ],
+        "max_gpu_processes": 1,
+        "training_seconds": {
+          "clock_mhz": {
+            "n": 146,
+            "min": 1125.0,
+            "median": 1125.0,
+            "max": 1125.0
+          },
+          "memory_clock_mhz": {
+            "n": 146,
+            "min": 1800.0,
+            "median": 1800.0,
+            "max": 1800.0
+          },
+          "gpu_utilization_pct": {
+            "n": 146,
+            "min": 0.0,
+            "median": 72.0,
+            "max": 76.0
+          },
+          "board_power_w": {
+            "n": 146,
+            "min": 58.204,
+            "median": 148.912,
+            "max": 164.67
+          },
+          "hotspot_c": {
+            "n": 146,
+            "min": 44.75,
+            "median": 49.0,
+            "max": 50.75
+          },
+          "samples_below_1000_mhz": 0,
+          "max_gpu_processes": 1,
+          "active_throttle_reasons": []
+        },
+        "active_training_seconds": {
+          "clock_mhz": {
+            "n": 107,
+            "min": 1125.0,
+            "median": 1125.0,
+            "max": 1125.0
+          },
+          "memory_clock_mhz": {
+            "n": 107,
+            "min": 1800.0,
+            "median": 1800.0,
+            "max": 1800.0
+          },
+          "gpu_utilization_pct": {
+            "n": 107,
+            "min": 50.0,
+            "median": 72.0,
+            "max": 76.0
+          },
+          "board_power_w": {
+            "n": 107,
+            "min": 81.325,
+            "median": 150.509,
+            "max": 164.67
+          },
+          "hotspot_c": {
+            "n": 107,
+            "min": 47.0,
+            "median": 49.5,
+            "max": 50.75
+          },
+          "samples_below_1000_mhz": 0,
+          "max_gpu_processes": 1,
+          "active_throttle_reasons": []
+        }
+      }
+    },
+    "cinn-2": {
+      "training": {
+        "logged_steps": 512,
+        "measured_steps": 507,
+        "median_fps": 262.48723,
+        "p25_fps": 254.212765,
+        "p75_fps": 266.278475,
+        "median_fps_by_epoch": [
+          267.26537,
+          263.31141,
+          267.25298,
+          262.74668499999996,
+          264.36417500000005,
+          259.78111,
+          265.97636,
+          267.287485,
+          264.59736499999997,
+          265.520715,
+          263.97464,
+          264.50325499999997,
+          264.83464000000004,
+          262.76149,
+          262.35607500000003,
+          261.739775,
+          256.22200499999997,
+          267.04745,
+          244.91556500000002,
+          249.21756,
+          260.077485,
+          258.87756,
+          263.24513,
+          263.386475,
+          264.91523500000005,
+          262.6993,
+          267.14786000000004,
+          267.027415,
+          266.616935,
+          260.90909999999997,
+          259.574385,
+          263.723905
+        ],
+        "logged_losses_finite": true,
+        "last_50_logged_loss_mean": 4.597812800000001,
+        "max_logged_loss": 30.04612,
+        "entry_wall_s": 831.194512,
+        "reader_cost_s": {
+          "n": 507,
+          "min": 8e-05,
+          "median": 0.00012,
+          "max": 4.92033
+        },
+        "speedup_vs_dynamic_pct": 5.9952411676632344,
+        "logged_loss_steps_above_tolerance_vs_dynamic": 270
+      },
+      "hardware": {
+        "all_samples": 799,
+        "training_timestamp_seconds": 147,
+        "training_second_samples": 141,
+        "active_training_samples": 109,
+        "max_sampling_gap_s": 1.294318,
+        "active_throttle_reasons_all_samples": [
+          "Low Usage"
+        ],
+        "max_gpu_processes": 2,
+        "training_seconds": {
+          "clock_mhz": {
+            "n": 141,
+            "min": 1125.0,
+            "median": 1125.0,
+            "max": 1125.0
+          },
+          "memory_clock_mhz": {
+            "n": 141,
+            "min": 1800.0,
+            "median": 1800.0,
+            "max": 1800.0
+          },
+          "gpu_utilization_pct": {
+            "n": 141,
+            "min": 0.0,
+            "median": 72.0,
+            "max": 76.0
+          },
+          "board_power_w": {
+            "n": 141,
+            "min": 58.787,
+            "median": 150.307,
+            "max": 162.163
+          },
+          "hotspot_c": {
+            "n": 141,
+            "min": 45.0,
+            "median": 49.0,
+            "max": 50.5
+          },
+          "samples_below_1000_mhz": 0,
+          "max_gpu_processes": 1,
+          "active_throttle_reasons": []
+        },
+        "active_training_seconds": {
+          "clock_mhz": {
+            "n": 109,
+            "min": 1125.0,
+            "median": 1125.0,
+            "max": 1125.0
+          },
+          "memory_clock_mhz": {
+            "n": 109,
+            "min": 1800.0,
+            "median": 1800.0,
+            "max": 1800.0
+          },
+          "gpu_utilization_pct": {
+            "n": 109,
+            "min": 51.0,
+            "median": 73.0,
+            "max": 76.0
+          },
+          "board_power_w": {
+            "n": 109,
+            "min": 75.585,
+            "median": 151.771,
+            "max": 162.163
+          },
+          "hotspot_c": {
+            "n": 109,
+            "min": 46.25,
+            "median": 49.0,
+            "max": 50.5
+          },
+          "samples_below_1000_mhz": 0,
+          "max_gpu_processes": 1,
+          "active_throttle_reasons": []
+        }
+      }
+    }
+  }
+}
