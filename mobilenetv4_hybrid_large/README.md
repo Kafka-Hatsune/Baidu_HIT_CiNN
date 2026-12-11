@@ -5,7 +5,7 @@
 - **推理依赖**：`paddle.inference`（PIR / `enable_cinn()`），官方权重 `inference.json`+`inference.pdiparams`。
 - **训练依赖**：PaddleClas（经 PaddleX `--install`）。
 
-单卡 FP32。推理入口设置 `NVIDIA_TF32_OVERRIDE=0`。训练诊断中实际继承的 TF32 环境变量记录在各次运行的 `run.json`。
+单卡 FP32。推理入口设置 `NVIDIA_TF32_OVERRIDE=0`。MetaX 的 mcDNN 开关是 `MCDNN_TF32_OVERRIDE`，基准训练和推理沿用进程环境。默认设置和显式关闭后的速度见 [C500 训练与推理性能对照](results/metax-c500/mcdnn-tf32-performance-2026-12-11/README.md)。
 
 ## 环境依赖
 
@@ -43,6 +43,7 @@ python plot_loss.py --dynamic results/dynamic-train/train.log \
 
 - 共用 `train_config.yaml`（PaddleX 生成的 PaddleClas 配置）+ 同一 `seed=42`，CINN 走 `use_cinn→backend="CINN"`。
 - 默认 `EPOCHS=32`，Flowers 每个 epoch 有 16 个批次，共 512 步。PaddleClas 日志中的 `loss` 是本 epoch 截至当前批次、按样本数加权的平均值。`results/train/loss_curve.png` 叠加 Dyn 和 CINN 的日志值。
+- MetaX 和 A100 的默认峰值学习率都是 0.13，从 0 预热 5 个 epoch 后按余弦衰减。精度诊断中的 0.001 是另一次对照。
 
 训练加载官方预训练权重。诊断逐张量核对后，664 个状态张量与 checkpoint 完全相同，分类头由 1000 类改为 102 类。主报告中的 MetaX Dyn 和 CINN 有 322/512 个日志点超出 `0.001 + 0.01 × |Dyn Loss|`。按批次记录的 Loss、学习率对照及双平台输入核验见[训练精度定位](results/training-alignment-2026-12-11/README.md)。
 
