@@ -1,0 +1,183 @@
+{
+  "model": "starnet_s4",
+  "loss_kind": "PaddleClas epoch running sample-weighted mean",
+  "performance_valid": false,
+  "performance_note": "Input copies and hashes synchronize the device; use only for precision.",
+  "initial_state_note": "Fingerprint covers all optimizer parameters before the first batch enters the model, including stop-gradient parameters present in that list; buffers outside the optimizer list are not covered.",
+  "cases": {
+    "default/dynamic": {
+      "steps": 512,
+      "all_logged_losses_finite": true,
+      "first_logged_loss": 5.03654,
+      "last_logged_loss": 2.24766,
+      "last_50_logged_loss_mean": 2.1098277999999997,
+      "initial_optimizer_parameters_sha256": "20a5a172c0c82659ddb33ae4df2c884c37c4b9ae96e7bc3d5a5c605f4dbc5a9b",
+      "initial_optimizer_parameter_count": 450,
+      "initial_optimizer_stop_gradient_count": 104,
+      "initial_snapshot_phase": "before_first_batch_yield",
+      "dataset_types": [
+        "ppcls.data.dataloader.imagenet_dataset.ImageNetDataset"
+      ],
+      "lr_first": 1e-06,
+      "lr_last": 1.0039531339894736e-05,
+      "lr_peak": 0.003,
+      "environment": {
+        "FLAGS_cudnn_deterministic": "true",
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "paddle": "3.5.0.dev20261207+68a13f1cb72",
+      "training_entry_sha256": "73b4bb2416965afaf1486c7a2cad43fb8e4885314db7c6ef326da2a352fef393"
+    },
+    "default/cinn": {
+      "steps": 512,
+      "all_logged_losses_finite": true,
+      "first_logged_loss": 5.03655,
+      "last_logged_loss": 1.91578,
+      "last_50_logged_loss_mean": 1.7847648,
+      "initial_optimizer_parameters_sha256": "20a5a172c0c82659ddb33ae4df2c884c37c4b9ae96e7bc3d5a5c605f4dbc5a9b",
+      "initial_optimizer_parameter_count": 450,
+      "initial_optimizer_stop_gradient_count": 104,
+      "initial_snapshot_phase": "before_first_batch_yield",
+      "dataset_types": [
+        "ppcls.data.dataloader.imagenet_dataset.ImageNetDataset"
+      ],
+      "lr_first": 1e-06,
+      "lr_last": 1.0039531339894736e-05,
+      "lr_peak": 0.003,
+      "environment": {
+        "FLAGS_cudnn_deterministic": "true",
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "paddle": "3.5.0.dev20261207+68a13f1cb72",
+      "training_entry_sha256": "73b4bb2416965afaf1486c7a2cad43fb8e4885314db7c6ef326da2a352fef393"
+    },
+    "off/dynamic": {
+      "steps": 512,
+      "all_logged_losses_finite": true,
+      "first_logged_loss": 5.03647,
+      "last_logged_loss": 1.90466,
+      "last_50_logged_loss_mean": 1.7669302000000002,
+      "initial_optimizer_parameters_sha256": "20a5a172c0c82659ddb33ae4df2c884c37c4b9ae96e7bc3d5a5c605f4dbc5a9b",
+      "initial_optimizer_parameter_count": 450,
+      "initial_optimizer_stop_gradient_count": 104,
+      "initial_snapshot_phase": "before_first_batch_yield",
+      "dataset_types": [
+        "ppcls.data.dataloader.imagenet_dataset.ImageNetDataset"
+      ],
+      "lr_first": 1e-06,
+      "lr_last": 1.0039531339894736e-05,
+      "lr_peak": 0.003,
+      "environment": {
+        "MCDNN_TF32_OVERRIDE": "0",
+        "FLAGS_cudnn_deterministic": "true",
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "paddle": "3.5.0.dev20261207+68a13f1cb72",
+      "training_entry_sha256": "73b4bb2416965afaf1486c7a2cad43fb8e4885314db7c6ef326da2a352fef393"
+    },
+    "off/cinn": {
+      "steps": 512,
+      "all_logged_losses_finite": true,
+      "first_logged_loss": 5.03648,
+      "last_logged_loss": 3.65664,
+      "last_50_logged_loss_mean": 3.5439386,
+      "initial_optimizer_parameters_sha256": "20a5a172c0c82659ddb33ae4df2c884c37c4b9ae96e7bc3d5a5c605f4dbc5a9b",
+      "initial_optimizer_parameter_count": 450,
+      "initial_optimizer_stop_gradient_count": 104,
+      "initial_snapshot_phase": "before_first_batch_yield",
+      "dataset_types": [
+        "ppcls.data.dataloader.imagenet_dataset.ImageNetDataset"
+      ],
+      "lr_first": 1e-06,
+      "lr_last": 1.0039531339894736e-05,
+      "lr_peak": 0.003,
+      "environment": {
+        "MCDNN_TF32_OVERRIDE": "0",
+        "FLAGS_cudnn_deterministic": "true",
+        "CUDA_VISIBLE_DEVICES": "0"
+      },
+      "paddle": "3.5.0.dev20261207+68a13f1cb72",
+      "training_entry_sha256": "73b4bb2416965afaf1486c7a2cad43fb8e4885314db7c6ef326da2a352fef393"
+    }
+  },
+  "dyn_vs_cinn": {
+    "default": {
+      "compared_steps": 512,
+      "input_batches_identical": 512,
+      "input_batches_different": 0,
+      "first_input_difference_zero_based": null,
+      "different_input_components": [],
+      "initial_optimizer_parameters_equal": true,
+      "learning_rates_equal": true,
+      "training_entry_equal": true,
+      "all_logged_losses_finite": true,
+      "tolerance": {
+        "atol": 0.001,
+        "rtol": 0.01,
+        "reference": "left"
+      },
+      "logged_loss_steps_above_tolerance": 481,
+      "first_loss_exceedance_zero_based": 29,
+      "max_logged_loss_absolute_difference": 1.7122500000000005
+    },
+    "off": {
+      "compared_steps": 512,
+      "input_batches_identical": 512,
+      "input_batches_different": 0,
+      "first_input_difference_zero_based": null,
+      "different_input_components": [],
+      "initial_optimizer_parameters_equal": true,
+      "learning_rates_equal": true,
+      "training_entry_equal": true,
+      "all_logged_losses_finite": true,
+      "tolerance": {
+        "atol": 0.001,
+        "rtol": 0.01,
+        "reference": "left"
+      },
+      "logged_loss_steps_above_tolerance": 481,
+      "first_loss_exceedance_zero_based": 28,
+      "max_logged_loss_absolute_difference": 3.1941500000000005
+    }
+  },
+  "default_vs_off": {
+    "dynamic": {
+      "compared_steps": 512,
+      "input_batches_identical": 512,
+      "input_batches_different": 0,
+      "first_input_difference_zero_based": null,
+      "different_input_components": [],
+      "initial_optimizer_parameters_equal": true,
+      "learning_rates_equal": true,
+      "training_entry_equal": true,
+      "all_logged_losses_finite": true,
+      "tolerance": {
+        "atol": 0.001,
+        "rtol": 0.01,
+        "reference": "left"
+      },
+      "logged_loss_steps_above_tolerance": 474,
+      "first_loss_exceedance_zero_based": 32,
+      "max_logged_loss_absolute_difference": 1.7996400000000001
+    },
+    "cinn": {
+      "compared_steps": 512,
+      "input_batches_identical": 512,
+      "input_batches_different": 0,
+      "first_input_difference_zero_based": null,
+      "different_input_components": [],
+      "initial_optimizer_parameters_equal": true,
+      "learning_rates_equal": true,
+      "training_entry_equal": true,
+      "all_logged_losses_finite": true,
+      "tolerance": {
+        "atol": 0.001,
+        "rtol": 0.01,
+        "reference": "left"
+      },
+      "logged_loss_steps_above_tolerance": 488,
+      "first_loss_exceedance_zero_based": 24,
+      "max_logged_loss_absolute_difference": 3.0824700000000003
+    }
+  }
+}
