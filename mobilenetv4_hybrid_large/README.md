@@ -5,7 +5,7 @@
 - **推理依赖**：`paddle.inference`（PIR / `enable_cinn()`），官方权重 `inference.json`+`inference.pdiparams`。
 - **训练依赖**：PaddleClas（经 PaddleX `--install`）。
 
-单卡、FP32、关闭 TF32；设备 `metax_gpu:0`。
+单卡 FP32。推理入口设置 `NVIDIA_TF32_OVERRIDE=0`。训练诊断中实际继承的 TF32 环境变量记录在各次运行的 `run.json`。
 
 ## 环境依赖
 
@@ -42,10 +42,9 @@ python plot_loss.py --dynamic results/dynamic-train/train.log \
 ```
 
 - 共用 `train_config.yaml`（PaddleX 生成的 PaddleClas 配置）+ 同一 `seed=42`，CINN 走 `use_cinn→backend="CINN"`。
-- 默认 `EPOCHS=32`（flowers，≈512 步），逐步记 loss，`results/train/loss_curve.png` 叠加 dynamic/cinn。
+- 默认 `EPOCHS=32`，Flowers 每个 epoch 有 16 个批次，共 512 步。PaddleClas 日志中的 `loss` 是本 epoch 截至当前批次、按样本数加权的平均值。`results/train/loss_curve.png` 叠加 Dyn 和 CINN 的日志值。
 
-实测（512 步，metax_gpu:0）：dynamic loss 4.90 → 4.62，cinn 4.90 → 4.61，两条曲线紧贴（从零训练、短程，
-loss 下降幅度小但 CINN 与 dynamic 轨迹一致）。
+训练加载官方预训练权重。诊断逐张量核对后，664 个状态张量与 checkpoint 完全相同，分类头由 1000 类改为 102 类。主报告中的 MetaX Dyn 和 CINN 有 322/512 个日志点超出 `0.001 + 0.01 × |Dyn Loss|`。按批次记录的 Loss、学习率对照及双平台输入核验见[训练精度定位](results/training-alignment-2026-12-11/README.md)。
 
 ## 注意点
 
@@ -55,5 +54,5 @@ loss 下降幅度小但 CINN 与 dynamic 轨迹一致）。
 - 原始分类配置的 `TimmAutoAugment` 为 `rand-m9-inc1-mstd1.0`，高强度会触发 PIL `posterize` 的
   `bits must be between 1 and 8` 报错；已软化为 `rand-m1-mstd0.5-inc1`（只影响增广，不影响 loss 对比）。
 - 不在 METAX_GPU_WHITELIST，`train.sh` 已设 `PADDLE_PDX_DISABLE_DEV_MODEL_WL=true`。
-- 可复现训练：`train.sh` 默认 `DETERMINISTIC=1`，导出 `FLAGS_cudnn_deterministic=true`。不开时卷积反向会选非确定性算法，同配置两次训练从第 2～3 步开始分叉（A100 实测 StarNet 5 次 dynamic 的最后 50 点均值在 1.79–2.99 之间）；开启后 dynamic、CINN 重跑均逐位一致。`DETERMINISTIC=0` 恢复上游行为。
+- `train.sh` 默认 `DETERMINISTIC=1`，导出 `FLAGS_cudnn_deterministic=true`。该开关作用于卷积算法选择。两次独立的 MetaX Dyn 运行在相同输入和初始权重下仍观察到数值差异。双平台的重复训练和逐批指纹见[训练精度定位](results/training-alignment-2026-12-11/README.md)。
 - `results/` 下的完整产物只留本地；`train.sh` / `run_model*.sh` 跑完自动把小型对齐结果（train.log、losses.npz、train.json、inference.json、≤2 MiB 的 outputs.npz、comparison.*）归档到 `results/<platform>/` 入库。platform 自动识别（CUDA 取 GPU 型号如 `a100`，`metax_gpu`→`metax-c500`），`CINN_PLATFORM` 可覆盖。
