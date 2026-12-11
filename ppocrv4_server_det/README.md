@@ -1,6 +1,10 @@
 # PP-OCRv4_server_det（PaddleX 官方文本检测模型）
 
-当前 MetaX 训练数据来自 **2026-12-09 重跑**：Dyn 完成 500 步；CINN 记录 403 步后触发 `det_basic_loss.py:136` 的 `assert loss <= 1`，返回码 1。旧的 2026-11-24 结果已保存在 [history/2026-11-24](results/metax-c500/history/2026-11-24/README.md)。A100 训练和两端推理仍引用 2026-12-04 归档。
+最新 MetaX mcDNN TF32 对照已完成四次 500 步训练，全部 Loss 有限。默认 / 关闭开关仍分别有 410 / 389 个日志点超限；关闭组 CINN 同模式重复的 450 步前缀也有 352 条超限，重复性仍需定位。[开关对照、四条曲线与详细日志](results/metax-c500/tf32-alignment-2026-12-11/README.md) · [标准双平台汇总](../reports/vision_models_status_2026-12-09.md)
+
+以下为旧版归档说明，保留其模型损失断言和原始证据。
+
+下述 MetaX 训练数据来自 **2026-12-09 重跑**：Dyn 完成 500 步；CINN 记录 403 步后触发 `det_basic_loss.py:136` 的 `assert loss <= 1`，返回码 1。旧的 2026-11-24 结果已保存在 [history/2026-11-24](results/metax-c500/history/2026-11-24/README.md)。A100 训练和两端推理仍引用 2026-12-04 归档。
 
 ## 测试说明
 
