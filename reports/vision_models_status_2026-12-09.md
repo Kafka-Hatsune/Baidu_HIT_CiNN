@@ -2,6 +2,8 @@
 
 七个模型的同卡推理均通过各自判据。PP-YOLOE_plus-S 的主表默认配置对照历史 A100 时，top-50 检测分数超阈值；补充对照中设置 `MCDNN_TF32_OVERRIDE=0` 后，分数差降至约 1e-6 并通过判据，见该模型说明。DINOv3 和 YOLO11-cls-n 的 505 步训练通过逐步 Loss 检查。旧版 MetaX CINN 上，StarNet-S4 和 PP-YOLOE_plus-S 曾出现 NaN，PP-OCRv4_server_det 曾触发损失断言。本轮三者均跑满计划步数，Loss 全部有限，同卡 Dyn/CINN 训练轨迹仍超容差。
 
+[五个训练轨迹未对齐模型的实现核查](vision_implementation_audit_2026-12-14.md)在 MetaX 上复现了 mcDNN 卷积权重梯度的确定性问题。关闭 grid reduce 后五个模型的单批 Dyn/CINN 梯度差均未明显缩小。StarNet 的差异主要受到 ReLU6 反向分支影响。该诊断没有重跑完整训练，保留下方原始表格和曲线。
+
 表格口径
 
 - **主表按约定格式展示**：前四列保留 MetaX、NV 的 Dyn/CINN 训练 Loss；“训练误差”为两端 CINN Loss 的相对差。主表其余推理、耗时、FPS 和提升列均为 **MetaX C500** 的结果。每个模型随后单列 **A100 补充表**，展示主表未列出的 A100 推理及性能数据。各表均为一行标题、一行数据。有两次 MetaX 推理测量的模型，主表取首次测量，说明中并列两次结果。
