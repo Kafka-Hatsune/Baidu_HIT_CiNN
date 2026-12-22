@@ -1,0 +1,531 @@
+Preparing earthformer/data/batch.json (54 bytes)
+Preparing earthformer/data/batch.npz (1917478 bytes)
+earthformer: input SHA-256 checks passed
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1222 09:16:27.336475 12186 custom_device_backend_api.cc:527] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1222 09:16:27.336503 12186 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1222 09:16:27.336587 12186 custom_device_intrinsics.cc:92] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1222 09:16:27.336865 12186 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1222 09:16:27.337268 12186 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1222 09:16:27.337320 12186 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1222 09:16:27.645293 12186 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/paddle_custom_device
+I1222 09:16:27.645306 12186 init.cc:162] Try loading custom device libs from: [/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1222 09:16:27.793774 12186 runtime.cc:1677] [MetaX] CINN Interface registered successfully.
+I1222 09:16:33.967993 12186 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1222 09:16:33.968026 12186 custom_device_load.cc:58] Skipped lib [/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1222 09:16:33.982781 12186 custom_kernel.cc:68] Succeed in loading 974 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1222 09:16:33.983217 12186 init.cc:174] Finished in LoadCustomDevice with libs_path: [/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/paddle_custom_device]
+I1222 09:16:33.983249 12186 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+W1222 09:16:39.597281 12186 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/PaddleTest-C500-performance-20261219/combined/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+I1222 09:16:49.290540 12186 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_0.co /tmp/cinn_metax_12186_0.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_1.co /tmp/cinn_metax_12186_1.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_2.co /tmp/cinn_metax_12186_2.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_3.co /tmp/cinn_metax_12186_3.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_4.co /tmp/cinn_metax_12186_4.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_5.co /tmp/cinn_metax_12186_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_2.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_1.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_3.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_6.co /tmp/cinn_metax_12186_6.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_7.co /tmp/cinn_metax_12186_7.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_8.co /tmp/cinn_metax_12186_8.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_9.co /tmp/cinn_metax_12186_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_4.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_10.co /tmp/cinn_metax_12186_10.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_11.co /tmp/cinn_metax_12186_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_6.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_7.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_8.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_9.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_12.co /tmp/cinn_metax_12186_12.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_13.co /tmp/cinn_metax_12186_13.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_14.co /tmp/cinn_metax_12186_14.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_15.co /tmp/cinn_metax_12186_15.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_10.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_11.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_16.co /tmp/cinn_metax_12186_16.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_17.co /tmp/cinn_metax_12186_17.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_13.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_12.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_14.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_18.co /tmp/cinn_metax_12186_18.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_19.co /tmp/cinn_metax_12186_19.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_15.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_20.co /tmp/cinn_metax_12186_20.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_21.co /tmp/cinn_metax_12186_21.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_16.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_17.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_22.co /tmp/cinn_metax_12186_22.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_23.co /tmp/cinn_metax_12186_23.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_18.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_19.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_20.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_24.co /tmp/cinn_metax_12186_24.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_21.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_25.co /tmp/cinn_metax_12186_25.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_26.co /tmp/cinn_metax_12186_26.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_22.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_27.co /tmp/cinn_metax_12186_27.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_28.co /tmp/cinn_metax_12186_28.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_23.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_29.co /tmp/cinn_metax_12186_29.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_24.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_25.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_26.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_27.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_28.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_30.co /tmp/cinn_metax_12186_30.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_31.co /tmp/cinn_metax_12186_31.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_32.co /tmp/cinn_metax_12186_32.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_33.co /tmp/cinn_metax_12186_33.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_29.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_34.co /tmp/cinn_metax_12186_34.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_35.co /tmp/cinn_metax_12186_35.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_30.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_32.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_33.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_31.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_34.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_36.co /tmp/cinn_metax_12186_36.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_37.co /tmp/cinn_metax_12186_37.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_38.co /tmp/cinn_metax_12186_38.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_39.co /tmp/cinn_metax_12186_39.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_35.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_40.co /tmp/cinn_metax_12186_40.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_41.co /tmp/cinn_metax_12186_41.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_36.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_38.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_37.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_39.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_42.co /tmp/cinn_metax_12186_42.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_40.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_43.co /tmp/cinn_metax_12186_43.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_44.co /tmp/cinn_metax_12186_44.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_45.co /tmp/cinn_metax_12186_45.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_41.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_46.co /tmp/cinn_metax_12186_46.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_47.co /tmp/cinn_metax_12186_47.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_42.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_43.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_44.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_48.co /tmp/cinn_metax_12186_48.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_45.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_49.co /tmp/cinn_metax_12186_49.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_50.co /tmp/cinn_metax_12186_50.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_51.co /tmp/cinn_metax_12186_51.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_46.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_47.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_52.co /tmp/cinn_metax_12186_52.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_53.co /tmp/cinn_metax_12186_53.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_48.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_49.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_50.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_51.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_54.co /tmp/cinn_metax_12186_54.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_55.co /tmp/cinn_metax_12186_55.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_52.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_56.co /tmp/cinn_metax_12186_56.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_57.co /tmp/cinn_metax_12186_57.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_58.co /tmp/cinn_metax_12186_58.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_53.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_59.co /tmp/cinn_metax_12186_59.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_54.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_55.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_60.co /tmp/cinn_metax_12186_60.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_61.co /tmp/cinn_metax_12186_61.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_56.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_57.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_58.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_62.co /tmp/cinn_metax_12186_62.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_63.co /tmp/cinn_metax_12186_63.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_64.co /tmp/cinn_metax_12186_64.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_59.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_65.co /tmp/cinn_metax_12186_65.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_60.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_61.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_66.co /tmp/cinn_metax_12186_66.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_62.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_63.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_67.co /tmp/cinn_metax_12186_67.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_64.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_65.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_68.co /tmp/cinn_metax_12186_68.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_69.co /tmp/cinn_metax_12186_69.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_70.co /tmp/cinn_metax_12186_70.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_71.co /tmp/cinn_metax_12186_71.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_66.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_67.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_72.co /tmp/cinn_metax_12186_72.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_73.co /tmp/cinn_metax_12186_73.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_68.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_70.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_69.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_74.co /tmp/cinn_metax_12186_74.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_71.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_75.co /tmp/cinn_metax_12186_75.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_76.co /tmp/cinn_metax_12186_76.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_77.co /tmp/cinn_metax_12186_77.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_72.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_78.co /tmp/cinn_metax_12186_78.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_73.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_79.co /tmp/cinn_metax_12186_79.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_74.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_75.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_76.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_77.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_80.co /tmp/cinn_metax_12186_80.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_81.co /tmp/cinn_metax_12186_81.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_82.co /tmp/cinn_metax_12186_82.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_83.co /tmp/cinn_metax_12186_83.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_78.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_79.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_84.co /tmp/cinn_metax_12186_84.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_85.co /tmp/cinn_metax_12186_85.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_80.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_81.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_82.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_83.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_86.co /tmp/cinn_metax_12186_86.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_87.co /tmp/cinn_metax_12186_87.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_88.co /tmp/cinn_metax_12186_88.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_89.co /tmp/cinn_metax_12186_89.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_84.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_85.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_90.co /tmp/cinn_metax_12186_90.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_91.co /tmp/cinn_metax_12186_91.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_86.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_87.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_88.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_92.co /tmp/cinn_metax_12186_92.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_89.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_93.co /tmp/cinn_metax_12186_93.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_94.co /tmp/cinn_metax_12186_94.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_90.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_95.co /tmp/cinn_metax_12186_95.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_91.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_96.co /tmp/cinn_metax_12186_96.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_97.co /tmp/cinn_metax_12186_97.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_92.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_93.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_94.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_95.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_96.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_98.co /tmp/cinn_metax_12186_98.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_97.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_99.co /tmp/cinn_metax_12186_99.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_100.co /tmp/cinn_metax_12186_100.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_101.co /tmp/cinn_metax_12186_101.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_102.co /tmp/cinn_metax_12186_102.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_103.co /tmp/cinn_metax_12186_103.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_98.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_99.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_100.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_101.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_102.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_104.co /tmp/cinn_metax_12186_104.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_105.co /tmp/cinn_metax_12186_105.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_103.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_106.co /tmp/cinn_metax_12186_106.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_107.co /tmp/cinn_metax_12186_107.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_108.co /tmp/cinn_metax_12186_108.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_109.co /tmp/cinn_metax_12186_109.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_104.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_105.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_110.co /tmp/cinn_metax_12186_110.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_111.co /tmp/cinn_metax_12186_111.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_107.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_106.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_112.co /tmp/cinn_metax_12186_112.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_108.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_109.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_113.co /tmp/cinn_metax_12186_113.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_114.co /tmp/cinn_metax_12186_114.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_115.co /tmp/cinn_metax_12186_115.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_110.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_111.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_116.co /tmp/cinn_metax_12186_116.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_112.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_117.co /tmp/cinn_metax_12186_117.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_114.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_113.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_118.co /tmp/cinn_metax_12186_118.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_119.co /tmp/cinn_metax_12186_119.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_115.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_120.co /tmp/cinn_metax_12186_120.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_121.co /tmp/cinn_metax_12186_121.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_116.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_117.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_118.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_119.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_122.co /tmp/cinn_metax_12186_122.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_120.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_121.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_122.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_123.co /tmp/cinn_metax_12186_123.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_124.co /tmp/cinn_metax_12186_124.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_125.co /tmp/cinn_metax_12186_125.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_126.co /tmp/cinn_metax_12186_126.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_127.co /tmp/cinn_metax_12186_127.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_128.co /tmp/cinn_metax_12186_128.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_123.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_124.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_125.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_126.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_127.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_129.co /tmp/cinn_metax_12186_129.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_130.co /tmp/cinn_metax_12186_130.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_131.co /tmp/cinn_metax_12186_131.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_132.co /tmp/cinn_metax_12186_132.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_128.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_133.co /tmp/cinn_metax_12186_133.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_134.co /tmp/cinn_metax_12186_134.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_129.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_130.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_131.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_132.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_135.co /tmp/cinn_metax_12186_135.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_136.co /tmp/cinn_metax_12186_136.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_137.co /tmp/cinn_metax_12186_137.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_133.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_138.co /tmp/cinn_metax_12186_138.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_134.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_139.co /tmp/cinn_metax_12186_139.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_135.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_140.co /tmp/cinn_metax_12186_140.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_136.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_141.co /tmp/cinn_metax_12186_141.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_137.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_142.co /tmp/cinn_metax_12186_142.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_138.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_143.co /tmp/cinn_metax_12186_143.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_139.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_144.co /tmp/cinn_metax_12186_144.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_145.co /tmp/cinn_metax_12186_145.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_140.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_141.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_146.co /tmp/cinn_metax_12186_146.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_142.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_147.co /tmp/cinn_metax_12186_147.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_143.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_144.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_145.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_148.co /tmp/cinn_metax_12186_148.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_149.co /tmp/cinn_metax_12186_149.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_150.co /tmp/cinn_metax_12186_150.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_151.co /tmp/cinn_metax_12186_151.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_146.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_147.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_152.co /tmp/cinn_metax_12186_152.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_153.co /tmp/cinn_metax_12186_153.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_149.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_148.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_150.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_154.co /tmp/cinn_metax_12186_154.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_151.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_155.co /tmp/cinn_metax_12186_155.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_156.co /tmp/cinn_metax_12186_156.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_157.co /tmp/cinn_metax_12186_157.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_152.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_153.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_158.co /tmp/cinn_metax_12186_158.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_159.co /tmp/cinn_metax_12186_159.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_154.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_155.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_156.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_160.co /tmp/cinn_metax_12186_160.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_157.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_161.co /tmp/cinn_metax_12186_161.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_162.co /tmp/cinn_metax_12186_162.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_163.co /tmp/cinn_metax_12186_163.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_158.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_159.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_164.co /tmp/cinn_metax_12186_164.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_165.co /tmp/cinn_metax_12186_165.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_160.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_161.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_166.co /tmp/cinn_metax_12186_166.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_167.co /tmp/cinn_metax_12186_167.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_162.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_168.co /tmp/cinn_metax_12186_168.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_163.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_164.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_169.co /tmp/cinn_metax_12186_169.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_170.co /tmp/cinn_metax_12186_170.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_165.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_166.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_167.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_171.co /tmp/cinn_metax_12186_171.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_172.co /tmp/cinn_metax_12186_172.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_168.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_173.co /tmp/cinn_metax_12186_173.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_169.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_174.co /tmp/cinn_metax_12186_174.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_170.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_175.co /tmp/cinn_metax_12186_175.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_176.co /tmp/cinn_metax_12186_176.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_172.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_171.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_177.co /tmp/cinn_metax_12186_177.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_173.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_178.co /tmp/cinn_metax_12186_178.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_174.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_175.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_176.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_179.co /tmp/cinn_metax_12186_179.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_180.co /tmp/cinn_metax_12186_180.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_181.co /tmp/cinn_metax_12186_181.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_182.co /tmp/cinn_metax_12186_182.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_177.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_183.co /tmp/cinn_metax_12186_183.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_178.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_179.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_181.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_180.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_184.co /tmp/cinn_metax_12186_184.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_185.co /tmp/cinn_metax_12186_185.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_186.co /tmp/cinn_metax_12186_186.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_182.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_187.co /tmp/cinn_metax_12186_187.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_183.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_188.co /tmp/cinn_metax_12186_188.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_189.co /tmp/cinn_metax_12186_189.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_184.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_185.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_186.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_190.co /tmp/cinn_metax_12186_190.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_191.co /tmp/cinn_metax_12186_191.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_192.co /tmp/cinn_metax_12186_192.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_187.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_188.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_189.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_193.co /tmp/cinn_metax_12186_193.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_194.co /tmp/cinn_metax_12186_194.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_195.co /tmp/cinn_metax_12186_195.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_190.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_191.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_192.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_196.co /tmp/cinn_metax_12186_196.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_193.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_197.co /tmp/cinn_metax_12186_197.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_198.co /tmp/cinn_metax_12186_198.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_194.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_195.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_199.co /tmp/cinn_metax_12186_199.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_200.co /tmp/cinn_metax_12186_200.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_201.co /tmp/cinn_metax_12186_201.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_196.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_197.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_202.co /tmp/cinn_metax_12186_202.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_198.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_203.co /tmp/cinn_metax_12186_203.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_204.co /tmp/cinn_metax_12186_204.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_199.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_200.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_201.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_205.co /tmp/cinn_metax_12186_205.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_206.co /tmp/cinn_metax_12186_206.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_207.co /tmp/cinn_metax_12186_207.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_202.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_203.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_208.co /tmp/cinn_metax_12186_208.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_204.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_209.co /tmp/cinn_metax_12186_209.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_210.co /tmp/cinn_metax_12186_210.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_205.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_206.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_207.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_211.co /tmp/cinn_metax_12186_211.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_212.co /tmp/cinn_metax_12186_212.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_213.co /tmp/cinn_metax_12186_213.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_208.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_209.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_210.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_214.co /tmp/cinn_metax_12186_214.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_215.co /tmp/cinn_metax_12186_215.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_216.co /tmp/cinn_metax_12186_216.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_212.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_211.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_217.co /tmp/cinn_metax_12186_217.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_218.co /tmp/cinn_metax_12186_218.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_213.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_219.co /tmp/cinn_metax_12186_219.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_214.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_215.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_220.co /tmp/cinn_metax_12186_220.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_221.co /tmp/cinn_metax_12186_221.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_216.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_217.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_218.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_219.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_222.co /tmp/cinn_metax_12186_222.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_223.co /tmp/cinn_metax_12186_223.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_224.co /tmp/cinn_metax_12186_224.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_225.co /tmp/cinn_metax_12186_225.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_220.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_221.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_226.co /tmp/cinn_metax_12186_226.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_227.co /tmp/cinn_metax_12186_227.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_222.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_224.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_223.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_225.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_228.co /tmp/cinn_metax_12186_228.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_226.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_229.co /tmp/cinn_metax_12186_229.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_230.co /tmp/cinn_metax_12186_230.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_227.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_231.co /tmp/cinn_metax_12186_231.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_232.co /tmp/cinn_metax_12186_232.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_233.co /tmp/cinn_metax_12186_233.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_228.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_234.co /tmp/cinn_metax_12186_234.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_229.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_230.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_235.co /tmp/cinn_metax_12186_235.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_231.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_232.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_236.co /tmp/cinn_metax_12186_236.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_237.co /tmp/cinn_metax_12186_237.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_233.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_238.co /tmp/cinn_metax_12186_238.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_239.co /tmp/cinn_metax_12186_239.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_234.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_235.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_12186_240.co /tmp/cinn_metax_12186_240.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_236.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_237.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_238.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_239.co
+[MetaX Success] Compiled: /tmp/cinn_metax_12186_240.co
+I1222 09:18:37.769220 12186 pir_interpreter.cc:1625] New Executor is Running ...
+I1222 09:18:37.802435 12186 pir_interpreter.cc:1649] pir interpreter is running by multi-thread mode ...
+I1222 09:18:43.069110 12186 pir_interpreter.cc:1646] pir interpreter is running by trace mode ...
+{"case": "earthformer", "mode": "cinn", "task": "train", "model": "EarthFormer CuboidTransformer (ENSO)", "device": "metax_gpu:0", "paddle_version": "3.5.0.dev20261219+gc9f0451b1c5c.maca3.8.4.9.event6f4c1f9904b.cb13c71d0c841", "paddle_compiled_with_cinn": true, "ppsci_version": "1.4.0.post1.dev116+g4b908bd49.d20261119", "ppsci_commit": "348192149ae9604e580c8b065cba21139f297453", "seed": 20261119, "initialization": {"method": "numpy_randomstate_v1", "seed": 20261119, "rules": {"zeros": 91, "linear_fan_in": 50, "truncated_normal": 17, "upsample_fan_out": 2, "conv_fan_in": 3, "ones": 3}}, "numpy_version": "1.26.4", "learning_rate": 0.0001, "dropout_layers_disabled": 44, "warmup": 5, "iters": 10, "total_steps": 15, "init_weights_sha256": "e8a311054dc9253ecc9f1622bfca1c30e9747838cb781d1b42e794db30b7d96b", "final_weights_sha256": "ec12a7454eb3ea3062f18eac6a39ce84b2a25ca84f0a0b11cc6f07ae4c003bcc", "batch_sha256": "2dada13903dab34b771d073a22d2212e6ee656c1059e4880e9c7079a9dbd9c20", "first_step_ms": 124931.63785431534, "steady_step_ms": 1044.6281637065113, "steady_median_ms": 1044.4082175381482}
