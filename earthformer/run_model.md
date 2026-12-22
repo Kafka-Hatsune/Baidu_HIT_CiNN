@@ -2,7 +2,7 @@
 
 本目录使用 PaddleScience 的 [EarthFormer ENSO 用例](https://github.com/PaddlePaddle/PaddleScience/blob/348192149ae9604e580c8b065cba21139f297453/test/cinn/cases/earthformer.py)。固定合成批次，单卡 FP32，保留 `checkpoint_level=2` 的重算。动态图与 CINN 使用相同模型和损失函数。CINN 通过 `paddle.jit.to_static(..., full_graph=True, backend="CINN")` 编译。
 
-- [A100 和 C500 的 NumPy 初始化复测](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/earthformer/results/numpy-20261222.md)
+- [跨平台精度与 MetaX C500 性能复测](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/earthformer/results/numpy-20261222.md)
 - [全部历史结果](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/earthformer/results) 和 [旧版 Paddle 初始化的测量说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/e9cf6abf45e72a6a6da44e36db0571427c9a729d/earthformer/run_model.md)
 
 ## 运行
@@ -23,7 +23,7 @@ WARMUP=5 ITERS=500 MODE=dynamic ./train.sh
 WARMUP=5 ITERS=500 MODE=cinn ./train.sh
 ```
 
-设备默认优先选 CUDA，再选首个自定义设备。可用 `PADDLE_DEVICE=gpu:0` 或 `PADDLE_DEVICE=metax_gpu:0` 指定逻辑卡。两端性能复测的环境变量见上面的复测记录。离线机器可先在联网端预取 `data/`，也可以把 `CINN_INPUT_ROOT` 指向 `results` 工作树的绝对路径。
+设备默认优先选 CUDA，再选首个自定义设备。可用 `PADDLE_DEVICE=gpu:0` 或 `PADDLE_DEVICE=metax_gpu:0` 指定逻辑卡。A100 只提供数值参考，性能评估使用 MetaX C500 上的动态图和 CINN。环境变量见上面的复测记录。离线机器可先在联网端预取 `data/`，也可以把 `CINN_INPUT_ROOT` 指向 `results` 工作树的绝对路径。
 
 ## 权重如何初始化
 
@@ -69,4 +69,6 @@ python verify_runs.py \
   --report "$PWD/results/cross.json"
 ```
 
-复核会检查初始化、输入、编译日志和逐步训练记录，并调用原有比较器对四组结果做六种两两比较，覆盖同卡、同模式跨卡及交叉模式。报告还列出稳态加速比，以及用推理输出和训练标签重算的 FP64 MSE 与首步 loss 的绝对差。后者用于诊断，沿用原有的推理、训练验收阈值。历史 Paddle 生成权重的结果仍可用 `compare.py` 单独复查。
+复核会检查初始化、输入、编译日志和逐步训练记录，并调用原有比较器对四组结果做六种两两比较，覆盖同卡、同模式跨卡及交叉模式。推理输出和训练标签重算的 FP64 MSE 与首步 loss 的绝对差仅用于诊断。精度沿用原有验收阈值，允许阈值内的小幅浮点偏差。
+
+性能部分只校验和汇总 MetaX 的首次调用、稳态耗时及加速比。A100 已有可比的输出和完整 loss 序列时，可直接复用其数值参考，复核不要求 A100 计时字段。历史 Paddle 生成权重的结果仍可用 `compare.py` 单独复查。
