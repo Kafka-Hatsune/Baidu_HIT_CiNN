@@ -17,12 +17,14 @@ mkdir -p "$output_root"
 output="$output_root/$MODE-$TASK"
 [[ ! -e "$output" ]] || { echo "Refusing to overwrite $output"; exit 3; }
 
-# CINN reuses the dynamic run's weights and batch so both modes see bit-identical input.
+# Initialize independently, even when a previous dynamic run is present.
 args=()
-if [[ -f "${CHECKPOINT_DIR:-}/init.pdparams" ]]; then
+if [[ -n "${CHECKPOINT_DIR:-}" ]]; then
+    [[ -f "$CHECKPOINT_DIR/init.pdparams" ]] || {
+        echo "Explicit CHECKPOINT_DIR has no init.pdparams: $CHECKPOINT_DIR" >&2
+        exit 2
+    }
     args+=(--checkpoint "$CHECKPOINT_DIR/init.pdparams")
-elif [[ "$MODE" = cinn && -f "$output_root/dynamic-$TASK/init.pdparams" ]]; then
-    args+=(--checkpoint "$output_root/dynamic-$TASK/init.pdparams")
 fi
 if [[ "$TASK" = train && "$MODE" = cinn && -z "${BATCH_NPZ:-}" && -f "$output_root/dynamic-train/batch.npz" ]]; then
     export BATCH_NPZ="$output_root/dynamic-train/batch.npz"

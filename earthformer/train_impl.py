@@ -3,8 +3,8 @@
 The model, batch and loss come from $PADDLE_PSCI_DIR/test/cinn/cases, so the
 training semantics (Adam, learning rate, PDE residual loss, dropout disabled)
 match PaddleScience's own CINN harness. The shell runner supplies a pinned
-batch unless local generation is requested. Pass the same checkpoint to both
-platforms when comparing different Paddle builds.
+batch unless local generation is requested. Each process initializes weights
+independently using the same NumPy seed and layer-specific distributions.
 
 Steps are split like the upstream harness: `warmup` leading steps are excluded
 from the timing, `iters` more steps are timed; every step's loss is recorded.
@@ -29,7 +29,7 @@ p.add_argument("--output", type=Path, required=True)
 p.add_argument(
     "--checkpoint",
     type=Path,
-    help="init.pdparams dumped by a dynamic run; generated deterministically if absent",
+    help="optional explicit checkpoint, overriding the default NumPy initialization",
 )
 p.add_argument(
     "--batch",
@@ -59,6 +59,8 @@ os.environ["NVIDIA_TF32_OVERRIDE"] = "0"
 import importlib
 
 import paddle
+
+from numpy_init import initialize
 
 case = importlib.import_module(f"cases.{spec['case']}")
 
@@ -130,10 +132,7 @@ paddle.seed(spec["seed"])
 np.random.seed(spec["seed"])
 model = case.build_model()
 dropout_layers = disable_dropout(model)
-if args.checkpoint:
-    model.set_state_dict(paddle.load(str(args.checkpoint)))
-else:
-    paddle.save(model.state_dict(), str(args.output / "init.pdparams"))
+initialization = initialize(model, spec["seed"], args.checkpoint)
 
 if args.batch:
     batch_path = args.batch
@@ -208,7 +207,11 @@ for step in range(total_iters):
     losses.append(float(loss))
 
 steady = times[args.warmup:]
-np.savez(args.output / "losses.npz", loss=np.asarray(losses, dtype="float64"))
+np.savez(
+    args.output / "losses.npz",
+    loss=np.asarray(losses, dtype="float64"),
+    step_ms=np.asarray(times, dtype="float64") * 1000,
+)
 paddle.save(model.state_dict(), str(args.output / "final.pdparams"))
 
 
@@ -224,6 +227,8 @@ report = dict(
     ppsci_version=getattr(importlib.import_module("ppsci"), "__version__", "unknown"),
     ppsci_commit=os.popen(f"git -C {ps_dir} rev-parse HEAD").read().strip(),
     seed=spec["seed"],
+    initialization=initialization,
+    numpy_version=np.__version__,
     learning_rate=learning_rate,
     dropout_layers_disabled=dropout_layers,
     warmup=args.warmup,

@@ -4,9 +4,8 @@ The case definition (architecture + synthetic batch) is taken from
 $PADDLE_PSCI_DIR/test/cinn/cases so this directory stays in sync with the
 upstream PaddleScience CINN suite instead of duplicating model code.
 
-The shell runner selects a pinned input by default. CPU initialisation can
-differ between Paddle builds. Reuse the dynamic checkpoint to compare weights
-across platforms and supply --inputs to replay another input.
+The shell runner selects a pinned input by default. Each process initializes weights
+independently using the same NumPy seed and layer-specific distributions.
 """
 import argparse
 import hashlib
@@ -26,7 +25,7 @@ p.add_argument("--output", type=Path, required=True)
 p.add_argument(
     "--checkpoint",
     type=Path,
-    help="init.pdparams dumped by a dynamic run; generated deterministically if absent",
+    help="optional explicit checkpoint, overriding the default NumPy initialization",
 )
 p.add_argument(
     "--inputs",
@@ -57,6 +56,8 @@ import importlib
 
 import paddle
 
+from numpy_init import initialize
+
 case = importlib.import_module(f"cases.{spec['case']}")
 
 
@@ -77,10 +78,7 @@ target = resolve_device(args.device)
 paddle.set_device("cpu")
 paddle.seed(spec["seed"])
 model = case.build_model()
-if args.checkpoint:
-    model.set_state_dict(paddle.load(str(args.checkpoint)))
-else:
-    paddle.save(model.state_dict(), str(args.output / "init.pdparams"))
+initialization = initialize(model, spec["seed"], args.checkpoint)
 
 # --- batch: generated on CPU as well, or replayed from another run
 if args.inputs:
@@ -201,6 +199,8 @@ report = dict(
     ppsci_version=getattr(importlib.import_module("ppsci"), "__version__", "unknown"),
     ppsci_commit=os.popen(f"git -C {ps_dir} rev-parse HEAD").read().strip(),
     seed=spec["seed"],
+    initialization=initialization,
+    numpy_version=np.__version__,
     weights_sha256=digest_of(weights),
     inputs_sha256=digest_of(inputs_np),
     feeds={k: list(v.shape) for k, v in inputs_np.items()},

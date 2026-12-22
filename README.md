@@ -18,7 +18,7 @@ cd Baidu_HIT_CiNN
 使用各模型的 Shell 入口时，动态图与 CINN 共用以下输入来源。下载和校验发生在模型计时之前。
 
 - **固定样本和分词器**。有 `prepare_inputs.py` 的模型在首次运行时只补齐本模型缺少的 `data/` 和 `assets/`。脚本从 [results 保留的固定快照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/63bf67f7bd28003416269598f219de9883ea56b3) 读取文件，按 `asset_manifest.json` 校验字节数和 SHA-256。已有文件不一致时停止，请先检查、备份或移走对应文件。训练和推理显式指定的外部输入仍按模型说明使用。
-- **EarthFormer** 的默认输入是同一套预生成海温序列。不同 Paddle 构建的随机数可能存在差异，需要在本地按原逻辑生成时设置 `EARTHFORMER_INPUT_MODE=generate`。
+- **[EarthFormer](earthformer/run_model.md)** 在每个进程中按层使用固定种子的 NumPy 初始化参数，无需传输初始权重。默认下载同一套海温输入和标签。设置 `EARTHFORMER_INPUT_MODE=generate` 可改用上游 Paddle 合成批次，跨构建时可能产生不同样本。
 - **本地生成**。Darcy 和 XPINN 按固定种子生成并复用批次。StarNet、MobileNetV4 和 PP-OCRv4 检测、识别的默认推理输入按 `model_spec.json` 的种子合成。PaddleOCR-VL 用固定规则生成数字图像。真实样本下载失败时不会改用随机张量。
 - **外部依赖**。输入准备脚本只处理 `kind=asset`。框架、权重及仓库原本未包含的训练集仍按模型文档准备。已有的官方权重下载和 `CHECKPOINT_DIR` 校验保持有效。
 
@@ -180,12 +180,13 @@ PaddleX 5 目录的 `train.sh`/`run_model*.sh` 跑完会用 `archive.py` 把小�
 ### PaddleScience
 
 ```bash
-export PADDLE_PSCI_DIR=/data/PaddleScience          # HEAD=34819214b3f616b1112012a71131193116301283
+export PADDLE_PSCI_DIR=/data/PaddleScience          # HEAD=348192149ae9604e580c8b065cba21139f297453
 ./run_model.sh ; ./run_model_cinn.sh               # 推理
 ./train.sh ; MODE=cinn ./train.sh                  # 训练，默认 WARMUP=5 ITERS=500
 ```
 
-模型在 CPU 上初始化。EarthFormer 默认载入固定批次，Darcy 和 XPINN 在本地生成批次。CINN 复用 dynamic 的初始状态和输入，跨平台用 `CHECKPOINT_DIR`+`INPUTS_NPZ`/`BATCH_NPZ`。
+模型在 CPU 上初始化。EarthFormer 的动态图与 CINN 各自用 NumPy 初始化，默认载入固定批次。Darcy 和 XPINN 在本地生成批次，CINN 复用 dynamic 的初始状态和输入。
+
 ## 跨平台（A100 / Metax C500）
 
 设备选择现状（以各目录代码为准）：
@@ -196,9 +197,11 @@ export PADDLE_PSCI_DIR=/data/PaddleScience          # HEAD=34819214b3f616b111201
   `molmo`、`olmo2`、`phi4_multimodal` 及 PaddleClas 的 `ghostnetv3`、`mobilenetv5`、`naflexvit`、`yolo11`，
   MetaX 上需改成自定义设备。
 
-比对：PaddleX 用 `INPUTS_NPZ` 复用输入；PaddleScience 推理用 `CHECKPOINT_DIR`+`INPUTS_NPZ`、训练用
-`CHECKPOINT_DIR`+`BATCH_NPZ`。`python compare.py --dynamic <A/dynamic-infer> --cinn <B/dynamic-infer>`，差异按各
-目录 `model_spec.json` 的 `atol` 判定。
+[EarthFormer 的跨平台复核](earthformer/run_model.md#跨平台复核)使用 `verify_runs.py` 比较两台机器的完整结果。Darcy 和 XPINN 跨平台复用初始权重时指定 `CHECKPOINT_DIR`，推理和训练输入分别用 `INPUTS_NPZ` 和 `BATCH_NPZ` 指定。PaddleX 用 `INPUTS_NPZ` 复用推理输入。单项比较可在对应的 PaddleScience 目录执行以下命令。
+
+```bash
+python compare.py --dynamic A/dynamic-infer --cinn B/dynamic-infer --report cross-infer.json
+```
 
 ## 主要交付物说明
 

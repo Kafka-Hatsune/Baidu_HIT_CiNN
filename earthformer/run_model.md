@@ -1,77 +1,72 @@
-# EarthFormer CuboidTransformer CINN 复现（PaddleScience case）
+# EarthFormer CuboidTransformer 训推对照
 
-> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/earthformer/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+本目录使用 PaddleScience 的 [EarthFormer ENSO 用例](https://github.com/PaddlePaddle/PaddleScience/blob/348192149ae9604e580c8b065cba21139f297453/test/cinn/cases/earthformer.py)。固定合成批次，单卡 FP32，保留 `checkpoint_level=2` 的重算。动态图与 CINN 使用相同模型和损失函数。CINN 通过 `paddle.jit.to_static(..., full_graph=True, backend="CINN")` 编译。
 
-单卡、FP32、关闭 TF32。模型和合成批次的定义来自 `$PADDLE_PSCI_DIR/test/cinn/cases/earthformer.py`（上游 CINN 测试套件
-用例），本目录只负责两种执行方式、固定权重/输入和结果记录：
-
-- dynamic：动态图前向（`no_grad`）；
-- cinn：`paddle.jit.to_static(net, input_spec=..., full_graph=True, backend="CINN")`。
-
-用例是 ENSO 预训练配置里的 `CuboidTransformer`（`examples/earthformer/conf/earthformer_enso_pretrain.yaml`
-的 `MODEL` 段，保留 `checkpoint_level=2` 重算），批次为合成的
-`sst_data [16,12,24,48,1]` 与 `sst_target [16,14,24,48,1]`，输出 2 个张量。
-
-## 环境
-
-- `source /data/env.sh`（metax conda）。
-- Paddle `3.5.0.dev20260516`，`is_compiled_with_cinn() == True`。
-- `export PADDLE_PSCI_DIR=/path/to/PaddleScience`，checkout `paddlescience.commit`（`34819214`），入口校验 HEAD。
-- 设备自动选择：CUDA → `gpu:0`，否则 `metax_gpu:0`；`PADDLE_DEVICE` 可强制。
-- 用例在静态图下会清空 `compute_cuboid_*_attention_mask` 的 `lru_cache`（缓存的 Tensor 在 to_static 下会跨
-  程序泄漏）；这是用例内的必要处理，不要移除。
-
-## 权重与输入
-
-两端的 Paddle 构建曾在相同 CPU 种子下生成不同的海温序列。Shell 入口默认按需下载[固定输入](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/earthformer/data)，校验字节数和 SHA-256。推理取 `inputs.npz`，训练取 `batch.npz` 和 `batch.json`，二者的 `sst_data` 逐元素一致。该输入按种子 `20261119` 从上游用例重新生成，与历史 C500 输入一致。可用 `python3 prepare_inputs.py` 预取，`python3 prepare_inputs.py --check` 离线复核。
-
-显式设置的 `INPUTS_NPZ` 或 `BATCH_NPZ` 优先，其次是同一结果目录内已有的 dynamic 输入。使用 `EARTHFORMER_INPUT_MODE=generate` 可沿用原始 CPU 合成逻辑，无需下载。重测不同来源时请使用独立的 `RESULTS_DIR`。
-
-模型仍在 CPU 上按种子初始化，未提供权重时 dynamic 将 `init.pdparams` 写入结果目录，CINN 自动复用。跨 Paddle 构建对比请用 `CHECKPOINT_DIR` 共享同一份 `init.pdparams`，并核对 `weights_sha256` 和 `inputs_sha256`。
+- [A100 和 C500 的 NumPy 初始化复测](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/earthformer/results/numpy-20261222.md)
+- [全部历史结果](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/earthformer/results) 和 [旧版 Paddle 初始化的测量说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/e9cf6abf45e72a6a6da44e36db0571427c9a729d/earthformer/run_model.md)
 
 ## 运行
 
-```bash
-source /data/env.sh
-export PADDLE_PSCI_DIR=/data/PaddleScience
-cd /data/Baidu_HIT_CiNN/earthformer
-./run_model.sh        # dynamic
-./run_model_cinn.sh   # cinn
-# 可选：RESULTS_DIR=results/run2 ITERS=20 WARMUP=5 GPU_ID=0 PADDLE_DEVICE=gpu:0
-```
-
-默认 `iters=20`（该模型单步约百毫秒）。产物：`results/<mode>-infer/`、`results/comparison.json`；
-不覆盖已有结果目录。
-
-## 测量与验证
-
-- warmup 5、计时 20 次，run 前后 `paddle.device.synchronize()`。
-- CINN 生效判定：日志必须出现 `Compiling subgraph with CINN backend`，否则退出码 4。
-- 数值比对：2 个输出张量逐个比较，最大绝对差 ≤ 2e-3（输出量级约 15，实测相对误差 ~6e-5）。
-
-2026-11-20 单次短测（metax_gpu:0，powersave）：dynamic 114.313 ms，cinn 46.382 ms（**CINN 快 146.5%**，约 2.5×），
-`max_abs_diff = 9.03e-4`，比对 PASS；`weights_sha256` / `inputs_sha256` 一致。
-
-2026-12-03 重测（metax_gpu:0，CPU `performance` 调频，Paddle `3.5.0.dev20261127+a5742fbc676`，PR #80025 之前 `develop`，5 warmup + 50 iters）：
-dynamic 72.173 ms，cinn 45.416 ms（**CINN 快 1.59×**），`max_abs_diff = 9.03e-4`，比对 **PASS**；
-`weights_sha256` / `inputs_sha256` 一致。
-
-训练（`train.sh`，复用上游 case 的 `compute_loss`，默认 `WARMUP=5`、`ITERS=500`，总步数 505）：
+在已安装 PaddleScience 依赖、支持 CINN 的 Paddle 环境中，从本目录运行。入口会检查上游仓库 HEAD 是否与 [paddlescience.commit](paddlescience.commit) 相符。请使用新的 `RESULTS_DIR`，脚本会拒绝覆盖已有运行。
 
 ```bash
-./train.sh              # dynamic
-MODE=cinn ./train.sh    # CINN；自动复用 dynamic-train 的 init.pdparams 与 batch.npz
+export PADDLE_PSCI_DIR=/path/to/PaddleScience
+export RESULTS_DIR="$PWD/results/numpy-run"
+export GPU_ID=0
+unset CHECKPOINT_DIR INPUTS_NPZ BATCH_NPZ EARTHFORMER_INPUT_MODE
+python check_initialization.py               # CPU 自检
+python prepare_inputs.py                     # 可省略，运行入口按需补齐
+python prepare_inputs.py --check
+WARMUP=5 ITERS=50 ./run_model.sh
+WARMUP=5 ITERS=50 ./run_model_cinn.sh
+WARMUP=5 ITERS=500 MODE=dynamic ./train.sh
+WARMUP=5 ITERS=500 MODE=cinn ./train.sh
 ```
 
-产物 `results/{dynamic,cinn}-train/`（`train.json`、`losses.npz`、`init.pdparams`、`batch.npz`、`final.pdparams`），
-`results/comparison-train.json` 按 400-500 窗口、tol 1e-2、最多 10 个离群步判定。跨平台用
-`CHECKPOINT_DIR` + `BATCH_NPZ` 复用另一端的权重/批次，`train.json` 的 `init_weights_sha256`、`batch_sha256`
-用于核对。该 case 单步较慢，跑满 505 步约需数分钟。
+设备默认优先选 CUDA，再选首个自定义设备。可用 `PADDLE_DEVICE=gpu:0` 或 `PADDLE_DEVICE=metax_gpu:0` 指定逻辑卡。两端性能复测的环境变量见上面的复测记录。离线机器可先在联网端预取 `data/`，也可以把 `CINN_INPUT_ROOT` 指向 `results` 工作树的绝对路径。
 
-2026-11-20 实测（metax_gpu:0，默认 5/500，共 505 步，powersave）：dynamic 399.68 ms/step，CINN 173.15 ms/step（2.31×）；
-首步 loss 差 0.0，400-500 窗口最大差 1.28e-1（loss > 1 时按相对差）、均值 1.13e-2、9 个离群步 → **PASS**，
-但离 10 个离群步的上限很近；关掉 CINN 或换随机种子时需要重新确认。
+## 权重如何初始化
 
-2026-12-03 重测（metax_gpu:0，默认 5/500，共 505 步，CPU `performance` 调频）：dynamic 311.32 ms/step（中位数 311.32 ms），
-CINN 170.74 ms/step（中位数 171.09 ms，**1.82×**）；首步 loss 差 0.0，末步 loss 差 1.04e-4，
-400-500 窗口最大差 2.49e-1、均值 1.26e-2、9 个离群步 → **PASS**。
+[初始化函数](numpy_init.py) 在 CPU 建模后、迁移到设备前运行。每个进程创建独立的 `np.random.RandomState(20261119)`，按完整参数名排序，采样后写入 FP32 参数。它保留上游构造的索引等 buffer 和参数的梯度属性。层类型或卷积路径无法匹配时直接报错。
+
+下表对应固定配置的 166 个参数张量。依据是 [上游初始化逻辑](https://github.com/PaddlePaddle/PaddleScience/blob/348192149ae9604e580c8b065cba21139f297453/ppsci/arch/cuboid_transformer_utils.py#L146-L197) 和 [fan 计算](https://github.com/PaddlePaddle/PaddleScience/blob/348192149ae9604e580c8b065cba21139f297453/ppsci/utils/initializer.py#L239-L269)。表中 `K` 为卷积核面积。
+
+| 参数 | 张量数 | 初始化 |
+| --- | ---: | --- |
+| Linear 权重 | 50 | 零均值正态，标准差 `1 / sqrt(shape[1])`。沿用上游 `reverse=False` |
+| 首尾 `conv_block` 的卷积权重 | 3 | 保留 Paddle 默认零均值正态，标准差 `sqrt(2 / (in_channels * K))` |
+| 两处上采样卷积权重 | 2 | Kaiming 正态，`fan_out`，标准差 `sqrt(2 / ((1 + 0.1²) * out_channels * K))` |
+| 6 个 Embedding 和 11 个相对位置偏置表 | 17 | 截断正态，均值 0、标准差 0.02，绝对边界 `[-2, 2]`，越界重采 |
+| 各层 bias 及 LayerNorm 权重 | 91 | 全 0，包括上游显式清零的 LayerNorm 缩放参数 |
+| GroupNorm 权重 | 3 | 全 1 |
+
+`check_initialization.py` 检查各规则的张量数、有限值、偏置和 buffer。更换建模用的随机种子后，同一 NumPy 初始化种子必须产生相同的完整状态摘要。更换 NumPy 种子则摘要必须改变。此次修改保留各层分布，具体抽样值会与旧 Paddle 初始化不同。
+
+默认不读写 `init.pdparams`，可以先单独运行 CINN。只有显式指定 `CHECKPOINT_DIR` 才会加载其中的 `init.pdparams`，用于复放历史权重。推理记录 `weights_sha256`，训练记录 `init_weights_sha256`，两者均按名称排序后计算完整 `state_dict` 的摘要。
+
+## 海温输入和标签
+
+默认使用[固定快照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/63bf67f7bd28003416269598f219de9883ea56b3/earthformer/data)，入口按 [asset_manifest.json](asset_manifest.json) 校验大小及 SHA-256。这些张量来自种子为 `20261119` 的 PaddleScience CPU 用例。推理和训练读取相同的 `sst_data [16,12,24,48,1]`。训练还读取 `sst_target [16,14,24,48,1]` 及梯度开关。
+
+`INPUTS_NPZ` 或 `BATCH_NPZ` 优先，其次是同一目录中 dynamic 保存的输入。自带训练批次时须同时提供同名的 `.json`。在新目录下设置 `EARTHFORMER_INPUT_MODE=generate` 可调用上游 Paddle `build_batch()` 生成数据。不同 Paddle 构建的 CPU 随机数可能不同，跨平台比较建议保留默认快照。
+
+## 计时和验收
+
+- 推理在 `eval` 和 `no_grad` 下执行。单独记录首次调用，另预热 5 次，再对 50 次前向整体同步计时，报告平均每批毫秒数。两个输出分别按最大绝对误差 ≤ `0.002` 验收。[上游模型](https://github.com/PaddlePaddle/PaddleScience/blob/348192149ae9604e580c8b065cba21139f297453/ppsci/arch/cuboid_transformer.py#L958) 以 `sst_target` 和 `nino_target` 两个名字返回同一个张量。
+- 训练采用 Adam，学习率 `1e-4`，关闭 dropout。上游用例对 `sst_target` 计算 MSE。每步包括前向、反向、更新、清梯度和设备同步。共 505 步，前 5 步只排除在稳态计时之外。按从 1 开始的第 400–500 步计算 `abs(A-B) / max(1, abs(A))`，超过 `0.01` 的步数最多允许 10 个。阈值见 [model_spec.json](model_spec.json)。
+- 每个 CINN 日志都必须出现 `Compiling subgraph with CINN backend`。两种模式均完成后，入口调用 [compare.py](compare.py) 写入 `comparison.json` 或 `comparison-train.json`。
+- 推理目录保存 `inference.json`、输入与输出。训练目录保存 `train.json`、批次和 `losses.npz` 中的逐步 `loss`、`step_ms`。训练结束另存本地 `final.pdparams`，归档时排除权重。
+
+## 跨平台复核
+
+将两台机器的 `RESULTS_DIR` 分别传给 [verify_runs.py](verify_runs.py)。只需要 Python 和 NumPy。以下命令从 `main` 的 `earthformer/` 目录读取同级 `results` 工作树中的本次归档。
+
+```bash
+archive=../../Baidu_HIT_CiNN-results/earthformer/results
+python verify_runs.py \
+  --a100 "$archive/a100/numpy-20261222" \
+  --c500 "$archive/metax-c500/numpy-20261222" \
+  --report "$PWD/results/cross.json"
+```
+
+复核会检查初始化、输入、编译日志和逐步训练记录，并调用原有比较器对四组结果做六种两两比较，覆盖同卡、同模式跨卡及交叉模式。报告还列出稳态加速比，以及用推理输出和训练标签重算的 FP64 MSE 与首步 loss 的绝对差。后者用于诊断，沿用原有的推理、训练验收阈值。历史 Paddle 生成权重的结果仍可用 `compare.py` 单独复查。
