@@ -12,6 +12,7 @@ export FLAGS_cinn_compile_thread_num=${FLAGS_cinn_compile_thread_num:-1}
 python_bin=${PYTHON_BIN:-python}
 export CHECKPOINT_PATH=${CHECKPOINT_PATH:-$here/.cache/yolo11_n_600e_coco.pdparams}
 export PADDLEYOLO_DIR=${PADDLEYOLO_DIR:-$here/.cache/PaddleYOLO}
+"$python_bin" "$here/prepare_inputs.py"
 "$python_bin" "$here/prepare_assets.py" --checkpoint "$CHECKPOINT_PATH" --source "$PADDLEYOLO_DIR"
 root=${RESULTS_DIR:-$here/results}
 mkdir -p "$root"

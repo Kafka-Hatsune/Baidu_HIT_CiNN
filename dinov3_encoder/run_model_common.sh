@@ -11,6 +11,7 @@ export FLAGS_cublas_allow_tf32=false FLAGS_cudnn_allow_tf32=false
 export FLAGS_cinn_compile_thread_num=${FLAGS_cinn_compile_thread_num:-1}
 python_bin=${PYTHON_BIN:-python}
 export CHECKPOINT_PATH=${CHECKPOINT_PATH:-$here/.cache/dinov3-vits16.pdparams}
+"$python_bin" "$here/prepare_inputs.py"
 "$python_bin" "$here/prepare_assets.py" --checkpoint "$CHECKPOINT_PATH"
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT

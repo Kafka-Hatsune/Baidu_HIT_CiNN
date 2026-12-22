@@ -20,7 +20,7 @@ if [[ "$MODE" = cinn ]]; then
     grep -q 'Compiling subgraph with CINN backend' "$output.log" || { echo 'CINN did not compile any subgraph'; exit 4; }
 fi
 
-# Small results for cross-platform alignment go to results/<platform> (committed).
+# Small results for cross-platform alignment go to results/<platform> for the results branch.
 platform=$("$PYTHON_BIN" "$here/archive.py" platform | tail -n1)
 archive="$output_root/$platform"
 "$PYTHON_BIN" "$here/archive.py" infer --src "$output" --log "$output.log" --dest "$archive/$MODE-infer"

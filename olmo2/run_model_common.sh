@@ -13,6 +13,7 @@ case "$TASK" in train|infer|all) ;; *) exit 2 ;; esac
 base=$(tr -d '[:space:]' < "$here/paddleformers.commit")
 # Accept the original snapshot or the public base plus exactly the recorded patch.
 cmp <(git -C "$PADDLEFORMERS_DIR" diff --no-ext-diff --binary "$base") "$here/source_snapshot.patch"
+"$PYTHON_BIN" "$here/prepare_inputs.py"
 "$PYTHON_BIN" "$here/verify_assets.py" "$CHECKPOINT_DIR"
 output_root=${RESULTS_DIR:-$here/results}
 mkdir -p "$output_root"

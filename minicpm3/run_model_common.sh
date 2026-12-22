@@ -6,6 +6,7 @@ task=${TASK:-all}
 case "$mode" in dynamic|cinn) ;; *) echo "Expected MODE=dynamic or cinn" >&2; exit 2 ;; esac
 case "$task" in train|infer|all) ;; *) echo "Expected TASK=train, infer or all" >&2; exit 2 ;; esac
 : "${PADDLEFORMERS_DIR:?Set PADDLEFORMERS_DIR to the pinned source directory}"
+"${PYTHON_BIN:-python}" "$here/prepare_inputs.py"
 # Apply the trace/import adaptations only in a private source copy.
 src=$PADDLEFORMERS_DIR
 scratch=$(mktemp -d)

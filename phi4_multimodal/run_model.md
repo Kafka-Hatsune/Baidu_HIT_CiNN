@@ -1,5 +1,7 @@
 # Phi-4 Multimodal 图文 CINN 复现
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+
 用于框架测试的随机 tiny，FP32、关闭 TF32、单卡 batch 1。固定真实图片子集：20 张训练、4 张留出，学习类别 ID 数字 token，不是完整模型任务质量评测。仅图文，不测音频。两端均启用位置赋值修正 phi4_position_fix.py；CINN 分别编译视觉和文本组件，config.get 保留为 Python。修正消除链式索引赋值造成的图像位置写入差异，不修改源码工作树。
 
 ## 环境与资产

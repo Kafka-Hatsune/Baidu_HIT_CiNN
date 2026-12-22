@@ -2,8 +2,8 @@
 """Platform detection and archiving of small alignment results.
 
 Local runs write everything under results/<mode>-<task>; this script copies the
-small artifacts used for cross-platform analysis into results/<platform>/, the
-only part of results/ that is committed (see .gitignore).
+small artifacts used for cross-platform analysis into results/<platform>/.
+The main branch ignores both paths. Publish selected runs on the results branch.
 
     archive.py device     # gpu | metax_gpu | cpu  (PADDLE_DEVICE not set)
     archive.py platform   # a100 | metax-c500 | ...  (CINN_PLATFORM overrides)

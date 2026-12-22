@@ -1,5 +1,7 @@
 # StarNet-S4（PaddleX 官方分类模型）
 
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/starnet_s4/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
 - **来源**：PaddleX 3.7 官方模型 `StarNet-S4`，图像分类，输入 224×224。架构来自 PaddleX 自带配置
   `paddlex/configs/modules/image_classification/StarNet-S4.yaml` → 底层 `PaddleClas_api/configs/StarNet-S4.yaml`。
 - **推理依赖**：`paddle.inference`（PIR 执行器 / `enable_cinn()`），官方权重 `inference.json`+`inference.pdiparams`。
@@ -7,7 +9,7 @@
 
 单卡、FP32；设备 `metax_gpu:0`。`source /data/env.sh` 后运行。原推理入口设置 `NVIDIA_TF32_OVERRIDE=0`，但未显式设置 MetaX 的 `MCDNN_TF32_OVERRIDE`，不能据此把 MetaX 的默认运行描述为已关闭 mcDNN TF32。
 
-补充四组完整训练对照后，512 批输入、初始优化器参数和学习率均一致，默认组与 `MCDNN_TF32_OVERRIDE=0` 组仍各有 481/512 个日志 Loss 点超限；四次全程有限。只增加该开关不能解决本轮未对齐。[开关对照、四条曲线及详细日志](results/metax-c500/tf32-alignment-2026-12-11/README.md)
+补充四组完整训练对照后，512 批输入、初始优化器参数和学习率均一致，默认组与 `MCDNN_TF32_OVERRIDE=0` 组仍各有 481/512 个日志 Loss 点超限；四次全程有限。只增加该开关不能解决本轮未对齐。[开关对照、四条曲线及详细日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/starnet_s4/results/metax-c500/tf32-alignment-2026-12-11/README.md)
 
 ## 环境依赖
 
@@ -65,5 +67,5 @@ python plot_loss.py --dynamic results/dynamic-train/train.log \
 - `StarNet-S4` 不在 `paddlex/utils/custom_device_list.py:METAX_GPU_WHITELIST`，`train.sh` 已内置
   `PADDLE_PDX_DISABLE_DEV_MODEL_WL=true` 跳过设备白名单断言。
 - 可复现训练：`train.sh` 默认 `DETERMINISTIC=1`，导出 `FLAGS_cudnn_deterministic=true`。不开时卷积反向会选非确定性算法，同配置两次训练从第 2～3 步开始分叉（A100 实测 StarNet 5 次 dynamic 的最后 50 点均值在 1.79–2.99 之间）；开启后 dynamic、CINN 重跑均逐位一致。`DETERMINISTIC=0` 恢复上游行为。
-- `results/` 下的完整产物只留本地；`train.sh` / `run_model*.sh` 跑完自动把小型对齐结果（train.log、losses.npz、train.json、inference.json、≤2 MiB 的 outputs.npz、comparison.*）归档到 `results/<platform>/` 入库。platform 自动识别（CUDA 取 GPU 型号如 `a100`，`metax_gpu`→`metax-c500`），`CINN_PLATFORM` 可覆盖；已存在的 `results/<mode>-<task>` 不被覆盖。
+- `results/` 下的完整产物只留本地；`train.sh` / `run_model*.sh` 跑完自动把小型对齐结果（train.log、losses.npz、train.json、inference.json、≤2 MiB 的 outputs.npz、comparison.*）整理到本机的 `results/<platform>/`，需要保留时另行提交到 `results` 分支。platform 自动识别（CUDA 取 GPU 型号如 `a100`，`metax_gpu`→`metax-c500`），`CINN_PLATFORM` 可覆盖；已存在的 `results/<mode>-<task>` 不被覆盖。
 - 跨平台：`infer_impl.py` 与 `train.sh` 设备无关（CUDA→`gpu`，否则首个自定义设备），`PADDLE_DEVICE` 可强制；`PADDLEX`、`DATASET_DIR`/`DATASET_ROOT`、`GPU_ID`、`RESULTS_DIR` 可覆盖默认路径。

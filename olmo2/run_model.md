@@ -1,5 +1,9 @@
 # OLMo2 tiny CINN 复现
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+>
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/olmo2/reference_results)。
+
 框架测试用随机缩小模型：2层、hidden64、FFN128、4个query头/2个KV头、head_dim16，保留原OLMo2 tokenizer及词表，共12,919,296参数。单卡V100S 32GB，FP32、TF32关闭、eager attention、无AMP/分布式。不是预训练权重缩层，不代表原始1B模型默认CINN问题已修复。
 
 ## 编译边界与训练协议

@@ -7,6 +7,9 @@ from pathlib import Path
 root = Path(__file__).parent
 weights = Path(sys.argv[1])
 manifest = json.loads((root / "asset_manifest.json").read_text())
+if sys.argv[2:] == ["--weights-only"]:
+    # An explicit DATA_DIR or INPUTS_NPZ replaces the bundled regression inputs.
+    manifest = [entry for entry in manifest if entry["kind"] == "weight"]
 for entry in manifest:
     path = (weights if entry["kind"] == "weight" else root) / entry["file"]
     if not path.is_file():

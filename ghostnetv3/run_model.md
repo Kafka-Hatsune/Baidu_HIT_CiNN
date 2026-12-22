@@ -1,5 +1,7 @@
 # GhostNetV3-x1.0 CINN 复现
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+
 单卡完整分类模型、FP32、关闭 TF32，无 AMP；官方预训练权重。两端加载相同权重与数据，训练 AdamW lr=1e-5、weight_decay=0.01，batch=16、输入224×224；预处理为ImageNet mean/std。原生 BatchNorm 保留，其余使用默认 CINN 分解，不额外保留 Linear。
 
 ## 环境
@@ -18,7 +20,7 @@ data/data.npz 为历史 ImageNet100 子集的前320张训练和16张验证图片
 
 ## 运行
 
-历史完整子集的文件列表、预处理、标签映射及 data.npz 大小/SHA256 见 full_dataset_reference.json；该较大的数据文件不包含在本次快速测试包内。
+历史完整子集的文件列表、预处理、标签映射及 data.npz 大小/SHA256 见 [full_dataset_reference.json](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ghostnetv3/full_dataset_reference.json)；该较大的数据文件不包含在本次快速测试包内。
 
 ```bash
 export PADDLECLAS_DIR=/path/to/PaddleClas

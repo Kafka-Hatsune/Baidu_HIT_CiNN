@@ -2,7 +2,7 @@
 
 本目录的 `native-rope.patch` 只移除视觉 RoPE 的 Triton 导入和分派装饰器。消融固定同一份 PaddleFormers `37661f1c716bcb98a7163722430210ddb30576a4`：`native` 在临时源码副本应用补丁，`triton` 保留上游源码，并要求其 Triton 可用性检查返回 true。不会把回退到原生 Paddle 的运行计为 Triton 成功。模型、权重初始化和数据生成复用本目录的 `run_model.py`。
 
-固定版本的 `paddleocr_vl/modeling.py`、`triton_kernels/rope_triton.py`、`utils/tools.py` 和模型测试配置文件，与官方 PaddleFormers `bcbe98573ee2286480ab9b422f10a300d2f76bb0` 中的对应文件逐字节相同；URL 和 SHA256 见 [source-audit.json](results/triton/source-audit.json)。这不表示两份仓库的所有文件相同。
+固定版本的 `paddleocr_vl/modeling.py`、`triton_kernels/rope_triton.py`、`utils/tools.py` 和模型测试配置文件，与官方 PaddleFormers `bcbe98573ee2286480ab9b422f10a300d2f76bb0` 中的对应文件逐字节相同；URL 和 SHA256 见 [source-audit.json](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/paddleocr_vl/results/triton/source-audit.json)。这不表示两份仓库的所有文件相同。
 
 ## 复现
 
@@ -36,7 +36,7 @@ python compare_triton.py results/triton/metax-c500/runs --output results/triton/
 
 `use-triton-in-paddle` 会修改安装目录中的 Triton Python 驱动文件。入口先在独立进程执行这一初始化，然后启动测试子进程，避免已导入的旧驱动模块仍留在内存中。所有依赖应安装在消融专用目录。
 
-MetaX 的 `MacaDriver` 通过 PyTorch 查询当前 stream，而本机 Paddle 默认使用另一条 stream。测试端在首次调用前用 `torch.cuda.ExternalStream` 将 Triton 驱动绑定到 Paddle 当前 stream，并读回断言两者一致；每次运行保存原 stream、实际 stream 和 Triton target。这段适配只位于测试脚本中，不修改模型、Triton kernel 或已安装框架。A100 不安装 PyTorch，直接使用官方 Paddle 兼容包提供的 Paddle stream。归档的 A100 实测 worker 在 [results/triton/a100/setup/triton_worker_measured.py](results/triton/a100/setup/triton_worker_measured.py)，其哈希与运行 manifest 相符；它与当前 worker 的差别仅为后来加入的 MetaX stream 适配分支。
+MetaX 的 `MacaDriver` 通过 PyTorch 查询当前 stream，而本机 Paddle 默认使用另一条 stream。测试端在首次调用前用 `torch.cuda.ExternalStream` 将 Triton 驱动绑定到 Paddle 当前 stream，并读回断言两者一致；每次运行保存原 stream、实际 stream 和 Triton target。这段适配只位于测试脚本中，不修改模型、Triton kernel 或已安装框架。A100 不安装 PyTorch，直接使用官方 Paddle 兼容包提供的 Paddle stream。归档的 A100 实测 worker 在 [results/triton/a100/setup/triton_worker_measured.py](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/paddleocr_vl/results/triton/a100/setup/triton_worker_measured.py)，其哈希与运行 manifest 相符；它与当前 worker 的差别仅为后来加入的 MetaX stream 适配分支。
 
 可用 `python check_triton_environment.py --output /absolute/environment.json` 单独检查驱动和实际 stream；MetaX 加 `--align-metax-stream` 验证绑定后的状态。该检查会初始化设备，应在模型测试空闲时执行。
 
@@ -61,7 +61,7 @@ python paddleocr_vl/compare_triton.py \
 
 ## 归档与证据
 
-完整报告及数值见 [results/triton/README.md](results/triton/README.md)。每个子进程包含：
+完整报告及数值见 [results/triton/README.md](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/paddleocr_vl/results/triton/README.md)。每个子进程包含：
 
 - `run.log`：完整初始化、编译、逐步耗时/Loss 和异常堆栈。
 - `launch.json`、`status.json`：实际命令、退出码、CINN 编译标记、运行前后 GPU 状态。

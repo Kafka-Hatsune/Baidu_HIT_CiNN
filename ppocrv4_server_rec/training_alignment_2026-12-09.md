@@ -24,7 +24,7 @@
 
 这强烈指向两端数据集采样随机状态未统一；**旧 A100 的环境和入口源码指纹没有归档，尚不能确认 seed=0 来自环境变量、传参还是旧源码补丁。**
 
-证据：[归档统计](results/alignment-audit-2026-12-09.json)、[真实 DataLoader 验证](results/metax-c500/alignment-diagnostic-2026-12-09/sampler-runtime.json)、[验证脚本](results/metax-c500/alignment-diagnostic-2026-12-09/check_sampler.py)、[采样器源码快照](results/metax-c500/alignment-diagnostic-2026-12-09/multi_scale_sampler-source.txt)。
+证据：[归档统计](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/alignment-audit-2026-12-09.json)、[真实 DataLoader 验证](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-diagnostic-2026-12-09/sampler-runtime.json)、[验证脚本](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-diagnostic-2026-12-09/check_sampler.py)、[采样器源码快照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-diagnostic-2026-12-09/multi_scale_sampler-source.txt)。
 
 ## 2. 旧日志不能作为原始逐步 Loss 对齐记录
 
@@ -39,7 +39,7 @@
 
 原训练仅一个 epoch，而配置 `warmup_epoch=5`，仍处于学习率预热阶段。不能以这些短程曲线声称最终收敛相同。旧 README 中“CTC loss”“收敛相当”和每 10 步打印的说明已修正。
 
-证据：[统计源码快照](results/metax-c500/alignment-diagnostic-2026-12-09/stats-source.txt)、[MetaX Dyn 日志](results/metax-c500/dynamic-train/train.log)、[MetaX CINN 日志](results/metax-c500/cinn-train/train.log)、[A100 Dyn 日志](results/a100/dynamic-train/train.log)、[A100 CINN 日志](results/a100/cinn-train/train.log)。所有四份原始日志的 SHA-256 均已与 `train.json` 校验一致。
+证据：[统计源码快照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-diagnostic-2026-12-09/stats-source.txt)、[MetaX Dyn 日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/dynamic-train/train.log)、[MetaX CINN 日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cinn-train/train.log)、[A100 Dyn 日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/dynamic-train/train.log)、[A100 CINN 日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/cinn-train/train.log)。所有四份原始日志的 SHA-256 均已与 `train.json` 校验一致。
 
 ## 3. MetaX 固定输入与初始权重诊断
 
@@ -57,7 +57,7 @@
 
 **边界**：该实验只覆盖 MetaX 的一个固定 batch、20 步；不覆盖完整多尺度样本流、全部形状或 A100，不能证明旧记录全部误差都由 TF32 导致，也不能替代完整训练验收。旧运行缺少完整软件指纹，不能保证与本次环境完全一致。此次 A100 的已登录 IDE 可见，但自动控制通道报错，未完成新的固定输入复测。
 
-证据：[关闭 TF32 的比较](results/metax-c500/alignment-diagnostic-2026-12-09/comparison.json)、[默认精度开关的比较](results/metax-c500/alignment-diagnostic-2026-12-09/default-tf32-comparison.json)、[环境与源码指纹](results/metax-c500/alignment-diagnostic-2026-12-09/source-evidence.json)。各任务的 `metadata.json`、`trace.json`、`completed.json` 和运行日志保存在同一诊断目录。
+证据：[关闭 TF32 的比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-diagnostic-2026-12-09/comparison.json)、[默认精度开关的比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-diagnostic-2026-12-09/default-tf32-comparison.json)、[环境与源码指纹](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-diagnostic-2026-12-09/source-evidence.json)。各任务的 `metadata.json`、`trace.json`、`completed.json` 和运行日志保存在同一诊断目录。
 
 ## 4. 复查入口及后续验收条件
 
@@ -94,7 +94,7 @@ python compare_probe.py --root /tmp/rec-alignment \
 
 本次直接检查了 A100 安装的 `simple_dataset.py`：四处采样调用使用 `random.seed(seed or 0)` / `random.seed(self.seed or 0)`，没有读取 `CINN_TRAIN_SEED`。这确认了当前源码的 seed=0 来源，并与旧轨迹重建一致；仍不把当前文件指纹当作历史任务启动时的完整环境证明。`patch.sh` 已支持该变体并在 A100 应用，保留无环境变量时的原行为，支持精确回退。
 
-证据：[修复差异](results/a100/alignment-2026-12-09/seed-fix.diff)、[修复前后指纹](results/a100/alignment-2026-12-09/seed-fix.json)、[apply/check 日志](results/a100/alignment-2026-12-09/seed-patch.log)、[两种源文件变体的可逆性检查](results/a100/alignment-2026-12-09/patch-check.json)。
+证据：[修复差异](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/seed-fix.diff)、[修复前后指纹](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/seed-fix.json)、[apply/check 日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/seed-patch.log)、[两种源文件变体的可逆性检查](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/patch-check.json)。
 
 `align_training.py capture` 在两端 CPU 上独立生成完整数据流，然后 `run` 在设备上逐批核对并回放。使用同一份 PaddleOCR 源码、字典、配置和初始 state；保留原始多尺度、CTC + NRTR、Adam、学习率计划和 Dropout。关闭 AMP 及四项 TF32 开关，记录未经平滑的 Loss。每轮单独重建模型、优化器并加载 fixture；不复用已经训练的参数。
 
@@ -110,9 +110,9 @@ python compare_probe.py --root /tmp/rec-alignment \
 | MetaX Paddle | `3.5.0.dev20261127+a5742fbc676`；运行时 commit 字段见 metadata |
 | A100 Paddle | `3.5.0.dev20261116+10a99906f58` |
 
-两端框架构建版本不同，不能称为完全相同的软件环境。[MetaX 批次清单](results/metax-c500/alignment-2026-12-09/batch-manifest.json)、[A100 批次清单](results/a100/alignment-2026-12-09/batch-manifest.json)记录了每个 batch 的形状、dtype 和图像/标签 tensor 哈希；各完成任务还记录实际消费的训练与验证 stream 哈希。
+两端框架构建版本不同，不能称为完全相同的软件环境。[MetaX 批次清单](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/batch-manifest.json)、[A100 批次清单](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/batch-manifest.json)记录了每个 batch 的形状、dtype 和图像/标签 tensor 哈希；各完成任务还记录实际消费的训练与验证 stream 哈希。
 
-A100 四个固定 batch 20 步任务也已完成。关闭 TF32 后，保留 Dropout 的 A100 Dyn/CINN 最大原始总 Loss 相对差为 **0.004186%**，首步全参数梯度相对 L2 差为 **3.12270e-5**；MetaX Dyn 对 A100 Dyn 的对应值为 **0.014535% / 1.14133e-4**。这些短程结果没有覆盖多尺度切换，不能代替以下完整测试。证据：[固定 batch 比较](results/a100/alignment-2026-12-09/probe-comparison.json)。
+A100 四个固定 batch 20 步任务也已完成。关闭 TF32 后，保留 Dropout 的 A100 Dyn/CINN 最大原始总 Loss 相对差为 **0.004186%**，首步全参数梯度相对 L2 差为 **3.12270e-5**；MetaX Dyn 对 A100 Dyn 的对应值为 **0.014535% / 1.14133e-4**。这些短程结果没有覆盖多尺度切换，不能代替以下完整测试。证据：[固定 batch 比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/probe-comparison.json)。
 
 ## 6. MetaX 动态 shape BatchNorm 问题、归约定位与绕过验证
 
@@ -135,7 +135,7 @@ A100 四个固定 batch 20 步任务也已完成。关闭 TF32 后，保留 Drop
 
 第一轮将异常缩小到 **MetaX 的动态 shape BN primitive/CINN 路径**。本轮进一步检查前向、反向及实际生成的 kernel，结果见下文；目前验证的是绕过方案，尚未修复底层编译器。
 
-证据：[backbone 比较](results/metax-c500/alignment-2026-12-09/shape-backbone.json)、[stem 逐算子比较](results/metax-c500/alignment-2026-12-09/shape-stem-stages.json)、[MetaX 动态 shape BN](results/metax-c500/alignment-2026-12-09/bn-cinn-dynamic-shape.json)、[固定 shape 对照](results/metax-c500/alignment-2026-12-09/bn-cinn-native.json)、[A100 同 fixture 对照](results/a100/alignment-2026-12-09/bn-cinn-dynamic-shape.json)。
+证据：[backbone 比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/shape-backbone.json)、[stem 逐算子比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/shape-stem-stages.json)、[MetaX 动态 shape BN](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/bn-cinn-dynamic-shape.json)、[固定 shape 对照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/bn-cinn-native.json)、[A100 同 fixture 对照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/bn-cinn-dynamic-shape.json)。
 
 `align_training.py --native-bn` 提供针对性绕过：
 
@@ -148,7 +148,7 @@ paddle.base.core._set_prim_backward_blacklist(
 )
 ```
 
-**前向和反向需要同时处理。** 只禁止前向分解后，stem 前向可以相同，但输入梯度仍有巨大偏差；同时禁止两者后，6 个真实多尺度 batch 的 stem 中间输出及输入梯度全部与 native 参考逐元素相同。[完整前后向对照](results/metax-c500/alignment-2026-12-09/shape-stem-native-bn-fwd-bwd.json)。CINN 保持启用，Dropout、训练中的 BN 统计更新、网络参数、优化器及学习率计划保持原配置。
+**前向和反向需要同时处理。** 只禁止前向分解后，stem 前向可以相同，但输入梯度仍有巨大偏差；同时禁止两者后，6 个真实多尺度 batch 的 stem 中间输出及输入梯度全部与 native 参考逐元素相同。[完整前后向对照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/shape-stem-native-bn-fwd-bwd.json)。CINN 保持启用，Dropout、训练中的 BN 统计更新、网络参数、优化器及学习率计划保持原配置。
 
 逐步重新设 seed、关闭 Dropout、动态 height InputSpec、关闭 inplace 优化均未解决原异常。额外叠加 `FLAGS_deny_cinn_ops=batch_norm;batch_norm_` 的定位试验触发了自定义设备插件编译阶段 SIGSEGV，未采用该设置；对应失败日志也保留在归档中。
 
@@ -169,23 +169,23 @@ paddle.base.core._set_prim_backward_blacklist(
 
 独立重复原始最小脚本三次，也都得到首次约 **0.273–0.275** 的相对 L2 误差及第三次 NaN。新脚本仅动态 batch、仅动态 height 都可复现；换为均匀分布 `[-1,1]` 的普通随机输入、gamma=1、beta=0，首次前向误差仍有 **0.005404**。真实输入数值范围约 `[-15.03,13.16]`，不能用一般 FP32 的微小舍入差异解释这里的量级。
 
-实验中发现当前安装的 `paddle.jit.to_static` 默认参数是 `backend="CINN"`，只设置 `FLAGS_use_cinn=0` 不足以隔离 PHI。初始归档中的 `pir-dynamic`、`prim-dynamic` 实际进入了 CINN，**已排除为 PHI 对照**；修正脚本显式传 `backend=None` 后，`pir-explicit`、`prim-explicit`、`pir-centered` 均正常，且日志中不再出现 CINN 编译 pass。初版脚本和失效对照保留，避免误读历史文件名。证据：[汇总审计](results/metax-c500/bn-confirmation-2026-12-09/audit.json)、[动态 CINN](results/metax-c500/bn-confirmation-2026-12-09/cinn-explicit/result.json)、[仅前向](results/metax-c500/bn-confirmation-2026-12-09/cinn-explicit-forward-only/result.json)、[JIT 默认 backend 源码](results/metax-c500/bn-confirmation-2026-12-09/jit-default-backend.txt)。
+实验中发现当前安装的 `paddle.jit.to_static` 默认参数是 `backend="CINN"`，只设置 `FLAGS_use_cinn=0` 不足以隔离 PHI。初始归档中的 `pir-dynamic`、`prim-dynamic` 实际进入了 CINN，**已排除为 PHI 对照**；修正脚本显式传 `backend=None` 后，`pir-explicit`、`prim-explicit`、`pir-centered` 均正常，且日志中不再出现 CINN 编译 pass。初版脚本和失效对照保留，避免误读历史文件名。证据：[汇总审计](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/audit.json)、[动态 CINN](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/cinn-explicit/result.json)、[仅前向](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/cinn-explicit-forward-only/result.json)、[JIT 默认 backend 源码](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/jit-default-backend.txt)。
 
 ### 6.2 生成 kernel 的跨块同步缺失及开关对照
 
 捕获实际由 mxcc 编译的临时 `.cu`，未修改框架代码。该输入每个通道的归约长度为 `N*H*W=19200`，命中生成代码的 `>=16385` 分支；每个通道使用 **4 个 block** 分担归约。各 block 将部分和、Welford 方差统计写入全局临时数组，随后直接调用 `cinn_grid_reduce_sum_*` 读取所有 block 的部分结果。
 
-这段 kernel **没有块间同步或 semaphore 调用**；`cinn_grid_reduce_sum_*` 的 runtime 实现仅循环读取 `mem[y * spatial_size + spatial_index]`，也不等待其他块完成。runtime 虽定义了 `cinn_grid_reduce_update_semaphore`，生成 kernel 并未调用。因此存在读取其他块尚未完成写入的数据、多个块覆盖同一最终统计量的竞态。证据：[实际命中的 kernel](results/metax-c500/bn-confirmation-2026-12-09/dynamic-selected-kernel.txt)、[grid reduce runtime](results/metax-c500/bn-confirmation-2026-12-09/grid-reduce-runtime.txt)、[完整前向生成代码](results/metax-c500/bn-confirmation-2026-12-09/cinn-code-generated/cinn_metax_2492339_0.cu)。
+这段 kernel **没有块间同步或 semaphore 调用**；`cinn_grid_reduce_sum_*` 的 runtime 实现仅循环读取 `mem[y * spatial_size + spatial_index]`，也不等待其他块完成。runtime 虽定义了 `cinn_grid_reduce_update_semaphore`，生成 kernel 并未调用。因此存在读取其他块尚未完成写入的数据、多个块覆盖同一最终统计量的竞态。证据：[实际命中的 kernel](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/dynamic-selected-kernel.txt)、[grid reduce runtime](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/grid-reduce-runtime.txt)、[完整前向生成代码](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/cinn-code-generated/cinn_metax_2492339_0.cu)。
 
-保持动态 InputSpec 和相同 BN 计算，只在启动前设置 `FLAGS_cinn_enable_grid_reduce=0`，三个独立进程的全部三次前向、输入梯度、weight 梯度、bias 梯度都恢复正常，**全部张量哈希与固定 shape CINN 对照一致**。禁用后的实际生成 kernel 不再含跨块归约调用。手写中心化 BN 也从原先约 55% 的首次输出误差恢复为 `6.98458e-8`。这组开关对照与生成代码共同将故障定位到 **MetaX CINN 动态跨块归约路径**，而非 BN 公式本身。证据：[进程 1](results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-1/result.json)、[进程 2](results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-2/result.json)、[进程 3](results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-3/result.json)、[手写公式对照](results/metax-c500/bn-confirmation-2026-12-09/cinn-centered-no-grid/result.json)。
+保持动态 InputSpec 和相同 BN 计算，只在启动前设置 `FLAGS_cinn_enable_grid_reduce=0`，三个独立进程的全部三次前向、输入梯度、weight 梯度、bias 梯度都恢复正常，**全部张量哈希与固定 shape CINN 对照一致**。禁用后的实际生成 kernel 不再含跨块归约调用。手写中心化 BN 也从原先约 55% 的首次输出误差恢复为 `6.98458e-8`。这组开关对照与生成代码共同将故障定位到 **MetaX CINN 动态跨块归约路径**，而非 BN 公式本身。证据：[进程 1](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-1/result.json)、[进程 2](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-2/result.json)、[进程 3](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/cinn-no-grid-3/result.json)、[手写公式对照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/cinn-centered-no-grid/result.json)。
 
 这个开关是全局调度绕过，可能影响其他算子的性能，**本轮只验证了 BN 最小复现，未用它重跑完整训练**；不能据此将完整精度对齐标为通过，也不能把全局关闭 grid reduce 当作底层同步逻辑的修复。后续修复应保证跨块部分结果就绪后再消费，例如拆分 kernel 或实现正确的同步与消费调度；仅加入块内 `__syncthreads()` 不足以处理该依赖。原有 `--native-bn` 的整轮验证仍有效。
 
-本次实际执行 Paddle 为 `3.5.0.dev20261127+a5742fbc676`，安装包报告 commit `e104051d09bb378120fd2416a02bb4b03b0d10b7`。远端源码 checkout 与 wheel 的 commit 不同，因此代码证据以**实际捕获的编译输入**为准；本地源码定位和指纹另存于 [source-metadata.json](results/metax-c500/bn-confirmation-2026-12-09/source-metadata.json)，未将 checkout 状态冒充 wheel 的完整构建来源。
+本次实际执行 Paddle 为 `3.5.0.dev20261127+a5742fbc676`，安装包报告 commit `e104051d09bb378120fd2416a02bb4b03b0d10b7`。远端源码 checkout 与 wheel 的 commit 不同，因此代码证据以**实际捕获的编译输入**为准；本地源码定位和指纹另存于 [source-metadata.json](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-confirmation-2026-12-09/source-metadata.json)，未将 checkout 状态冒充 wheel 的完整构建来源。
 
 ### 6.3 根因：CustomDevice 能力上报与 runtime 同步协议不匹配
 
-BN 的 primitive 分解使用均值、方差、`rsqrt(var + epsilon)` 及 affine 计算，见 [batch_norm_decomp 源码](results/metax-c500/bn-root-cause-2026-12-09/batch_norm_decomp.h.excerpt.txt)。错误发生在这些归约被 CINN 调度、降级到 CustomDevice 的过程中，定位链如下：
+BN 的 primitive 分解使用均值、方差、`rsqrt(var + epsilon)` 及 affine 计算，见 [batch_norm_decomp 源码](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/batch_norm_decomp.h.excerpt.txt)。错误发生在这些归约被 CINN 调度、降级到 CustomDevice 的过程中，定位链如下：
 
 | 环节 | 具体位置 | 已确认的行为 |
 | --- | --- | --- |
@@ -195,11 +195,11 @@ BN 的 primitive 分解使用均值、方差、`rsqrt(var + epsilon)` 及 affine
 | host launch 生成 | `backends/codegen_device_util.cc:282–294` | NVIDIA 按需求选择 cooperative launch；CustomDevice 总是走普通 custom-device launch，未区分同步需求 |
 | MetaX host/runtime | `cinn/runtime/cinn_runtime.cc:70`、`cinn/compiler/compiler.cc:783` | 前者调用普通 `cuLaunchKernel`；后者的 `CINN_GRID_REDUCE_IMPL` 直接读取部分结果，没有全局同步 |
 
-相应源码片段：[能力上报](results/metax-c500/bn-root-cause-2026-12-09/target.cc.excerpt.txt)、[调度保护](results/metax-c500/bn-root-cause-2026-12-09/op_lowering_impl.cc.excerpt.txt)、[分桶阈值](results/metax-c500/bn-root-cause-2026-12-09/group_tile_config.cc.excerpt.txt)、[host launch 分支](results/metax-c500/bn-root-cause-2026-12-09/codegen_device_util.cc.excerpt.txt)、[MetaX launch](results/metax-c500/bn-root-cause-2026-12-09/cinn_runtime.cc.excerpt.txt)、[MetaX 归约 runtime](results/metax-c500/bn-root-cause-2026-12-09/compiler.cc.excerpt.txt)。
+相应源码片段：[能力上报](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/target.cc.excerpt.txt)、[调度保护](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/op_lowering_impl.cc.excerpt.txt)、[分桶阈值](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/group_tile_config.cc.excerpt.txt)、[host launch 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/codegen_device_util.cc.excerpt.txt)、[MetaX launch](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/cinn_runtime.cc.excerpt.txt)、[MetaX 归约 runtime](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/compiler.cc.excerpt.txt)。
 
-CINN 在提交 `2cd86ea55f` 中已将跨块归约从 semaphore 机制迁移到 **cooperative groups**，删除旧 semaphore 插入逻辑，并在 CUDA 的归约 runtime 中加入 `cooperative_groups::this_grid().sync()`，host 端配套使用 `cuLaunchCooperativeKernel`。因此当前生成代码不调用旧 semaphore helper 符合新的 lowering 设计；MetaX 适配没有补齐这套同步机制，却在能力查询中放行了它。`853a4666f44` 将 CustomDevice 的能力从 false 改为 true。证据：[同步机制变更](results/metax-c500/bn-root-cause-2026-12-09/2cd86ea55f.diff)、[能力变更](results/metax-c500/bn-root-cause-2026-12-09/853a4666f44.diff)、[CUDA grid sync](results/metax-c500/bn-root-cause-2026-12-09/cuda-runtime.cuh.excerpt.txt)、[CUDA cooperative launch](results/metax-c500/bn-root-cause-2026-12-09/cuda_util.cc.excerpt.txt)。本结论针对当前软件适配链路；后续第 6.6 节已实测确认 C500 硬件和驱动支持 cooperative launch。
+CINN 在提交 `2cd86ea55f` 中已将跨块归约从 semaphore 机制迁移到 **cooperative groups**，删除旧 semaphore 插入逻辑，并在 CUDA 的归约 runtime 中加入 `cooperative_groups::this_grid().sync()`，host 端配套使用 `cuLaunchCooperativeKernel`。因此当前生成代码不调用旧 semaphore helper 符合新的 lowering 设计；MetaX 适配没有补齐这套同步机制，却在能力查询中放行了它。`853a4666f44` 将 CustomDevice 的能力从 false 改为 true。证据：[同步机制变更](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/2cd86ea55f.diff)、[能力变更](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/853a4666f44.diff)、[CUDA grid sync](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/cuda-runtime.cuh.excerpt.txt)、[CUDA cooperative launch](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/cuda_util.cc.excerpt.txt)。本结论针对当前软件适配链路；后续第 6.6 节已实测确认 C500 硬件和驱动支持 cooperative launch。
 
-进一步消除了前述源码/wheel 版本边界：涉及的 10 个 Paddle 文件与安装包报告的 commit **逐字节一致**；已安装 `libcinnapi.so` 的反汇编也确认 CustomDevice 能力函数返回常量 1。MetaX runtime 源字符串与实际捕获的 `.cu` 前缀完全一致。[来源审计](results/metax-c500/bn-root-cause-2026-12-09/source-audit.json)、[已安装二进制反汇编](results/metax-c500/bn-root-cause-2026-12-09/installed-capability-disassembly.txt)。
+进一步消除了前述源码/wheel 版本边界：涉及的 10 个 Paddle 文件与安装包报告的 commit **逐字节一致**；已安装 `libcinnapi.so` 的反汇编也确认 CustomDevice 能力函数返回常量 1。MetaX runtime 源字符串与实际捕获的 `.cu` 前缀完全一致。[来源审计](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/source-audit.json)、[已安装二进制反汇编](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/installed-capability-disassembly.txt)。
 
 ### 6.4 能力查询和形状阈值的因果对照
 
@@ -213,13 +213,13 @@ CINN 在提交 `2cd86ea55f` 中已将跨块归约从 semaphore 机制迁移到 *
 | 原始能力 true，阈值以上 | `[5,128,21,160]` / 16800 | **0.280430** | NaN |
 | 能力 false，阈值以上 | 同一 16800 fixture | **6.98256e-8** | 全部正常 |
 
-三个原始 fixture 的能力修正进程中，九次前向与输入/weight/bias 梯度均和固定 shape CINN 对照**逐元素一致**。生成 kernel 中不再出现跨块归约调用。手写中心化 BN 同样恢复，前向/输入梯度误差为 `6.98458e-8 / 7.02405e-8`。这组实验验证了具体能力保护条件，并解释了动态 shape 分桶为什么会触发错误。[结果审计](results/metax-c500/bn-root-cause-2026-12-09/audit.json)、[运行脚本及每组参数](results/metax-c500/bn-root-cause-2026-12-09/run-root-cause.py)。
+三个原始 fixture 的能力修正进程中，九次前向与输入/weight/bias 梯度均和固定 shape CINN 对照**逐元素一致**。生成 kernel 中不再出现跨块归约调用。手写中心化 BN 同样恢复，前向/输入梯度误差为 `6.98458e-8 / 7.02405e-8`。这组实验验证了具体能力保护条件，并解释了动态 shape 分桶为什么会触发错误。[结果审计](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/audit.json)、[运行脚本及每组参数](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/run-root-cause.py)。
 
-真实 OCR stem 的 6 个 batch（包含高 32/48/64、batch 8/5/4）在能力修正、保留 BN primitive 分解的情况下完成前后向，全部有限；9 个中间输出的最大相对 L2 为 **4.07859e-7**，输入梯度最大为 **9.16203e-7**。[stem 结果](results/metax-c500/bn-root-cause-2026-12-09/stem-capability-false-serial.json)。
+真实 OCR stem 的 6 个 batch（包含高 32/48/64、batch 8/5/4）在能力修正、保留 BN primitive 分解的情况下完成前后向，全部有限；9 个中间输出的最大相对 L2 为 **4.07859e-7**，输入梯度最大为 **9.16203e-7**。[stem 结果](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/stem-capability-false-serial.json)。
 
-完整 backbone 的相同 6 个 batch 也已完成：stem、4 个 stage、池化输出和输入梯度全部有限。所有前向中间结果最大相对 L2 为 **3.77271e-6**，最终池化输出最大为 **2.78663e-6**，输入梯度最大为 **1.46180e-3（0.14618%）**。相较修正前的约 0.547 前向误差和 NaN，异常已消除；仍保留上述梯度差异，未将本实验标为全模型逐元素一致或整轮训练通过。[backbone 结果](results/metax-c500/bn-root-cause-2026-12-09/backbone-capability-false-serial.json)。本轮没有优化器更新，沿用 `MCDNN_USE_DETERMINISTIC_ALGO=1` 隔离已知的部分原生卷积非确定性。
+完整 backbone 的相同 6 个 batch 也已完成：stem、4 个 stage、池化输出和输入梯度全部有限。所有前向中间结果最大相对 L2 为 **3.77271e-6**，最终池化输出最大为 **2.78663e-6**，输入梯度最大为 **1.46180e-3（0.14618%）**。相较修正前的约 0.547 前向误差和 NaN，异常已消除；仍保留上述梯度差异，未将本实验标为全模型逐元素一致或整轮训练通过。[backbone 结果](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/backbone-capability-false-serial.json)。本轮没有优化器更新，沿用 `MCDNN_USE_DETERMINISTIC_ALGO=1` 隔离已知的部分原生卷积非确定性。
 
-首次扩大到 stem 时，默认并行编译在 `cdrtc::Compiler::operator()` 内发生 SIGSEGV，尚未进入本次 CINN kernel 的厂商编译或运行。安装包对应的 `CinnCustomDevicePlugin::GetInstance` 缺少 map 并发保护，当前源码 HEAD 已增加加锁；崩溃位置与这个首次初始化竞态相符，但本轮未单独完成崩溃根因验证。后续设置 `FLAGS_cinn_compile_thread_num=1` 和 `FLAGS_cinn_parallel_compile_thread=1` 隔离编译并发，再进行数值复验。原始崩溃及串行运行日志均保留，不把编译期崩溃计为 BN 数值失败。[原始失败](results/metax-c500/bn-root-cause-2026-12-09/stem-capability-false.log)、[串行命令](results/metax-c500/bn-root-cause-2026-12-09/run-shape-control-serial.sh)。
+首次扩大到 stem 时，默认并行编译在 `cdrtc::Compiler::operator()` 内发生 SIGSEGV，尚未进入本次 CINN kernel 的厂商编译或运行。安装包对应的 `CinnCustomDevicePlugin::GetInstance` 缺少 map 并发保护，当前源码 HEAD 已增加加锁；崩溃位置与这个首次初始化竞态相符，但本轮未单独完成崩溃根因验证。后续设置 `FLAGS_cinn_compile_thread_num=1` 和 `FLAGS_cinn_parallel_compile_thread=1` 隔离编译并发，再进行数值复验。原始崩溃及串行运行日志均保留，不把编译期崩溃计为 BN 数值失败。[原始失败](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/stem-capability-false.log)、[串行命令](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/bn-root-cause-2026-12-09/run-shape-control-serial.sh)。
 
 ### 6.5 修复范围与复现
 
@@ -240,7 +240,7 @@ python audit_bn_root_cause.py --results results/metax-c500/bn-root-cause-2026-12
 
 ### 6.6 C500 协同启动实测与调度容量错误（2026-12-10）
 
-**C500 支持 Cooperative Launch。** 当前设备通过 MACA 返回 `mcDeviceAttributeCooperativeLaunch=1`、`mcDeviceProp_t.cooperativeLaunch=1`，cu-bridge Driver API 也返回 `CU_DEVICE_ATTRIBUTE_COOPERATIVE_LAUNCH=1`。设备为 104 个 SM、每 SM 最多 2048 线程、每 block 最多 1024 线程、warp size 64。这里既检查了属性，也执行了原生协同 kernel 和真实 BN kernel；不是仅凭 API 符号存在推断支持。[原生实测](results/metax-c500/cooperative-launch-2026-12-10/probe.jsonl)、[Driver API 与 BN 实测](results/metax-c500/cooperative-launch-2026-12-10/replay-linked/result.json)。官方[曦云系列通用计算 GPU 运行时 API 编程指南](https://developer.metax-tech.com/api/client/document/preview/378/C500_RuntimeAPIProgrammingGuide_CN.html)也给出了 `mcLaunchCooperativeKernel` 使用示例。
+**C500 支持 Cooperative Launch。** 当前设备通过 MACA 返回 `mcDeviceAttributeCooperativeLaunch=1`、`mcDeviceProp_t.cooperativeLaunch=1`，cu-bridge Driver API 也返回 `CU_DEVICE_ATTRIBUTE_COOPERATIVE_LAUNCH=1`。设备为 104 个 SM、每 SM 最多 2048 线程、每 block 最多 1024 线程、warp size 64。这里既检查了属性，也执行了原生协同 kernel 和真实 BN kernel；不是仅凭 API 符号存在推断支持。[原生实测](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/probe.jsonl)、[Driver API 与 BN 实测](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/replay-linked/result.json)。官方[曦云系列通用计算 GPU 运行时 API 编程指南](https://developer.metax-tech.com/api/client/document/preview/378/C500_RuntimeAPIProgrammingGuide_CN.html)也给出了 `mcLaunchCooperativeKernel` 使用示例。
 
 #### 原生 API：协同启动不会自动插入全局屏障
 
@@ -252,7 +252,7 @@ python audit_bn_root_cause.py --results results/metax-c500/bn-root-cause-2026-12
 | 协同 | 无 | 8 块均为 true | 每次 7 / 8 个和错误 |
 | 协同 | 有 | 8 块均为 true | **5 次全部正确** |
 
-因此只替换 host launch API 不能修复缺少屏障的 BN。反过来，普通启动下的 grid group 无效，也不能只加入 `grid.sync()`。已安装 [MACA grid group 实现](results/metax-c500/cooperative-launch-2026-12-10/sdk-grid-sync.excerpt.txt)依赖协同启动提供的隐式 barrier 指针。
+因此只替换 host launch API 不能修复缺少屏障的 BN。反过来，普通启动下的 grid group 无效，也不能只加入 `grid.sync()`。已安装 [MACA grid group 实现](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/sdk-grid-sync.excerpt.txt)依赖协同启动提供的隐式 barrier 指针。
 
 #### 动态调度：按 256 线程估算驻留，却生成 1024 线程的 block
 
@@ -271,9 +271,9 @@ N*H*W = 19200 > 16384 → 选中大归约分桶
 512 > 208 → CooperativeLaunchTooLarge（720）
 ```
 
-原始 BN kernel 的 208 上限由 **`cuOccupancyMaxActiveBlocksPerMultiprocessor` 对实际已编译函数查询**得到，该 kernel 报告 33 registers、动态共享内存 512 bytes；不是单凭线程数估计。原生最小探针以相同 launch shape 也返回 720。SDK 明确规定 cooperative grid 不能超过“实际 kernel occupancy × SM 数”。[调度源码](results/metax-c500/cooperative-launch-2026-12-10/scheduler.excerpt.txt)、[SDK 限制](results/metax-c500/cooperative-launch-2026-12-10/sdk-cooperative-launch.excerpt.txt)。调度文件与安装包报告 commit 的内容逐字节一致，见[源码指纹](results/metax-c500/cooperative-launch-2026-12-10/source-evidence.json)。这解释了为什么补齐 launch 和 sync 后仍会失败。
+原始 BN kernel 的 208 上限由 **`cuOccupancyMaxActiveBlocksPerMultiprocessor` 对实际已编译函数查询**得到，该 kernel 报告 33 registers、动态共享内存 512 bytes；不是单凭线程数估计。原生最小探针以相同 launch shape 也返回 720。SDK 明确规定 cooperative grid 不能超过“实际 kernel occupancy × SM 数”。[调度源码](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/scheduler.excerpt.txt)、[SDK 限制](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/sdk-cooperative-launch.excerpt.txt)。调度文件与安装包报告 commit 的内容逐字节一致，见[源码指纹](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/source-evidence.json)。这解释了为什么补齐 launch 和 sync 后仍会失败。
 
-另外，mxcc 明确警告 `__launch_bounds__(1024,2)` 的最小 block 数参数会被忽略，见[构建日志](results/metax-c500/cooperative-launch-2026-12-10/build.log)。它不能代替真实 occupancy 查询；这是额外的适配约束，不将其单独认定为本例容量错误的原因。
+另外，mxcc 明确警告 `__launch_bounds__(1024,2)` 的最小 block 数参数会被忽略，见[构建日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/build.log)。它不能代替真实 occupancy 查询；这是额外的适配约束，不将其单独认定为本例容量错误的原因。
 
 #### 捕获的真实 BN：三个条件同时满足后恢复
 
@@ -290,7 +290,7 @@ N*H*W = 19200 > 16384 → 选中大归约分桶
 | 调整划分 / 协同 / 无 | 256 / 416 | 0.20745–0.21222 |
 | **调整划分 / 协同 / 有** | **256 / 416** | **5 次均为 7.28256e-8** |
 
-最后一组全部有限，最大绝对误差 `4.59600e-6`，5 次输出 SHA-256 均为 `71563a4693356d43adae0bd3c15f9629355c9d434e62a2218da3145fcdcca3e5`。[原始结果](results/metax-c500/cooperative-launch-2026-12-10/replay-linked/result.json)、[结果审计](results/metax-c500/cooperative-launch-2026-12-10/audit.json)。这组实验保留了跨块归约，直接证明 C500 能正确执行这一 BN 前向；之前将能力返回 false 只是在绕开尚未接通的路径。
+最后一组全部有限，最大绝对误差 `4.59600e-6`，5 次输出 SHA-256 均为 `71563a4693356d43adae0bd3c15f9629355c9d434e62a2218da3145fcdcca3e5`。[原始结果](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/replay-linked/result.json)、[结果审计](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/cooperative-launch-2026-12-10/audit.json)。这组实验保留了跨块归约，直接证明 C500 能正确执行这一 BN 前向；之前将能力返回 false 只是在绕开尚未接通的路径。
 
 #### 框架修复应覆盖的范围
 
@@ -334,11 +334,11 @@ MetaX 未加 mcDNN 开关的复验中，NRTRLoss 分量在第 2 步已经出现�
 
 在当前安装的 mcDNN 库中确认存在 `MCDNN_USE_DETERMINISTIC_ALGO` 开关；设置为 1 后，该固定 batch 的全部 262 组首步参数梯度与三个前向输出逐元素一致，3 步的 CTC/NRTR/总 Loss 也一致。但上表的完整多尺度复验仍失败，说明它只能解决已测形状中的一部分非确定性，**不能把该开关列为完整修复**。完整序列第二批的 Loss 差异发生在首次非零学习率更新之前，不能全归因于优化器累积舍入误差。
 
-证据：[未加 mcDNN 开关的首步比较](results/metax-c500/alignment-2026-12-09/gradient-repeat-comparison.json)、[37 组差异梯度](results/metax-c500/alignment-2026-12-09/gradient-repeat-differing-tensors.json)、[启用开关的固定 batch 比较](results/metax-c500/alignment-2026-12-09/gradient-deterministic-comparison.json)、[相应环境与启动命令](results/metax-c500/alignment-2026-12-09/run-gradient-deterministic.sh)、[Paddle flag 实际读回与库指纹](results/metax-c500/alignment-2026-12-09/precision-runtime.json)。完整复验的逐步数据和最终 state 哈希见各 `dynamic-repeat*`、`dynamic-deterministic*` 目录。
+证据：[未加 mcDNN 开关的首步比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/gradient-repeat-comparison.json)、[37 组差异梯度](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/gradient-repeat-differing-tensors.json)、[启用开关的固定 batch 比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/gradient-deterministic-comparison.json)、[相应环境与启动命令](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/run-gradient-deterministic.sh)、[Paddle flag 实际读回与库指纹](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/precision-runtime.json)。完整复验的逐步数据和最终 state 哈希见各 `dynamic-repeat*`、`dynamic-deterministic*` 目录。
 
 对第二批 `[5,3,48,320]` 单独做相同 fixture 的前后向复验时，即使启用 mcDNN 开关，两个 CTC 分支输出仍逐元素一致，而 NRTR logits 最大绝对差为 **6.07967e-6**，全部梯度相对 L2 差为 **1.80874e-7**。进一步在不计算梯度、不执行优化器的情况下，对 NRTR 子层记录输入、输出：首个差异位于 **`head.gtc_head.decoder.0.mlp.fc2` 的输出**，最大绝对差 **1.19209e-7**；该 Linear 的输入 `[5,16,1536]` 完全一致。差异经后续 decoder 扩大到 logits 约 **6.67572e-6**。这排除了“先由反向误差更新权重再导致前向不同”作为该最小现象的解释。层 hook 会同步设备张量，因此这里单独标记为带同步的前向定位实验。
 
-证据：[高 48 batch 前后向复验](results/metax-c500/alignment-2026-12-09/gradient48-deterministic-comparison.json)、[NRTR 层级首个差异](results/metax-c500/alignment-2026-12-09/nrtr-trace-comparison.json)、[层级跟踪脚本](probe_nrtr_repro.py)。
+证据：[高 48 batch 前后向复验](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/gradient48-deterministic-comparison.json)、[NRTR 层级首个差异](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/nrtr-trace-comparison.json)、[层级跟踪脚本](probe_nrtr_repro.py)。
 
 将该 Linear 的真实输入、权重、bias 再提取为独立 fixture（`x=[5,16,1536]`、`weight=[1536,384]`、`bias=[384]`），在没有模型、BN、Dropout、反向或优化器的情况下连续重复 10 次，两个独立进程得到相同结论：
 
@@ -348,7 +348,7 @@ MetaX 未加 mcDNN 开关的复验中，NRTRLoss 分量在第 2 步已经出现�
 | `matmul(x, weight) + bias` | 10 / 10 | 2.38419e-7 |
 | 展平为 `[80,1536]` 后 `matmul + bias` | 10 / 10 | 2.38419e-7 |
 
-这已独立复现 **MetaX 原生 FP32 Linear/MatMul 输出不逐位确定**，但 `2.38e-7` 的量级可能来自并行归约顺序及浮点舍入；现有证据不足以认定为实现错误，也没有证明它是完整训练轨迹偏差的主因。此前直接称该路径“待修复”的表述过强，应修正为待评估的数值重复性现象。真实 fixture 的 SHA-256 为 `84cfcbab353661d354e200b4c07aba1335d01a3c37edaa481feafc7983241661`。证据：[最小复现脚本](probe_linear_repro.py)、[第一次结果](results/metax-c500/alignment-2026-12-09/linear-repeat1/result.json)、[第二次结果](results/metax-c500/alignment-2026-12-09/linear-repeat2/result.json)、[fixture 来源与指纹](results/metax-c500/alignment-2026-12-09/linear-fixture-manifest.json)。
+这已独立复现 **MetaX 原生 FP32 Linear/MatMul 输出不逐位确定**，但 `2.38e-7` 的量级可能来自并行归约顺序及浮点舍入；现有证据不足以认定为实现错误，也没有证明它是完整训练轨迹偏差的主因。此前直接称该路径“待修复”的表述过强，应修正为待评估的数值重复性现象。真实 fixture 的 SHA-256 为 `84cfcbab353661d354e200b4c07aba1335d01a3c37edaa481feafc7983241661`。证据：[最小复现脚本](probe_linear_repro.py)、[第一次结果](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/linear-repeat1/result.json)、[第二次结果](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/linear-repeat2/result.json)、[fixture 来源与指纹](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/linear-fixture-manifest.json)。
 
 原生 MetaX 基线自身存在逐位重复性差异，因此不能把所有 Dyn/CINN 或跨平台轨迹差异都归因于 CINN；同样，不能仅凭微小 Linear 差异推导其必须修复或阻断后续精度验证。当前优先处理第 6 节已确认的大幅 BN 数值错误，再结合重复实验和验证集指标评估长程训练漂移。A100 自身的 Dyn/CINN 长程轨迹差异也仍保留为独立未通过项。
 
@@ -381,11 +381,11 @@ MetaX 未加 mcDNN 开关的复验中，NRTRLoss 分量在第 2 步已经出现�
 
 关闭 Dropout 的跨平台 Dyn 对照同样未通过：564 / 789 点超容差，首次出现在第 86 步。由此不能把全部剩余误差归因于随机层。本轮已解决阻止 MetaX 完整训练的 BN 异常；MetaX 原生基线重复性问题尚未解决，约百步后逐渐放大的轨迹差异尚未完成归因，**训练精度状态仍为未对齐**。单轮训练处于 5-epoch warmup 内，未验证最终收敛，也不将这些含回放、哈希和同步的耗时计为性能结果。
 
-原始数据和分量 Loss 统计见 [完整轨迹审计](results/alignment-audit-replay-2026-12-09.json)、[MetaX 修复版完成记录](results/metax-c500/alignment-2026-12-09/cinn-native-bn/completed.json)、[A100 BN 绕过版完成记录](results/a100/alignment-2026-12-09/cinn-native-bn/completed.json)。比较器会拒绝未完成训练/验证、输入哈希不同、初始 state 不同或学习率不同的记录；这些拒绝分支已实测，[检查结果](results/a100/alignment-2026-12-09/comparator-check.json)。运行入口版本差异单独记录，模型源码、输入、权重与配置一致性仍严格核验。
+原始数据和分量 Loss 统计见 [完整轨迹审计](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/alignment-audit-replay-2026-12-09.json)、[MetaX 修复版完成记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/cinn-native-bn/completed.json)、[A100 BN 绕过版完成记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/cinn-native-bn/completed.json)。比较器会拒绝未完成训练/验证、输入哈希不同、初始 state 不同或学习率不同的记录；这些拒绝分支已实测，[检查结果](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppocrv4_server_rec/results/a100/alignment-2026-12-09/comparator-check.json)。运行入口版本差异单独记录，模型源码、输入、权重与配置一致性仍严格核验。
 
 最近一组 MetaX Dyn/CINN 的尾部 50 步均值相对差只有 **0.356%**，但仍有 544 个原始总 Loss 点超容差；尾均值会掩盖逐步漂移。图中 MetaX 主对比使用 mcDNN 开关实验，重复性参考线使用未加该开关的两个独立动态图任务；柱图均为单次结果，不代表稳定均值。
 
-![完整训练轨迹误差及验证准确率](results/metax-c500/alignment-2026-12-09/training-trajectory.png)
+![完整训练轨迹误差及验证准确率](https://raw.githubusercontent.com/Kafka-Hatsune/Baidu_HIT_CiNN/results/ppocrv4_server_rec/results/metax-c500/alignment-2026-12-09/training-trajectory.png)
 
 ## 9. 复现入口
 

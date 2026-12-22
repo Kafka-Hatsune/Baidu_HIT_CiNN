@@ -1,5 +1,9 @@
 # DINOv3 ViT-S/16 encoder：Dyn / CINN 双平台测试
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+>
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/dinov3_encoder/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
 源码来自 [PaddleClas PR #3401](https://github.com/PaddlePaddle/PaddleClas/pull/3401)，固定提交 `1ce866e67db55ae21761acbf7df1d3f466fe0936`。截至 2026-12-08，该 PR 仍未合并。完整源文件及许可证保存在 `upstream/`，来源和 SHA-256 见 `source.json`。
 
 采用原始 ViT-S/16：12 层、384 维、6 个注意力头、4 个 register token、卷积 patch embedding 和二维 RoPE。输入 224×224，推理输出全部 201 个归一化 token。训练附加固定 NumPy 种子初始化的 1000 类线性分类头，更新全部 encoder 参数，以真实 ImageNet 标签计算交叉熵。这是 encoder 的监督微调数值与性能测试；训练 Loss 不代表 DINO 自监督预训练损失。

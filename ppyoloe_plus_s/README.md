@@ -1,10 +1,14 @@
 # PP-YOLOE_plus-S（PaddleX 官方检测模型）
 
-最新 MetaX mcDNN TF32 对照已完成四次 525 步训练，全部 Loss 有限。默认 / 关闭开关仍分别有 450 / 439 个日志点超限，实际训练输入、初始优化器参数和学习率已核验一致。固定图像推理则在关闭开关后，对历史 A100 的 top-50 分数差降至 1.06e-6 / 1.34e-6，均通过现有判据。[开关对照、四条曲线与详细日志](results/metax-c500/tf32-alignment-2026-12-11/README.md) · [标准双平台汇总](../reports/vision_models_status_2026-12-09.md)
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+>
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/ppyoloe_plus_s/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
+最新 MetaX mcDNN TF32 对照已完成四次 525 步训练，全部 Loss 有限。默认 / 关闭开关仍分别有 450 / 439 个日志点超限，实际训练输入、初始优化器参数和学习率已核验一致。固定图像推理则在关闭开关后，对历史 A100 的 top-50 分数差降至 1.06e-6 / 1.34e-6，均通过现有判据。[开关对照、四条曲线与详细日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/tf32-alignment-2026-12-11/README.md) · [标准双平台汇总](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/reports/vision_models_status_2026-12-09.md)
 
 以下为旧版归档说明，保留其 NaN 故障和原始证据。
 
-下述 MetaX 训练数据来自 **2026-12-09 重跑**：Dyn 完成 525 步；CINN 虽记录 525 步且返回码为 0，但从**第 3 条记录（零基 step=2）起出现 NaN**，共 523 条非有限 Loss，判定为训练发散。旧的 2026-11-24 归档保存在 [history/2026-11-24](results/metax-c500/history/2026-11-24/README.md)。A100 训练和两端推理仍引用 2026-12-04 归档。
+下述 MetaX 训练数据来自 **2026-12-09 重跑**：Dyn 完成 525 步；CINN 虽记录 525 步且返回码为 0，但从**第 3 条记录（零基 step=2）起出现 NaN**，共 523 条非有限 Loss，判定为训练发散。旧的 2026-11-24 归档保存在 [history/2026-11-24](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/history/2026-11-24/README.md)。A100 训练和两端推理仍引用 2026-12-04 归档。
 
 ## 测试说明
 
@@ -31,7 +35,7 @@ MetaX Dyn 末步 Loss 为 1.441272。CINN 前两条 Loss 为 4.761501、4.709795
 
 曲线保留全部记录；NaN 不替换为零，虚线标明首次非有限 Loss：
 
-![MetaX 训练 Loss](results/metax-c500/training-loss.png)
+![MetaX 训练 Loss](https://raw.githubusercontent.com/Kafka-Hatsune/Baidu_HIT_CiNN/results/ppyoloe_plus_s/results/metax-c500/training-loss.png)
 
 UTC 起止时间（北京时间加 8 小时）：
 
@@ -76,9 +80,9 @@ python compare_train.py --metax-dir "$RESULTS_DIR/metax-c500" \
 
 ## 结果文件
 
-- [训练比较 JSON](results/metax-c500/training-comparison.json)、[曲线 CSV](results/metax-c500/training-loss.csv)、[曲线 PNG](results/metax-c500/training-loss.png)。
-- MetaX Dyn：[完整日志](results/metax-c500/dynamic-train/train.log)、[训练摘要](results/metax-c500/dynamic-train/train.json)、[运行记录](results/metax-c500/dynamic-train/launch.json)。
-- MetaX CINN：[完整日志](results/metax-c500/cinn-train/train.log)、[训练摘要](results/metax-c500/cinn-train/train.json)、[运行记录](results/metax-c500/cinn-train/launch.json)。
+- [训练比较 JSON](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/training-comparison.json)、[曲线 CSV](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/training-loss.csv)、[曲线 PNG](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/training-loss.png)。
+- MetaX Dyn：[完整日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/dynamic-train/train.log)、[训练摘要](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/dynamic-train/train.json)、[运行记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/dynamic-train/launch.json)。
+- MetaX CINN：[完整日志](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/cinn-train/train.log)、[训练摘要](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/cinn-train/train.json)、[运行记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/cinn-train/launch.json)。
 - 本次入库时另存 `losses.npz`、`driver.log`、`exit_code`、`dataset-files.json`、设备快照、实际配置；`artifacts.json` 记录文件和初始 checkpoint 的 SHA-256。
-- [A100 训练数据](results/a100/)、[MetaX 推理比较](results/metax-c500/comparison.json)、[A100 推理比较](results/a100/comparison.json)。
-- [七个视觉模型汇总](../reports/vision_models_status_2026-12-09.md)、[旧训练归档](results/metax-c500/history/2026-11-24/README.md)。
+- [A100 训练数据](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/ppyoloe_plus_s/results/a100)、[MetaX 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/comparison.json)、[A100 推理比较](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/a100/comparison.json)。
+- [七个视觉模型汇总](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/reports/vision_models_status_2026-12-09.md)、[旧训练归档](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/ppyoloe_plus_s/results/metax-c500/history/2026-11-24/README.md)。

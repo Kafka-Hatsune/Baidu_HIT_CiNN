@@ -1,5 +1,7 @@
 # XPINN 2D Poisson CINN 复现（PaddleScience case）
 
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/xpinn/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
 单卡、FP32、关闭 TF32。模型与合成批次复用 `$PADDLE_PSCI_DIR/test/cinn/cases/xpinn.py`（上游 CINN 测试套件用例），
 本目录只负责两种执行方式、固定权重/输入和结果记录：
 

@@ -1,6 +1,8 @@
 # EarthFormer CuboidTransformer CINN 复现（PaddleScience case）
 
-单卡、FP32、关闭 TF32。模型与合成批次复用 `$PADDLE_PSCI_DIR/test/cinn/cases/earthformer.py`（上游 CINN 测试套件
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/earthformer/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
+单卡、FP32、关闭 TF32。模型和合成批次的定义来自 `$PADDLE_PSCI_DIR/test/cinn/cases/earthformer.py`（上游 CINN 测试套件
 用例），本目录只负责两种执行方式、固定权重/输入和结果记录：
 
 - dynamic：动态图前向（`no_grad`）；
@@ -21,9 +23,11 @@
 
 ## 权重与输入
 
-不使用外部权重。dynamic 在 CPU 上以固定种子初始化模型和批次，写入
-`results/dynamic-infer/{init.pdparams,inputs.npz}`，cinn 自动复用；`inference.json` 的
-`weights_sha256` / `inputs_sha256` 用于跨平台确认（A100 侧用 `CHECKPOINT_DIR`、`INPUTS_NPZ` 指定）。
+两端的 Paddle 构建曾在相同 CPU 种子下生成不同的海温序列。Shell 入口默认按需下载[固定输入](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/earthformer/data)，校验字节数和 SHA-256。推理取 `inputs.npz`，训练取 `batch.npz` 和 `batch.json`，二者的 `sst_data` 逐元素一致。该输入按种子 `20261119` 从上游用例重新生成，与历史 C500 输入一致。可用 `python3 prepare_inputs.py` 预取，`python3 prepare_inputs.py --check` 离线复核。
+
+显式设置的 `INPUTS_NPZ` 或 `BATCH_NPZ` 优先，其次是同一结果目录内已有的 dynamic 输入。使用 `EARTHFORMER_INPUT_MODE=generate` 可沿用原始 CPU 合成逻辑，无需下载。重测不同来源时请使用独立的 `RESULTS_DIR`。
+
+模型仍在 CPU 上按种子初始化，未提供权重时 dynamic 将 `init.pdparams` 写入结果目录，CINN 自动复用。跨 Paddle 构建对比请用 `CHECKPOINT_DIR` 共享同一份 `init.pdparams`，并核对 `weights_sha256` 和 `inputs_sha256`。
 
 ## 运行
 

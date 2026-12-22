@@ -20,6 +20,7 @@ if [[ -n $(git -C "$PADDLEFORMERS_DIR" status --porcelain --untracked-files=no) 
 fi
 PYTHON_BIN=${PYTHON_BIN:-python}
 export CUDA_VISIBLE_DEVICES=${GPU_ID:-0}
+"$PYTHON_BIN" "$here/prepare_inputs.py"
 "$PYTHON_BIN" "$here/verify_assets.py" "$CHECKPOINT_DIR"
 output_root=${RESULTS_DIR:-$here/results}
 mkdir -p "$output_root"

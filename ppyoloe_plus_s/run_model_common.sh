@@ -8,7 +8,12 @@ MODE=${MODE:-dynamic}
 PYTHON_BIN=${PYTHON_BIN:-python}
 case "$MODE" in dynamic|cinn) ;; *) echo "MODE must be dynamic or cinn"; exit 2 ;; esac
 [[ -f "$CHECKPOINT_DIR/inference.json" ]] || { echo "Missing inference.json under $CHECKPOINT_DIR"; exit 2; }
-"$PYTHON_BIN" "$here/verify_assets.py" "$CHECKPOINT_DIR"
+if [[ -z ${INPUTS_NPZ:-} ]]; then
+    "$PYTHON_BIN" "$here/prepare_inputs.py"
+    "$PYTHON_BIN" "$here/verify_assets.py" "$CHECKPOINT_DIR"
+else
+    "$PYTHON_BIN" "$here/verify_assets.py" "$CHECKPOINT_DIR" --weights-only
+fi
 
 output_root=${RESULTS_DIR:-$here/results}
 mkdir -p "$output_root"
@@ -20,7 +25,7 @@ if [[ "$MODE" = cinn ]]; then
     grep -q 'Compiling subgraph with CINN backend' "$output.log" || { echo 'CINN did not compile any subgraph'; exit 4; }
 fi
 
-# Small results for cross-platform alignment go to results/<platform> (committed).
+# Small results for cross-platform alignment go to results/<platform> for the results branch.
 platform=$("$PYTHON_BIN" "$here/archive.py" platform | tail -n1)
 archive="$output_root/$platform"
 "$PYTHON_BIN" "$here/archive.py" infer --src "$output" --log "$output.log" --dest "$archive/$MODE-infer"

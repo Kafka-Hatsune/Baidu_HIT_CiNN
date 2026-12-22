@@ -1,5 +1,7 @@
 # Gemma3 动态图/CINN 复现说明
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+
 本文件描述 Gemma3 的模型专属要求；通用目录、入口参数和运行产物见仓库根目录 README.md。
 
 ## 1. 入口和文件职责
@@ -62,7 +64,7 @@ nvidia-smi
 
 ~~~bash
 git clone <PADDLEFORMERS_URL> /path/to/PaddleFormers
-git clone <TEST_REPOSITORY_URL> /path/to/model-test-suite
+git clone --single-branch --branch main https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN.git /path/to/model-test-suite
 git -C /path/to/PaddleFormers checkout 941b463475ef0bbb3f88e2d1e1bcee4181f98e0b
 ~~~
 

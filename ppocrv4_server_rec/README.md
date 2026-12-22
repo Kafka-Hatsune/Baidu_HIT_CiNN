@@ -1,5 +1,7 @@
 # PP-OCRv4_server_rec（PaddleX 官方文本识别模型）
 
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/ppocrv4_server_rec/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
 - **来源**：PaddleX 3.7 官方模型 `PP-OCRv4_server_rec`，文本识别（CTC），输入 48×320。架构来自
   `paddlex/configs/modules/text_recognition/PP-OCRv4_server_rec.yaml`。
 - **推理依赖**：`paddle.inference`（PIR / `enable_cinn()`），官方权重 `inference.json`+`inference.pdiparams`。
@@ -91,4 +93,4 @@ python audit_training.py --output results/alignment-audit-2026-12-09.json
   识别训练使用 CTC + NRTR MultiLoss；尚无证据将本次差异归因于检测模型的 BCE 问题。
 - **PaddleOCR 的 MetaX 设备名 bug**：由 `patch.sh` 的 `ocr_metax_device` 修正（见上「源码补丁」）。
 - 不在 METAX_GPU_WHITELIST，`train.sh` 已设 `PADDLE_PDX_DISABLE_DEV_MODEL_WL=true`。
-- `results/` 下的完整产物只留本地；`train.sh` / `run_model*.sh` 跑完自动把小型对齐结果（train.log、losses.npz、train.json、inference.json、≤2 MiB 的 outputs.npz、comparison.*）归档到 `results/<platform>/` 入库。platform 自动识别（CUDA 取 GPU 型号如 `a100`，`metax_gpu`→`metax-c500`），`CINN_PLATFORM` 可覆盖。
+- `results/` 下的完整产物只留本地；`train.sh` / `run_model*.sh` 跑完自动把小型对齐结果（train.log、losses.npz、train.json、inference.json、≤2 MiB 的 outputs.npz、comparison.*）整理到本机的 `results/<platform>/`，需要保留时另行提交到 `results` 分支。platform 自动识别（CUDA 取 GPU 型号如 `a100`，`metax_gpu`→`metax-c500`），`CINN_PLATFORM` 可覆盖。

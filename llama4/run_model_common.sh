@@ -9,6 +9,7 @@ task=${TASK:-all}
 case "$mode" in dynamic|cinn) ;; *) echo "Expected MODE=dynamic or cinn" >&2; exit 2 ;; esac
 case "$task" in train|infer|all) ;; *) echo "Expected TASK=train, infer or all" >&2; exit 2 ;; esac
 : "${PADDLEFORMERS_DIR:?Set PADDLEFORMERS_DIR to the pinned source directory}"
+"${PYTHON_BIN:-python}" "$here/prepare_inputs.py"
 
 export PYTHONPATH="$PADDLEFORMERS_DIR${PYTHONPATH:+:$PYTHONPATH}"
 export NVIDIA_TF32_OVERRIDE=0 FLAGS_cudnn_deterministic=true OMP_NUM_THREADS=1

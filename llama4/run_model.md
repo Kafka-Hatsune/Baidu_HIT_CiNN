@@ -1,5 +1,9 @@
 # Llama4 text tiny 动态图/CINN 复现
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+>
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/llama4/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
 ## 目录与入口
 
 | 文件或目录 | 用途 |
@@ -40,8 +44,8 @@ FP32，单卡，batch 1。NumPy 按固定种子 20260922 初始化权重，AdamW
 
 | 平台 | Dyn 最终 Loss | CINN 最终 Loss | Dyn 最大绝对 logits | CINN 最大绝对 logits | logits 最大绝对误差 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [MXC500](results/metax-c500/comparison.json) | 7.276876 | 7.276875 | 0.549112 | 0.549112 | 2.757e-07 |
-| [A100](results/a100/comparison.json) | 7.276898 | 7.276898 | 0.549151 | 0.549151 | 8.941e-08 |
+| [MXC500](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/llama4/results/metax-c500/comparison.json) | 7.276876 | 7.276875 | 0.549112 | 0.549112 | 2.757e-07 |
+| [A100](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/llama4/results/a100/comparison.json) | 7.276898 | 7.276898 | 0.549151 | 0.549151 | 8.941e-08 |
 
 以 A100 为基准，两端 CINN 最终 Loss 的相对误差为 3.276e-06。推理误差取完整 logits 逐元素绝对差的最大值。
 
@@ -54,7 +58,7 @@ FP32，单卡，batch 1。NumPy 按固定种子 20260922 初始化权重，AdamW
 
 单项结果可用 `python compare.py "$RESULTS_DIR" --task train --report "$RESULTS_DIR/comparison-train.json"` 比较并保存，推理使用 `--task infer`。
 
-在本目录运行 `python compare.py`，即可用 NumPy 从两端的逐步 Loss、逐次耗时和完整 logits 重算 8 组运行的对照值。`python compare.py results/metax-c500 results/a100` 输出两平台同模式的比较。各次运行的完整日志为 `results/<平台>/<模式>-<任务>/run.log`，同级 `data/` 含指标、初始权重与输入哈希，以及推理的 `logits.npy`。[跨平台对照与测试条件](results/comparison.json) · [MXC500 原始记录](results/metax-c500/) · [A100 原始记录](results/a100/)
+在本目录运行 `python compare.py`，即可用 NumPy 从两端的逐步 Loss、逐次耗时和完整 logits 重算 8 组运行的对照值。`python compare.py results/metax-c500 results/a100` 输出两平台同模式的比较。各次运行的完整日志为 `results/<平台>/<模式>-<任务>/run.log`，同级 `data/` 含指标、初始权重与输入哈希，以及推理的 `logits.npy`。[跨平台对照与测试条件](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/llama4/results/comparison.json) · [MXC500 原始记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/llama4/results/metax-c500) · [A100 原始记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/llama4/results/a100)
 
 ## 使用外部 checkpoint 的历史测试
 
@@ -128,4 +132,4 @@ checkpoint/optimizer/RNG每500步及结束保存；RESUME只能加载可信来�
 
 本次交付入口只做短程训推及续训接口回归，不宣称重新执行30000步；已有长跑证据与新入口回归分开记录。
 
-2026-10-07 本地入口回归通过：动态/CINN均20步训练且均完成独立推理；共同初始权重哈希一致，20步loss最大差9.54e-7、首步梯度最大差9.54e-7，无非零梯度消失。推理输入/参数哈希与历史实验一致，logits最大差3.58e-6；本轮推理中位6.719/1.046ms，仅作入口回归，不替换三组正式复核。动态恢复从step20正确继续执行step20、21。CINN训练与推理日志均有编译标志，进程正常退出。原始本地日志未提交；本目录的reference_results提供历史三组复核摘要。
+2026-10-07 本地入口回归通过：动态/CINN均20步训练且均完成独立推理；共同初始权重哈希一致，20步loss最大差9.54e-7、首步梯度最大差9.54e-7，无非零梯度消失。推理输入/参数哈希与历史实验一致，logits最大差3.58e-6；本轮推理中位6.719/1.046ms，仅作入口回归，不替换三组正式复核。动态恢复从step20正确继续执行step20、21。CINN训练与推理日志均有编译标志，进程正常退出。原始本地日志未提交；[results 分支的 reference_results](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/llama4/reference_results) 提供历史三组复核摘要。

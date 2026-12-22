@@ -2,10 +2,9 @@
 
 The model, batch and loss come from $PADDLE_PSCI_DIR/test/cinn/cases, so the
 training semantics (Adam, learning rate, PDE residual loss, dropout disabled)
-match PaddleScience's own CINN harness. Weights and the batch are created on
-CPU with a fixed seed and dumped, so dynamic and CINN runs (and A100 vs MetaX)
-start from bit-identical parameters and data and their per-step losses can be
-compared.
+match PaddleScience's own CINN harness. The shell runner supplies a pinned
+batch unless local generation is requested. Pass the same checkpoint to both
+platforms when comparing different Paddle builds.
 
 Steps are split like the upstream harness: `warmup` leading steps are excluded
 from the timing, `iters` more steps are timed; every step's loss is recorded.
@@ -14,6 +13,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import statistics
 import sys
 import time
@@ -124,7 +124,7 @@ class LossNet(paddle.nn.Layer):
 
 target = resolve_device(args.device)
 
-# --- model and batch on CPU, so the RNG stream is platform independent
+# --- initialise the model on CPU before generating or loading the batch
 paddle.set_device("cpu")
 paddle.seed(spec["seed"])
 np.random.seed(spec["seed"])
@@ -142,8 +142,8 @@ if args.batch:
     if flags_src.is_file() and flags_src != (args.output / "batch.json"):
         (args.output / "batch.json").write_text(flags_src.read_text())
         batch_path = args.output / "batch.npz"
-        with np.load(args.batch) as stored:
-            np.savez(batch_path, **{key: stored[key] for key in stored.files})
+        # Repacking the same arrays with a different NumPy can change batch_sha256.
+        shutil.copyfile(args.batch, batch_path)
 else:
     inputs_cpu, labels_cpu = case.build_batch()
     save_batch(args.output / "batch.npz", inputs_cpu, labels_cpu)
@@ -202,7 +202,8 @@ for step in range(total_iters):
     optimizer.clear_grad()
     for tensor in grad_inputs:
         tensor.clear_gradient()
-    paddle.device.synchronize()
+    if target != "cpu":
+        paddle.device.synchronize()
     times.append(time.perf_counter() - start)
     losses.append(float(loss))
 

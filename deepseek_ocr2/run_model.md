@@ -1,5 +1,7 @@
 # deepseek_ocr2 图文 CINN 复现
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+
 用于框架测试的随机 tiny、FP32、关闭TF32、单卡batch1；20张训练/4张留出真实图片，类别ID数字token任务，不是原模型caption/OCR/安全质量评测。模型结构和预处理固定在run_model.py，运行生成config/；不更换成完整模型。保留原模型视觉/projector no_grad，非全参数训练。视觉Qwen层、文本attention和dense MLP编译；SAM、MoE和组装动态。关闭视觉KV cache避免反复追踪，config.get留在Python。图像192×192/patch4，144 query。
 
 ## 环境与资产

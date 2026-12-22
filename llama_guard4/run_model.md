@@ -1,5 +1,9 @@
 # Llama Guard4 图文 tiny 动态图/CINN
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+>
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/llama_guard4/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
 ## 目录与入口
 
 | 文件或目录 | 用途 |
@@ -40,8 +44,8 @@ FP32，单卡，batch 1。NumPy 按固定种子 20260922 初始化权重，AdamW
 
 | 平台 | Dyn 最终 Loss | CINN 最终 Loss | Dyn 最大绝对 logits | CINN 最大绝对 logits | logits 最大绝对误差 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [MXC500](results/metax-c500/comparison.json) | 1.139786 | 1.139784 | 0.839650 | 0.839650 | 5.99e-06 |
-| [A100](results/a100/comparison.json) | 1.139791 | 1.139791 | 0.839521 | 0.839522 | 3.576e-07 |
+| [MXC500](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/llama_guard4/results/metax-c500/comparison.json) | 1.139786 | 1.139784 | 0.839650 | 0.839650 | 5.99e-06 |
+| [A100](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/llama_guard4/results/a100/comparison.json) | 1.139791 | 1.139791 | 0.839521 | 0.839522 | 3.576e-07 |
 
 以 A100 为基准，两端 CINN 最终 Loss 的相对误差为 5.962e-06。推理误差取完整 logits 逐元素绝对差的最大值。
 
@@ -54,7 +58,7 @@ FP32，单卡，batch 1。NumPy 按固定种子 20260922 初始化权重，AdamW
 
 单项结果可用 `python compare.py "$RESULTS_DIR" --task train --report "$RESULTS_DIR/comparison-train.json"` 比较并保存，推理使用 `--task infer`。
 
-在本目录运行 `python compare.py`，即可用 NumPy 从两端的逐步 Loss、逐次耗时和完整 logits 重算 8 组运行的对照值。`python compare.py results/metax-c500 results/a100` 输出两平台同模式的比较。各次运行的完整日志为 `results/<平台>/<模式>-<任务>/run.log`，同级 `data/` 含指标、初始权重与输入哈希，以及推理的 `logits.npy`。[跨平台对照与测试条件](results/comparison.json) · [MXC500 原始记录](results/metax-c500/) · [A100 原始记录](results/a100/)
+在本目录运行 `python compare.py`，即可用 NumPy 从两端的逐步 Loss、逐次耗时和完整 logits 重算 8 组运行的对照值。`python compare.py results/metax-c500 results/a100` 输出两平台同模式的比较。各次运行的完整日志为 `results/<平台>/<模式>-<任务>/run.log`，同级 `data/` 含指标、初始权重与输入哈希，以及推理的 `logits.npy`。[跨平台对照与测试条件](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/llama_guard4/results/comparison.json) · [MXC500 原始记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/llama_guard4/results/metax-c500) · [A100 原始记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/llama_guard4/results/a100)
 
 ## 使用外部 checkpoint 的历史测试
 

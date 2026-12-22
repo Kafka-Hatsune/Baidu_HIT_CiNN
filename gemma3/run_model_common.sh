@@ -143,6 +143,10 @@ run_task() {
   fi
 
   data_value=$(resolve_path "${data_value}")
+  case "${data_value}" in
+    "${SCRIPT_DIR}/data/train"|"${SCRIPT_DIR}/data/eval")
+      "${PYTHON_BIN}" "${SCRIPT_DIR}/prepare_inputs.py" --prefix "data/${data_value##*/}/" ;;
+  esac
   output=$(resolve_path "${output}")
   log=$(resolve_path "${log}")
   mkdir -p "$(dirname -- "${output}")" "$(dirname -- "${log}")"

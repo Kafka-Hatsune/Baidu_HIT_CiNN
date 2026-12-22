@@ -16,6 +16,7 @@ case "$YOLO11_BN_FORWARD_BLACKLIST" in on|off) ;; *) echo 'Expected YOLO11_BN_FO
 python_bin=${PYTHON_BIN:-python}
 export CHECKPOINT_PATH=${CHECKPOINT_PATH:-${CHECKPOINT_DIR:+$CHECKPOINT_DIR/initial.pdparams}}
 export CHECKPOINT_PATH=${CHECKPOINT_PATH:-$here/.cache/YOLO11_cls_n_pretrained.pdparams}
+"$python_bin" "$here/prepare_inputs.py"
 "$python_bin" "$here/prepare_assets.py" --checkpoint "$CHECKPOINT_PATH"
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT

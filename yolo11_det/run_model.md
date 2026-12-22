@@ -1,5 +1,9 @@
 # YOLO11-n 目标检测：Dyn / CINN 双平台测试
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+>
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/yolo11_det/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
 源码来自 [PaddlePaddle/PaddleYOLO](https://github.com/PaddlePaddle/PaddleYOLO/tree/d33257e0b91566006807094a7ea7c09a0a5491be/configs/yolo11)，固定提交 `d33257e0b91566006807094a7ea7c09a0a5491be`，配置为 `configs/yolo11/yolo11_n_600e_coco.yml`。本目录测试完整的 80 类目标检测网络。仓库已有 `yolo11/` 为独立的分类模型测试。
 
 ## 本目录文件

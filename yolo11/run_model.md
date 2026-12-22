@@ -1,5 +1,9 @@
 # YOLO11-cls-n：A100 / MetaX Dyn 与 CINN
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+>
+> 历史记录见 [results 分支](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/yolo11/results)。文中读取历史 `results/` 的命令请在该分支的模型目录执行。
+
 本目录是 **YOLO11-cls-n 分类版**，保留完整 1000 类分类头。`../yolo11_det/` 是 YOLO11-n 目标检测版，权重、数据、损失和性能不可混用。本次正式双平台回归取代此前仅有短测说明、未归档双平台详细日志的分类记录。
 
 ## 说明
@@ -7,7 +11,7 @@
 - 上游：[PaddlePaddle/PaddleClas](https://github.com/PaddlePaddle/PaddleClas/blob/0d029b6b57b169a7c5c4896ed94be057c5be6f67/ppcls/arch/backbone/model_zoo/yolo11.py)，固定提交 `0d029b6b57b169a7c5c4896ed94be057c5be6f67`。原始文件及 Apache-2.0 许可证保存在 `upstream/`，来源、权重 URL 和 SHA-256 见 `source.json`。旧入口的 `7ba94cf...` 无法通过官方仓库固定链接获取，因此改为可公开核验的官方提交。
 - `patches/standalone-import.patch` 仅去掉 PaddleClas 权重下载器的相对导入，供独立加载原始模型文件使用；实际以 `pretrained=False` 建模，再严格核验并载入官方 checkpoint。forward、层结构、算子、BatchNorm 和分类头均未修改。补丁应用在临时目录中；运行时还会检查应用后的整个文件内容。
 - 两端使用相同官方权重（11,306,446 字节，SHA-256 `13f11293e750702294e369a7eab16ff6eb8cf53cc723732b9d3c015e2c107710`）。训练从官方权重开始；独立推理也从同一官方权重开始，不使用各端微调后的权重。
-- 输入为随仓库提供的 `data/data.npz`：320 张训练图、16 张留出验证图，RGB 224×224，像素 `/255`，无随机增强；保留原 ImageNet 1000 类标签。**训练图实际只覆盖 10 类，每类 32 张**；这是历史 ImageNet100 子集截取出来的数值回归输入，不是完整的 100 类数据，更不是全量 ImageNet 评测。`data/manifest.json` 保留原始文件名及预处理；`full_dataset_reference.json` 仅是历史 3200/800 张长跑数据的索引，本次没有使用该大数据包。
+- 输入为按需下载的 `data/data.npz`：320 张训练图、16 张留出验证图，RGB 224×224，像素 `/255`，无随机增强；保留原 ImageNet 1000 类标签。**训练图实际只覆盖 10 类，每类 32 张**；这是历史 ImageNet100 子集截取出来的数值回归输入，不是完整的 100 类数据，更不是全量 ImageNet 评测。`data/manifest.json` 保留原始文件名及预处理；[full_dataset_reference.json](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/yolo11/full_dataset_reference.json) 仅是历史 3200/800 张长跑数据的索引，本次没有使用该大数据包。
 - FP32，无 AMP；batch=16，seed=20260915；训练为完整模型全参数微调，AdamW，lr=1e-5、weight_decay=0.01，cross entropy。每 20 步按 `seed+epoch` 对 320 张图进行确定性洗牌，保存全部批次索引及哈希。默认允许 Paddle 分解 BN 前向。设 `YOLO11_BN_FORWARD_BLACKLIST=on` 可复现保留原生 BN 前向的对照。两种设置均使用空的 `FLAGS_deny_cinn_ops`。
 - Dyn 为原生 eager 调用；CINN 对完整分类网络执行 `paddle.jit.to_static(full_graph=True, backend="CINN")`。训练 CE、优化器逻辑在网络调用之外，两种模式一致。
 - 同时关闭 `NVIDIA_TF32_OVERRIDE`、`MCDNN_TF32_OVERRIDE` 和 Paddle TF32 flags；打开确定性卷积，`OMP_NUM_THREADS=1`、CINN 编译线程 1。保存运行前后 GPU 状态和 CPU governor，便于识别 powersave、GPU 占用等性能因素；不自动改全机频率设置。
@@ -55,9 +59,9 @@ python yolo11/compare.py
 
 表中训练值为末步 Loss，推理值为 logits 最大绝对值，推理误差为全部 logits 最大绝对差。耗时取同步计时中位数，训练计时包含前向、CE、反向和优化器更新，推理计时仅含网络前向；预处理、H2D、输入索引选择、日志以及预热/编译不计入稳态耗时。训练 FPS=`16×1000/训练步中位耗时`；推理提升=`Dyn_ms/CINN_ms−1`，训练提升=`CINN_FPS/Dyn_FPS−1`。数据来自单次进程内采样，不等同多次独立重复实验。
 
-2026-12-10 的八次运行均从官方权重开始。逐步 Loss、原始输出和计时可在两端归档中复核。[MetaX C500 原始记录](results/metax-c500/) · [A100 原始记录](results/a100/) · [双平台比较 JSON](results/comparison.json) · [视觉模型报告](../reports/vision_models_status_2026-12-09.md#yolo11-cls-n)
+2026-12-10 的八次运行均从官方权重开始。逐步 Loss、原始输出和计时可在两端归档中复核。[MetaX C500 原始记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/yolo11/results/metax-c500) · [A100 原始记录](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/yolo11/results/a100) · [双平台比较 JSON](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/yolo11/results/comparison.json) · [视觉模型报告](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/reports/vision_models_status_2026-12-09.md#yolo11-cls-n)
 
-12 月 11 日的实验在同一张卡上重新运行两种配置。`off` 省略向前向分解黑名单添加 BN 的调用，`on` 将 `pd_op.batch_norm` 和 `pd_op.batch_norm_` 加入其中。`data/run.json` 保存进程中的实际 `prim_forward_blacklist`。两端沿用 grid reduce 的框架默认配置。[BN 黑名单对照与执行路径](results/bn-forward-blacklist-2026-12-11/README.md)
+12 月 11 日的实验在同一张卡上重新运行两种配置。`off` 省略向前向分解黑名单添加 BN 的调用，`on` 将 `pd_op.batch_norm` 和 `pd_op.batch_norm_` 加入其中。`data/run.json` 保存进程中的实际 `prim_forward_blacklist`。两端沿用 grid reduce 的框架默认配置。[BN 黑名单对照与执行路径](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/yolo11/results/bn-forward-blacklist-2026-12-11/README.md)
 
 在 MetaX 上复核实际执行的 kernel 时，先完成正式计时，再用相同权重和设备运行以下命令。每个训练诊断执行一个完整训练步。推理诊断执行一次计时前向，再执行一次用于保存输出的前向。
 

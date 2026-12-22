@@ -4,11 +4,9 @@ The case definition (architecture + synthetic batch) is taken from
 $PADDLE_PSCI_DIR/test/cinn/cases so this directory stays in sync with the
 upstream PaddleScience CINN suite instead of duplicating model code.
 
-Weights are initialised on CPU with a fixed seed, then moved to the target
-device: the CPU RNG stream is platform independent, so A100 and MetaX start
-from bit-identical parameters. The dynamic run dumps init.pdparams and
-inputs.npz; the CINN run loads them, so both modes (and both platforms)
-execute exactly the same model and batch.
+The shell runner selects a pinned input by default. CPU initialisation can
+differ between Paddle builds. Reuse the dynamic checkpoint to compare weights
+across platforms and supply --inputs to replay another input.
 """
 import argparse
 import hashlib
@@ -146,20 +144,24 @@ else:
         forward = model
 
 with paddle.no_grad():
-    paddle.device.synchronize()
+    if target != "cpu":
+        paddle.device.synchronize()
     start = time.perf_counter()
     out = forward(inputs) if args.mode == "dynamic" else net(inputs)
-    paddle.device.synchronize()
+    if target != "cpu":
+        paddle.device.synchronize()
     first_call_ms = (time.perf_counter() - start) * 1000
 
     for _ in range(args.warmup):
         out = forward(inputs) if args.mode == "dynamic" else net(inputs)
-    paddle.device.synchronize()
+    if target != "cpu":
+        paddle.device.synchronize()
 
     start = time.perf_counter()
     for _ in range(args.iters):
         out = forward(inputs) if args.mode == "dynamic" else net(inputs)
-    paddle.device.synchronize()
+    if target != "cpu":
+        paddle.device.synchronize()
     steady_ms = (time.perf_counter() - start) * 1000 / args.iters
 
 flat = {}

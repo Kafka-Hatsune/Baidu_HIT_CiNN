@@ -17,7 +17,12 @@ if [[ -f "$here/patches/import-syntax.patch" ]]; then
 else
     [[ -z $(git -C "$PADDLECLAS_DIR" status --porcelain --untracked-files=no) ]] || exit 2
 fi
-"$PYTHON_BIN" "$here/verify_assets.py" "$CHECKPOINT_DIR"
+if [[ "$DATA_DIR" == "$here/data" ]]; then
+    "$PYTHON_BIN" "$here/prepare_inputs.py"
+    "$PYTHON_BIN" "$here/verify_assets.py" "$CHECKPOINT_DIR"
+else
+    "$PYTHON_BIN" "$here/verify_assets.py" "$CHECKPOINT_DIR" --weights-only
+fi
 output_root=${RESULTS_DIR:-$here/results}
 mkdir -p "$output_root"
 run_task() {

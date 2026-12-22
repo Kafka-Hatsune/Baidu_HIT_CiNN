@@ -1,5 +1,7 @@
 # lfm2_vl 图文 CINN 复现
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+
 用于框架测试的随机 tiny、FP32、关闭TF32、单卡batch1；20张训练/4张留出真实图片，类别ID数字token任务，不是原模型caption/OCR/安全质量评测。模型结构和预处理固定在run_model.py，运行生成config/；不更换成完整模型。视觉encoder层和文本层编译；位置插值、形状处理与图文组装动态。保留conv/full_attention/conv文本结构，图像16×16。
 
 ## 环境与资产

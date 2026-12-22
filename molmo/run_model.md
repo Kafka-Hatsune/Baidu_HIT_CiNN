@@ -1,5 +1,7 @@
 # Molmo 图文 CINN 复现
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+
 用于框架测试的随机 tiny，FP32、关闭 TF32、单卡 batch 1。固定真实图片子集：20 张训练、4 张留出，学习类别 ID 数字 token，不是完整模型任务质量评测。两端均启用 molmo_attention_boundary.py 的 attention 边界适配；CINN 编译视觉残差层、文本 MLP 与 attention 核心，RoPE 系数生成与图文组装留在动态侧。没有将整个文本 attention 排除编译。
 
 ## 环境与资产

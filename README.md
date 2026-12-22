@@ -4,6 +4,79 @@
 每个模型目录提供统一的运行入口（推理，部分含训练）与模型说明（`README.md` 或 `run_model.md`）；特别针对
 Metax 平台（C500）与 Ampere 平台（A100）提供统一的资源记录和运行入口。
 
+## 只克隆脚本
+
+```bash
+git clone --single-branch --branch main https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN.git
+cd Baidu_HIT_CiNN
+```
+
+`main` 保留脚本、补丁、配置、校验清单和说明。普通 `git clone` 会获取包括 [results](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results) 在内的分支历史。请保留 `--single-branch`，只写 `-b main` 仍会下载大文件。只要最新版本也可[下载 main ZIP](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/archive/refs/heads/main.zip)。本仓库无需 Git LFS。
+
+## 准备输入
+
+使用各模型的 Shell 入口时，动态图与 CINN 共用以下输入来源。下载和校验发生在模型计时之前。
+
+- **固定样本和分词器**。有 `prepare_inputs.py` 的模型在首次运行时只补齐本模型缺少的 `data/` 和 `assets/`。脚本从 [results 保留的固定快照](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/63bf67f7bd28003416269598f219de9883ea56b3) 读取文件，按 `asset_manifest.json` 校验字节数和 SHA-256。已有文件不一致时停止，请先检查、备份或移走对应文件。训练和推理显式指定的外部输入仍按模型说明使用。
+- **EarthFormer** 的默认输入是同一套预生成海温序列。不同 Paddle 构建的随机数可能存在差异，需要在本地按原逻辑生成时设置 `EARTHFORMER_INPUT_MODE=generate`。
+- **本地生成**。Darcy 和 XPINN 按固定种子生成并复用批次。StarNet、MobileNetV4 和 PP-OCRv4 检测、识别的默认推理输入按 `model_spec.json` 的种子合成。PaddleOCR-VL 用固定规则生成数字图像。真实样本下载失败时不会改用随机张量。
+- **外部依赖**。输入准备脚本只处理 `kind=asset`。框架、权重及仓库原本未包含的训练集仍按模型文档准备。已有的官方权重下载和 `CHECKPOINT_DIR` 校验保持有效。
+
+只需 Python 3 标准库就能预取或离线核验输入。以下命令在仓库根目录执行。
+
+```bash
+python3 yolo11/prepare_inputs.py                   # 首次下载，之后复用
+python3 yolo11/prepare_inputs.py --check           # 只校验，不联网
+```
+
+可将已校验的模型目录直接复制到测试机。离线使用 `results` 工作树的方法见下文。直接调用底层 Python 脚本时，请先准备相应模型的输入。
+
+## 查看和保存结果
+
+新运行仍写入 `<模型>/results/`、`logs/` 或指定的 `RESULTS_DIR`。这些目录和下载的输入在 `main` 中被忽略。历史日志、对照结果、曲线和[汇总报告](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/tree/results/reports) 位于 `results` 分支，按原路径保留。
+
+### 日常用 git worktree 协作
+
+在 `main` 根目录执行一次。已有工作树时用 `git worktree list` 确认路径，跳过创建步骤。
+
+```bash
+# 仅在按上面的 --single-branch 命令克隆后需要添加跟踪分支
+git remote set-branches --add origin results
+git fetch origin
+git worktree add --track -b results ../Baidu_HIT_CiNN-results origin/results
+git worktree list
+```
+
+如果本地已有未检出的 `results` 分支，把创建命令改为 `git worktree add ../Baidu_HIT_CiNN-results results`。两个目录共享 Git 对象，首次获取 `results` 会下载完整归档。不要把 `results` 合并回 `main`。
+
+在 `main` 修改脚本和运行测试，在同级的 `results` 工作树查阅和提交归档。以下示例使用本地输入，避免重复下载。
+
+```bash
+git pull --ff-only
+git -C ../Baidu_HIT_CiNN-results pull --ff-only
+export CINN_INPUT_ROOT="$(cd ../Baidu_HIT_CiNN-results && pwd)"
+python3 yolo11/prepare_inputs.py
+python3 "$CINN_INPUT_ROOT/yolo11/compare.py"    # 核验已归档结果，需要 NumPy
+```
+
+运行后，把需要保留的文件复制到归档工作树的 `<模型>/results/<平台>/<实验>/` 新目录，记录 `git rev-parse HEAD` 输出的脚本版本和运行配置。只暂存选中的文件，检查 `git diff --cached --stat` 后在该工作树内提交并推送。不要提交外部权重或本机配置。详见[归档说明](https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN/blob/results/README.md)。
+
+### 只查一个模型的历史结果
+
+无需设置工作树。以下命令将 YOLO11 分类的历史结果和比较脚本放入另一个临时目录。
+
+```bash
+git clone --filter=blob:none --no-checkout --depth=1 --single-branch --branch results \
+  https://github.com/Kafka-Hatsune/Baidu_HIT_CiNN.git ../Baidu_HIT_CiNN-yolo11
+git -C ../Baidu_HIT_CiNN-yolo11 sparse-checkout set yolo11/results
+git -C ../Baidu_HIT_CiNN-yolo11 checkout
+python3 ../Baidu_HIT_CiNN-yolo11/yolo11/compare.py
+```
+
+只取一个模型的完整归档时，将上面的 `yolo11/results` 改为 `yolo11`，即可用作本地输入源。
+
+**已有旧克隆的协作者**请先保存未提交的改动，再按上面的命令克隆到新目录。脚本历史已改写，旧版提交在 `results` 的历史中保留。迁移自己的修改时，只带上需要的脚本差异，避免从旧分支直接合并。
+
 ## 模型目录
 
 以**模型**为单位，标注「来源 / 推理依赖 / 训练依赖框架」。入口文档见各链接。
@@ -102,7 +175,7 @@ python plot_loss.py --dynamic results/dynamic-train/*.log --cinn results/cinn-tr
 PaddleX `PaddleStaticRunner` 只在 `gpu`/`dcu` 分支开 CINN，`metax_gpu` 没接，故推理直接配 `paddle.inference`。
 
 PaddleX 5 目录的 `train.sh`/`run_model*.sh` 跑完会用 `archive.py` 把小型对齐结果归档到 `results/<platform>/`
-（自动识别 `a100`/`metax-c500`，`CINN_PLATFORM` 覆盖）；`.gitignore` 只放行 `results/a100`、`results/metax-c500`，新平台需加白名单。
+（自动识别 `a100`/`metax-c500`，`CINN_PLATFORM` 覆盖）。这些本地产物在 `main` 中统一忽略，按需复制到独立的 `results` 分支。
 
 ### PaddleScience
 
@@ -112,7 +185,7 @@ export PADDLE_PSCI_DIR=/data/PaddleScience          # HEAD=34819214b3f616b111201
 ./train.sh ; MODE=cinn ./train.sh                  # 训练，默认 WARMUP=5 ITERS=500
 ```
 
-权重/批次在 CPU 按固定种子生成并落盘，cinn 自动复用；跨平台用 `CHECKPOINT_DIR`+`INPUTS_NPZ`/`BATCH_NPZ`。
+模型在 CPU 上初始化。EarthFormer 默认载入固定批次，Darcy 和 XPINN 在本地生成批次。CINN 复用 dynamic 的初始状态和输入，跨平台用 `CHECKPOINT_DIR`+`INPUTS_NPZ`/`BATCH_NPZ`。
 ## 跨平台（A100 / Metax C500）
 
 设备选择现状（以各目录代码为准）：
@@ -135,7 +208,7 @@ export PADDLE_PSCI_DIR=/data/PaddleScience          # HEAD=34819214b3f616b111201
 - `infer.sh` / `run_model.py` / `infer_impl.py` / `train_impl.py`：构建模型/批次、执行推理或训练、记录结果。
 - `compare.py` / `model_spec.json`：输出比对与输入规格/阈值（PaddleX / PaddleScience）。
 - `README.md`（PaddleX 5 目录）/ `run_model.md`（其余）：模型专属环境、训推流程与结果。
-- `checkpoint/`：权重说明/外部位置；`results/`、`logs/`：运行产物，默认不入库、不覆盖已有目录。
+- `checkpoint/`：权重说明/外部位置；`results/`、`logs/`：运行产物，`main` 忽略这些目录，历史记录由 `results` 分支管理。
 
 ## 验收记录
 

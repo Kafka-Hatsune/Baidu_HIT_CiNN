@@ -31,6 +31,22 @@ if [[ "$TASK" = infer && "$MODE" = cinn && -z "${INPUTS_NPZ:-}" && -f "$output_r
     export INPUTS_NPZ="$output_root/dynamic-infer/inputs.npz"
 fi
 
+# Paddle builds can produce different CPU random numbers with the same seed.
+# Explicit inputs and the dynamic run's saved tensors take precedence.
+case "${EARTHFORMER_INPUT_MODE:-pinned}" in
+    pinned)
+        if [[ "$TASK" = infer && -z "${INPUTS_NPZ:-}" ]]; then
+            "$PYTHON_BIN" "$here/prepare_inputs.py" --prefix data/inputs.
+            export INPUTS_NPZ="$here/data/inputs.npz"
+        elif [[ "$TASK" = train && -z "${BATCH_NPZ:-}" ]]; then
+            "$PYTHON_BIN" "$here/prepare_inputs.py" --prefix data/batch.
+            export BATCH_NPZ="$here/data/batch.npz"
+        fi
+        ;;
+    generate) ;;  # Original PaddleScience build_batch() path.
+    *) echo "Expected EARTHFORMER_INPUT_MODE=pinned or generate" >&2; exit 2 ;;
+esac
+
 "$PYTHON_BIN" "$here/run_model.py" --mode "$MODE" --task "$TASK" --output "$output" "${args[@]}" 2>&1 | tee "$output.log"
 if [[ "$MODE" = cinn ]]; then
     grep -q 'Compiling subgraph with CINN backend' "$output.log" || { echo 'CINN did not compile any subgraph'; exit 4; }

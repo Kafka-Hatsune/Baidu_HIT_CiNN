@@ -1,5 +1,7 @@
 # MiniMax tiny CINN 复现
 
+> 运行入口会按需下载并校验固定输入。可在本目录先执行 `python3 prepare_inputs.py`，再用 `python3 prepare_inputs.py --check` 离线复核。
+
 随机tiny框架测试，FP32、TF32关闭、batch1、seq64。数据是GSM8K前24条，question+换行+answer，经assets测试tokenizer构造下一token标签；前20训练、4留出。不代表完整MiniMax任务质量。
 
 ## 环境
