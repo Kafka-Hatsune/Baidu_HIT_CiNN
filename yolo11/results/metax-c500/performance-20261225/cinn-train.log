@@ -1,0 +1,832 @@
+yolo11: input SHA-256 checks passed
+Official weights, source and regression inputs verified
+patching file yolo11.py
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1225 13:38:08.884037 3374420 custom_device_backend_api.cc:527] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1225 13:38:08.884068 3374420 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1225 13:38:08.884152 3374420 custom_device_intrinsics.cc:92] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1225 13:38:08.884462 3374420 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1225 13:38:08.884894 3374420 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1225 13:38:08.884948 3374420 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1225 13:38:09.339288 3374420 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device
+I1225 13:38:09.339303 3374420 init.cc:162] Try loading custom device libs from: [/data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1225 13:38:09.480419 3374420 runtime.cc:1677] [MetaX] CINN Interface registered successfully.
+I1225 13:38:15.678844 3374420 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1225 13:38:15.678891 3374420 custom_device_load.cc:58] Skipped lib [/data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1225 13:38:15.695271 3374420 custom_kernel.cc:68] Succeed in loading 974 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1225 13:38:15.695703 3374420 init.cc:174] Finished in LoadCustomDevice with libs_path: [/data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device]
+I1225 13:38:15.695741 3374420 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+RUN_CONFIG {"model": "yolo11_cls_n", "mode": "cinn", "task": "train", "device": "metax_gpu:0", "started_utc": "2026-12-25T13:38:18.280086+00:00", "seed": 20260915, "batch_size": 16, "warmup": 5, "iterations": 500, "parameters": 2822264, "initial_hash": "51290213aa1f9ad383cf121e70d73ec94d9dbe305db2100082e574639c4b2ad8", "samples_hash": "e3f15a9a6c0df9ed046d48d19f2f7824fd050aff23b2e9addfc39829f45032ac", "data_manifest_sha256": "2b9041e06ef9865c751bfff166abdb7c0923d81009017ecdf862a54dafebb339", "checkpoint_sha256": "13f11293e750702294e369a7eab16ff6eb8cf53cc723732b9d3c015e2c107710", "source_commit": "0d029b6b57b169a7c5c4896ed94be057c5be6f67", "source_sha256": "13235bc79b248d141995ddd66fce4197b482a4ca38d71eecdd9055b7b4e07e8a", "patched_source_sha256": "e3f731556aba4da497d343b0d410936d2b32a59d0aec238f80e7c8facdac1bfc", "runner_sha256": "793b3cec7e56066620448838ccd4945c71a9ec909879f9a78558cc670af3cf3a", "batch_order_sha256": "8426738a20b47948e22cfb274c4960f24b665cdf96b97f2068b6941c32f4e6fc", "input_sha256": "4763c6e9e6f4e03183fbbc6e2f52d00d56cd7cfbe597a22ca506b9ecd9d4f2ac", "label_sha256": "eec3ab82ad8ffbce098ea7cc9b3fc64968504b7b70f1f47da2ab02b2c26a716b", "input_images": 320, "input_classes": 10, "scope": "full 1000-class YOLO11-cls-n, fixed 320-train/16-val ImageNet regression subset; not full ImageNet accuracy", "preprocessing": "RGB 224 center crop from archived inputs; FP32 /255 only; no augmentation", "paddle": "3.5.0.dev20261225+cinn91e498afd9e.maca3.8.4.9.metaxd34b8e28016", "paddle_commit": "91e498afd9e00a20f2184dc2d188366456c25a6a", "python": "3.12.16", "numpy": "1.26.4", "bn_forward_blacklist": [], "prim_forward_blacklist": [], "math_flags": {"FLAGS_cublas_allow_tf32": true, "FLAGS_cudnn_allow_tf32": true}, "deny_cinn_ops": "", "flags": {"CUDA_VISIBLE_DEVICES": "0", "NVIDIA_TF32_OVERRIDE": null, "MCDNN_TF32_OVERRIDE": null, "FLAGS_use_cinn": "true", "FLAGS_cudnn_deterministic": null, "FLAGS_cinn_compile_thread_num": "1", "OMP_NUM_THREADS": "1"}, "timing": "synchronized full forward/backward/optimizer step for train; forward only for infer; excludes H2D and scalar/log copy", "optimizer": "AdamW", "learning_rate": 1e-05, "weight_decay": 0.01, "loss": "cross_entropy outside to_static model"}
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+W1225 13:38:21.646858 3374420 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/nn/layer/norm.py:902: UserWarning: When training, we now always track global mean and variance.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+I1225 13:38:23.921241 3374420 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_0.co /tmp/cinn_metax_3374420_0.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_0.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_1.co /tmp/cinn_metax_3374420_1.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_1.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_2.co /tmp/cinn_metax_3374420_2.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_2.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_3.co /tmp/cinn_metax_3374420_3.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_3.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_4.co /tmp/cinn_metax_3374420_4.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_4.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_5.co /tmp/cinn_metax_3374420_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_6.co /tmp/cinn_metax_3374420_6.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_6.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_7.co /tmp/cinn_metax_3374420_7.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_7.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_8.co /tmp/cinn_metax_3374420_8.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_8.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_9.co /tmp/cinn_metax_3374420_9.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_9.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_10.co /tmp/cinn_metax_3374420_10.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_10.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_11.co /tmp/cinn_metax_3374420_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_11.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_12.co /tmp/cinn_metax_3374420_12.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_12.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_13.co /tmp/cinn_metax_3374420_13.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_13.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_14.co /tmp/cinn_metax_3374420_14.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_14.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_15.co /tmp/cinn_metax_3374420_15.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_15.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_16.co /tmp/cinn_metax_3374420_16.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_16.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_17.co /tmp/cinn_metax_3374420_17.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_17.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_18.co /tmp/cinn_metax_3374420_18.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_18.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_19.co /tmp/cinn_metax_3374420_19.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_19.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_20.co /tmp/cinn_metax_3374420_20.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_20.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_21.co /tmp/cinn_metax_3374420_21.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_21.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_22.co /tmp/cinn_metax_3374420_22.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_22.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_23.co /tmp/cinn_metax_3374420_23.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_23.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_24.co /tmp/cinn_metax_3374420_24.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_24.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_25.co /tmp/cinn_metax_3374420_25.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_25.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_26.co /tmp/cinn_metax_3374420_26.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_26.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_27.co /tmp/cinn_metax_3374420_27.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_27.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_28.co /tmp/cinn_metax_3374420_28.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_28.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_29.co /tmp/cinn_metax_3374420_29.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_29.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_30.co /tmp/cinn_metax_3374420_30.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_30.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_31.co /tmp/cinn_metax_3374420_31.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_31.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_32.co /tmp/cinn_metax_3374420_32.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_32.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_33.co /tmp/cinn_metax_3374420_33.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_33.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_34.co /tmp/cinn_metax_3374420_34.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_34.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_35.co /tmp/cinn_metax_3374420_35.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_35.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_36.co /tmp/cinn_metax_3374420_36.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_36.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_37.co /tmp/cinn_metax_3374420_37.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_37.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_38.co /tmp/cinn_metax_3374420_38.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_38.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_39.co /tmp/cinn_metax_3374420_39.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_39.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_40.co /tmp/cinn_metax_3374420_40.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_40.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_41.co /tmp/cinn_metax_3374420_41.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_41.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_42.co /tmp/cinn_metax_3374420_42.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_42.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_43.co /tmp/cinn_metax_3374420_43.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_43.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_44.co /tmp/cinn_metax_3374420_44.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_44.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_45.co /tmp/cinn_metax_3374420_45.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_45.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_46.co /tmp/cinn_metax_3374420_46.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_46.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_47.co /tmp/cinn_metax_3374420_47.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_47.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_48.co /tmp/cinn_metax_3374420_48.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_48.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_49.co /tmp/cinn_metax_3374420_49.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_49.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_50.co /tmp/cinn_metax_3374420_50.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_50.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_51.co /tmp/cinn_metax_3374420_51.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_51.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_52.co /tmp/cinn_metax_3374420_52.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_52.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_53.co /tmp/cinn_metax_3374420_53.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_53.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_54.co /tmp/cinn_metax_3374420_54.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_54.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_55.co /tmp/cinn_metax_3374420_55.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_55.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_56.co /tmp/cinn_metax_3374420_56.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_56.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_57.co /tmp/cinn_metax_3374420_57.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_57.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_58.co /tmp/cinn_metax_3374420_58.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_58.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_59.co /tmp/cinn_metax_3374420_59.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_59.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_60.co /tmp/cinn_metax_3374420_60.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_60.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_61.co /tmp/cinn_metax_3374420_61.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_61.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_62.co /tmp/cinn_metax_3374420_62.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_62.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_63.co /tmp/cinn_metax_3374420_63.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_63.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_64.co /tmp/cinn_metax_3374420_64.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_64.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_65.co /tmp/cinn_metax_3374420_65.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_65.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_66.co /tmp/cinn_metax_3374420_66.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_66.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_67.co /tmp/cinn_metax_3374420_67.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_67.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_68.co /tmp/cinn_metax_3374420_68.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_68.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_69.co /tmp/cinn_metax_3374420_69.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_69.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_70.co /tmp/cinn_metax_3374420_70.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_70.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_71.co /tmp/cinn_metax_3374420_71.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_71.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_72.co /tmp/cinn_metax_3374420_72.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_72.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_73.co /tmp/cinn_metax_3374420_73.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_73.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_74.co /tmp/cinn_metax_3374420_74.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_74.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_75.co /tmp/cinn_metax_3374420_75.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_75.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_76.co /tmp/cinn_metax_3374420_76.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_76.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_77.co /tmp/cinn_metax_3374420_77.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_77.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_78.co /tmp/cinn_metax_3374420_78.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_78.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_79.co /tmp/cinn_metax_3374420_79.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_79.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_80.co /tmp/cinn_metax_3374420_80.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_80.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_81.co /tmp/cinn_metax_3374420_81.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_81.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_82.co /tmp/cinn_metax_3374420_82.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_82.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_83.co /tmp/cinn_metax_3374420_83.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_83.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_84.co /tmp/cinn_metax_3374420_84.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_84.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_85.co /tmp/cinn_metax_3374420_85.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_85.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_86.co /tmp/cinn_metax_3374420_86.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_86.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_87.co /tmp/cinn_metax_3374420_87.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_87.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_88.co /tmp/cinn_metax_3374420_88.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_88.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_89.co /tmp/cinn_metax_3374420_89.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_89.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_90.co /tmp/cinn_metax_3374420_90.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_90.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_91.co /tmp/cinn_metax_3374420_91.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_91.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_92.co /tmp/cinn_metax_3374420_92.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_92.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_93.co /tmp/cinn_metax_3374420_93.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_93.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_94.co /tmp/cinn_metax_3374420_94.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_94.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_95.co /tmp/cinn_metax_3374420_95.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_95.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_96.co /tmp/cinn_metax_3374420_96.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_96.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_97.co /tmp/cinn_metax_3374420_97.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_97.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3374420_98.co /tmp/cinn_metax_3374420_98.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3374420_98.co
+I1225 13:42:30.152724 3374420 pir_interpreter.cc:1625] New Executor is Running ...
+I1225 13:42:30.165532 3374420 pir_interpreter.cc:1649] pir interpreter is running by multi-thread mode ...
+step=0 loss=3.74109674 ms=256867.202420
+step=1 loss=3.84172988 ms=12.720887
+step=2 loss=3.09887028 ms=11.457928
+step=3 loss=2.80736399 ms=11.538836
+step=4 loss=3.34573102 ms=11.480253
+step=5 loss=2.95618486 ms=11.450637
+step=6 loss=3.55667353 ms=11.568368
+step=7 loss=2.36111164 ms=11.513504
+step=8 loss=4.2398138 ms=11.571754
+step=9 loss=3.10552669 ms=11.501116
+step=10 loss=3.77042627 ms=11.492549
+step=11 loss=3.9099412 ms=11.545056
+step=12 loss=3.42913961 ms=11.422714
+step=13 loss=4.29756355 ms=11.491082
+step=14 loss=4.44128323 ms=11.594881
+step=15 loss=3.16412163 ms=11.538445
+step=16 loss=3.59057069 ms=11.446011
+step=17 loss=3.71738315 ms=11.546547
+step=18 loss=2.96390963 ms=11.488897
+step=19 loss=4.50007725 ms=11.543915
+step=20 loss=2.85980558 ms=11.477536
+step=21 loss=3.61697912 ms=11.468355
+step=22 loss=2.68697214 ms=11.508095
+step=23 loss=3.39746714 ms=11.465731
+step=24 loss=2.33860445 ms=11.489097
+step=25 loss=3.88671708 ms=11.498417
+step=26 loss=3.53922749 ms=11.501675
+step=27 loss=3.7223897 ms=11.531661
+step=28 loss=2.42511463 ms=11.482060
+step=29 loss=3.17939615 ms=11.490258
+step=30 loss=2.56880116 ms=11.476825
+step=31 loss=3.74017668 ms=11.535678
+step=32 loss=2.46774888 ms=11.531548
+step=33 loss=2.85945082 ms=11.540022
+step=34 loss=3.45120239 ms=11.483571
+step=35 loss=3.17365956 ms=11.533719
+step=36 loss=2.3402648 ms=11.560178
+step=37 loss=3.4613533 ms=11.545856
+step=38 loss=2.91138077 ms=11.617657
+step=39 loss=2.4619329 ms=11.582305
+step=40 loss=1.72054672 ms=11.550657
+step=41 loss=2.75686336 ms=11.453570
+step=42 loss=2.52964544 ms=11.547797
+step=43 loss=2.68490553 ms=11.536605
+step=44 loss=3.17335033 ms=11.544683
+step=45 loss=1.95176649 ms=11.461067
+step=46 loss=2.47898221 ms=11.590652
+step=47 loss=3.73729515 ms=11.541217
+step=48 loss=2.33686638 ms=11.570388
+step=49 loss=1.56594276 ms=11.494139
+step=50 loss=2.83602452 ms=11.530199
+step=51 loss=2.42942095 ms=11.542844
+step=52 loss=2.13789296 ms=11.514353
+step=53 loss=1.5417285 ms=11.457055
+step=54 loss=3.09039783 ms=11.504941
+step=55 loss=2.12992811 ms=11.447064
+step=56 loss=3.07811451 ms=11.516848
+step=57 loss=2.89393735 ms=11.468437
+step=58 loss=2.76574183 ms=11.503341
+step=59 loss=3.4830327 ms=11.519047
+step=60 loss=2.67775226 ms=11.444727
+step=61 loss=1.98936903 ms=11.464809
+step=62 loss=1.67995882 ms=11.577813
+step=63 loss=1.98860002 ms=11.628887
+step=64 loss=1.14095414 ms=11.508276
+step=65 loss=1.61789978 ms=11.556065
+step=66 loss=1.89289808 ms=11.548476
+step=67 loss=1.91493845 ms=11.527321
+step=68 loss=3.69544792 ms=11.545979
+step=69 loss=3.17371988 ms=11.503919
+step=70 loss=1.15416622 ms=11.513219
+step=71 loss=3.49469829 ms=11.517540
+step=72 loss=2.45178843 ms=11.528126
+step=73 loss=2.28553009 ms=11.479867
+step=74 loss=2.09935093 ms=11.536189
+step=75 loss=2.44305682 ms=11.541650
+step=76 loss=2.23394156 ms=11.417923
+step=77 loss=2.49674487 ms=11.504116
+step=78 loss=2.19830179 ms=11.514298
+step=79 loss=1.41571438 ms=11.473714
+step=80 loss=2.93245959 ms=11.516097
+step=81 loss=1.75784278 ms=11.544047
+step=82 loss=1.54948926 ms=11.481155
+step=83 loss=2.022259 ms=11.553062
+step=84 loss=1.35222602 ms=11.485167
+step=85 loss=1.52731168 ms=11.456741
+step=86 loss=2.48049736 ms=11.470341
+step=87 loss=1.45160651 ms=11.500712
+step=88 loss=3.13225174 ms=11.485542
+step=89 loss=1.16010332 ms=11.463972
+step=90 loss=2.69499373 ms=11.485775
+step=91 loss=0.980191469 ms=11.526544
+step=92 loss=1.81713188 ms=11.498951
+step=93 loss=3.39486599 ms=11.480762
+step=94 loss=2.73667669 ms=11.466340
+step=95 loss=2.91950274 ms=11.437810
+step=96 loss=1.94056416 ms=11.477088
+step=97 loss=1.82196558 ms=11.499492
+step=98 loss=1.45057154 ms=11.467482
+step=99 loss=1.36660075 ms=11.445003
+step=100 loss=1.90543854 ms=11.452926
+step=101 loss=1.64739537 ms=11.605241
+step=102 loss=2.3277669 ms=11.497105
+step=103 loss=1.79645693 ms=11.507045
+step=104 loss=1.37582326 ms=11.491368
+step=105 loss=2.55599046 ms=11.512673
+step=106 loss=1.27239752 ms=11.482996
+step=107 loss=1.63824618 ms=11.472262
+step=108 loss=1.98057818 ms=11.534505
+step=109 loss=1.73636556 ms=11.477084
+step=110 loss=1.18572783 ms=11.464657
+step=111 loss=1.20184851 ms=11.451815
+step=112 loss=1.71217835 ms=11.546723
+step=113 loss=2.09776402 ms=11.554587
+step=114 loss=2.15037417 ms=11.545515
+step=115 loss=2.13866901 ms=11.494433
+step=116 loss=1.82507861 ms=11.528042
+step=117 loss=1.04863203 ms=11.446069
+step=118 loss=1.56916952 ms=11.527790
+step=119 loss=1.10579646 ms=11.491559
+step=120 loss=0.84637177 ms=11.462433
+step=121 loss=1.3965416 ms=11.466047
+step=122 loss=1.65194631 ms=11.433180
+step=123 loss=1.06473124 ms=11.485756
+step=124 loss=1.89462197 ms=11.493077
+step=125 loss=1.08516359 ms=11.528142
+step=126 loss=1.29114985 ms=11.465556
+step=127 loss=1.23806858 ms=11.487463
+step=128 loss=1.0800482 ms=11.473818
+step=129 loss=1.66758394 ms=11.531794
+step=130 loss=3.22534704 ms=11.476403
+step=131 loss=1.26187134 ms=11.587631
+step=132 loss=1.20971143 ms=11.432197
+step=133 loss=1.13239121 ms=11.512858
+step=134 loss=1.3067261 ms=11.507157
+step=135 loss=1.13514686 ms=11.555450
+step=136 loss=2.81981349 ms=11.584159
+step=137 loss=1.33340144 ms=11.565720
+step=138 loss=2.04230094 ms=11.562525
+step=139 loss=1.40564036 ms=11.563276
+step=140 loss=1.34657359 ms=11.591390
+step=141 loss=1.11169481 ms=11.517736
+step=142 loss=2.20795894 ms=11.519936
+step=143 loss=1.27341723 ms=11.504758
+step=144 loss=1.52990329 ms=11.572032
+step=145 loss=1.347242 ms=11.476986
+step=146 loss=1.41493273 ms=11.515296
+step=147 loss=1.47586346 ms=11.437828
+step=148 loss=0.98661226 ms=11.582458
+step=149 loss=0.996866941 ms=11.502638
+step=150 loss=1.36065912 ms=11.475098
+step=151 loss=0.969655633 ms=11.538036
+step=152 loss=1.97491741 ms=11.472306
+step=153 loss=1.51050603 ms=11.481257
+step=154 loss=2.54897356 ms=11.497586
+step=155 loss=1.81411409 ms=11.479850
+step=156 loss=0.679841042 ms=11.468617
+step=157 loss=1.83886802 ms=11.529066
+step=158 loss=0.955155194 ms=11.424263
+step=159 loss=1.18023789 ms=11.547212
+step=160 loss=1.76629043 ms=11.504646
+step=161 loss=1.60342431 ms=11.504246
+step=162 loss=1.2317369 ms=11.443187
+step=163 loss=1.05621719 ms=11.507996
+step=164 loss=2.04197931 ms=11.476819
+step=165 loss=0.822217226 ms=11.510937
+step=166 loss=1.66280353 ms=11.449743
+step=167 loss=1.26792288 ms=11.456255
+step=168 loss=1.66675544 ms=11.476244
+step=169 loss=1.60295379 ms=11.453419
+step=170 loss=1.32126713 ms=11.471746
+step=171 loss=0.747828662 ms=11.431119
+step=172 loss=0.930773199 ms=11.500876
+step=173 loss=1.07343149 ms=11.465113
+step=174 loss=1.00115705 ms=11.453588
+step=175 loss=1.26679111 ms=11.507974
+step=176 loss=0.724747598 ms=11.483855
+step=177 loss=1.32622969 ms=11.470230
+step=178 loss=1.42137337 ms=11.449662
+step=179 loss=1.02924371 ms=11.500472
+step=180 loss=1.19966698 ms=11.526864
+step=181 loss=0.685350657 ms=11.454807
+step=182 loss=1.30011392 ms=11.530535
+step=183 loss=1.30012953 ms=11.483866
+step=184 loss=0.791908383 ms=11.440019
+step=185 loss=0.99955368 ms=11.492979
+step=186 loss=1.46386862 ms=11.454707
+step=187 loss=0.899537921 ms=11.415140
+step=188 loss=1.61745358 ms=11.520862
+step=189 loss=1.60615277 ms=11.518323
+step=190 loss=1.07353258 ms=11.415076
+step=191 loss=0.606100202 ms=11.551809
+step=192 loss=0.780805111 ms=11.514128
+step=193 loss=1.11438262 ms=11.517935
+step=194 loss=0.274095118 ms=11.574513
+step=195 loss=1.05584645 ms=11.507271
+step=196 loss=1.0830965 ms=11.468445
+step=197 loss=1.47834659 ms=11.492809
+step=198 loss=1.05387568 ms=11.484076
+step=199 loss=1.54639649 ms=11.526710
+step=200 loss=0.669271946 ms=11.485492
+step=201 loss=0.998413682 ms=11.471796
+step=202 loss=0.815621316 ms=11.581145
+step=203 loss=1.18118799 ms=11.522743
+step=204 loss=1.23761868 ms=11.570694
+step=205 loss=0.601588905 ms=11.514666
+step=206 loss=0.945131004 ms=11.523562
+step=207 loss=1.69835234 ms=11.442625
+step=208 loss=0.523284793 ms=11.460693
+step=209 loss=0.61585784 ms=11.619347
+step=210 loss=0.821034074 ms=11.529570
+step=211 loss=0.590701759 ms=11.419660
+step=212 loss=1.20388019 ms=11.546066
+step=213 loss=0.42607379 ms=11.499027
+step=214 loss=1.13297033 ms=11.523988
+step=215 loss=0.841948748 ms=11.531981
+step=216 loss=0.340512127 ms=11.497824
+step=217 loss=0.502534688 ms=11.518756
+step=218 loss=0.825380445 ms=11.647458
+step=219 loss=0.883428097 ms=11.682331
+step=220 loss=1.28011155 ms=11.534811
+step=221 loss=0.284843743 ms=11.582266
+step=222 loss=1.16023588 ms=11.553695
+step=223 loss=0.665243626 ms=11.569157
+step=224 loss=0.5206815 ms=11.553035
+step=225 loss=1.29624104 ms=11.481956
+step=226 loss=0.930209339 ms=11.497290
+step=227 loss=0.336977541 ms=11.514613
+step=228 loss=1.54265833 ms=11.493232
+step=229 loss=0.572855711 ms=11.471815
+step=230 loss=0.878554583 ms=11.546025
+step=231 loss=0.972630382 ms=11.456979
+step=232 loss=1.20639336 ms=11.518110
+step=233 loss=0.459225178 ms=11.480191
+step=234 loss=0.807632804 ms=11.587149
+step=235 loss=0.33681345 ms=11.522003
+step=236 loss=0.309757233 ms=11.500443
+step=237 loss=1.71992755 ms=11.499798
+step=238 loss=0.834932566 ms=11.580584
+step=239 loss=0.864559531 ms=11.548547
+step=240 loss=0.997126102 ms=11.535824
+step=241 loss=0.56075269 ms=11.533935
+step=242 loss=1.06900501 ms=11.575677
+step=243 loss=0.38835454 ms=11.482853
+step=244 loss=0.451320618 ms=11.568128
+step=245 loss=0.611578345 ms=11.622141
+step=246 loss=0.762430131 ms=11.594121
+step=247 loss=0.47976011 ms=11.525142
+step=248 loss=0.512968302 ms=11.449454
+step=249 loss=0.882328987 ms=11.505703
+step=250 loss=1.0586524 ms=11.527383
+step=251 loss=0.771620333 ms=11.499519
+step=252 loss=0.950541139 ms=11.453313
+step=253 loss=0.86811316 ms=11.505360
+step=254 loss=1.008793 ms=11.487278
+step=255 loss=1.01433694 ms=11.511542
+step=256 loss=0.608705878 ms=11.549128
+step=257 loss=0.837572694 ms=11.476503
+step=258 loss=0.566868365 ms=11.461559
+step=259 loss=0.529875517 ms=11.441357
+step=260 loss=1.52198195 ms=11.511079
+step=261 loss=0.385776162 ms=11.472505
+step=262 loss=0.691479981 ms=11.518704
+step=263 loss=0.502181768 ms=11.424843
+step=264 loss=0.669029832 ms=11.455496
+step=265 loss=0.356753826 ms=11.564000
+step=266 loss=0.796492517 ms=11.491942
+step=267 loss=0.463184714 ms=11.437318
+step=268 loss=0.244367242 ms=11.556237
+step=269 loss=0.495325148 ms=11.634091
+step=270 loss=0.454815894 ms=11.564822
+step=271 loss=0.526578903 ms=11.525759
+step=272 loss=0.554050207 ms=11.516215
+step=273 loss=0.494242877 ms=11.480136
+step=274 loss=0.903154075 ms=11.588065
+step=275 loss=0.945798159 ms=11.483193
+step=276 loss=0.410600394 ms=11.483755
+step=277 loss=0.370590746 ms=11.582060
+step=278 loss=0.640221417 ms=11.536422
+step=279 loss=0.448279381 ms=11.572153
+step=280 loss=0.761593699 ms=11.514218
+step=281 loss=0.623265207 ms=11.492300
+step=282 loss=0.375109792 ms=11.483228
+step=283 loss=0.917179883 ms=11.535850
+step=284 loss=0.460481524 ms=11.565889
+step=285 loss=0.343456447 ms=11.552475
+step=286 loss=0.918853879 ms=11.523083
+step=287 loss=0.411297113 ms=11.560636
+step=288 loss=0.789328933 ms=11.474522
+step=289 loss=0.471760601 ms=11.544756
+step=290 loss=0.208122969 ms=11.510168
+step=291 loss=1.08339262 ms=11.441171
+step=292 loss=0.394464463 ms=11.482456
+step=293 loss=1.25795984 ms=11.511656
+step=294 loss=0.3649863 ms=11.523974
+step=295 loss=0.566415906 ms=11.524720
+step=296 loss=0.2805022 ms=11.517371
+step=297 loss=0.292925179 ms=11.548417
+step=298 loss=0.441252112 ms=11.524355
+step=299 loss=0.66936481 ms=11.492978
+step=300 loss=0.1832757 ms=11.508676
+step=301 loss=0.45473063 ms=11.553475
+step=302 loss=0.246260643 ms=11.467636
+step=303 loss=0.60540837 ms=11.511550
+step=304 loss=0.253656745 ms=11.451733
+step=305 loss=0.535502911 ms=11.510220
+step=306 loss=0.835553765 ms=11.399759
+step=307 loss=0.506034136 ms=11.495017
+step=308 loss=0.659409761 ms=11.477491
+step=309 loss=0.134741098 ms=11.500881
+step=310 loss=0.271465003 ms=11.488630
+step=311 loss=0.594726622 ms=11.464908
+step=312 loss=0.972741425 ms=11.463543
+step=313 loss=0.590811372 ms=11.469024
+step=314 loss=0.619785666 ms=11.463406
+step=315 loss=0.456068426 ms=11.478819
+step=316 loss=0.225588411 ms=11.492973
+step=317 loss=0.268256903 ms=11.546622
+step=318 loss=0.324357271 ms=11.515128
+step=319 loss=1.57913125 ms=11.505044
+step=320 loss=0.781345606 ms=11.547040
+step=321 loss=0.324944973 ms=11.503942
+step=322 loss=0.19464992 ms=11.559898
+step=323 loss=0.328543663 ms=11.490378
+step=324 loss=0.451135665 ms=11.511301
+step=325 loss=0.694090724 ms=11.544068
+step=326 loss=0.872178316 ms=11.475809
+step=327 loss=0.403820097 ms=11.420893
+step=328 loss=0.468099654 ms=11.497871
+step=329 loss=0.372808099 ms=11.435571
+step=330 loss=0.582956195 ms=11.492587
+step=331 loss=0.709659398 ms=11.507726
+step=332 loss=0.741956532 ms=11.469309
+step=333 loss=0.18706274 ms=11.486073
+step=334 loss=0.496556312 ms=11.502650
+step=335 loss=0.656040668 ms=11.544120
+step=336 loss=0.0448687151 ms=11.505293
+step=337 loss=0.198877454 ms=11.546853
+step=338 loss=0.394294918 ms=11.554707
+step=339 loss=0.635571539 ms=11.450490
+step=340 loss=0.50728035 ms=11.559729
+step=341 loss=0.233957872 ms=11.505332
+step=342 loss=0.24337247 ms=11.503858
+step=343 loss=0.18763271 ms=11.488233
+step=344 loss=0.644561887 ms=11.453840
+step=345 loss=0.464472055 ms=11.412323
+step=346 loss=0.669061661 ms=11.461337
+step=347 loss=0.309352577 ms=11.578572
+step=348 loss=0.636127651 ms=11.573784
+step=349 loss=0.26052767 ms=11.449995
+step=350 loss=0.256356001 ms=11.568464
+step=351 loss=0.75726068 ms=11.420810
+step=352 loss=0.144039601 ms=11.420028
+step=353 loss=0.275694907 ms=11.537920
+step=354 loss=0.205659211 ms=11.420624
+step=355 loss=0.141172916 ms=11.461509
+step=356 loss=0.848696828 ms=11.537920
+step=357 loss=0.730027854 ms=11.444497
+step=358 loss=0.867366195 ms=11.483739
+step=359 loss=0.72858119 ms=11.464502
+step=360 loss=0.459838092 ms=11.496525
+step=361 loss=0.417436838 ms=11.479662
+step=362 loss=0.988620818 ms=11.447315
+step=363 loss=0.266662836 ms=11.455023
+step=364 loss=0.165269405 ms=11.448286
+step=365 loss=0.159781605 ms=11.515061
+step=366 loss=0.220425785 ms=11.489418
+step=367 loss=0.437905014 ms=11.542663
+step=368 loss=0.257172436 ms=11.438110
+step=369 loss=0.335176021 ms=11.459830
+step=370 loss=0.558956981 ms=11.506832
+step=371 loss=0.375105917 ms=11.415073
+step=372 loss=1.22659612 ms=11.459212
+step=373 loss=0.246285677 ms=11.530178
+step=374 loss=0.323256493 ms=11.499754
+step=375 loss=0.72930181 ms=11.475548
+step=376 loss=0.153584674 ms=11.600506
+step=377 loss=0.258734345 ms=11.497975
+step=378 loss=0.211157069 ms=11.594173
+step=379 loss=0.127502143 ms=11.561394
+step=380 loss=0.277476609 ms=11.533041
+step=381 loss=0.340773284 ms=11.526365
+step=382 loss=0.629148126 ms=11.456471
+step=383 loss=0.229847878 ms=11.445201
+step=384 loss=0.330951899 ms=11.510698
+step=385 loss=0.290045202 ms=11.504645
+step=386 loss=0.356274426 ms=11.453417
+step=387 loss=0.543735921 ms=11.486827
+step=388 loss=0.238695309 ms=11.535728
+step=389 loss=0.334617317 ms=11.447201
+step=390 loss=0.160584852 ms=11.548114
+step=391 loss=0.0953784958 ms=11.483834
+step=392 loss=0.404283047 ms=11.494784
+step=393 loss=0.564293504 ms=11.447319
+step=394 loss=0.156767994 ms=11.448720
+step=395 loss=0.106949821 ms=11.481069
+step=396 loss=0.319134444 ms=11.442631
+step=397 loss=0.177424401 ms=11.463976
+step=398 loss=0.308110893 ms=11.441914
+step=399 loss=0.400132954 ms=11.545602
+step=400 loss=0.160292923 ms=11.454703
+step=401 loss=0.261982173 ms=11.485136
+step=402 loss=0.737813234 ms=11.479598
+step=403 loss=0.21936357 ms=11.534381
+step=404 loss=0.239231199 ms=11.535921
+step=405 loss=0.206767946 ms=11.468129
+step=406 loss=0.386342824 ms=11.527754
+step=407 loss=0.332336187 ms=11.512224
+step=408 loss=0.356331408 ms=11.533531
+step=409 loss=0.235840276 ms=11.545436
+step=410 loss=0.627710462 ms=11.492785
+step=411 loss=1.14666021 ms=11.425215
+step=412 loss=0.172424704 ms=11.481348
+step=413 loss=0.731278419 ms=11.500984
+step=414 loss=0.265287578 ms=11.469088
+step=415 loss=0.23586762 ms=11.567687
+step=416 loss=0.110026255 ms=11.470842
+step=417 loss=0.109361142 ms=11.523440
+step=418 loss=0.561525285 ms=11.483439
+step=419 loss=0.217090577 ms=11.498292
+step=420 loss=0.0812605172 ms=11.462258
+step=421 loss=0.600794792 ms=11.470493
+step=422 loss=0.225998938 ms=11.523124
+step=423 loss=0.155596763 ms=11.486121
+step=424 loss=0.402650118 ms=11.429742
+step=425 loss=0.196341872 ms=11.381525
+step=426 loss=0.263668269 ms=11.559814
+step=427 loss=0.444667876 ms=11.529467
+step=428 loss=0.33471936 ms=11.553797
+step=429 loss=0.154250592 ms=11.457304
+step=430 loss=0.381807387 ms=11.470333
+step=431 loss=0.0966242403 ms=11.459987
+step=432 loss=0.3242203 ms=11.526218
+step=433 loss=0.0904677659 ms=11.461502
+step=434 loss=0.124174066 ms=11.454363
+step=435 loss=0.464590639 ms=11.488115
+step=436 loss=0.275026202 ms=11.420365
+step=437 loss=0.309190631 ms=11.553744
+step=438 loss=0.428299665 ms=11.468487
+step=439 loss=0.326276183 ms=11.443751
+step=440 loss=0.117055669 ms=11.441492
+step=441 loss=0.280321896 ms=11.483063
+step=442 loss=0.299198002 ms=11.494857
+step=443 loss=0.548723102 ms=11.520307
+step=444 loss=0.168242663 ms=11.539203
+step=445 loss=0.103407778 ms=11.485169
+step=446 loss=0.308978021 ms=11.948815
+step=447 loss=0.165712416 ms=11.625401
+step=448 loss=0.167742372 ms=11.450782
+step=449 loss=0.519327581 ms=11.553808
+step=450 loss=0.229827493 ms=11.567403
+step=451 loss=0.219996154 ms=11.554619
+step=452 loss=0.166313469 ms=11.586502
+step=453 loss=0.591973007 ms=11.528055
+step=454 loss=0.262643188 ms=11.507640
+step=455 loss=0.158478022 ms=11.558712
+step=456 loss=0.320238411 ms=11.586992
+step=457 loss=0.233864129 ms=11.521830
+step=458 loss=0.475103468 ms=11.478641
+step=459 loss=0.354866624 ms=11.455771
+step=460 loss=0.063663967 ms=11.460804
+step=461 loss=0.281721175 ms=11.479754
+step=462 loss=0.164886266 ms=11.574928
+step=463 loss=0.112370543 ms=11.551405
+step=464 loss=0.0601461791 ms=11.538637
+step=465 loss=0.458188027 ms=11.524961
+step=466 loss=0.202371061 ms=11.540582
+step=467 loss=0.438263893 ms=11.539659
+step=468 loss=0.379008681 ms=11.479654
+step=469 loss=0.323771864 ms=11.518078
+step=470 loss=0.0275363252 ms=11.572946
+step=471 loss=0.451886743 ms=11.606568
+step=472 loss=0.0965328366 ms=11.525025
+step=473 loss=0.265461266 ms=11.558296
+step=474 loss=0.565842807 ms=11.511432
+step=475 loss=0.0879221633 ms=11.554072
+step=476 loss=0.239223301 ms=11.469236
+step=477 loss=0.0490021557 ms=11.505767
+step=478 loss=0.525586307 ms=11.499831
+step=479 loss=0.10181547 ms=11.557777
+step=480 loss=0.317293972 ms=11.500372
+step=481 loss=0.215365723 ms=11.500482
+step=482 loss=0.196826577 ms=11.480264
+step=483 loss=0.18188639 ms=11.473355
+step=484 loss=0.0899839997 ms=11.482855
+step=485 loss=0.14969638 ms=11.487845
+step=486 loss=0.269164473 ms=11.444774
+step=487 loss=0.368031532 ms=11.444977
+step=488 loss=0.0384176448 ms=11.577586
+step=489 loss=0.34861362 ms=11.446579
+step=490 loss=0.123942465 ms=11.471574
+step=491 loss=0.296057433 ms=11.455442
+step=492 loss=0.0218324773 ms=11.468777
+step=493 loss=0.104910754 ms=11.451482
+step=494 loss=0.0857677162 ms=11.558853
+step=495 loss=0.230789214 ms=11.482475
+step=496 loss=0.190561503 ms=11.500034
+step=497 loss=0.283405125 ms=11.585562
+step=498 loss=0.309528977 ms=12.616246
+step=499 loss=0.386027962 ms=11.448223
+step=500 loss=0.279533207 ms=11.493720
+step=501 loss=0.357490033 ms=11.468941
+step=502 loss=0.127102286 ms=11.498080
+step=503 loss=0.186004832 ms=11.525055
+step=504 loss=0.124199733 ms=11.486352
+completed train cinn, median_ms=11.500879
+{
+  "dynamic-cinn": {
+    "train": {
+      "a_median_ms": 17.21371291205287,
+      "b_median_ms": 11.500878725200891,
+      "speedup_pct": 49.67302345632021,
+      "a_fps": 929.4915095741466,
+      "b_fps": 1391.198045149417,
+      "a_loss": 0.12430686503648758,
+      "b_loss": 0.12419973313808441,
+      "final_abs_error": 0.00010713189840316772,
+      "final_relative_error": 0.0008625775248974104,
+      "max_step_abs_error": 0.0011742115020751953,
+      "tolerance": {
+        "atol": 0.001,
+        "rtol": 0.01
+      },
+      "max_step_relative_error": 0.0029491109820462234,
+      "median_step_relative_error": 0.0002512013933754664,
+      "failed_steps": [],
+      "trajectory_allclose": true
+    }
+  }
+}

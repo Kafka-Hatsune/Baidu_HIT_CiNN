@@ -1,1 +1,0 @@
-官方 YOLO11-cls-n 权重不提交到 Git。入口可自动下载到 `../.cache/YOLO11_cls_n_pretrained.pdparams`，URL、大小和 SHA-256 见 `../source.json`；也可设置 `CHECKPOINT_PATH`。训练与独立推理共用同一官方初始权重。旧 `CHECKPOINT_DIR/initial.pdparams` 设置仍受支持。

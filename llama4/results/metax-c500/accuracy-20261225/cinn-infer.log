@@ -1,0 +1,93 @@
+llama4: input SHA-256 checks passed
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1225 11:40:26.771648 3210101 custom_device_backend_api.cc:527] STATIC INIT: Triggering CINN Custom Device Registration !!!
+I1225 11:40:26.771680 3210101 custom_device_intrinsics.cc:31] Registering CINN Custom Device Host API...
+I1225 11:40:26.771780 3210101 custom_device_intrinsics.cc:92] Registering CINN Custom Device Intrinsics for Target Name: unknown_custom_device
+I1225 11:40:26.772069 3210101 custom_device_intrinsics_reduce.cc:39] Force Registering Custom Device Intrinsics Reduce  for Target Name: unknown_custom_device
+I1225 11:40:26.772497 3210101 custom_device_intrinsics_float16.cc:39] Registering CINN Custom Device Intrinsics Float16 for Target Name: unknown_custom_device
+I1225 11:40:26.772563 3210101 custom_device_intrinsics_bfloat16.cc:39] Registering CINN Custom Device Intrinsics BFloat16 for Target Name: unknown_custom_device
+I1225 11:40:27.258924 3210101 init.cc:254] ENV [CUSTOM_DEVICE_ROOT]=/data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device
+I1225 11:40:27.258940 3210101 init.cc:162] Try loading custom device libs from: [/data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device]
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1225 11:40:27.410035 3210101 runtime.cc:1677] [MetaX] CINN Interface registered successfully.
+I1225 11:40:33.595784 3210101 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device/libpaddle-metax-gpu.so
+I1225 11:40:33.595834 3210101 custom_device_load.cc:58] Skipped lib [/data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device/libpaddle-metax-gpu.so]: no custom engine Plugin symbol in this lib.
+I1225 11:40:33.612377 3210101 custom_kernel.cc:68] Succeed in loading 974 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1225 11:40:33.612815 3210101 init.cc:174] Finished in LoadCustomDevice with libs_path: [/data/MetaX-C500-20261225/model/site/paddle/paddle_custom_device]
+I1225 11:40:33.612859 3210101 init.cc:260] CustomDevice: metax_gpu, visible devices count: 1
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-25 11:40:36,552] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+[32m[2026-12-25 11:40:36,601] [    INFO][0m - Using download source: huggingface[0m
+[32m[2026-12-25 11:40:36,601] [    INFO][0m - Loading configuration file /data/MetaX-C500-20261225/model/src/suite/llama4/assets/config.json[0m
+[32m[2026-12-25 11:40:36,686] [    INFO][0m - loss_subbatch_sequence_length: -1 , use_fused_head_and_loss_fn: False, use_filtered_label_loss: False[0m
+W1225 11:40:40.040899 3210101 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/data/MetaX-C500-20261225/model/site/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/data/MetaX-C500-20261225/model/site/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+I1225 11:40:41.590333 3210101 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_0.co /tmp/cinn_metax_3210101_0.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_1.co /tmp/cinn_metax_3210101_1.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_2.co /tmp/cinn_metax_3210101_2.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_3.co /tmp/cinn_metax_3210101_3.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_4.co /tmp/cinn_metax_3210101_4.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_5.co /tmp/cinn_metax_3210101_5.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_1.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_2.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_0.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_3.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_4.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_5.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_6.co /tmp/cinn_metax_3210101_6.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_7.co /tmp/cinn_metax_3210101_7.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_8.co /tmp/cinn_metax_3210101_8.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_9.co /tmp/cinn_metax_3210101_9.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_10.co /tmp/cinn_metax_3210101_10.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_11.co /tmp/cinn_metax_3210101_11.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_7.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_6.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_10.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_9.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_8.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_11.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_12.co /tmp/cinn_metax_3210101_12.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_13.co /tmp/cinn_metax_3210101_13.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_14.co /tmp/cinn_metax_3210101_14.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_15.co /tmp/cinn_metax_3210101_15.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_16.co /tmp/cinn_metax_3210101_16.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_17.co /tmp/cinn_metax_3210101_17.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_13.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_12.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_14.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_15.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_16.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_17.co
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_18.co /tmp/cinn_metax_3210101_18.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_19.co /tmp/cinn_metax_3210101_19.cu
+Command: /opt/maca/mxgpu_llvm/bin/mxcc -O3 -std=c++17 -w --fatbin --offload-arch=native -fvisibility=default -I/opt/maca/include -I/opt/maca/tools/cu-bridge/include -o /tmp/cinn_metax_3210101_20.co /tmp/cinn_metax_3210101_20.cu
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_18.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_19.co
+[MetaX Success] Compiled: /tmp/cinn_metax_3210101_20.co
+I1225 11:40:50.773780 3210101 pir_interpreter.cc:1625] New Executor is Running ...
+I1225 11:40:50.777752 3210101 pir_interpreter.cc:1649] pir interpreter is running by multi-thread mode ...
+completed infer cinn, median_ms=0.9206
+{
+  "dynamic-cinn": {
+    "infer": {
+      "a_median_ms": 5.381806753575802,
+      "b_median_ms": 0.9206440299749374,
+      "speedup_pct": 484.56977706381366,
+      "a_max_abs": 0.5491510033607483,
+      "b_max_abs": 0.5491510033607483,
+      "max_abs_diff": 1.4901161193847656e-07
+    }
+  }
+}

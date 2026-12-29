@@ -1,0 +1,53 @@
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-20 06:59:04,917] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+[32m[2026-12-20 06:59:04,974] [    INFO][0m - Using download source: huggingface[0m
+[32m[2026-12-20 06:59:04,974] [    INFO][0m - Loading configuration file /work/C500-A100-models-20261220/src/suite/llama4/assets/config.json[0m
+[32m[2026-12-20 06:59:05,071] [    INFO][0m - loss_subbatch_sequence_length: -1 , use_fused_head_and_loss_fn: False, use_filtered_label_loss: False[0m
+W1220 06:59:05.353150  7617 gpu_resources.cc:116] Please NOTE: device: 0, GPU Compute Capability: 8.0, Driver API Version: 12.6, Runtime API Version: 12.9
+W1220 06:59:05.897908  7617 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1220 06:59:08.169445  7617 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1220 06:59:08.199195  7617 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1220 06:59:08.206413  7617 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 06:59:08.207587  7617 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 06:59:08.216177  7617 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 06:59:54.194263  7617 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 06:59:54.202279  7617 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1220 07:00:47.708321  7617 pir_interpreter.cc:1605] New Executor is Running ...
+I1220 07:00:47.712682  7617 pir_interpreter.cc:1629] pir interpreter is running by multi-thread mode ...
+I1220 07:00:48.156308  7617 pir_interpreter.cc:1626] pir interpreter is running by trace mode ...
+step=1 loss=7.6497850
+step=101 loss=7.6210356
+step=201 loss=7.5894165
+step=301 loss=7.5357161
+step=401 loss=7.4306402
+step=501 loss=7.3150034
+completed train cinn, median_ms=3.6801
+{
+  "dynamic-cinn": {
+    "train": {
+      "a_median_ms": 12.335557490587234,
+      "b_median_ms": 3.680063411593437,
+      "speedup_pct": 235.19959063004404,
+      "a_loss": 7.276898384094238,
+      "b_loss": 7.2768988609313965,
+      "loss_gap": 4.76837158203125e-07,
+      "max_step_loss_gap": 4.76837158203125e-07,
+      "a_fps": 81.06646179250995,
+      "b_fps": 271.73444806675445
+    }
+  }
+}
