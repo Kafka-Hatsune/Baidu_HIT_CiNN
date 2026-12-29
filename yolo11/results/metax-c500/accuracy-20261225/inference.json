@@ -1,14 +1,19 @@
 {
   "model": "yolo11",
+  "platform": "metax-c500",
+  "purpose": "accuracy",
+  "used_for_inference_acceptance": true,
   "metric": "elementwise comparison",
   "outputs": [
     {
       "mode": "dynamic",
+      "file": "dynamic-infer.npz",
       "output_file_sha256": "34c7171be64f8e74be68fc40cedb6688e2b1fdb93b006ac4d572d12a2f1cd4c3",
       "max_abs_value": 21.150341033935547
     },
     {
       "mode": "cinn",
+      "file": "cinn-infer.npz",
       "output_file_sha256": "1da4790cf258dc6d9154023e6dfe569a16a69407c857f4736924d7649d2faa50",
       "max_abs_value": 21.15034294128418
     }
@@ -16,37 +21,45 @@
   "max_abs_diff": 1.239776611328125e-05,
   "tensors": [
     {
-      "name": "labels",
-      "shape": "[16]",
-      "dtype": "int64",
-      "count": "16",
-      "max_abs": "0.0",
-      "mean_abs": "0.0",
-      "flat_index": "0",
-      "ref_at_peak": "57.0",
-      "test_at_peak": "57.0"
-    },
-    {
       "name": "logits",
-      "shape": "[16, 1000]",
+      "shape": [
+        16,
+        1000
+      ],
       "dtype": "float32",
-      "count": "16000",
-      "max_abs": "1.239776611328125e-05",
-      "mean_abs": "1.7152632353827357e-06",
-      "flat_index": "11571",
-      "ref_at_peak": "7.032009601593018",
-      "test_at_peak": "7.031997203826904"
+      "count": 16000,
+      "max_abs": 1.239776611328125e-05,
+      "mean_abs": 1.7152632353827357e-06,
+      "flat_index": 11571,
+      "dynamic_at_peak": 7.032009601593018,
+      "cinn_at_peak": 7.031997203826904
     },
     {
       "name": "probabilities",
-      "shape": "[16, 1000]",
+      "shape": [
+        16,
+        1000
+      ],
       "dtype": "float32",
-      "count": "16000",
-      "max_abs": "1.519918441772461e-06",
-      "mean_abs": "1.6736360922176617e-09",
-      "flat_index": "5162",
-      "ref_at_peak": "0.35740211606025696",
-      "test_at_peak": "0.3574005961418152"
+      "count": 16000,
+      "max_abs": 1.519918441772461e-06,
+      "mean_abs": 1.6736360922176617e-09,
+      "flat_index": 5162,
+      "dynamic_at_peak": 0.35740211606025696,
+      "cinn_at_peak": 0.3574005961418152
+    },
+    {
+      "name": "labels",
+      "shape": [
+        16
+      ],
+      "dtype": "int64",
+      "count": 16,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "flat_index": 0,
+      "dynamic_at_peak": 57,
+      "cinn_at_peak": 57
     }
   ]
 }

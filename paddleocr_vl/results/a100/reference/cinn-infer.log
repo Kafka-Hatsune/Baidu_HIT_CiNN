@@ -1,0 +1,54 @@
+patching file paddleformers/transformers/paddleocr_vl/modeling.py
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-20 07:06:29,558] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-20 07:06:30,513] [ WARNING][0m - use GQA - num_heads: 4- num_key_value_heads: 2[0m
+[32m[2026-12-20 07:06:30,526] [    INFO][0m - loss_subbatch_sequence_length: -1 , use_fused_head_and_loss_fn: False, use_filtered_label_loss: False[0m
+W1220 07:06:31.085217 10761 gpu_resources.cc:116] Please NOTE: device: 0, GPU Compute Capability: 8.0, Driver API Version: 12.6, Runtime API Version: 12.9
+W1220 07:06:31.781415 10761 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+I1220 07:06:32.193745 10761 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1220 07:06:32.198004 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 07:06:32.200692 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1220 07:06:48.655862 10761 pir_interpreter.cc:1605] New Executor is Running ...
+I1220 07:06:48.656885 10761 pir_interpreter.cc:1629] pir interpreter is running by multi-thread mode ...
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+W1220 07:06:48.925618 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 07:06:48.928205 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+W1220 07:06:49.597334 10761 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1220 07:06:49.597352 10761 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:2502], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1220 07:06:49.597365 10761 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[2502], with results index 1
+W1220 07:06:49.599010 10761 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1220 07:06:49.600121 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 07:06:49.603874 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 07:07:04.053157 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:288: UserWarning: Tensor do not have 'contiguous' interface for static graph mode, try not to use it. self will be returned.
+  warnings.warn(
+W1220 07:07:04.266564 10761 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1220 07:07:04.266582 10761 shape_optimization_pass.cc:331] Not found symbolic shape cache for pd_op.fused_rms_norm_ext[id:3554], op_infer_cache_key is :InferSymbolicShapeCacheKey - pd_op.fused_rms_norm_ext
+  attrs: {1e-05, 
+  input_shape_or_datas: {shape[1, 5, 128], data[NULL], shape[128], data[NULL]}
+W1220 07:07:04.266595 10761 shape_analysis.cc:168] Risk on SetSymbolForValueByStaticShape for contain_unknown_dim. The Value is a OpResult, defined by pd_op.fused_rms_norm_ext[3554], with results index 1
+W1220 07:07:04.268289 10761 shape_optimization_pass.cc:292] pd_op.fused_rms_norm_ext DOES NOT have InferSymbolicShapeInterface!
+W1220 07:07:04.269418 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 07:07:04.273209 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 07:07:04.298314 10761 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+completed infer cinn, median_ms=7.4885
+{
+  "dynamic-cinn": {
+    "infer": {
+      "a_median_ms": 11.159073561429977,
+      "b_median_ms": 7.48845748603344,
+      "speedup_pct": 49.01698490299937,
+      "a_max_abs": 0.7137492299079895,
+      "b_max_abs": 0.7137492895126343,
+      "max_abs_diff": 2.384185791015625e-07
+    }
+  }
+}

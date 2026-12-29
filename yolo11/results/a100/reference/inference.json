@@ -1,0 +1,65 @@
+{
+  "model": "yolo11",
+  "platform": "a100",
+  "purpose": "reference",
+  "used_for_inference_acceptance": false,
+  "metric": "elementwise comparison",
+  "outputs": [
+    {
+      "mode": "dynamic",
+      "file": "dynamic-infer.npz",
+      "output_file_sha256": "bae1f8a32ae14bd2fbdd27e7ab29b37b7b8a08ae5afceb7dfa27dcb117c4ae70",
+      "max_abs_value": 21.150344848632812
+    },
+    {
+      "mode": "cinn",
+      "file": "cinn-infer.npz",
+      "output_file_sha256": "b915ecb56ba0ef1bdfd2938844c2669f6a826300aa3e8b4c2ed00cda2e82a0dd",
+      "max_abs_value": 21.150341033935547
+    }
+  ],
+  "max_abs_diff": 9.5367431640625e-06,
+  "tensors": [
+    {
+      "name": "logits",
+      "shape": [
+        16,
+        1000
+      ],
+      "dtype": "float32",
+      "count": 16000,
+      "max_abs": 9.5367431640625e-06,
+      "mean_abs": 1.3091834262013435e-06,
+      "flat_index": 4306,
+      "dynamic_at_peak": 8.683473587036133,
+      "cinn_at_peak": 8.683483123779297
+    },
+    {
+      "name": "probabilities",
+      "shape": [
+        16,
+        1000
+      ],
+      "dtype": "float32",
+      "count": 16000,
+      "max_abs": 8.344650268554688e-07,
+      "mean_abs": 8.382909410607951e-10,
+      "flat_index": 8840,
+      "dynamic_at_peak": 0.42609357833862305,
+      "cinn_at_peak": 0.4260927438735962
+    },
+    {
+      "name": "labels",
+      "shape": [
+        16
+      ],
+      "dtype": "int64",
+      "count": 16,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "flat_index": 0,
+      "dynamic_at_peak": 57,
+      "cinn_at_peak": 57
+    }
+  ]
+}

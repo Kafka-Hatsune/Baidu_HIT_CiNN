@@ -1,0 +1,53 @@
+Official weights, source and regression inputs verified
+patching file yolo11.py
+W1220 06:25:55.029270 158160 gpu_resources.cc:116] Please NOTE: device: 0, GPU Compute Capability: 8.0, Driver API Version: 12.6, Runtime API Version: 12.9
+RUN_CONFIG {"model": "yolo11_cls_n", "mode": "cinn", "task": "infer", "device": "gpu:0", "started_utc": "2026-12-20T06:25:55.120259+00:00", "seed": 20260915, "batch_size": 16, "warmup": 10, "iterations": 200, "parameters": 2822264, "initial_hash": "51290213aa1f9ad383cf121e70d73ec94d9dbe305db2100082e574639c4b2ad8", "samples_hash": "e3f15a9a6c0df9ed046d48d19f2f7824fd050aff23b2e9addfc39829f45032ac", "data_manifest_sha256": "2b9041e06ef9865c751bfff166abdb7c0923d81009017ecdf862a54dafebb339", "checkpoint_sha256": "13f11293e750702294e369a7eab16ff6eb8cf53cc723732b9d3c015e2c107710", "source_commit": "0d029b6b57b169a7c5c4896ed94be057c5be6f67", "source_sha256": "13235bc79b248d141995ddd66fce4197b482a4ca38d71eecdd9055b7b4e07e8a", "patched_source_sha256": "e3f731556aba4da497d343b0d410936d2b32a59d0aec238f80e7c8facdac1bfc", "runner_sha256": "e6b56ba203761e826cc223de0bd5a89f08cc5da3f4bf3e8185ec9b7401e7b2a2", "batch_order_sha256": "358264fae378e51c9e6468fddfe4cf2adc0a229f85ebf05c4971be5422b74ce2", "input_sha256": "ef5f63a4a6a596804ae123106ab5b0bdbcf241826b152bcd6398147b8c1c787c", "label_sha256": "8934a07bf1d29adb9567d8fc124e40fdb189b8b306a1b2b147ccde03ae70e17b", "input_images": 16, "input_classes": 14, "scope": "full 1000-class YOLO11-cls-n, fixed 320-train/16-val ImageNet regression subset; not full ImageNet accuracy", "preprocessing": "RGB 224 center crop from archived inputs; FP32 /255 only; no augmentation", "paddle": "3.5.0.dev20261116+10a99906f58", "paddle_commit": "10a99906f58b72c55c0948b0309c9d430a390780", "python": "3.10.12", "numpy": "1.26.4", "bn_forward_blacklist": [], "prim_forward_blacklist": [], "math_flags": {"FLAGS_cublas_allow_tf32": false, "FLAGS_cudnn_allow_tf32": false}, "deny_cinn_ops": "", "flags": {"CUDA_VISIBLE_DEVICES": "7", "NVIDIA_TF32_OVERRIDE": "0", "MCDNN_TF32_OVERRIDE": "0", "FLAGS_use_cinn": "true", "FLAGS_cudnn_deterministic": "true", "FLAGS_cinn_compile_thread_num": "6", "OMP_NUM_THREADS": "1"}, "timing": "synchronized full forward/backward/optimizer step for train; forward only for infer; excludes H2D and scalar/log copy"}
+W1220 06:25:58.116461 158160 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+I1220 06:25:58.912529 158160 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1220 06:25:58.925431 158160 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 06:25:58.938418 158160 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1220 06:27:14.118393 158160 pir_interpreter.cc:1605] New Executor is Running ...
+I1220 06:27:14.127575 158160 pir_interpreter.cc:1629] pir interpreter is running by multi-thread mode ...
+completed infer cinn, median_ms=3.286857
+{
+  "dynamic-cinn": {
+    "infer": {
+      "a_median_ms": 7.423657923936844,
+      "b_median_ms": 3.286857157945633,
+      "speedup_pct": 125.85885443761767,
+      "a_fps": 2155.2717223687796,
+      "b_fps": 4867.872022160037,
+      "a_max_abs_output": 21.150344848632812,
+      "b_max_abs_output": 21.150341033935547,
+      "max_abs_error": 9.5367431640625e-06,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001
+      },
+      "dense_allclose": true,
+      "output_comparisons": {
+        "logits": {
+          "max_abs_error": 9.5367431640625e-06,
+          "mean_abs_error": 1.3091834262013435e-06,
+          "relative_l2_error": 5.728625402305808e-07,
+          "allclose": true
+        },
+        "probabilities": {
+          "max_abs_error": 8.344650268554688e-07,
+          "mean_abs_error": 8.382909410607951e-10,
+          "relative_l2_error": 5.993502351850632e-07,
+          "allclose": true
+        },
+        "labels": {
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "relative_l2_error": 0.0,
+          "allclose": true
+        }
+      },
+      "top1_prediction_agreement": true,
+      "a_subset_top1": 0.5625,
+      "b_subset_top1": 0.5625
+    }
+  }
+}

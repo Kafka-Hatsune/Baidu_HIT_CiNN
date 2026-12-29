@@ -1,14 +1,19 @@
 {
   "model": "llama_guard4",
+  "platform": "metax-c500",
+  "purpose": "accuracy",
+  "used_for_inference_acceptance": true,
   "metric": "elementwise comparison",
   "outputs": [
     {
       "mode": "dynamic",
+      "file": "dynamic-infer.npy",
       "output_file_sha256": "d694fabd51caeada5419e51118fd7f24bf51befa9328c712cb2f6184312cdd95",
       "max_abs_value": 0.8395214676856995
     },
     {
       "mode": "cinn",
+      "file": "cinn-infer.npy",
       "output_file_sha256": "3f319892c94bb87169ddda23dae6ad3f3c3ff9ed8fbcd3900175e46d7e44d20f",
       "max_abs_value": 0.8395213484764099
     }
@@ -17,14 +22,18 @@
   "tensors": [
     {
       "name": "logits",
-      "shape": "[1, 64, 202048]",
+      "shape": [
+        1,
+        64,
+        202048
+      ],
       "dtype": "float32",
-      "count": "12931072",
-      "max_abs": "3.2782554626464844e-07",
-      "mean_abs": "2.8405673280612405e-08",
-      "flat_index": "285422",
-      "ref_at_peak": "-0.24417290091514587",
-      "test_at_peak": "-0.2441725730895996"
+      "count": 12931072,
+      "max_abs": 3.2782554626464844e-07,
+      "mean_abs": 2.8405673280612405e-08,
+      "flat_index": 285422,
+      "dynamic_at_peak": -0.24417290091514587,
+      "cinn_at_peak": -0.2441725730895996
     }
   ]
 }

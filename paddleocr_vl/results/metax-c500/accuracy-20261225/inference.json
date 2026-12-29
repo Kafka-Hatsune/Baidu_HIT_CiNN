@@ -1,14 +1,19 @@
 {
   "model": "paddleocr_vl",
+  "platform": "metax-c500",
+  "purpose": "accuracy",
+  "used_for_inference_acceptance": true,
   "metric": "elementwise comparison",
   "outputs": [
     {
       "mode": "dynamic",
+      "file": "dynamic-infer.npy",
       "output_file_sha256": "1ffb7bb84e046a0b1ec1e979011e75c4dc601a200c5ac35fdb826d8e2aed4072",
       "max_abs_value": 0.7137494683265686
     },
     {
       "mode": "cinn",
+      "file": "cinn-infer.npy",
       "output_file_sha256": "ecdabead3727f6328b3307919ccd45e9f64739a4cedcf010c808c21a9cae92f0",
       "max_abs_value": 0.7137494683265686
     }
@@ -17,14 +22,18 @@
   "tensors": [
     {
       "name": "logits",
-      "shape": "[1, 5, 256]",
+      "shape": [
+        1,
+        5,
+        256
+      ],
       "dtype": "float32",
-      "count": "1280",
-      "max_abs": "3.129243850708008e-07",
-      "mean_abs": "6.700739731968497e-08",
-      "flat_index": "881",
-      "ref_at_peak": "0.23429647088050842",
-      "test_at_peak": "0.2342967838048935"
+      "count": 1280,
+      "max_abs": 3.129243850708008e-07,
+      "mean_abs": 6.700739731968497e-08,
+      "flat_index": 881,
+      "dynamic_at_peak": 0.23429647088050842,
+      "cinn_at_peak": 0.2342967838048935
     }
   ]
 }

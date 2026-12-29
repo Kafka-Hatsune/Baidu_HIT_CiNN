@@ -1,0 +1,28 @@
+patching file paddleformers/transformers/minicpm3/modeling.py
+PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[33m[2026-12-20 07:01:00,025] [ WARNING][0m - Due to potential compatibility issues between PaddlePaddle and PyTorch in PaddleFormers, PaddleFormers defaults `transformers.utils.import_utils.is_torch_available` and `transformers.utils.import_utils.is_torchvision_available` to False. If you need to use PyTorch in transformers or torchvision, please add `del sys.modules['transformers']` before using them.[0m
+W1220 07:01:00.623476  8508 gpu_resources.cc:116] Please NOTE: device: 0, GPU Compute Capability: 8.0, Driver API Version: 12.6, Runtime API Version: 12.9
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:278: UserWarning: Tensor do not have 'device' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+W1220 07:01:01.146870  8508 eager_utils.cc:3617] Paddle static graph(PIR) not support input out tensor for now!!!!!
+/work/.venv/lib/python3.10/site-packages/paddle/pir/math_op_patch.py:267: UserWarning: Tensor do not have 'place' interface for pir graph mode, try not to use it. None will be returned.
+  warnings.warn(
+I1220 07:01:02.485632  8508 add_cinn_pass.cc:334] Compiling subgraph with CINN backend ...
+W1220 07:01:02.492579  8508 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 07:01:02.493426  8508 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1220 07:01:02.500700  8508 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1220 07:01:32.766619  8508 pir_interpreter.cc:1605] New Executor is Running ...
+I1220 07:01:32.769313  8508 pir_interpreter.cc:1629] pir interpreter is running by multi-thread mode ...
+completed infer cinn, median_ms=0.7336
+{
+  "dynamic-cinn": {
+    "infer": {
+      "a_median_ms": 6.6186413168907166,
+      "b_median_ms": 0.7335897535085678,
+      "speedup_pct": 802.2265217358186,
+      "a_max_abs": 0.7793647050857544,
+      "b_max_abs": 0.7793647050857544,
+      "max_abs_diff": 1.1920928955078125e-07
+    }
+  }
+}
